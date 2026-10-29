@@ -54,12 +54,21 @@ export default function LandingDashboardPage() {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
-  // Voice Speech Recognition Handler
+  // Voice Speech Recognition Handler with cross-browser fallback
+  const [speechSupported, setSpeechSupported] = useState(true);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const hasSpeech = 'SpeechRecognition' in window || 'webkitSpeechRecognition' in window;
+      setSpeechSupported(hasSpeech);
+    }
+  }, []);
+
   const toggleListening = () => {
     if (typeof window === 'undefined') return;
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      alert('Speech recognition is not supported in this browser. Please use Chrome or Edge.');
+      alert('Speech recognition is optimal in Google Chrome or Microsoft Edge. Your text input is always available below.');
       return;
     }
 

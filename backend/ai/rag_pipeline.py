@@ -22,9 +22,14 @@ from pgvector.sqlalchemy import Vector
 from backend.database import SessionLocal
 from backend.models.content import ContentEmbedding, TNFormula, TNNumerical, TNChapter
 
+from dotenv import load_dotenv
+
+# Ensure environment variables are loaded
+load_dotenv()
+
 log = logging.getLogger(__name__)
 
-GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY") or ""
 EMBED_MODEL = "text-embedding-004"
 PRIMARY_MODEL = "gemini-2.5-pro"
 FALLBACK_MODEL = "gemini-2.5-flash"
