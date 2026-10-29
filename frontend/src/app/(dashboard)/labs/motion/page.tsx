@@ -86,7 +86,8 @@ function MotionSimulation({
       ))}
 
       {/* Trajectory Trail */}
-      <line ref={trailRef}>
+      {/* @ts-ignore */}
+      <line ref={trailRef as any}>
         <bufferGeometry />
         <lineBasicMaterial color="#38bdf8" linewidth={3} />
       </line>

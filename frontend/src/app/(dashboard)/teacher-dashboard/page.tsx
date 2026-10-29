@@ -283,7 +283,7 @@ export default function TeacherDashboard() {
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/20 text-rose-200">68% Error Rate</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Students consistently forget that focal length for a concave mirror is negative (\(f = -15\text{ cm}\)), resulting in inverted distance solutions.
+                Students consistently forget that focal length for a concave mirror is negative (f = -15 cm), resulting in inverted distance solutions.
               </p>
               <div className="pt-2 border-t border-rose-500/20">
                 <span className="text-[11px] font-semibold text-amber-300">💡 Suggested Action:</span>
@@ -297,7 +297,7 @@ export default function TeacherDashboard() {
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-200">54% Error Rate</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Confusion between open-circuit electromotive force (\(\mathcal{E}\)) and closed-circuit terminal voltage (\(V = \mathcal{E} - Ir\)).
+                Confusion between open-circuit electromotive force (E) and closed-circuit terminal voltage (V = E - Ir).
               </p>
               <div className="pt-2 border-t border-amber-500/20">
                 <span className="text-[11px] font-semibold text-amber-300">💡 Suggested Action:</span>

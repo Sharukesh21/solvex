@@ -155,11 +155,8 @@ function ElectrostaticsScene({
       ))}
 
       {/* Distance Ruler Line between Charges */}
-      <mesh position={[0, -0.9, 0]}>
-        <cylinderGeometry
-          args={[0.02, 0.02, distance, 16]}
-          rotation={[0, 0, Math.PI / 2]}
-        />
+      <mesh position={[0, -0.9, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.02, 0.02, distance, 16]} />
         <meshBasicMaterial color="#64748b" />
       </mesh>
       <Text position={[0, -1.2, 0]} color="#cbd5e1" fontSize={0.22}>
