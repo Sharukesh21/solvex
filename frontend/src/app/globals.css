@@ -17,8 +17,47 @@
   --foreground: #f8fafc;
 }
 
+/* Base Body Styles */
+body {
+  background-color: #0b071a;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(120, 50, 220, 0.18) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(90, 40, 200, 0.15) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(60, 20, 140, 0.12) 0px, transparent 65%),
+    radial-gradient(at 100% 100%, rgba(140, 30, 220, 0.14) 0px, transparent 50%);
+  background-attachment: fixed;
+  color: #f1f5f9;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
 /* Glassmorphism & Liquid Glass Utility Layer (Astra Web + Liquid Glass) */
 @layer utilities {
+  .astra-glass {
+    background: rgba(22, 14, 42, 0.55);
+    backdrop-filter: blur(32px) saturate(190%);
+    -webkit-backdrop-filter: blur(32px) saturate(190%);
+    border: 1px solid rgba(180, 140, 255, 0.16);
+    box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.6), inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .astra-card {
+    background: rgba(26, 17, 54, 0.45);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(160, 120, 255, 0.12);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .astra-card:hover {
+    background: rgba(38, 24, 78, 0.65);
+    border-color: rgba(180, 130, 255, 0.35);
+    box-shadow: 0 15px 40px -5px rgba(120, 50, 220, 0.3), inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+  }
+
   .liquid-glass {
     background: radial-gradient(130% 130% at 50% 0%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
     backdrop-filter: blur(28px) saturate(180%);
@@ -43,31 +82,22 @@
   }
 
   .liquid-glass-button {
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.85) 0%, rgba(168, 85, 247, 0.85) 100%);
+    background: linear-gradient(135deg, rgba(130, 70, 240, 0.9) 0%, rgba(180, 60, 250, 0.9) 100%);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 4px 20px 0 rgba(99, 102, 241, 0.4), inset 0 1px 1px 0 rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 20px 0 rgba(140, 70, 250, 0.4), inset 0 1px 1px 0 rgba(255, 255, 255, 0.4);
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .liquid-glass-button:hover {
-    background: linear-gradient(135deg, rgba(99, 102, 241, 1) 0%, rgba(168, 85, 247, 1) 100%);
-    box-shadow: 0 6px 30px 0 rgba(99, 102, 241, 0.6), inset 0 1px 1px 0 rgba(255, 255, 255, 0.6);
+    background: linear-gradient(135deg, rgba(145, 80, 255, 1) 0%, rgba(195, 75, 255, 1) 100%);
+    box-shadow: 0 6px 30px 0 rgba(160, 80, 255, 0.6), inset 0 1px 1px 0 rgba(255, 255, 255, 0.6);
     transform: translateY(-1px) scale(1.02);
   }
 
   .text-glow {
-    text-shadow: 0 0 20px rgba(99, 102, 241, 0.6);
+    text-shadow: 0 0 25px rgba(168, 85, 247, 0.75);
   }
-}
-
-/* Base Body Styles */
-body {
-  background-color: #060911;
-  color: #f1f5f9;
-  min-height: 100vh;
-  overflow-x: hidden;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 /* Hide Next.js dev tools floating badge (bottom-left N logo) */
