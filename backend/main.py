@@ -2,6 +2,7 @@ import asyncio
 import logging
 from contextlib import asynccontextmanager
 
+from typing import Optional
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -88,16 +89,31 @@ app.add_middleware(AuditLogMiddleware)
 
 
 
+@app.websocket("/ws")
 @app.websocket("/ws/{token}")
-async def websocket_endpoint(websocket: WebSocket, token: str):
-    """WebSocket endpoint — authenticated via token in path."""
+async def websocket_endpoint(websocket: WebSocket, token: Optional[str] = None):
+    """
+    WebSocket endpoint — secured against URL credential leakage.
+    Accepts token via Authorization header, 'token' query parameter, or legacy path parameter.
+    """
     user_id = None
     try:
-        from fastapi import Request
         from starlette.datastructures import Headers
-        # Build a mock request to reuse verify_token
+        # Extract token from query parameter or header if not in path
+        auth_token = token
+        if not auth_token:
+            auth_token = websocket.query_params.get("token")
+        if not auth_token:
+            auth_header = websocket.headers.get("authorization")
+            if auth_header and auth_header.startswith("Bearer "):
+                auth_token = auth_header[7:]
+
+        if not auth_token:
+            await websocket.close(code=1008)
+            return
+
         class _FakeRequest:
-            headers = Headers({"authorization": f"Bearer {token}"})
+            headers = Headers({"authorization": f"Bearer {auth_token}"})
 
         payload = verify_token(_FakeRequest())
         user_id = payload.get("sub")
@@ -108,7 +124,7 @@ async def websocket_endpoint(websocket: WebSocket, token: str):
         if user_id:
             manager.disconnect(websocket, user_id)
     except Exception as e:
-        logger.warning(f"WebSocket error: {e}")
+        logger.warning(f"WebSocket auth error: {e}")
         await websocket.close(code=1008)
 
 

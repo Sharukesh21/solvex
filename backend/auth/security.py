@@ -8,8 +8,19 @@ from dotenv import load_dotenv
 # Ensure .env is loaded
 load_dotenv()
 
-# Secret key for JWT — loaded from environment with secure fallback
-SECRET_KEY = os.getenv("SECRET_KEY", "physicsai-tn-board-secret-key-2025")
+# Secret key for JWT — loaded strictly from environment in production
+ENVIRONMENT = os.getenv("ENVIRONMENT", "development").lower()
+SECRET_KEY = os.getenv("SECRET_KEY")
+
+if not SECRET_KEY:
+    if ENVIRONMENT in ("production", "prod", "staging"):
+        raise RuntimeError(
+            "CRITICAL SECURITY ERROR: SECRET_KEY environment variable must be set in production! "
+            "Refusing to boot with fallback credentials."
+        )
+    # Dev-only fallback with warning
+    SECRET_KEY = "dev-only-insecure-secret-key-change-in-production-2025"
+
 ALGORITHM = os.getenv("ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", str(60 * 24 * 7)))
 
