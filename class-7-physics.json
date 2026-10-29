@@ -1,0 +1,101 @@
+[
+  {
+    "chapter_number": 1,
+    "chapter_name": "Measurement and Area",
+    "term": 1,
+    "learning_objectives": [
+      "Measure area of regular and irregular planar surfaces using graph sheets",
+      "Compute volume of liquids and irregular solids by liquid displacement",
+      "Understand astronomical distance units: Light Year and Astronomical Unit (AU)",
+      "Derive density and relative density of matter"
+    ],
+    "topics": [
+      { "title": "Area of Planar Figures", "desc": "Formulas for triangle, rectangle, circle, and graphical approximation for irregular leaves." },
+      { "title": "Volume by Displacement", "desc": "Using measuring cylinder and overflow jar." },
+      { "title": "Density of Substances", "desc": "Mass per unit volume, sinking and floating principles." },
+      { "title": "Astronomical Distances", "desc": "Light year = 9.46 × 10¹⁵ m; 1 AU = 1.496 × 10¹¹ m." }
+    ],
+    "key_formulas": [
+      { "name": "Density", "formula": "d = m / V", "units": "kg/m³" },
+      { "name": "Light Year", "formula": "1 ly = 9.46 × 10¹⁵ m", "units": "meters (m)" }
+    ]
+  },
+  {
+    "chapter_number": 2,
+    "chapter_name": "Force and Motion",
+    "term": 1,
+    "learning_objectives": [
+      "Differentiate distance and displacement",
+      "Calculate speed, velocity, and uniform acceleration",
+      "Interpret distance-time and velocity-time graphs",
+      "Understand center of gravity and conditions for stability"
+    ],
+    "topics": [
+      { "title": "Distance and Displacement", "desc": "Scalar vs vector nature with straight line and circular tracks." },
+      { "title": "Speed, Velocity, and Acceleration", "desc": "Rate of change of displacement; positive, zero, and negative acceleration (retardation)." },
+      { "title": "Center of Gravity and Stability", "desc": "Equilibrium: stable, unstable, and neutral; Leaning Tower of Pisa example." }
+    ],
+    "key_formulas": [
+      { "name": "Velocity", "formula": "v = s / t", "units": "m/s" },
+      { "name": "Acceleration", "formula": "a = (v - u) / t", "units": "m/s²" }
+    ]
+  },
+  {
+    "chapter_number": 3,
+    "chapter_name": "Heat and Temperature",
+    "term": 2,
+    "learning_objectives": [
+      "Understand modes of heat transfer: Conduction, Convection, and Radiation",
+      "Explain land and sea breeze mechanisms",
+      "Operate clinical, digital, and laboratory thermometers safely",
+      "Understand working of a thermos vacuum flask"
+    ],
+    "topics": [
+      { "title": "Conduction in Solids", "desc": "Transfer of heat without bulk movement of particles; good vs poor thermal conductors." },
+      { "title": "Convection in Fluids", "desc": "Density currents, water boiling cycle, atmospheric convective cycles." },
+      { "title": "Thermal Radiation", "desc": "Electromagnetic heat transfer through vacuum; absorption by dark vs shiny surfaces." },
+      { "title": "Thermos Flask Design", "desc": "Minimizing conduction, convection, and radiation losses." }
+    ],
+    "key_formulas": [
+      { "name": "Temperature Conversion", "formula": "(F - 32) / 9 = C / 5", "units": "°F and °C" }
+    ]
+  },
+  {
+    "chapter_number": 4,
+    "chapter_name": "Electricity",
+    "term": 2,
+    "learning_objectives": [
+      "Differentiate static charges and dynamic current",
+      "Assemble series and parallel electric circuits",
+      "Understand heating and magnetic effects of electric current",
+      "Construct and operate an electromagnet"
+    ],
+    "topics": [
+      { "title": "Series vs Parallel Circuits", "desc": "Voltage and current distribution, advantages of parallel wiring in households." },
+      { "title": "Heating Effect of Current", "desc": "Electric iron, heater, fuse wire with low melting point." },
+      { "title": "Magnetic Effect & Electromagnets", "desc": "Oersted experiment, electric bell mechanism." }
+    ],
+    "key_formulas": [
+      { "name": "Joule's Heating Law", "formula": "H = I² R t", "units": "Joules (J)" }
+    ]
+  },
+  {
+    "chapter_number": 5,
+    "chapter_name": "Light & Optics",
+    "term": 3,
+    "learning_objectives": [
+      "Understand refraction of light through transparent media",
+      "Observe total internal reflection and mirages",
+      "Study spherical mirrors: Concave and Convex mirror ray diagrams",
+      "Demonstrate dispersion of white light into spectrum using a prism"
+    ],
+    "topics": [
+      { "title": "Refraction at Interfaces", "desc": "Bending of light due to velocity change in rarer vs denser media." },
+      { "title": "Spherical Mirrors", "desc": "Pole, center of curvature, principal focus, shaving mirrors vs rear-view mirrors." },
+      { "title": "Dispersion and Spectrum", "desc": "VIBGYOR rainbow formation; Newton's color disc." }
+    ],
+    "key_formulas": [
+      { "name": "Mirror Focal Length", "formula": "f = R / 2", "units": "cm or m" }
+    ]
+  }
+]

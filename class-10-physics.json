@@ -1,0 +1,2501 @@
+{
+  "chapters": [
+    {
+      "chapter_name": "Laws of Motion",
+      "learning_objectives": [
+        "Understand the concepts of force and motion.",
+        "Explain inertia and its types.",
+        "State the three laws of Newton.",
+        "Apply Newtonian concept of force and motion.",
+        "Define force, momentum and impulse.",
+        "Distinguish between mass and weight.",
+        "Analyze weightlessness and the principle of conservation of momentum.",
+        "Explain the law of gravitation and its applications.",
+        "Understand the variations in 'g' due to height and depth.",
+        "Solve numerical problems related to force and motion."
+      ],
+      "topics": [
+        {
+          "name": "Force and Motion",
+          "subtopics": [
+            "Aristotle's concepts of natural and violent motion.",
+            "Galileo's concepts of force, motion, and inertia.",
+            "Definition of force as push or pull.",
+            "Types of forces: Like and Unlike parallel forces.",
+            "Resultant Force and Balanced/Unbalanced forces.",
+            "Equilibrant force."
+          ]
+        },
+        {
+          "name": "Inertia",
+          "subtopics": [
+            "Definition of inertia.",
+            "Types of inertia: Inertia of rest, motion, and direction.",
+            "Examples of inertia."
+          ]
+        },
+        {
+          "name": "Linear Momentum",
+          "subtopics": [
+            "Definition and formula for linear momentum (p = mv).",
+            "Unit of momentum."
+          ]
+        },
+        {
+          "name": "Newton's Laws of Motion",
+          "subtopics": [
+            "Newton's First Law: Definition of force and inertia.",
+            "Newton's Second Law: Force, momentum, and acceleration (F = ma).",
+            "Newton's Third Law: Action and reaction."
+          ]
+        },
+        {
+          "name": "Moment of Force (Torque)",
+          "subtopics": [
+            "Definition and formula (τ = F × d).",
+            "Concept of couple.",
+            "Applications of torque: Gears, Seesaw, Steering wheel.",
+            "Principle of Moments."
+          ]
+        },
+        {
+          "name": "Impulse",
+          "subtopics": [
+            "Definition of impulsive force.",
+            "Formula for impulse (J = F × t).",
+            "Relationship between impulse and change in momentum.",
+            "Examples of impulse."
+          ]
+        },
+        {
+          "name": "Conservation of Linear Momentum",
+          "subtopics": [
+            "Statement of the principle.",
+            "Proof of the principle using collision."
+          ]
+        },
+        {
+          "name": "Rocket Propulsion",
+          "subtopics": [
+            "Explanation based on Newton's Third Law and conservation of momentum."
+          ]
+        },
+        {
+          "name": "Gravitation",
+          "subtopics": [
+            "Newton's Universal Law of Gravitation.",
+            "Acceleration due to gravity (g).",
+            "Relation between g and G.",
+            "Mass of the Earth.",
+            "Variation of g with height and depth."
+          ]
+        },
+        {
+          "name": "Mass and Weight",
+          "subtopics": [
+            "Definition of mass and weight.",
+            "Weight on Earth vs. Moon."
+          ]
+        },
+        {
+          "name": "Apparent Weight and Weightlessness",
+          "subtopics": [
+            "Definition of apparent weight.",
+            "Apparent weight in a moving lift.",
+            "Concept of weightlessness.",
+            "Weightlessness of astronauts."
+          ]
+        },
+        {
+          "name": "Applications of Gravitation",
+          "subtopics": [
+            "Measuring dimensions of heavenly bodies.",
+            "Discovering new stars and planets.",
+            "Explaining geotropism.",
+            "Predicting paths of astronomical bodies."
+          ]
+        }
+      ],
+      "definitions": {
+        "inertia": "The inherent property of a body to resist any change in its state of rest or the state of uniform motion, unless it is influenced upon by an external unbalanced force.",
+        "linear_momentum": "The product of mass and velocity of a moving body gives the magnitude of linear momentum. It acts in the direction of the velocity of the object.",
+        "force_newton_second_law": "Force is an external effort in the form of push or pull, which: 1. produces or tries to produce the motion of a static body. 2. stops or tries to stop a moving body. 3. changes or tries to change the direction of motion of a moving body.",
+        "resultant_force": "When several forces act simultaneously on the same body, then the combined effect of the multiple forces can be represented by a single force, which is termed as 'resultant force'. It is equal to the vector sum (adding the magnitude of the forces with their direction) of all the forces.",
+        "moment_of_force_torque": "The rotating or turning effect of a force about a fixed point or fixed axis is called moment of the force about that point or torque (τ). It is measured by the product of the force (F) and the perpendicular distance (d) between the fixed point or the fixed axis and the line of action of the force.",
+        "couple": "Two equal and unlike parallel forces applied simultaneously at two distinct points constitute a couple.",
+        "impulse": "A large force acting for a very short interval of time is called as 'Impulsive force'. When a force F acts on a body for a period of time t, then the product of force and time is known as 'impulse'.",
+        "newtons_first_law": "This law states that every body continues to be in its state of rest or the state of uniform motion along a straight line unless it is acted upon by some external force.",
+        "newtons_second_law": "According to this law, 'the force acting on a body is directly proportional to the rate of change of linear momentum of the body and the change in momentum takes place in the direction of the force'.",
+        "newtons_third_law": "Newton's third law states that 'for every action, there is an equal and opposite reaction. They always act on two different bodies'.",
+        "newtons_law_of_gravitation": "This law states that every particle of matter in this universe attracts every other particle with a force. This force is directly proportional to the product of their masses and inversely proportional to the square of the distance between the centers of these masses. The direction of the force acts along the line joining the masses.",
+        "weight": "Weight of a body is defined as the gravitational force exerted on a body due to the gravity.",
+        "apparent_weight": "The weight that you feel to possess during up and down motion, is not same as your actual weight. Apparent weight is the weight of the body acquired due to the action of gravity and other external forces acting on the body.",
+        "weightlessness": "When a person in a lift moves down with an acceleration (a) equal to the acceleration due to gravity (g), i.e., when a = g, this motion is called as 'free fall'. Here, the apparent weight R = m(g - g) = 0 of the person is zero. This condition or state refers to the state of weightlessness.",
+        "equilibrant": "A system can be brought to equilibrium by applying another force, which is equal to the resultant force in magnitude, but opposite in direction. Such force is called as 'Equilibrant'.",
+        "gravitational_unit_of_force": "In the SI system of units, gravitational unit of force is kilogram force, represented by kg f. In the CGS system its unit is gram force, represented by g f."
+      },
+      "explanations": [
+        {
+          "name": "Newton's Second Law Derivation",
+          "text": "Let, 'm' be the mass of a moving body, moving along a straight line with an initial speed 'u'. After a time interval of 't', the velocity of the body changes to 'v' due to the impact of an unbalanced external force F. Initial momentum Pi = mu, Final momentum Pf = mv. Change in momentum Δp = mv - mu. By Newton's second law of motion, Force, F ∝ rate of change of momentum. F ∝ (mv - mu)/t. F = k m(v - u)/t. Here, k is the proportionality constant, k = 1 in all systems of units. Hence, F = m(v - u)/t. Since acceleration, a = (v-u)/t, we have F = m × a. Force = mass × acceleration."
+        },
+        {
+          "name": "Proof of Conservation of Linear Momentum",
+          "text": "Let two bodies A and B having masses m1 and m2 move with initial velocity u1 and u2 in a straight line. Let u1 > u2. During an interval of time t second, they tend to have a collision. After the impact, both of them move along the same straight line with a velocity v1 and v2 respectively. Force on body B due to A, FA = m2(v2 - u2)/t. Force on body A due to B, FB = m1(v1 - u1)/t. By Newton's III law of motion, Action force = Reaction force. FB = -FA. m1(v1 - u1)/t = -m2(v2 - u2)/t. m1v1 + m2v2 = m1u1 + m2u2. This equation confirms in the absence of an external force, the algebraic sum of the momentum after collision is numerically equal to sum of the momentum before collision."
+        },
+        {
+          "name": "Relation between g and G",
+          "text": "Let M be the mass of the Earth and m be the mass of the body. The radius of the Earth is R. By Newton's law of gravitation, the force acting on the body is F = GMm/R². According to Newton's second law of motion, the force acting on the body is F = ma = mg. Comparing these equations, mg = GMm/R². Therefore, acceleration due to gravity, g = GM/R²."
+        },
+        {
+          "name": "Variation of g",
+          "text": "Since g ∝ 1/R², its value changes from one place to another on the surface of the Earth. Since the geometric radius of the Earth is maximum in the equatorial region and minimum in the polar region, the value of g is maximum in the polar region and minimum at the equatorial region. When you move to a higher altitude from the surface of the Earth, the value of g reduces. In the same way, when you move deep below the surface of the Earth, the value of g reduces. Value of g is zero at the centre of the Earth."
+        }
+      ],
+      "key_points": [
+        "Mechanics is divided into statics and dynamics.",
+        "Ability of a body to maintain its state of rest or motion is called Inertia.",
+        "Moment of the couple is measured by the product of any one of the forces and the perpendicular distance between two forces.",
+        "SI unit of force is newton (N). C.G.S unit is dyne.",
+        "When a force F acts on a body for a period of time t, then the product of force and time is known as 'impulse'. The unit is kgms⁻¹ or Ns.",
+        "Impulse is also equal to the magnitude of change in momentum.",
+        "The weight of a body is more at the poles than at the equatorial region.",
+        "Mass of a body is defined as the quantity of matter contained in the object. Its SI unit is kilogram (kg).",
+        "Apparent weight is the weight of the body acquired due to the action of gravity and other external forces on the body.",
+        "Whenever a body or a person falls freely under the action of Earth's gravitational force alone, it appears to have zero weight. This state is referred to as 'weightlessness'."
+      ],
+      "examples": [
+        {
+          "name": "Inertia of rest",
+          "description": "Activity: Take a glass tumbler and place a small cardboard on it. Now, keep a coin at the centre of the cardboard. Then, flick the cardboard quickly. The cardboard falls off the ground and the coin falls into the glass tumbler. The inertia of the coin keeps it in the state of rest when the cardboard moves."
+        },
+        {
+          "name": "Inertia of motion",
+          "description": "An athlete runs some distance before jumping. Because, this will help him jump longer and higher."
+        },
+        {
+          "name": "Inertia of direction",
+          "description": "When you make a sharp turn while driving a car, you tend to lean sideways."
+        },
+        {
+          "name": "Impulsive force",
+          "description": "Automobiles are fitted with springs and shock absorbers to reduce jerks while moving on uneven roads. In cricket, a fielder pulls back his hands while catching the ball. He experiences a smaller force for a longer interval of time to catch the ball, resulting in a lesser impulse on his hands."
+        },
+        {
+          "name": "Newton's Third Law",
+          "description": "When birds fly they push the air downwards with their wings (Action) and the air pushes the bird upwards (Reaction). When a person swims he pushes the water using the hands backwards (Action), and the water pushes the swimmer in the forward direction (Reaction). When you fire a bullet, the gun recoils backward and the bullet is moving forward (Action) and the gun equalises this forward action by moving backward (Reaction)."
+        },
+        {
+          "name": "Apparent Weight in a Lift",
+          "description": "A person of mass m in a lift moving upwards with acceleration 'a': R = m(g+a), apparent weight is greater than actual weight. Moving downwards with acceleration 'a': R = m(g-a), apparent weight is less than actual weight. In free fall (a = g): R = 0, weightlessness."
+        }
+      ],
+      "formulae": [
+        {
+          "name": "Linear Momentum",
+          "equation": "p = mv"
+        },
+        {
+          "name": "Moment of Force (Torque)",
+          "equation": "τ = F × d"
+        },
+        {
+          "name": "Moment of a Couple",
+          "equation": "M = F × S"
+        },
+        {
+          "name": "Newton's Second Law (Force)",
+          "equation": "F = m × a"
+        },
+        {
+          "name": "Impulse",
+          "equation": "J = F × t"
+        },
+        {
+          "name": "Impulse-Momentum Theorem",
+          "equation": "J = Δp"
+        },
+        {
+          "name": "Newton's Law of Gravitation",
+          "equation": "F = G m₁ m₂ / r²"
+        },
+        {
+          "name": "Acceleration due to Gravity",
+          "equation": "g = GM / R²"
+        },
+        {
+          "name": "Mass of the Earth",
+          "equation": "M = g R² / G"
+        },
+        {
+          "name": "Weight",
+          "equation": "W = m × g"
+        },
+        {
+          "name": "Apparent Weight in Lift (Upward Acceleration)",
+          "equation": "R = m(g + a)"
+        },
+        {
+          "name": "Apparent Weight in Lift (Downward Acceleration)",
+          "equation": "R = m(g - a)"
+        },
+        {
+          "name": "Apparent Weight in Free Fall",
+          "equation": "R = 0"
+        }
+      ],
+      "numericals": [
+        {
+          "problem": "Calculate the velocity of a moving body of mass 5 kg whose linear momentum is 2.5 kg m s⁻¹.",
+          "solution": "Linear momentum = mass × velocity. Velocity = linear momentum / mass. V = 2.5 / 5 = 0.5 m s⁻¹."
+        },
+        {
+          "problem": "A door is pushed, at a point whose distance from the hinges is 90 cm with a force of 40 N. Calculate the moment of the force about the hinges.",
+          "solution": "Formula: The moment of a force M = F × d. Given: F = 40 N and d = 90 cm = 0.9 m. Hence, moment of the force = 40 × 0.9 = 36 N m."
+        },
+        {
+          "problem": "At what height from the centre of the Earth the acceleration due to gravity will be 1/4th of its value as at the Earth?",
+          "solution": "Data: Height from the centre of the Earth, R' = R + h. The acceleration due to gravity at that height, g' = g / 4. Formula: g = GM / R², g' = GM / R'². g/g' = (R'/R)² = ((R+h)/R)² = (1 + h/R)². 4 = (1 + h/R)², 2 = 1 + h/R, h = R. R' = 2R. From the centre of the Earth, the object is placed at twice the radius of the earth."
+        }
+      ],
+      "questionBank": {
+        "multiple_choice": [
+          {
+            "question": "Inertia of a body depends on",
+            "options": ["weight of the object", "acceleration due to gravity of the planet", "mass of the object", "Both a & b"],
+            "answer": "mass of the object"
+          },
+          {
+            "question": "Impulse is equals to",
+            "options": ["rate of change of momentum", "rate of force and time", "change of momentum", "rate of change of mass"],
+            "answer": "change of momentum"
+          },
+          {
+            "question": "Newton's III law is applicable",
+            "options": ["for a body is at rest", "for a body in motion", "both a & b", "only for bodies with equal masses"],
+            "answer": "both a & b"
+          },
+          {
+            "question": "Plotting a graph for momentum on the Y-axis and time on X-axis. slope of momentum-time graph gives",
+            "options": ["Impulsive force", "Acceleration", "Force", "Rate of force"],
+            "answer": "Force"
+          },
+          {
+            "question": "In which of the following sport the turning of effect of force used",
+            "options": ["swimming", "tennis", "cycling", "hockey"],
+            "answer": "hockey"
+          },
+          {
+            "question": "The unit of g is m s⁻². It can be also expressed as",
+            "options": ["cm s⁻¹", "N kg⁻¹", "N m² kg⁻¹", "cm² s⁻²"],
+            "answer": "N kg⁻¹"
+          },
+          {
+            "question": "One kilogram force equals to",
+            "options": ["9.8 dyne", "9.8 × 10⁴ N", "98 × 10⁴ dyne", "980 dyne"],
+            "answer": "98 × 10⁴ dyne"
+          },
+          {
+            "question": "The mass of a body is measured on planet Earth as M kg. When it is taken to a planet of radius half that of the Earth then its value will be ____ kg.",
+            "options": ["4 M", "2M", "M/4", "M"],
+            "answer": "M"
+          },
+          {
+            "question": "If the Earth shrinks to 50% of its real radius its mass remaining the same, the weight of a body on the Earth will",
+            "options": ["decrease by 50%", "increase by 50%", "decrease by 25%", "increase by 300%"],
+            "answer": "increase by 300%"
+          },
+          {
+            "question": "To project the rockets which of the following principle(s) is /(are) required?",
+            "options": ["Newton's third law of motion", "Newton's law of gravitation", "law of conservation of linear momentum", "both a and c"],
+            "answer": "both a and c"
+          }
+        ],
+        "fill_in_the_blanks": [
+          {
+            "question": "To produce a displacement _____ is required.",
+            "answer": "force"
+          },
+          {
+            "question": "Passengers lean forward when sudden brake is applied in a moving vehicle. This can be explained by _____.",
+            "answer": "inertia of motion"
+          },
+          {
+            "question": "By convention, the clockwise moments are taken as _____ and the anticlockwise moments are taken as _____.",
+            "answer": "negative, positive"
+          },
+          {
+            "question": "_____ is used to change the speed of car.",
+            "answer": "Gears"
+          },
+          {
+            "question": "A man of mass 100 kg has a weight of _____ at the surface of the Earth.",
+            "answer": "980 N"
+          }
+        ],
+        "true_false": [
+          {
+            "question": "The linear momentum of a system of particles is always conserved.",
+            "answer": "False. Correct statement: The linear momentum of a system of particles is conserved only if no net external force acts on the system."
+          },
+          {
+            "question": "Apparent weight of a person is always equal to his actual weight.",
+            "answer": "False. Correct statement: Apparent weight of a person is not always equal to his actual weight. It depends on the motion of the person (e.g., in a lift)."
+          },
+          {
+            "question": "Weight of a body is greater at the equator and less at the polar region.",
+            "answer": "False. Correct statement: Weight of a body is greater at the polar region and less at the equatorial region."
+          },
+          {
+            "question": "Turning a nut with a spanner having a short handle is so easy than one with a long handle.",
+            "answer": "False. Correct statement: Turning a nut with a spanner having a long handle is easier than one with a short handle because torque is directly proportional to the perpendicular distance from the axis of rotation."
+          },
+          {
+            "question": "There is no gravity in the orbiting space station around the Earth. So the astronauts feel weightlessness.",
+            "answer": "False. Correct statement: Gravity exists in the orbiting space station. Astronauts feel weightlessness because they are in a state of free fall."
+          }
+        ],
+        "matching": [
+          {
+            "column1": ["a. Newton's I law", "b. Newton's II law", "c. Newton's III law", "d. Law of conservation of Linear momentum"],
+            "column2": ["propulsion of a rocket", "Stable equilibrium of a body", "Law of force", "Flying nature of bird"],
+            "matches": {"a": "Flying nature of bird", "b": "Law of force", "c": "propulsion of a rocket", "d": "Stable equilibrium of a body"}
+          }
+        ],
+        "assertion_reasoning": [
+          {
+            "assertion": "The sum of the clockwise moments is equal to the sum of the anticlockwise moments.",
+            "reason": "The principle of conservation of momentum is valid if the external force on the system is zero.",
+            "answer": "b) If both the assertion and the reason are true, but the reason is not the correct explanation of the assertion."
+          },
+          {
+            "assertion": "The value of 'g' decreases as height and depth increases from the surface of the Earth.",
+            "reason": "'g' depends on the mass of the object and the Earth.",
+            "answer": "c) Assertion is true, but the reason is false."
+          }
+        ],
+        "short_answer": [
+          {
+            "question": "Define inertia. Give its classification.",
+            "answer": "The inherent property of a body to resist any change in its state of rest or the state of uniform motion, unless it is influenced upon by an external unbalanced force, is known as 'inertia'. Types: a) Inertia of rest, b) Inertia of motion, c) Inertia of direction."
+          },
+          {
+            "question": "Classify the types of force based on their application.",
+            "answer": "Based on the direction in which the forces act, they can be classified into two types: (a) Like parallel forces: Two or more forces of equal or unequal magnitude acting along the same direction, parallel to each other. (b) Unlike parallel forces: If two or more equal forces or unequal forces act along opposite directions parallel to each other."
+          },
+          {
+            "question": "If a 5 N and a 15 N forces are acting opposite to one another. Find the resultant force and the direction of action of the resultant force.",
+            "answer": "Resultant force = 15 - 5 = 10 N. The direction of action of the resultant force is along the direction of the greater force (15 N)."
+          },
+          {
+            "question": "Differentiate mass and weight.",
+            "answer": "Mass is the quantity of matter contained in a body. It is a scalar quantity, constant everywhere, and its SI unit is kg. Weight is the gravitational force exerted on a body. It is a vector quantity, changes with location (value of g), and its SI unit is N."
+          },
+          {
+            "question": "Define moment of a couple.",
+            "answer": "The turning effect of a couple is measured by the magnitude of its moment. Moment of a couple = Force × perpendicular distance between the line of action of forces. M = F × S."
+          },
+          {
+            "question": "State the principle of moments.",
+            "answer": "When a number of like or unlike parallel forces act on a rigid body and the body is in equilibrium, then the algebraic sum of the moments in the clockwise direction is equal to the algebraic sum of the moments in the anticlockwise direction."
+          },
+          {
+            "question": "State Newton's second law.",
+            "answer": "According to this law, 'the force acting on a body is directly proportional to the rate of change of linear momentum of the body and the change in momentum takes place in the direction of the force'."
+          },
+          {
+            "question": "Why a spanner with a long handle is preferred to tighten screws in heavy vehicles?",
+            "answer": "A longer handle increases the perpendicular distance from the axis of rotation, which increases the torque (turning effect) for the same applied force. This makes it easier to tighten the screw."
+          },
+          {
+            "question": "While catching a cricket ball the fielder lowers his hands backwards. Why?",
+            "answer": "By lowering his hands backwards, the fielder increases the time interval over which the ball's momentum changes. This reduces the force experienced by his hands (Impulse = Force × Time = change in momentum)."
+          },
+          {
+            "question": "How does an astronaut float in a space shuttle?",
+            "answer": "Astronauts and the space shuttle are in a state of free fall around the Earth. They have the same acceleration as the shuttle, so their apparent weight becomes zero. They are not truly weightless, but they are in a condition of weightlessness."
+          }
+        ],
+        "long_answer": [
+          {
+            "question": "What are the types of inertia? Give an example for each type.",
+            "answer": "a) Inertia of rest: The resistance of a body to change its state of rest is called inertia of rest. Example: When you vigorously shake the branches of a tree, some of the leaves and fruits are detached and they fall down. b) Inertia of motion: The resistance of a body to change its state of motion is called inertia of motion. Example: An athlete runs some distance before jumping. Because, this will help him jump longer and higher. c) Inertia of direction: The resistance of a body to change its direction of motion is called inertia of direction. Example: When you make a sharp turn while driving a car, you tend to lean sideways."
+          },
+          {
+            "question": "State Newton's laws of motion?",
+            "answer": "1. Newton's First Law: Every body continues to be in its state of rest or the state of uniform motion along a straight line unless it is acted upon by some external force. 2. Newton's Second Law: The force acting on a body is directly proportional to the rate of change of linear momentum of the body and the change in momentum takes place in the direction of the force. (F = ma). 3. Newton's Third Law: For every action, there is an equal and opposite reaction. They always act on two different bodies."
+          },
+          {
+            "question": "Deduce the equation of a force using Newton's second law of motion.",
+            "answer": "Let 'm' be the mass of a moving body, moving along a straight line with an initial speed 'u'. After a time interval of 't', the velocity of the body changes to 'v' due to the impact of an unbalanced external force F. Initial momentum Pi = mu, Final momentum Pf = mv. Change in momentum Δp = mv - mu. By Newton's second law of motion, Force, F ∝ rate of change of momentum. F ∝ (mv - mu)/t. F = k m(v - u)/t. Here, k is the proportionality constant, k = 1 in all systems of units. Hence, F = m(v - u)/t. Since acceleration, a = (v-u)/t, we have F = m × a. Force = mass × acceleration."
+          },
+          {
+            "question": "State and prove the law of conservation of linear momentum.",
+            "answer": "Statement: There is no change in the linear momentum of a system of bodies as long as no net external force acts on them. Proof: Let two bodies A and B having masses m1 and m2 move with initial velocity u1 and u2 in a straight line. Let u1 > u2. During an interval of time t second, they tend to have a collision. After the impact, both of them move along the same straight line with a velocity v1 and v2 respectively. Force on body B due to A, FA = m2(v2 - u2)/t. Force on body A due to B, FB = m1(v1 - u1)/t. By Newton's III law of motion, FB = -FA. m1(v1 - u1)/t = -m2(v2 - u2)/t. m1v1 + m2v2 = m1u1 + m2u2. This confirms that in the absence of an external force, the algebraic sum of the momentum after collision is numerically equal to the sum of the momentum before collision."
+          },
+          {
+            "question": "Describe rocket propulsion.",
+            "answer": "Propulsion of rockets is based on the law of conservation of linear momentum as well as Newton's III law of motion. Rockets are filled with a fuel in the propellant tank. When the rocket is fired, this fuel is burnt and a hot gas is ejected with a high speed from the nozzle of the rocket, producing a huge momentum. To balance this momentum, an equal and opposite reaction force is produced in the combustion chamber, which makes the rocket project forward. While in motion, the mass of the rocket gradually decreases, until the fuel is completely burnt out. Since, there is no net external force acting on it, the linear momentum of the system is conserved. The mass of the rocket decreases with altitude, which results in the gradual increase in velocity of the rocket."
+          },
+          {
+            "question": "State the universal law of gravitation and derive its mathematical expression.",
+            "answer": "Statement: This law states that every particle of matter in this universe attracts every other particle with a force. This force is directly proportional to the product of their masses and inversely proportional to the square of the distance between the centers of these masses. Derivation: Let m1 and m2 be the masses of two bodies A and B placed r metre apart in space. Force F ∝ m1 × m2 and F ∝ 1/r². Combining, F ∝ (m1 × m2)/r². Therefore, F = G (m1 m2)/r², where G is the universal gravitational constant."
+          },
+          {
+            "question": "Give the applications of universal law gravitation.",
+            "answer": "1. Dimensions of the heavenly bodies can be measured using the gravitation law. 2. Helps in discovering new stars and planets. 3. One of the irregularities in the motion of stars is called 'Wobble' lead to the disturbance in the motion of a planet nearby. In this condition the mass of the star can be calculated using the law of gravitation. 4. Helps to explain germination of roots is due to the property of geotropism which is the property of a root responding to the gravity. 5. Helps to predict the path of the astronomical bodies."
+          }
+        ]
+      },
+      "pyqs": [
+        {
+          "source": "PYQ_2019",
+          "question": "State Newton's third law of motion.",
+          "answer": "Newton's third law states that 'for every action, there is an equal and opposite reaction. They always act on two different bodies'."
+        },
+        {
+          "source": "PYQ_2020",
+          "question": "Define the term inertia.",
+          "answer": "The inherent property of a body to resist any change in its state of rest or the state of uniform motion, unless it is influenced upon by an external unbalanced force, is known as 'inertia'."
+        },
+        {
+          "source": "PYQ_2021",
+          "question": "Why is it easier to turn a steering wheel?",
+          "answer": "A small steering wheel enables you to manoeuvre a car easily by transferring a torque to the wheels with less effort due to its larger radius, which increases the torque for a given force."
+        },
+        {
+          "source": "PYQ_2022",
+          "question": "Calculate the gravitational force between two bodies of masses 100 kg and 1000 kg separated by a distance of 1 m. (G = 6.674 × 10⁻¹¹ N m² kg⁻²)",
+          "answer": "F = G m1 m2 / r² = (6.674 × 10⁻¹¹ × 100 × 1000) / 1² = 6.674 × 10⁻⁶ N."
+        }
+      ],
+      "lab_experiments": [
+        {
+          "name": "Determination of weight of an object using the principle of moments",
+          "aim": "To determine the weight of an object using the principle of moments.",
+          "apparatus": "A metre scale, a knife edge, slotted weights, thread.",
+          "procedure": "1. A metre scale is supported at its centre of gravity by a knife edge or suspended by using a thread tied to its centre so that the scale is in the horizontal position. 2. A known weight W2 and an unknown weight W1 are suspended from to either side of the scale using the weight hangers. 3. Fix the position of one weight hanger and adjust the position of the second weight hanger such that the scale is in equilibrium. 4. Measure the distance d1 and d2 of the two weight hangers from the centre of the scale accurately. 5. The experiment is repeated for different positions of the unknown weight.",
+          "result": "Using the principle of moments, the weight of the unknown body W1 = ……. Kg Wt."
+        }
+      ],
+      "tamil_glossary": {
+        "force": "விசை",
+        "inertia": "நிலைமம்",
+        "momentum": "உந்தம்",
+        "impulse": "கணத்தாக்கு விசை",
+        "torque": "திருப்புத்திறன்",
+        "weight": "எடை",
+        "weightlessness": "எடையற்ற நிலை",
+        "apparent_weight": "தோற்ற எடை",
+        "gravitation": "ஈர்ப்பியல்",
+        "acceleration_due_to_gravity": "புவிஈர்ப்பு முடுக்கம்",
+        "newtons_first_law": "நியூட்டனின் முதல் விதி",
+        "newtons_second_law": "நியூட்டனின் இரண்டாம் விதி",
+        "newtons_third_law": "நியூட்டனின் மூன்றாம் விதி",
+        "conservation_of_momentum": "உந்த அழிவின்மை விதி",
+        "resultant_force": "தொகுயன் விசை",
+        "couple": "இரட்டை",
+        "equilibrant": "எதிர்சமனி"
+      },
+      "keywords": {
+        "Force": "A push or pull that can cause a body to accelerate.",
+        "Inertia": "The property of a body to resist changes in its state of motion.",
+        "Momentum": "The product of mass and velocity, a measure of the impact of a force.",
+        "Impulse": "The product of force and time, equal to the change in momentum.",
+        "Torque": "The turning effect of a force, equal to force times the perpendicular distance.",
+        "Couple": "Two equal and opposite parallel forces that cause rotation.",
+        "Gravitation": "The force of attraction between any two masses.",
+        "Weight": "The gravitational force exerted on a mass.",
+        "Apparent Weight": "The weight felt by a body due to gravity and other forces.",
+        "Weightlessness": "A state where the apparent weight is zero, as in free fall."
+      }
+    },
+    {
+      "chapter_name": "Optics",
+      "learning_objectives": [
+        "State the laws of refraction.",
+        "List the properties of light.",
+        "Explain the scattering of light and its various kinds.",
+        "Understand the images formed by concave and convex lens.",
+        "Analyze the ray diagram of concave and convex lens.",
+        "Understand the working of human eye and optical instruments.",
+        "Solve numerical problems."
+      ],
+      "topics": [
+        {
+          "name": "Properties of Light",
+          "subtopics": [
+            "Light as a form of energy.",
+            "Rectilinear propagation of light.",
+            "Speed of light in vacuum (c = 3 × 10⁸ m/s).",
+            "Light as a wave: wavelength (λ) and frequency (ν).",
+            "Colours of light and their wavelengths.",
+            "Reflection and refraction of light."
+          ]
+        },
+        {
+          "name": "Refraction of Light",
+          "subtopics": [
+            "Definition of refraction.",
+            "Cause of refraction: change in speed of light.",
+            "First law of refraction.",
+            "Second law of refraction (Snell's law).",
+            "Refractive index and speed of light."
+          ]
+        },
+        {
+          "name": "Dispersion of Light",
+          "subtopics": [
+            "Definition of dispersion.",
+            "Spectrum of white light (VIBGYOR).",
+            "Cause of dispersion: different wavelengths refract at different angles."
+          ]
+        },
+        {
+          "name": "Scattering of Light",
+          "subtopics": [
+            "Definition of scattering.",
+            "Types of scattering: Elastic and Inelastic.",
+            "Rayleigh Scattering: Law and examples (blue sky).",
+            "Mie Scattering: Cause and examples (white clouds).",
+            "Tyndall Scattering: Definition and examples.",
+            "Raman Scattering: Definition and Raman lines."
+          ]
+        },
+        {
+          "name": "Lenses",
+          "subtopics": [
+            "Definition of a lens.",
+            "Types: Convex (converging) and Concave (diverging) lenses.",
+            "Other types: Plano-convex, Plano-concave.",
+            "Rules for image formation in lenses.",
+            "Images formed by a convex lens (various object positions).",
+            "Images formed by a concave lens.",
+            "Applications of convex and concave lenses."
+          ]
+        },
+        {
+          "name": "Lens Formula and Magnification",
+          "subtopics": [
+            "Lens formula (1/f = 1/v - 1/u).",
+            "Sign conventions.",
+            "Magnification (m = h'/h = v/u).",
+            "Lens Maker's Formula.",
+            "Power of a Lens (P = 1/f, unit: dioptre)."
+          ]
+        },
+        {
+          "name": "Human Eye",
+          "subtopics": [
+            "Structure of the eye: Cornea, Iris, Pupil, Retina, Eye lens, Ciliary muscles.",
+            "Working of the eye.",
+            "Power of accommodation.",
+            "Persistence of vision.",
+            "Far point and near point."
+          ]
+        },
+        {
+          "name": "Defects of Vision",
+          "subtopics": [
+            "Myopia (Short-sightedness): Causes, correction with concave lens.",
+            "Hypermetropia (Long-sightedness): Causes, correction with convex lens.",
+            "Presbyopia: Causes, correction with bifocal lenses.",
+            "Astigmatism: Causes, correction with cylindrical lenses."
+          ]
+        },
+        {
+          "name": "Optical Instruments",
+          "subtopics": [
+            "Microscope: Simple and Compound.",
+            "Telescope: Astronomical and Terrestrial.",
+            "Travelling Microscope."
+          ]
+        }
+      ],
+      "definitions": {
+        "refraction": "When a ray of light travels from one transparent medium into another obliquely, the path of the light undergoes deviation. This deviation of ray of light is called refraction.",
+        "snells_law": "The ratio of the sine of the angle of incidence and sine of the angle of refraction is equal to the ratio of refractive indices of the two media.",
+        "refractive_index": "The ratio of speed of light in vacuum (c) to the speed of light in a medium (v) is defined as refractive index μ of that medium.",
+        "dispersion": "When a beam of white light or composite light is refracted through any transparent media such as glass or water, it is split into its component colours. This phenomenon is called as 'dispersion of light'.",
+        "scattering": "When sunlight enters the Earth's atmosphere, the atoms and molecules of different gases present in the atmosphere refract the light in all possible directions. This is called as 'Scattering of light'.",
+        "rayleigh_scattering": "The scattering of sunlight by the atoms or molecules of the gases in the earth's atmosphere is known as Rayleigh scattering.",
+        "mie_scattering": "Mie scattering takes place when the diameter of the scatterer is similar to or larger than the wavelength of the incident light.",
+        "tyndall_scattering": "The scattering of light rays by the colloidal particles in the colloidal solution is called Tyndall Scattering or Tyndall Effect.",
+        "raman_scattering": "When a parallel beam of monochromatic light passes through a gas or liquid or transparent solid, a part of light rays are scattered. The scattered light contains some additional frequencies (or wavelengths) other than that of incident frequency (or wavelength). This is known as Raman scattering or Raman Effect.",
+        "lens": "A lens is an optically transparent medium bounded by two spherical refracting surfaces or one plane and one spherical surface.",
+        "power_of_lens": "The ability of a lens to converge (convex lens) or diverge (concave lens) is called as its power. Power of a lens is numerically defined as the reciprocal of its focal length.",
+        "persistence_of_vision": "If the time interval between two consecutive light pulses is less than 1/16 second, human eye cannot distinguish them separately. It is called persistence of vision.",
+        "myopia": "Myopia, also known as short sightedness, occurs due to the lengthening of eye ball. With this defect, nearby objects can be seen clearly but distant objects cannot be seen clearly.",
+        "hypermetropia": "Hypermetropia, also known as long sightedness, occurs due to the shortening of eye ball. With this defect, distant objects can be seen clearly but nearby objects cannot be seen clearly.",
+        "presbyopia": "Due to ageing, ciliary muscles become weak and the eye-lens become rigid (inflexible) and so the eye loses its power of accommodation. Because of this, an aged person cannot see the nearby objects clearly.",
+        "astigmatism": "In this defect, eye cannot see parallel and horizontal lines clearly.",
+        "simple_microscope": "Simple microscope has a convex lens of short focal length. It is held near the eye to get enlarged image of small objects.",
+        "compound_microscope": "Compound microscope is also used to see the tiny objects. It has better magnification power than simple microscope.",
+        "telescope": "Telescope is an optical instrument to see the distant objects."
+      },
+      "explanations": [
+        {
+          "name": "Scattering of Light and Colour of the Sky",
+          "text": "Rayleigh's scattering law states that the amount of scattering is inversely proportional to the fourth power of the wavelength. Shorter wavelengths (blue light) are scattered much more than longer wavelengths (red light). When sunlight passes through the atmosphere, blue light is scattered in all directions, making the sky appear blue. At sunrise and sunset, the light travels a larger distance through the atmosphere, so most of the blue light is scattered away, and the red light, which is scattered least, reaches our eyes."
+        },
+        {
+          "name": "Image Formation by a Convex Lens",
+          "text": "The position, size, and nature of the image formed by a convex lens depend on where the object is placed relative to the principal focus (F) and the center of curvature (C). Rules: 1. Rays through the optical centre pass undeviated. 2. Rays parallel to the principal axis converge at the focus. 3. Rays passing through the focus emerge parallel to the principal axis."
+        },
+        {
+          "name": "Defects of Vision and their Correction",
+          "text": "Myopia: The eyeball is too long, causing the image of distant objects to form in front of the retina. Corrected with a concave lens. Hypermetropia: The eyeball is too short, causing the image of nearby objects to form behind the retina. Corrected with a convex lens. Presbyopia: Loss of accommodation due to aging, corrected with bifocal lenses (upper part concave for distant vision, lower part convex for near vision). Astigmatism: Unequal curvature of the cornea or lens, corrected with cylindrical lenses."
+        }
+      ],
+      "key_points": [
+        "Light is a form of energy which travels along a straight line.",
+        "The deviation in the path of light ray is called refraction.",
+        "The ratio of speed of light in vacuum to the speed of light in a medium is defined as refractive index μ of that medium.",
+        "Lens formula: 1/f = 1/v - 1/u.",
+        "Magnification (m) = h'/h = v/u.",
+        "Power of lens P = 1/f.",
+        "The ability of the eye lens to focus nearby as well as the distant objects is called power of accommodation of the eye.",
+        "A microscope is an optical instrument which helps us to see the objects which are very small in dimension.",
+        "Telescope is an optical instrument used to see the distant objects clearly."
+      ],
+      "examples": [
+        {
+          "name": "Scattering of Light",
+          "description": "The blue colour of the sky is due to Rayleigh scattering of sunlight. At sunrise and sunset, the sun appears red because blue light is scattered away."
+        },
+        {
+          "name": "Applications of Convex Lenses",
+          "description": "1. Camera lenses. 2. Magnifying glasses. 3. Microscopes, telescopes, and slide projectors. 4. Correcting hypermetropia."
+        },
+        {
+          "name": "Applications of Concave Lenses",
+          "description": "1. Eye lens of Galilean Telescope. 2. Wide-angle spy holes in doors. 3. Correcting myopia."
+        }
+      ],
+      "formulae": [
+        {
+          "name": "Lens Formula",
+          "equation": "1/f = 1/v - 1/u"
+        },
+        {
+          "name": "Magnification",
+          "equation": "m = h'/h = v/u"
+        },
+        {
+          "name": "Lens Maker's Formula",
+          "equation": "1/f = (μ - 1)(1/R₁ - 1/R₂)"
+        },
+        {
+          "name": "Power of a Lens",
+          "equation": "P = 1/f"
+        },
+        {
+          "name": "Focal Length for Myopia Correction",
+          "equation": "f = -x (for seeing up to infinity) OR f = xy/(x - y) (for seeing up to a distance y)"
+        },
+        {
+          "name": "Focal Length for Hypermetropia Correction",
+          "equation": "f = dD/(d - D)"
+        }
+      ],
+      "numericals": [
+        {
+          "problem": "Light rays travel from vacuum into a glass whose refractive index is 1.5. If the angle of incidence is 30°, calculate the angle of refraction inside the glass.",
+          "solution": "According to Snell's law, sin i / sin r = μ₂/μ₁. μ₁ sin i = μ₂ sin r. Here μ₁ = 1.0, μ₂ = 1.5, i = 30°. 1.0 × sin 30° = 1.5 × sin r. (1 × 1/2) = 1.5 sin r. sin r = 1/(2 × 1.5) = 1/3 = 0.333. r = sin⁻¹(0.333) = 19.45°."
+        },
+        {
+          "problem": "A beam of light passing through a diverging lens of focal length 0.3 m appear to be focused at a distance 0.2 m behind the lens. Find the position of the object.",
+          "solution": "f = -0.3 m, v = -0.2 m (for diverging lens, both f and v are negative). Using lens formula: 1/f = 1/v - 1/u. 1/u = 1/v - 1/f. 1/u = 1/(-0.2) - 1/(-0.3) = (-5) + (10/3) = (-15 + 10)/3 = -5/3. u = -3/5 = -0.6 m."
+        },
+        {
+          "problem": "A person with myopia can see objects placed at a distance of 4 m. If he wants to see objects at a distance of 20 m, what should be the focal length and power of the concave lens he must wear?",
+          "solution": "Given x = 4 m and y = 20 m. Focal length of the correction lens is f = xy/(x - y) = (4 × 20)/(4 - 20) = 80/(-16) = -5 m. Power of the correction lens = 1/f = -1/5 = -0.2 D."
+        },
+        {
+          "problem": "For a person with hypermetropia, the near point has moved to 1.5 m. Calculate the focal length of the correction lens in order to make his eyes normal.",
+          "solution": "Given d = 1.5 m, D = 25 cm = 0.25 m. Focal length of the correction lens is f = dD/(d - D) = (1.5 × 0.25)/(1.5 - 0.25) = 0.375/1.25 = 0.3 m."
+        }
+      ],
+      "questionBank": {
+        "multiple_choice": [
+          {
+            "question": "The refractive index of four substances A, B, C and D are 1.31, 1.43, 1.33, 2.4 respectively. The speed of light is maximum in",
+            "options": ["A", "B", "C", "D"],
+            "answer": "A"
+          },
+          {
+            "question": "Where should an object be placed so that a real and inverted image of same size is obtained by a convex lens",
+            "options": ["f", "2f", "infinity", "between f and 2f"],
+            "answer": "2f"
+          },
+          {
+            "question": "A small bulb is placed at the principal focus of a convex lens. When the bulb is switched on, the lens will produce",
+            "options": ["a convergent beam of light", "a divergent beam of light", "a parallel beam of light", "a coloured beam of light"],
+            "answer": "a parallel beam of light"
+          },
+          {
+            "question": "Magnification of a convex lens is",
+            "options": ["Positive", "negative", "either positive or negative", "zero"],
+            "answer": "either positive or negative"
+          },
+          {
+            "question": "A convex lens forms a real, diminished point sized image at focus. Then the position of the object is at",
+            "options": ["focus", "infinity", "at 2f", "between f and 2f"],
+            "answer": "infinity"
+          },
+          {
+            "question": "Power of a lens is -4D, then its focal length is",
+            "options": ["4m", "-40m", "-0.25m", "-2.5m"],
+            "answer": "-0.25m"
+          },
+          {
+            "question": "In a myopic eye, the image of the object is formed",
+            "options": ["behind the retina", "on the retina", "in front of the retina", "on the blind spot"],
+            "answer": "in front of the retina"
+          },
+          {
+            "question": "The eye defect 'presbyopia' can be corrected by",
+            "options": ["convex lens", "concave lens", "convex mirror", "Bifocal lenses"],
+            "answer": "Bifocal lenses"
+          },
+          {
+            "question": "Which of the following lens would you prefer to use while reading small letters found in a dictionary?",
+            "options": ["A convex lens of focal length 5 cm", "A concave lens of focal length 5 cm", "A convex lens of focal length 10 cm", "A concave lens of focal length 10 cm"],
+            "answer": "A convex lens of focal length 5 cm"
+          },
+          {
+            "question": "If VB, VG, VR be the velocity of blue, green and red light respectively in a glass prism, then which of the following statement gives the correct relation?",
+            "options": ["VB = VG = VR", "VB > VG > VR", "VB < VG < VR", "VB < VG > VR"],
+            "answer": "VB < VG < VR"
+          }
+        ],
+        "fill_in_the_blanks": [
+          {
+            "question": "The path of the light is called as _____.",
+            "answer": "ray of light"
+          },
+          {
+            "question": "The refractive index of a transparent medium is always greater than _____.",
+            "answer": "1"
+          },
+          {
+            "question": "If the energy of incident beam and the scattered beam are same, then the scattering of light is called as _____ scattering.",
+            "answer": "elastic"
+          },
+          {
+            "question": "According to Rayleigh's scattering law, the amount of scattering of light is inversely proportional to the fourth power of its _____.",
+            "answer": "wavelength"
+          },
+          {
+            "question": "Amount of light entering into the eye is controlled by _____.",
+            "answer": "Iris"
+          }
+        ],
+        "true_false": [
+          {
+            "question": "Velocity of light is greater in denser medium than in rarer medium.",
+            "answer": "False. Correct statement: Velocity of light is greater in rarer medium than in denser medium."
+          },
+          {
+            "question": "The power of lens depends on the focal length of the lens.",
+            "answer": "True"
+          },
+          {
+            "question": "Increase in the converging power of eye lens cause 'hypermetropia'.",
+            "answer": "False. Correct statement: Increase in the converging power of eye lens cause 'myopia'."
+          },
+          {
+            "question": "The convex lens always gives small virtual image.",
+            "answer": "False. Correct statement: The convex lens can give virtual, enlarged image when the object is placed between the focus and the optical centre."
+          }
+        ],
+        "matching": [
+          {
+            "column1": ["1. Retina", "2. Pupil", "3. Ciliary muscles", "4. Myopia", "5. Hypermetropia"],
+            "column2": ["a. Pathway of light", "b. Far point comes closer", "c. near point moves away", "d. Screen of the eye", "e. Power of accommodation"],
+            "matches": {"1": "d", "2": "a", "3": "e", "4": "b", "5": "c"}
+          }
+        ],
+        "assertion_reasoning": [
+          {
+            "assertion": "If the refractive index of the medium is high (denser medium) the velocity of the light in that medium will be small.",
+            "reason": "Refractive index of the medium is inversely proportional to the velocity of the light.",
+            "answer": "a) If both assertion and reason are true and reason is the correct explanation of assertion."
+          },
+          {
+            "assertion": "Myopia is due to the increase in the converging power of eye lens.",
+            "reason": "Myopia can be corrected with the help of concave lens.",
+            "answer": "b) If both assertion and reason are true but reason is not the correct explanation of assertion."
+          }
+        ],
+        "short_answer": [
+          {
+            "question": "What is refractive index?",
+            "answer": "The ratio of speed of light in vacuum (c) to the speed of light in a medium (v) is defined as refractive index μ of that medium."
+          },
+          {
+            "question": "State Snell's law.",
+            "answer": "The ratio of the sine of the angle of incidence and sine of the angle of refraction is equal to the ratio of refractive indices of the two media."
+          },
+          {
+            "question": "Draw a ray diagram to show the image formed by a convex lens when the object is placed between F and 2F.",
+            "answer": "A ray diagram showing a magnified, real, inverted image formed beyond 2F."
+          },
+          {
+            "question": "Define dispersion of light.",
+            "answer": "When a beam of white light or composite light is refracted through any transparent media such as glass or water, it is split into its component colours. This phenomenon is called as 'dispersion of light'."
+          },
+          {
+            "question": "State Rayleigh's law of scattering.",
+            "answer": "Rayleigh's scattering law states that, 'The amount of scattering of light is inversely proportional to the fourth power of its wavelength'."
+          },
+          {
+            "question": "Differentiate convex lens and concave lens.",
+            "answer": "Convex lens is thicker in the middle than at edges and is a converging lens. Concave lens is thinner in the middle than at edges and is a diverging lens."
+          },
+          {
+            "question": "What is power of accommodation of eye?",
+            "answer": "The ability of the eye lens to focus nearby as well as the distant objects is called power of accommodation of the eye."
+          },
+          {
+            "question": "What are the causes of Myopia?",
+            "answer": "Myopia is caused due to the lengthening of eye ball, or due to the reduction in focal length of eye lens, or due to the increase in distance between eye lens and retina."
+          },
+          {
+            "question": "Why does the sky appear in blue colour?",
+            "answer": "The sky appears blue due to Rayleigh scattering. Blue light has a shorter wavelength and is scattered much more than red light by the molecules in the atmosphere."
+          },
+          {
+            "question": "Why are traffic signals red in colour?",
+            "answer": "Red light has the longest wavelength and is scattered the least. It can travel longer distances through fog, dust, and smoke, making it highly visible from a distance."
+          }
+        ],
+        "long_answer": [
+          {
+            "question": "List any five properties of light.",
+            "answer": "1. Light is a form of energy. 2. Light always travels along a straight line. 3. Light does not need any medium for its propagation. It can even travel through vacuum. 4. The speed of light in vacuum or air is c = 3 × 10⁸ m/s. 5. Since light is in the form of waves, it is characterized by a wavelength (λ) and a frequency (ν), which are related by the equation c = νλ."
+          },
+          {
+            "question": "Explain the rules for obtaining images formed by a convex lens with the help of ray diagram.",
+            "answer": "Rule 1: When a ray of light strikes the convex lens obliquely at its optical centre, it continues to follow its path without any deviation. Rule 2: When rays parallel to the principal axis strike a convex lens, the refracted rays are converged to the principal focus. Rule 3: When a ray passing through the principal focus strikes a convex lens, the refracted ray will be parallel to the principal axis."
+          },
+          {
+            "question": "Differentiate the eye defects: Myopia and Hypermetropia.",
+            "answer": "Myopia: Nearby objects are seen clearly, but distant objects are not. It is caused by the lengthening of the eyeball or excessive converging power of the lens. Corrected with a concave lens. Hypermetropia: Distant objects are seen clearly, but nearby objects are not. It is caused by the shortening of the eyeball or insufficient converging power of the lens. Corrected with a convex lens."
+          },
+          {
+            "question": "Explain the construction and working of a Compound Microscope.",
+            "answer": "Construction: A compound microscope consists of two convex lenses. The lens with the shorter focal length is placed near the object, and is called as 'objective lens'. The lens with larger focal length and larger aperture placed near the observer's eye is called as 'eye lens' or 'eye piece'. Both the lenses are fixed in a narrow tube with adjustable provision. Working: The object (AB) is placed at a distance slightly greater than the focal length of objective lens (u > f₀). A real, inverted and magnified image (A'B') is formed at the other side of the objective lens. This image behaves as the object for the eye lens. The position of the eye lens is adjusted in such a way, that the image (A'B') falls within the principal focus of the eye piece. This eye piece forms a virtual, enlarged and erect image (A''B'') on the same side of the object."
+          }
+        ]
+      },
+      "pyqs": [
+        {
+          "source": "PYQ_2019",
+          "question": "Define power of a lens. What is its SI unit?",
+          "answer": "The ability of a lens to converge (convex lens) or diverge (concave lens) is called as its power. Power of a lens is numerically defined as the reciprocal of its focal length. Its SI unit is dioptre (D)."
+        },
+        {
+          "source": "PYQ_2020",
+          "question": "State the laws of refraction of light.",
+          "answer": "1. The incident ray, the refracted ray of light and the normal to the refracting surface all lie in the same plane. 2. The ratio of the sine of the angle of incidence and sine of the angle of refraction is equal to the ratio of refractive indices of the two media."
+        },
+        {
+          "source": "PYQ_2021",
+          "question": "Explain the Tyndall Effect with an example.",
+          "answer": "The scattering of light rays by the colloidal particles in the colloidal solution is called Tyndall Scattering or Tyndall Effect. Example: When a beam of sunlight enters a dusty room through a window, its path becomes visible due to scattering of light by dust particles."
+        },
+        {
+          "source": "PYQ_2022",
+          "question": "What is the principle of a compound microscope?",
+          "answer": "A compound microscope uses two convex lenses (objective and eyepiece) to magnify a small object. The objective lens forms a real, inverted, and magnified image, which is further magnified by the eyepiece lens to form a virtual, enlarged, and erect image."
+        }
+      ],
+      "lab_experiments": [
+        {
+          "name": "Determination of focal length of a convex lens",
+          "aim": "To determine the focal length of a convex lens by using 1. Distant object method, 2. uv method.",
+          "apparatus": "A convex lens, stand, wire gauze object, screen and measuring scale.",
+          "formula": "1/f = 1/v - 1/u, f = uv/(u+v) cm.",
+          "procedure": "1. Distant Object Method: Fix the given convex lens vertically on the stand and place it on the table near an open window. Locate a distant object through the open window. Place the screen behind the convex lens. Adjust the position of the convex lens and the screen so as to get a sharp, inverted and diminished image. Measure the distance between the screen and the convex lens. This distance is the approximate focal length (f). 2. uv - Method: Fix the convex lens vertically on the stand. Place the wire gauze object on the left side of the lens. Measure the distance between the object and the lens (u). Place the screen on the right side and adjust its position to get a sharp, inverted and diminished image. Measure the distance between the screen and the lens (v). Repeat by changing u."
+        }
+      ],
+      "tamil_glossary": {
+        "refraction": "ஒளிவிலகல்",
+        "dispersion": "நிறப்பிரிகை",
+        "scattering": "ஒளிச்சிதறல்",
+        "lens": "வில்லை (லென்சு)",
+        "convex_lens": "குவி வில்லை",
+        "concave_lens": "குழி வில்லை",
+        "focal_length": "குவியத்தொலைவு",
+        "magnification": "உருப்பெருக்கம்",
+        "power_of_lens": "வில்லையின் திறன்",
+        "myopia": "கிட்டப் பார்வை",
+        "hypermetropia": "தூரப் பார்வை",
+        "presbyopia": "முதுமைப் பார்வை",
+        "astigmatism": "பார்வைச் சிதைல்",
+        "persistence_of_vision": "பார்வை நீடிப்பு",
+        "microscope": "நுண்ணோக்கி",
+        "telescope": "தொலைநோக்கி"
+      },
+      "keywords": {
+        "Refraction": "The bending of light as it passes from one medium to another.",
+        "Refractive Index": "The measure of how much a medium slows down light.",
+        "Dispersion": "The splitting of white light into its component colours.",
+        "Scattering": "The process where light is redirected in many directions by particles.",
+        "Lens": "A transparent material that refracts light to form images.",
+        "Power of a Lens": "The reciprocal of its focal length, measured in dioptres.",
+        "Myopia": "Short-sightedness, corrected with a concave lens.",
+        "Hypermetropia": "Long-sightedness, corrected with a convex lens.",
+        "Accommodation": "The ability of the eye lens to change its focal length."
+      }
+    },
+    {
+      "chapter_name": "Thermal Physics",
+      "learning_objectives": [
+        "Understand the concept of heat and temperature.",
+        "Know the absolute scale of temperature.",
+        "Understand the thermal energy and the thermal equilibrium.",
+        "Classification of expansion of substances.",
+        "Know the fundamental laws of gases.",
+        "Distinguish between real gas and ideal gas.",
+        "Derive the ideal gas equation.",
+        "Solve the numerical problems."
+      ],
+      "topics": [
+        {
+          "name": "Temperature",
+          "subtopics": [
+            "Definition of temperature.",
+            "Absolute scale (Kelvin scale).",
+            "Thermal equilibrium."
+          ]
+        },
+        {
+          "name": "Thermal Energy",
+          "subtopics": [
+            "Definition of thermal energy (heat).",
+            "Characteristic features of heat transfer.",
+            "Units of heat energy: Calorie, Kilocalorie, Joule."
+          ]
+        },
+        {
+          "name": "Effect of Heat Energy",
+          "subtopics": [
+            "Expansion of substances.",
+            "Types of expansion in solids: Linear, Superficial, Cubical.",
+            "Expansion in liquids and gases.",
+            "Real and apparent expansion of liquids."
+          ]
+        },
+        {
+          "name": "Fundamental Laws of Gases",
+          "subtopics": [
+            "Boyle's Law.",
+            "Charles's Law.",
+            "Avogadro's Law."
+          ]
+        },
+        {
+          "name": "Gases",
+          "subtopics": [
+            "Real Gases.",
+            "Ideal Gases.",
+            "Ideal Gas Equation."
+          ]
+        }
+      ],
+      "definitions": {
+        "temperature": "Temperature is defined as the degree of hotness of a body. It is also be defined as the property which determines whether a body is in equilibrium or not with the surroundings. (or average kinetic energy of the molecules).",
+        "absolute_scale": "The temperature measured in relation to absolute zero using the kelvin scale is known as absolute scale temperature.",
+        "thermal_equilibrium": "Two or more physical systems or bodies are said to be in thermal equilibrium if there is no net flow of thermal energy between the systems.",
+        "thermal_energy": "When a hot object is in contact with another cold object, a form of energy flows from the hot object to the cold object, which is known as thermal energy.",
+        "calorie": "One calorie is defined as the amount of heat energy required to rise the temperature of 1 gram of water through 1°C.",
+        "kilocalorie": "One kilocalorie is defined as the amount of heat energy required to rise the temperature of 1 kilogram of water through 1°C.",
+        "linear_expansion": "When a body is heated or cooled, the length of the body changes due to change in its temperature. Then the expansion is said to be linear or longitudinal expansion.",
+        "superficial_expansion": "If there is an increase in the area of a solid object due to heating, then the expansion is called superficial or areal expansion.",
+        "cubical_expansion": "If there is an increase in the volume of a solid body due to heating, then the expansion is called cubical or volumetric expansion.",
+        "real_expansion": "If a liquid is heated directly without using any container, then the expansion that you observe is termed as real expansion of the liquid.",
+        "apparent_expansion": "The expansion of a liquid apparently observed without considering the expansion of the container is called the apparent expansion of the liquid.",
+        "boyles_law": "When the temperature of a gas is kept constant, the volume of a fixed mass of gas is inversely proportional to its pressure.",
+        "charles_law": "According to this law, When the pressure of gas is kept constant, the volume of a gas is directly proportional to the temperature of the gas.",
+        "avogadros_law": "Avogadro's law states that at constant pressure and temperature, the volume of a gas is directly proportional to number of atoms or molecules present in it.",
+        "real_gas": "If the molecules or atoms of a gases interact with each other with a definite amount of intermolecular or inter atomic force of attraction, then the gases are said to be real gases.",
+        "ideal_gas": "If the atoms or molecules of a gas do not interact with each other, then the gas is said to be an ideal gas or a perfect gas.",
+        "ideal_gas_equation": "The ideal gas equation is an equation, which relates all the properties of an ideal gas."
+      },
+      "explanations": [
+        {
+          "name": "Experiment to measure real and apparent expansion of liquid",
+          "text": "The liquid is poured in a container up to a level L1. Heat the container and the liquid. Initially, the container expands, and the liquid level appears to fall to L2. On further heating, the liquid expands, and its level rises to L3. The apparent expansion is the difference between L1 and L3, while the real expansion is the difference between L2 and L3. Real expansion is always more than apparent expansion."
+        },
+        {
+          "name": "Ideal Gas Equation Derivation",
+          "text": "Combining Boyle's law (PV = constant), Charles's law (V/T = constant), and Avogadro's law (V/n = constant), we get PV/nT = constant. For a gas with μ moles, n = μN_A. PV/(μN_A T) = k_B (Boltzmann constant). Hence, PV = μN_A k_B T = μRT, where R is the universal gas constant (8.31 J mol⁻¹ K⁻¹)."
+        }
+      ],
+      "key_points": [
+        "The SI unit of heat energy absorbed or evolved is joule (J).",
+        "Heat always flows from a system at higher temperature to a system at lower temperature.",
+        "Temperature is defined as the degree of hotness of a body. The SI unit of temperature is kelvin (K).",
+        "All substances will undergo one or more changes when heated: i) Temperature rises. ii) Change of state. iii) Expansion.",
+        "All forms of matter (solid, liquid and gas) undergo expansion on heating.",
+        "For a given rise in temperature, a liquid expands more than a solid, and a gas expands the most.",
+        "If a liquid is heated directly without any container, its expansion is real expansion.",
+        "The expansion of a liquid observed without considering the container's expansion is apparent expansion.",
+        "Real expansion is always more than apparent expansion.",
+        "Ideal gas equation (equation of state) is PV = RT, where R = 8.31 J mol⁻¹ K⁻¹."
+      ],
+      "examples": [
+        {
+          "name": "Real and Apparent Expansion of Liquid",
+          "description": "A container with 70 ml capacity is filled with 50 ml of liquid. On heating, the liquid level falls from 50 ml to 48.5 ml, then rises to 51.2 ml. The apparent expansion is 1.2 ml (51.2 - 50), and real expansion is 2.7 ml (51.2 - 48.5)."
+        }
+      ],
+      "formulae": [
+        {
+          "name": "Linear Expansion",
+          "equation": "ΔL/L₀ = α_L ΔT"
+        },
+        {
+          "name": "Superficial Expansion",
+          "equation": "ΔA/A₀ = α_A ΔT"
+        },
+        {
+          "name": "Cubical Expansion",
+          "equation": "ΔV/V₀ = α_V ΔT"
+        },
+        {
+          "name": "Boyle's Law",
+          "equation": "PV = constant"
+        },
+        {
+          "name": "Charles's Law",
+          "equation": "V/T = constant"
+        },
+        {
+          "name": "Avogadro's Law",
+          "equation": "V/n = constant"
+        },
+        {
+          "name": "Ideal Gas Equation",
+          "equation": "PV = RT"
+        }
+      ],
+      "numericals": [
+        {
+          "problem": "A container whose capacity is 70 ml is filled with a liquid up to 50 ml. Then, the liquid in the container is heated. Initially, the level of the liquid falls from 50 ml to 48.5 ml. Then we heat more, the level of the liquid rises to 51.2 ml. Find the apparent and real expansion.",
+          "solution": "Apparent expansion = L3 - L1 = 51.2 - 50 = 1.2 ml. Real expansion = L3 - L2 = 51.2 - 48.5 = 2.7 ml."
+        },
+        {
+          "problem": "If a substance is heated or cooled, the change in mass of that substance is a) positive b) negative c) zero d) none of the above.",
+          "answer": "c) zero"
+        }
+      ],
+      "questionBank": {
+        "multiple_choice": [
+          {
+            "question": "The value of universal gas constant",
+            "options": ["3.81 J mol⁻¹ K⁻¹", "8.03 J mol⁻¹ K⁻¹", "1.38 J mol⁻¹ K⁻¹", "8.31 J mol⁻¹ K⁻¹"],
+            "answer": "8.31 J mol⁻¹ K⁻¹"
+          },
+          {
+            "question": "If a substance is heated or cooled, the change in mass of that substance is",
+            "options": ["positive", "negative", "zero", "none of the above"],
+            "answer": "zero"
+          },
+          {
+            "question": "If a substance is heated or cooled, the linear expansion occurs along the axis of",
+            "options": ["X or -X", "Y or -Y", "both (a) and (b)", "(a) or (b)"],
+            "answer": "(a) or (b)"
+          },
+          {
+            "question": "Temperature is the average _____ of the molecules of a substance.",
+            "options": ["difference in K.E and P.E", "sum of P.E and K.E", "difference in T.E and P.E", "difference in K.E and T.E"],
+            "answer": "difference in K.E and P.E"
+          }
+        ],
+        "fill_in_the_blanks": [
+          {
+            "question": "The value of Avogadro number is _____.",
+            "answer": "6.023 × 10²³ / mol"
+          },
+          {
+            "question": "The temperature and heat are _____ quantities.",
+            "answer": "different"
+          },
+          {
+            "question": "One calorie is the amount of heat energy required to raise the temperature of _____ of water through _____.",
+            "answer": "1 gram, 1°C"
+          },
+          {
+            "question": "According to Boyle's law, the shape of the graph between pressure and reciprocal of volume is _____.",
+            "answer": "a straight line passing through the origin"
+          }
+        ],
+        "true_false": [
+          {
+            "question": "For a given heat in liquid, the apparent expansion is more than that of real expansion.",
+            "answer": "False. Correct statement: For a given heat in liquid, the real expansion is more than that of apparent expansion."
+          },
+          {
+            "question": "Thermal energy always flows from a system at higher temperature to a system at lower temperature.",
+            "answer": "True"
+          },
+          {
+            "question": "According to Charles's law, at constant pressure, the temperature is inversely proportional to volume.",
+            "answer": "False. Correct statement: According to Charles's law, at constant pressure, the volume is directly proportional to temperature."
+          }
+        ],
+        "matching": [
+          {
+            "column1": ["1. Linear expansion", "2. Superficial expansion", "3. Cubical expansion", "4. Heat transformation", "5. Boltzmann constant"],
+            "column2": ["(a) change in volume", "(b) hot body to cold body", "(c) 1.381 × 10⁻²³ JK⁻¹", "(d) change in length", "(e) change in area"],
+            "matches": {"1": "d", "2": "e", "3": "a", "4": "b", "5": "c"}
+          }
+        ],
+        "assertion_reasoning": [
+          {
+            "assertion": "If one end of the rod is heated, other end also is heated.",
+            "reason": "Heat always flows from a region of lower temperature to higher temperature of the rod.",
+            "answer": "c) Assertion is true but the reason is false."
+          },
+          {
+            "assertion": "Gas is highly compressible than solid and liquid.",
+            "reason": "Interatomic or intermolecular distance in the gas is comparably high.",
+            "answer": "a) Both the assertion and the reason are true and the reason is the correct explanation of the assertion."
+          }
+        ],
+        "short_answer": [
+          {
+            "question": "Define one calorie.",
+            "answer": "One calorie is defined as the amount of heat energy required to rise the temperature of 1 gram of water through 1°C."
+          },
+          {
+            "question": "Distinguish between linear, areal or superficial expansion.",
+            "answer": "Linear expansion is the increase in the length of a body when heated. Areal or superficial expansion is the increase in the area of a body when heated."
+          },
+          {
+            "question": "What is co-efficient of cubical expansion?",
+            "answer": "The ratio of increase in volume of the body per degree rise in temperature to its unit volume is called as coefficient of cubical expansion."
+          },
+          {
+            "question": "State Boyle's law.",
+            "answer": "When the temperature of a gas is kept constant, the volume of a fixed mass of gas is inversely proportional to its pressure."
+          },
+          {
+            "question": "State the law of volume.",
+            "answer": "According to Charles's law, when the pressure of gas is kept constant, the volume of a gas is directly proportional to the temperature of the gas."
+          },
+          {
+            "question": "Distinguish between ideal gas and real gas.",
+            "answer": "Ideal gas: Molecules do not interact with each other. Real gas: Molecules interact with each other with a definite amount of intermolecular force."
+          },
+          {
+            "question": "What is co-efficient of real expansion?",
+            "answer": "The ratio of the true rise in the volume of the liquid per degree rise in temperature to its unit volume is called the coefficient of real expansion."
+          },
+          {
+            "question": "What is co-efficient of apparent expansion?",
+            "answer": "The ratio of the apparent rise in the volume of the liquid per degree rise in temperature to its unit volume is called the coefficient of apparent expansion."
+          }
+        ],
+        "long_answer": [
+          {
+            "question": "Derive the ideal gas equation.",
+            "answer": "Combining Boyle's law (PV = constant), Charles's law (V/T = constant), and Avogadro's law (V/n = constant), we get PV/nT = constant. For a gas with μ moles, n = μN_A. PV/(μN_A T) = k_B (Boltzmann constant). Hence, PV = μN_A k_B T = μRT, where R is the universal gas constant (8.31 J mol⁻¹ K⁻¹)."
+          },
+          {
+            "question": "Explain the experiment of measuring the real and apparent expansion of a liquid with a neat diagram.",
+            "answer": "The liquid is poured in a container up to a level L1. Heat the container and the liquid. Initially, the container expands, and the liquid level appears to fall to L2. On further heating, the liquid expands, and its level rises to L3. The apparent expansion is the difference between L1 and L3 (L3 - L1), while the real expansion is the difference between L2 and L3 (L3 - L2). Real expansion is always more than apparent expansion."
+          }
+        ]
+      },
+      "pyqs": [
+        {
+          "source": "PYQ_2019",
+          "question": "State the law which gives the relationship between pressure and volume of a gas at constant temperature.",
+          "answer": "Boyle's law. At constant temperature, the volume of a fixed mass of gas is inversely proportional to its pressure (PV = constant)."
+        },
+        {
+          "source": "PYQ_2020",
+          "question": "Define coefficient of linear expansion.",
+          "answer": "The ratio of increase in length of the body per degree rise in temperature to its unit length is called as the coefficient of linear expansion."
+        },
+        {
+          "source": "PYQ_2021",
+          "question": "What is an ideal gas?",
+          "answer": "If the atoms or molecules of a gas do not interact with each other, then the gas is said to be an ideal gas or a perfect gas."
+        },
+        {
+          "source": "PYQ_2022",
+          "question": "How does the kinetic theory explain the pressure exerted by a gas?",
+          "answer": "Gas pressure is due to the collisions of gas molecules with the walls of the container. The force exerted by these collisions per unit area is the pressure."
+        }
+      ],
+      "lab_experiments": [],
+      "tamil_glossary": {
+        "temperature": "வெப்பநிலை",
+        "thermal_energy": "வெப்ப ஆற்றல்",
+        "thermal_equilibrium": "வெப்ப சமநிலை",
+        "linear_expansion": "நீள் வெப்ப விரிவு",
+        "superficial_expansion": "பரப்பு வெப்ப விரிவு",
+        "cubical_expansion": "பரும வெப்ப விரிவு",
+        "boyles_law": "பாயில் விதி",
+        "charles_law": "சார்லஸ் விதி",
+        "avogadros_law": "அவகேட்ரோ விதி",
+        "ideal_gas": "நல்லியல் வாயு",
+        "real_gas": "இயல் வாயு",
+        "ideal_gas_equation": "நல்லியல் வாயு சமன்பாடு",
+        "real_expansion": "உண்மை விரிவு",
+        "apparent_expansion": "தோற்ற விரிவு"
+      },
+      "keywords": {
+        "Temperature": "The measure of the average kinetic energy of molecules.",
+        "Thermal Energy": "The energy transferred between objects due to a temperature difference.",
+        "Thermal Equilibrium": "A state where no net heat flow occurs between objects at the same temperature.",
+        "Expansion": "The increase in size of a substance due to heating.",
+        "Boyle's Law": "Pressure is inversely proportional to volume at constant temperature.",
+        "Charles's Law": "Volume is directly proportional to temperature at constant pressure.",
+        "Ideal Gas": "A gas whose molecules do not interact and obey all gas laws."
+      }
+    },
+    {
+      "chapter_name": "Electricity",
+      "learning_objectives": [
+        "Make an electric circuit.",
+        "Differentiate between electric potential and potential difference.",
+        "Infer what electrical resistivity and conductivity mean.",
+        "Know the effective resistance of a system of resistors connected in series and parallel.",
+        "Understand the heating effect of the electric current.",
+        "Define electric power and electric energy and explain domestic electric circuits.",
+        "Know the modern appliances such as LED bulb and LED television."
+      ],
+      "topics": [
+        {
+          "name": "Electric Current",
+          "subtopics": [
+            "Definition of electric current.",
+            "SI unit of electric current (Ampere).",
+            "Flow of electrons."
+          ]
+        },
+        {
+          "name": "Electric Circuit",
+          "subtopics": [
+            "Definition of an electric circuit.",
+            "Symbols of electrical components.",
+            "Potential and Potential Difference."
+          ]
+        },
+        {
+          "name": "Ohm's Law",
+          "subtopics": [
+            "Statement of Ohm's law.",
+            "V-I relationship."
+          ]
+        },
+        {
+          "name": "Resistance",
+          "subtopics": [
+            "Definition of resistance.",
+            "Unit of resistance.",
+            "Factors affecting resistance."
+          ]
+        },
+        {
+          "name": "Resistivity and Conductivity",
+          "subtopics": [
+            "Definition of resistivity.",
+            "Definition of conductivity.",
+            "Relation between resistivity and conductivity."
+          ]
+        },
+        {
+          "name": "System of Resistors",
+          "subtopics": [
+            "Resistors in series.",
+            "Resistors in parallel.",
+            "Series-parallel combination.",
+            "Difference between series and parallel circuits."
+          ]
+        },
+        {
+          "name": "Heating Effect of Current",
+          "subtopics": [
+            "Joule's law of heating.",
+            "Applications: Electric heating device, Fuse wire, Filament in bulbs."
+          ]
+        },
+        {
+          "name": "Electric Power",
+          "subtopics": [
+            "Definition of electric power.",
+            "Unit of electric power (Watt).",
+            "Consumption of electrical energy (kWh)."
+          ]
+        },
+        {
+          "name": "Domestic Electric Circuits",
+          "subtopics": [
+            "Components: Main fuse, meter, MCB.",
+            "Live wire, neutral wire, earth wire.",
+            "Overloading and short circuiting.",
+            "Earthing."
+          ]
+        },
+        {
+          "name": "LED and LED TV",
+          "subtopics": [
+            "LED bulb: Construction and merits.",
+            "Seven segment display.",
+            "LED television: Advantages."
+          ]
+        }
+      ],
+      "definitions": {
+        "electric_current": "It is defined as the rate of flow of charges in a conductor. I = Q/t.",
+        "ampere": "The current flowing through a conductor is said to be one ampere, when a charge of one coulomb flows across any cross-section of a conductor, in one second.",
+        "electric_potential": "The electric potential at a point is defined as the amount of work done in moving a unit positive charge from infinity to that point against the electric force.",
+        "potential_difference": "The electric potential difference between two points is defined as the amount of work done in moving a unit positive charge from one point to another point against the electric force.",
+        "volt": "The potential difference between two points is one volt, if one joule of work is done in moving one coulomb of charge from one point to another against the electric force.",
+        "ohms_law": "At a constant temperature, the steady current 'I' flowing through a conductor is directly proportional to the potential difference 'V' between the two ends of the conductor. V = IR.",
+        "resistance": "Resistance of a material is its property to oppose the flow of charges and hence the passage of current through it.",
+        "resistivity": "The electrical resistivity of a material is defined as the resistance of a conductor of unit length and unit area of cross section. ρ = RA/L.",
+        "conductivity": "The reciprocal of electrical resistivity of a material is called its electrical conductivity. σ = 1/ρ.",
+        "series_combination": "When resistors are connected end to end, so that the same current passes through each of them, they are said to be connected in series.",
+        "parallel_combination": "When a number of resistors are connected across two common points, they are said to be connected in parallel.",
+        "joules_law": "The heat produced in any resistor is directly proportional to the square of the current, directly proportional to the resistance, and directly proportional to the time for which the current is passing through the resistor. H = I²Rt.",
+        "electric_power": "The electric power is defined as the rate of consumption of electrical energy. P = VI.",
+        "watt": "One watt is the power consumed when an electric device is operated at a potential difference of one volt and it carries a current of one ampere.",
+        "overloading": "When a large number of appliances are connected in series to the same source of electric power, it leads to a flow of excess current in the electric circuit. This is known as overloading.",
+        "short_circuit": "When a live wire comes in contact with a neutral wire, it causes a 'short circuit'.",
+        "earthing": "A third wire called the earth wire having a green insulation is usually connected to the body of the metallic electric appliance. This provides a low resistance path to the electric current and saves us from electric shocks."
+      },
+      "explanations": [
+        {
+          "name": "Resistors in Series",
+          "text": "When resistors R₁, R₂, and R₃ are connected in series, the same current I flows through them. The potential differences are V₁ = IR₁, V₂ = IR₂, V₃ = IR₃. The total voltage V = V₁ + V₂ + V₃. The effective resistance R_S = V/I = R₁ + R₂ + R₃."
+        },
+        {
+          "name": "Resistors in Parallel",
+          "text": "When resistors R₁, R₂, and R₃ are connected in parallel, the potential difference V across them is the same. The currents are I₁ = V/R₁, I₂ = V/R₂, I₃ = V/R₃. The total current I = I₁ + I₂ + I₃. The effective resistance R_P is given by 1/R_P = 1/R₁ + 1/R₂ + 1/R₃."
+        },
+        {
+          "name": "Joule's Law of Heating",
+          "text": "When a current I flows through a resistor of resistance R for a time t, the heat produced is H = I²Rt. This is because the work done in moving a charge Q across a potential difference V is VQ = VIt, and from Ohm's law V = IR, so H = I²Rt."
+        }
+      ],
+      "key_points": [
+        "The magnitude of current is defined as the rate of flow of charges in a conductor.",
+        "The SI unit of electric current is ampere (A).",
+        "The SI unit of electric potential and potential difference is volt (V).",
+        "An electric circuit is a network of electrical components, which forms a continuous and closed path for an electric current to pass through it.",
+        "The parameters of conductors like its length, area of cross-section and material, affect the resistance of the conductor.",
+        "SI unit of electrical resistivity is ohm metre.",
+        "The resistivity is a constant for a given material.",
+        "The reciprocal of electrical resistivity of a material is called its electrical conductivity. σ = 1/ρ.",
+        "The passage of electric current through a wire results in the production of heat. This phenomenon is called heating effect of current.",
+        "One horse power is equal to 746 watts.",
+        "The function of a fuse wire or a MCB is to protect the household electrical appliances from excess current due to overloading or a short circuit."
+      ],
+      "examples": [
+        {
+          "name": "Heating Effect of Current",
+          "description": "Electric heater, electric iron, toaster, and fuse wire all work on the principle of Joule's heating effect."
+        },
+        {
+          "name": "Applications of LED",
+          "description": "LEDs are used in digital watches, calculators, traffic signals, street lights, and decorative lights."
+        }
+      ],
+      "formulae": [
+        {
+          "name": "Current",
+          "equation": "I = Q/t"
+        },
+        {
+          "name": "Potential Difference",
+          "equation": "V = W/Q"
+        },
+        {
+          "name": "Ohm's Law",
+          "equation": "V = IR"
+        },
+        {
+          "name": "Resistance in Series",
+          "equation": "R_S = R₁ + R₂ + R₃ + ..."
+        },
+        {
+          "name": "Resistance in Parallel",
+          "equation": "1/R_P = 1/R₁ + 1/R₂ + 1/R₃ + ..."
+        },
+        {
+          "name": "Resistivity",
+          "equation": "ρ = RA/L"
+        },
+        {
+          "name": "Conductivity",
+          "equation": "σ = 1/ρ"
+        },
+        {
+          "name": "Heat (Joule's Law)",
+          "equation": "H = I²Rt"
+        },
+        {
+          "name": "Electric Power",
+          "equation": "P = VI = I²R = V²/R"
+        },
+        {
+          "name": "Energy",
+          "equation": "E = Pt"
+        }
+      ],
+      "numericals": [
+        {
+          "problem": "A charge of 12 coulomb flows through a bulb in 5 second. What is the current through the bulb?",
+          "solution": "I = Q/t = 12/5 = 2.4 A."
+        },
+        {
+          "problem": "The work done in moving a charge of 10 C across two points in a circuit is 100 J. What is the potential difference between the points?",
+          "solution": "V = W/Q = 100/10 = 10 V."
+        },
+        {
+          "problem": "Calculate the resistance of a conductor through which a current of 2 A passes, when the potential difference between its ends is 30 V.",
+          "solution": "R = V/I = 30/2 = 15 Ω."
+        },
+        {
+          "problem": "The resistance of a wire of length 10 m is 2 ohm. If the area of cross section of the wire is 2 × 10⁻⁷ m², determine its (i) resistivity (ii) conductance and (iii) conductivity.",
+          "solution": "ρ = RA/L = (2 × 2 × 10⁻⁷)/10 = 4 × 10⁻⁸ Ω m. G = 1/R = 1/2 = 0.5 mho. σ = 1/ρ = 1/(4 × 10⁻⁸) = 0.25 × 10⁸ mho m⁻¹."
+        },
+        {
+          "problem": "Three resistors of resistances 5 ohm, 3 ohm and 2 ohm are connected in series with 10 V battery. Calculate their effective resistance and the current flowing through the circuit.",
+          "solution": "R_S = 5 + 3 + 2 = 10 Ω. I = V/R = 10/10 = 1 A."
+        },
+        {
+          "problem": "Three resistors of 1 Ω, 2 Ω and 4 Ω are connected in parallel in a circuit. If a 1 Ω resistor draws a current of 1 A, find the current through the other two resistors.",
+          "solution": "Voltage across the 1 Ω resistor is V = IR = 1 × 1 = 1 V. In parallel, voltage is same. Current through 2 Ω: I = V/R = 1/2 = 0.5 A. Current through 4 Ω: I = V/R = 1/4 = 0.25 A."
+        },
+        {
+          "problem": "An electric iron consumes energy at the rate of 420 W when heating is at the maximum rate and 180 W when heating is at the minimum rate. The applied voltage is 220 V. What is the current in each case?",
+          "solution": "Current at maximum: I = P/V = 420/220 = 1.91 A. Current at minimum: I = P/V = 180/220 = 0.82 A."
+        },
+        {
+          "problem": "A 100 watt electric bulb is used for 5 hours daily and four 60 watt bulbs are used for 5 hours daily. Calculate the energy consumed (in kWh) in the month of January.",
+          "solution": "Energy = (100 × 5 + 4 × 60 × 5) × 31 / 1000 = (500 + 1200) × 31 / 1000 = 1700 × 31 / 1000 = 52.7 kWh."
+        }
+      ],
+      "questionBank": {
+        "multiple_choice": [
+          {
+            "question": "Which of the following is correct? a) Rate of change of charge is electrical power. b) Rate of change of charge is current. c) Rate of change of energy is current. d) Rate of change of current is charge.",
+            "options": ["a", "b", "c", "d"],
+            "answer": "b"
+          },
+          {
+            "question": "SI unit of resistance is",
+            "options": ["mho", "joule", "ohm", "ohm meter"],
+            "answer": "ohm"
+          },
+          {
+            "question": "In a simple circuit, why does the bulb glow when you close the switch?",
+            "options": ["The switch produces electricity.", "Closing the switch completes the circuit.", "Closing the switch breaks the circuit.", "The bulb is getting charged."],
+            "answer": "Closing the switch completes the circuit."
+          },
+          {
+            "question": "Kilowatt hour is the unit of",
+            "options": ["resistivity", "conductivity", "electrical energy", "electrical power"],
+            "answer": "electrical energy"
+          }
+        ],
+        "fill_in_the_blanks": [
+          {
+            "question": "When a circuit is open, _____ cannot pass through it.",
+            "answer": "current"
+          },
+          {
+            "question": "The ratio of the potential difference to the current is known as _____.",
+            "answer": "resistance"
+          },
+          {
+            "question": "The wiring in a house consists of _____ circuits.",
+            "answer": "parallel"
+          },
+          {
+            "question": "The power of an electric device is a product of _____ and _____.",
+            "answer": "voltage, current"
+          },
+          {
+            "question": "LED stands for _____.",
+            "answer": "Light Emitting Diode"
+          }
+        ],
+        "true_false": [
+          {
+            "question": "Ohm's law states the relationship between power and voltage.",
+            "answer": "False. Correct statement: Ohm's law states the relationship between voltage and current."
+          },
+          {
+            "question": "MCB is used to protect household electrical appliances.",
+            "answer": "True"
+          },
+          {
+            "question": "The SI unit for electric current is the coulomb.",
+            "answer": "False. Correct statement: The SI unit for electric current is the ampere."
+          },
+          {
+            "question": "One unit of electrical energy consumed is equal to 1000 kilowatt hour.",
+            "answer": "False. Correct statement: One unit of electrical energy consumed is equal to 1 kilowatt hour (kWh)."
+          },
+          {
+            "question": "The effective resistance of three resistors connected in series is lesser than the lowest of the individual resistances.",
+            "answer": "False. Correct statement: The effective resistance of three resistors connected in series is greater than the highest of the individual resistances."
+          }
+        ],
+        "matching": [
+          {
+            "column1": ["(i) electric current", "(ii) potential difference", "(iii) specific resistance", "(iv) electrical power", "(v) electrical energy"],
+            "column2": ["(a) volt", "(b) ohm meter", "(c) watt", "(d) joule", "(e) ampere"],
+            "matches": {"(i)": "e", "(ii)": "a", "(iii)": "b", "(iv)": "c", "(v)": "d"}
+          }
+        ],
+        "assertion_reasoning": [
+          {
+            "assertion": "Electric appliances with a metallic body have three wire connections.",
+            "reason": "Three pin connections reduce heating of the connecting wires.",
+            "answer": "c) if the assertion is true, but the reason is false."
+          },
+          {
+            "assertion": "In a simple battery circuit the point of highest potential is the positive terminal of the battery.",
+            "reason": "The current flows towards the point of the highest potential.",
+            "answer": "c) if the assertion is true, but the reason is false."
+          },
+          {
+            "assertion": "LED bulbs are far better than incandescent bulbs.",
+            "reason": "LED bulbs consume less power than incandescent bulbs.",
+            "answer": "a) if both the assertion and the reason are true and the reason is the correct explanation of the assertion."
+          }
+        ],
+        "short_answer": [
+          {
+            "question": "Define the unit of current.",
+            "answer": "The SI unit of current is ampere (A). It is defined as the rate of flow of charge. One ampere is the current when one coulomb of charge flows through a conductor in one second."
+          },
+          {
+            "question": "What happens to the resistance, as the conductor is made thicker?",
+            "answer": "Resistance decreases because resistance is inversely proportional to the area of cross-section."
+          },
+          {
+            "question": "Why is tungsten metal used in bulbs, but not in fuse wires?",
+            "answer": "Tungsten is used in bulbs because it has a very high melting point and can withstand high temperatures. Fuse wires require a low melting point so they can melt and break the circuit during overloading."
+          },
+          {
+            "question": "Name any two devices, which are working on the heating effect of the electric current.",
+            "answer": "Electric heater and electric iron."
+          },
+          {
+            "question": "Define electric potential and potential difference.",
+            "answer": "Electric potential: The work done in moving a unit positive charge from infinity to that point against the electric force. Potential difference: The work done in moving a unit positive charge from one point to another."
+          },
+          {
+            "question": "What is the role of the earth wire in domestic circuits?",
+            "answer": "The earth wire provides a low resistance path to the electric current. It sends the current from the body of the appliance to the Earth, preventing electric shocks."
+          },
+          {
+            "question": "State Ohm's law.",
+            "answer": "At a constant temperature, the steady current 'I' flowing through a conductor is directly proportional to the potential difference 'V' between the two ends of the conductor."
+          },
+          {
+            "question": "Distinguish between the resistivity and conductivity of a conductor.",
+            "answer": "Resistivity is the measure of a material's ability to oppose the flow of current. Conductivity is the measure of a material's ability to allow the flow of current. They are reciprocals of each other."
+          },
+          {
+            "question": "What connection is used in domestic appliances and why?",
+            "answer": "Domestic appliances are connected in parallel. This ensures that each appliance gets the same voltage (220V) and can be switched on/off independently without affecting others."
+          }
+        ],
+        "long_answer": [
+          {
+            "question": "With the help of a circuit diagram derive the formula for the resultant resistance of three resistances connected: a) in series and b) in parallel.",
+            "answer": "Series: The same current I flows through all resistors. The total voltage V = IR₁ + IR₂ + IR₃ = I(R₁ + R₂ + R₃). The effective resistance R_S = V/I = R₁ + R₂ + R₃. Parallel: The same voltage V is across all resistors. The total current I = V/R₁ + V/R₂ + V/R₃ = V(1/R₁ + 1/R₂ + 1/R₃). The effective resistance R_P = V/I = 1/(1/R₁ + 1/R₂ + 1/R₃)."
+          },
+          {
+            "question": "a) What is meant by electric current? b) Name and define its unit. c) Which instrument is used to measure the electric current? How should it be connected in a circuit?",
+            "answer": "a) Electric current is the rate of flow of electric charges through a conductor. b) The unit is ampere (A). One ampere is the current when one coulomb of charge flows through a conductor in one second. c) An ammeter is used to measure current. It should be connected in series with the circuit."
+          },
+          {
+            "question": "a) State Joule's law of heating. b) An alloy of nickel and chromium is used as the heating element. Why? c) How does a fuse wire protect electrical appliances?",
+            "answer": "a) The heat produced in any resistor is directly proportional to the square of the current, directly proportional to the resistance, and directly proportional to the time for which the current is passing through the resistor. H = I²Rt. b) Nichrome (alloy of nickel and chromium) has high resistivity, high melting point, and is not easily oxidized, making it suitable for heating elements. c) A fuse wire has a low melting point. If a large current flows through the circuit, the fuse wire melts and breaks the circuit, protecting appliances from damage."
+          },
+          {
+            "question": "Explain about domestic electric circuits.",
+            "answer": "The domestic circuit has a live wire (red), a neutral wire (black), and an earth wire (green). The main switch and fuse/MCB are connected to the live wire. The circuit is divided into two circuits: a 5A circuit for low-power appliances (lights, fans) and a 15A circuit for high-power appliances (heaters, ACs). All circuits are connected in parallel so that each appliance gets the same voltage and can be switched independently."
+          },
+          {
+            "question": "a) What are the advantages of LED TV over the normal TV? b) List the merits of LED bulb.",
+            "answer": "a) LED TVs have brighter picture quality, are thinner, use less power, have a longer lifespan, and are more reliable. b) LED bulbs do not have a filament, so they are cooler and more energy-efficient. They are cost-efficient, eco-friendly, and come in a wide range of colours."
+          }
+        ]
+      },
+      "pyqs": [
+        {
+          "source": "PYQ_2019",
+          "question": "State Ohm's law.",
+          "answer": "At a constant temperature, the steady current 'I' flowing through a conductor is directly proportional to the potential difference 'V' between the two ends of the conductor."
+        },
+        {
+          "source": "PYQ_2020",
+          "question": "What is the function of a fuse in an electrical circuit?",
+          "answer": "A fuse wire protects the circuit from overloading and short circuiting. It melts and breaks the circuit if a large current flows, preventing damage to appliances."
+        },
+        {
+          "source": "PYQ_2021",
+          "question": "Calculate the power of an electric bulb that consumes 100 J of energy in 10 seconds.",
+          "answer": "Power = Energy/Time = 100/10 = 10 W."
+        },
+        {
+          "source": "PYQ_2022",
+          "question": "Why is a parallel circuit used in domestic wiring?",
+          "answer": "Parallel circuits are used in domestic wiring so that all appliances receive the same voltage and can be switched on/off independently without affecting other appliances."
+        }
+      ],
+      "lab_experiments": [
+        {
+          "name": "Determination of resistivity",
+          "aim": "To determine the resistivity of the material of the given coil of wire.",
+          "apparatus": "A coil of wire, screw gauge, a metre scale, battery, key, ammeter, voltmeter, rheostat and connecting wires.",
+          "formula": "ρ = R A / L.",
+          "procedure": "1. Connect the battery, ammeter, given wire, rheostat and key in series. 2. Connect the voltmeter in parallel to the unknown resistor. 3. Close the key and adjust the rheostat to get a current of 0.5 A. 4. Note the potential difference. 5. Repeat for different currents (0.5A, 1.0A, 1.5A). 6. Tabulate the observations. 7. Measure the diameter of the wire using a screw gauge. 8. Measure the length of the coil using a metre scale."
+        }
+      ],
+      "tamil_glossary": {
+        "electric_current": "மின்னோட்டம்",
+        "potential_difference": "மின்னழுத்த வேறுபாடு",
+        "resistance": "மின்தடை",
+        "resistivity": "மின்தடை எண்",
+        "conductivity": "மின் கடத்து எண்",
+        "ohm": "ஓம்",
+        "ampere": "ஆம்பியர்",
+        "watt": "வாட்",
+        "joules_law": "ஜூல் வெப்ப விதி",
+        "short_circuit": "குறுக்குத் தடச் சுற்று",
+        "overloading": "அதிக பளுவாதல்",
+        "earthing": "புவித்தொடுப்பு",
+        "led": "ஒளி உமிழ் டையோடு"
+      },
+      "keywords": {
+        "Current": "The flow of electric charge.",
+        "Voltage": "The difference in electric potential between two points.",
+        "Resistance": "The opposition to the flow of current.",
+        "Ohm's Law": "The relationship between voltage, current, and resistance.",
+        "Power": "The rate of doing work or consuming energy.",
+        "Fuse": "A safety device that melts to break a circuit under excess current.",
+        "Earthing": "A safety connection to the Earth to prevent electric shocks."
+      }
+    },
+    {
+      "chapter_name": "Acoustics",
+      "learning_objectives": [
+        "Understand how sound is produced and transmitted.",
+        "Relate the speed of sound, its frequency, and its wavelength.",
+        "Know the speed of sound in various media.",
+        "Explain the factors affecting the speed of sound in a gaseous medium.",
+        "Demonstrate the phenomenon of reflection of sound.",
+        "Determine the speed of sound using the method of echo.",
+        "Understand Doppler Effect.",
+        "Solve numerical problems related to the above topics."
+      ],
+      "topics": [
+        {
+          "name": "Sound Waves",
+          "subtopics": [
+            "Production of sound by vibrations.",
+            "Need for a material medium for propagation.",
+            "Longitudinal nature of sound waves.",
+            "Categories: Audible, Infrasonic, Ultrasonic.",
+            "Difference between sound and light waves.",
+            "Particle velocity vs Wave velocity.",
+            "Factors affecting velocity of sound."
+          ]
+        },
+        {
+          "name": "Reflection of Sound",
+          "subtopics": [
+            "Laws of reflection.",
+            "Reflection at the boundary of a denser medium.",
+            "Reflection at the boundary of a rarer medium.",
+            "Reflection from plane and curved surfaces."
+          ]
+        },
+        {
+          "name": "Echoes",
+          "subtopics": [
+            "Definition of echo.",
+            "Conditions for hearing an echo.",
+            "Applications of echo.",
+            "Measuring velocity of sound using echo."
+          ]
+        },
+        {
+          "name": "Applications of Reflection of Sound",
+          "subtopics": [
+            "Sound board.",
+            "Ear trumpet.",
+            "Megaphone."
+          ]
+        },
+        {
+          "name": "Doppler Effect",
+          "subtopics": [
+            "Definition and explanation.",
+            "Expression for apparent frequency.",
+            "Conditions for no Doppler effect.",
+            "Applications: Speed of automobile, Satellite tracking, RADAR, SONAR."
+          ]
+        }
+      ],
+      "definitions": {
+        "sound": "Sound is produced by vibrations. Vibrating bodies produce energy in the form of waves, which are nothing but sound waves.",
+        "audible_waves": "Sound waves with a frequency ranging between 20 Hz and 20,000 Hz.",
+        "infrasonic_waves": "Sound waves with a frequency below 20 Hz that cannot be heard by the human ear.",
+        "ultrasonic_waves": "Sound waves with a frequency greater than 20 kHz that cannot be heard by the human ear.",
+        "particle_velocity": "The velocity with which the particles of the medium vibrate in order to transfer the energy in the form of a wave.",
+        "wave_velocity": "The velocity with which the wave travels through the medium. v = nλ.",
+        "reflection_of_sound": "The bouncing of sound waves from the interface between two media.",
+        "echo": "An echo is the sound reproduced due to the reflection of the original sound from various rigid surfaces.",
+        "doppler_effect": "Whenever there is a relative motion between a source and a listener, the frequency of the sound heard by the listener is different from the original frequency of sound emitted by the source."
+      },
+      "explanations": [
+        {
+          "name": "Conditions for Echo",
+          "text": "1. The persistence of hearing for human ears is 0.1 second. So, the time gap between the original sound and an echo must be at least 0.1 s. 2. The minimum distance between the source and the reflecting surface should be v/20. For v = 344 m/s, this distance is 17.2 m."
+        },
+        {
+          "name": "Doppler Effect Formula",
+          "text": "The apparent frequency n' when source and listener are moving towards each other is given by n' = (v + vL)/(v - vS) × n, where v is the speed of sound, vL is the speed of the listener, vS is the speed of the source, and n is the actual frequency."
+        }
+      ],
+      "key_points": [
+        "Wave velocity is the velocity with which the wave travels through the medium.",
+        "Velocity of a sound wave is maximum in solids because they are more elastic in nature than liquids and gases.",
+        "Infrasonic waves are sound waves with a frequency below 20 Hz. A human ear cannot hear these waves.",
+        "Ultrasonic waves are sound waves with frequency greater than 20 kHz. A human ear cannot detect these waves.",
+        "Reflection of sound waves obey the laws of reflection.",
+        "When a compression hits the boundary of a rarer medium, it is reflected as a rarefaction.",
+        "An echo is the sound reproduced due to the reflection of the original sound wave.",
+        "The minimum distance between the source and the reflecting surface should be 17.2 m to hear an echo clearly.",
+        "The apparent frequency is the frequency of the sound as heard by the listener."
+      ],
+      "examples": [
+        {
+          "name": "Echo",
+          "description": "If you shout or clap near a mountain, you can hear the same sound again. This is due to the reflection of sound."
+        },
+        {
+          "name": "Applications of Echo",
+          "description": "Used in obstetric ultrasonography to create images of the developing embryo. Used to determine the velocity of sound in any medium."
+        }
+      ],
+      "formulae": [
+        {
+          "name": "Wave Velocity",
+          "equation": "v = nλ"
+        },
+        {
+          "name": "Velocity of Sound at Temperature T",
+          "equation": "v_T = (v₀ + 0.61 T) m/s"
+        },
+        {
+          "name": "Speed of Sound using Echo",
+          "equation": "v = 2d/t"
+        },
+        {
+          "name": "Doppler Effect (Source and Listener moving towards each other)",
+          "equation": "n' = (v + vL)/(v - vS) × n"
+        },
+        {
+          "name": "Doppler Effect (Listener moving towards stationary source)",
+          "equation": "n' = (v + vL)/v × n"
+        },
+        {
+          "name": "Doppler Effect (Source moving towards stationary listener)",
+          "equation": "n' = v/(v - vS) × n"
+        }
+      ],
+      "numericals": [
+        {
+          "problem": "At what temperature will the velocity of sound in air be double the velocity of sound in air at 0°C?",
+          "solution": "v₂/v₁ = √(T₂/T₁) = √((273+T)/273) = 2. (273+T)/273 = 4. T = (273 × 4) - 273 = 819°C."
+        },
+        {
+          "problem": "A source producing a sound of frequency 90 Hz is approaching a stationary listener with a speed equal to (1/10) of the speed of sound. What will be the frequency heard by the listener?",
+          "solution": "n' = v/(v - v_s) × n = v/(v - v/10) × 90 = (10/9) × 90 = 100 Hz."
+        },
+        {
+          "problem": "A source producing a sound of frequency 500 Hz is moving towards a listener with a velocity of 30 m/s. The speed of the sound is 330 m/s. What will be the frequency heard by listener?",
+          "solution": "n' = 330/(330 - 30) × 500 = 330/300 × 500 = 550 Hz."
+        },
+        {
+          "problem": "A source and listener are both moving towards each other with a speed v/10 where v is the speed of sound. If the frequency of the note emitted by the source is f, what will be the frequency heard by the listener?",
+          "solution": "n' = (v + v/10)/(v - v/10) × f = (11v/10)/(9v/10) × f = 11/9 f = 1.22f."
+        },
+        {
+          "problem": "At what speed should a source of sound move away from a stationary observer so that observer finds the apparent frequency equal to half of the original frequency?",
+          "solution": "n' = v/(v + v_s) × n. n/2 = v/(v + v_s) × n. v + v_s = 2v. v_s = v."
+        }
+      ],
+      "questionBank": {
+        "multiple_choice": [
+          {
+            "question": "When a sound wave travels through air, the air particles",
+            "options": ["vibrate along the direction of the wave motion", "vibrate but not in any fixed direction", "vibrate perpendicular to the direction of the wave motion", "do not vibrate"],
+            "answer": "vibrate along the direction of the wave motion"
+          },
+          {
+            "question": "Velocity of sound in a gaseous medium is 330 m/s. If the pressure is increased by 4 times without causing a change in the temperature, the velocity of sound in the gas is",
+            "options": ["330 m/s", "660 m/s", "156 m/s", "990 m/s"],
+            "answer": "330 m/s"
+          },
+          {
+            "question": "The frequency, which is audible to the human ear is",
+            "options": ["50 kHz", "20 kHz", "15000 kHz", "10000 kHz"],
+            "answer": "20 kHz"
+          },
+          {
+            "question": "The velocity of sound in air at a particular temperature is 330 m/s. What will be its value when temperature is doubled and the pressure is halved?",
+            "options": ["330 m/s", "165 m/s", "330 × √2 m/s", "330/√2 m/s"],
+            "answer": "330 × √2 m/s"
+          },
+          {
+            "question": "If a sound wave travels with a frequency of 1.25 × 10⁴ Hz at 344 m/s, the wavelength will be",
+            "options": ["27.52 m", "275.2 m", "0.02752 m", "2.752 m"],
+            "answer": "0.02752 m"
+          },
+          {
+            "question": "The sound waves are reflected from an obstacle into the same medium from which they were incident. Which of the following changes?",
+            "options": ["speed", "frequency", "wavelength", "none of these"],
+            "answer": "none of these"
+          },
+          {
+            "question": "Velocity of sound in the atmosphere of a planet is 500 m/s. The minimum distance between the sources of sound and the obstacle to hear the echo, should be",
+            "options": ["17 m", "20 m", "25 m", "50 m"],
+            "answer": "25 m"
+          }
+        ],
+        "fill_in_the_blanks": [
+          {
+            "question": "Rapid back and forth motion of a particle about its mean position is called _____.",
+            "answer": "vibration"
+          },
+          {
+            "question": "If the energy in a longitudinal wave travels from south to north, the particles of the medium would be vibrating in _____.",
+            "answer": "south to north"
+          },
+          {
+            "question": "A whistle giving out a sound of frequency 450 Hz, approaches a stationary observer at a speed of 33 m/s. The frequency heard by the observer is (speed of sound = 330 m/s) _____.",
+            "answer": "500 Hz"
+          },
+          {
+            "question": "A source of sound is travelling with a velocity 40 km/h towards an observer and emits a sound of frequency 2000 Hz. If the velocity of sound is 1220 km/h, then the apparent frequency heard by the observer is _____.",
+            "answer": "2067.8 Hz"
+          }
+        ],
+        "true_false": [
+          {
+            "question": "Sound can travel through solids, gases, liquids and even vacuum.",
+            "answer": "False. Correct statement: Sound can travel through solids, gases, and liquids, but not through vacuum."
+          },
+          {
+            "question": "Waves created by Earth Quake are Infrasonic.",
+            "answer": "True"
+          },
+          {
+            "question": "The velocity of sound is independent of temperature.",
+            "answer": "False. Correct statement: The velocity of sound is dependent on temperature."
+          },
+          {
+            "question": "The Velocity of sound is high in gases than liquids.",
+            "answer": "False. Correct statement: The velocity of sound is higher in liquids than in gases."
+          }
+        ],
+        "matching": [
+          {
+            "column1": ["1. Infrasonic", "2. Echo", "3. Ultrasonic", "4. High pressure region"],
+            "column2": ["(a) Compressions", "(b) 22 kHz", "(c) 10 Hz", "(d) Ultrasonography"],
+            "matches": {"1": "c", "2": "d", "3": "b", "4": "a"}
+          }
+        ],
+        "assertion_reasoning": [
+          {
+            "assertion": "The change in air pressure affects the speed of sound.",
+            "reason": "The speed of sound in a gas is proportional to the square of the pressure.",
+            "answer": "d) Assertion is false, but the reason is true."
+          },
+          {
+            "assertion": "Sound travels faster in solids than in gases.",
+            "reason": "Solid posses a greater density than that of gases.",
+            "answer": "b) If both the assertion and the reason are true but the reason is not the correct explanation of the assertion."
+          }
+        ],
+        "short_answer": [
+          {
+            "question": "What is a longitudinal wave?",
+            "answer": "A wave in which the particles of the medium vibrate along the direction of propagation of the wave."
+          },
+          {
+            "question": "What is the audible range of frequency?",
+            "answer": "20 Hz to 20,000 Hz."
+          },
+          {
+            "question": "What is the minimum distance needed for an echo?",
+            "answer": "17.2 m (for v = 344 m/s)."
+          },
+          {
+            "question": "What will be the frequency sound having 0.20 m as its wavelength, when it travels with a speed of 331 m/s?",
+            "answer": "n = v/λ = 331/0.20 = 1655 Hz."
+          },
+          {
+            "question": "Name three animals, which can hear ultrasonic vibrations.",
+            "answer": "Mosquito, dog, bat, dolphin."
+          },
+          {
+            "question": "Why does sound travel faster on a rainy day than on a dry day?",
+            "answer": "On a rainy day, the humidity is higher. The speed of sound increases with humidity."
+          },
+          {
+            "question": "Why does an empty vessel produce more sound than a filled one?",
+            "answer": "An empty vessel has a larger volume of air, which can resonate at a lower frequency and produce a louder sound."
+          },
+          {
+            "question": "Air temperature in the Rajasthan desert can reach 46°C. What is the velocity of sound in air at that temperature? (V₀ = 331 m/s).",
+            "answer": "v_T = v₀ + 0.61T = 331 + 0.61 × 46 = 331 + 28.06 = 359.06 m/s."
+          },
+          {
+            "question": "Explain why, the ceilings of concert halls are curved.",
+            "answer": "Curved ceilings help in reflecting sound waves and distributing them evenly throughout the hall, improving the quality of sound heard by the audience."
+          },
+          {
+            "question": "Mention two cases in which there is no Doppler effect in sound?",
+            "answer": "1. When source and listener both are at rest. 2. When source and listener move in such a way that the distance between them remains constant."
+          }
+        ],
+        "long_answer": [
+          {
+            "question": "What are the factors that affect the speed of sound in gases?",
+            "answer": "1. Effect of density: Speed is inversely proportional to the square root of density. 2. Effect of temperature: Speed is directly proportional to the square root of temperature. 3. Effect of relative humidity: Speed increases with humidity."
+          },
+          {
+            "question": "What is meant by reflection of sound? Explain: a) reflection at the boundary of a rarer medium b) reflection at the boundary of a denser medium c) Reflection at curved surfaces.",
+            "answer": "a) Rarer medium: A compression is reflected as a rarefaction. b) Denser medium: A compression is reflected as a compression. c) Curved surfaces: Converging (concave) surfaces focus sound, diverging (convex) surfaces spread it out."
+          },
+          {
+            "question": "a) What do you understand by the term 'ultrasonic vibration? b) State three uses of ultrasonic vibrations. c) Name three animals which can hear ultrasonic vibrations.",
+            "answer": "a) Ultrasonic vibrations are sound waves with a frequency greater than 20 kHz, which are inaudible to the human ear. b) Uses: 1. Obstetric ultrasonography. 2. Measuring velocity of sound. 3. Detecting explosives. c) Animals: Mosquito, dog, bat, dolphin."
+          },
+          {
+            "question": "What is an echo? a) State two conditions necessary for hearing an echo. b) What are the medical applications of echo? c) How can you calculate the speed of sound using echo?",
+            "answer": "a) Echo is the reflected sound. Conditions: 1. Time gap between original sound and echo should be at least 0.1 s. 2. Minimum distance between source and reflector should be 17.2 m. b) Medical applications: Obstetric ultrasonography. c) Speed of sound = 2d/t, where d is the distance to the reflecting surface and t is the time taken for the echo to return."
+          }
+        ]
+      },
+      "pyqs": [
+        {
+          "source": "PYQ_2019",
+          "question": "What is the audible range of frequencies for the human ear?",
+          "answer": "20 Hz to 20,000 Hz."
+        },
+        {
+          "source": "PYQ_2020",
+          "question": "State two applications of ultrasonic vibrations.",
+          "answer": "1. Obstetric ultrasonography to create images of the developing embryo. 2. Determining the velocity of sound in any medium."
+        },
+        {
+          "source": "PYQ_2021",
+          "question": "What is the Doppler effect?",
+          "answer": "Whenever there is a relative motion between a source and a listener, the frequency of the sound heard by the listener is different from the original frequency of sound emitted by the source. This is known as Doppler effect."
+        },
+        {
+          "source": "PYQ_2022",
+          "question": "A sound wave has a frequency of 200 Hz and a speed of 400 m/s. Find the wavelength.",
+          "answer": "λ = v/n = 400/200 = 2 m."
+        }
+      ],
+      "lab_experiments": [],
+      "tamil_glossary": {
+        "acoustics": "ஒலியியல்",
+        "sound_wave": "ஒலி அலை",
+        "longitudinal_wave": "நெட்டலை",
+        "audible_wave": "செவியுணர் ஒலி",
+        "infrasonic_wave": "குற்றொலி",
+        "ultrasonic_wave": "மீயொலி",
+        "reflection": "எதிரொலிப்பு",
+        "echo": "எதிரொலி",
+        "doppler_effect": "டாப்ளர் விளைவு",
+        "apparent_frequency": "தோற்ற அதிர்வெண்"
+      },
+      "keywords": {
+        "Sound": "A longitudinal wave produced by vibrations.",
+        "Frequency": "The number of oscillations per second, measured in Hertz (Hz).",
+        "Wavelength": "The distance between successive compressions or rarefactions.",
+        "Echo": "The reflection of sound.",
+        "Doppler Effect": "The change in frequency of sound due to relative motion between source and listener."
+      }
+    },
+    {
+      "chapter_name": "Nuclear Physics",
+      "learning_objectives": [
+        "Define radioactivity.",
+        "Distinguish between natural and artificial radioactivity.",
+        "Relate the properties of alpha, beta and gamma rays.",
+        "State Soddy and Fajan's displacement law of nuclear disintegration.",
+        "Understand the concept of nuclear fission and nuclear fusion.",
+        "Identify fissionable materials.",
+        "Analyze controlled and uncontrolled chain reactions.",
+        "Explain the principle of atom bomb and hydrogen bomb.",
+        "List the uses of radioactivity.",
+        "Understand the components of a nuclear reactor.",
+        "Identify the precautionary measures while handling a radioactive material."
+      ],
+      "topics": [
+        {
+          "name": "Radioactivity",
+          "subtopics": [
+            "Discovery of radioactivity.",
+            "Definition of radioactivity.",
+            "Natural radioactivity.",
+            "Artificial radioactivity.",
+            "Units of radioactivity: Curie, Rutherford, Becquerel, Roentgen."
+          ]
+        },
+        {
+          "name": "Alpha, Beta, and Gamma Rays",
+          "subtopics": [
+            "Properties of alpha, beta, and gamma rays.",
+            "Radioactive displacement law (Soddy and Fajan's law).",
+            "Alpha decay, Beta decay, Gamma decay."
+          ]
+        },
+        {
+          "name": "Nuclear Fission",
+          "subtopics": [
+            "Definition of nuclear fission.",
+            "Fissionable materials.",
+            "Chain reaction: Controlled and Uncontrolled.",
+            "Critical mass.",
+            "Atom bomb."
+          ]
+        },
+        {
+          "name": "Nuclear Fusion",
+          "subtopics": [
+            "Definition of nuclear fusion.",
+            "Conditions for nuclear fusion.",
+            "Stellar energy.",
+            "Hydrogen bomb."
+          ]
+        },
+        {
+          "name": "Uses of Radioactivity",
+          "subtopics": [
+            "Agriculture.",
+            "Medicine.",
+            "Industries.",
+            "Archeological research."
+          ]
+        },
+        {
+          "name": "Safety Measures",
+          "subtopics": [
+            "Permitted exposure limits.",
+            "Preventive measures."
+          ]
+        },
+        {
+          "name": "Nuclear Reactor",
+          "subtopics": [
+            "Components: Fuel, Moderator, Control rod, Coolant, Protection wall.",
+            "Nuclear power plants in India."
+          ]
+        }
+      ],
+      "definitions": {
+        "radioactivity": "The phenomenon of nuclear decay of certain elements with the emission of radiations like alpha, beta, and gamma rays is called 'radioactivity'.",
+        "natural_radioactivity": "The phenomenon of spontaneous emission of radiation from certain elements on their own is called 'natural radioactivity'.",
+        "artificial_radioactivity": "The phenomenon by which even light elements are made radioactive, by artificial or induced methods, is called 'artificial radioactivity' or 'man-made radioactivity'.",
+        "curie": "The quantity of a radioactive substance which undergoes 3.7 × 10¹⁰ disintegrations in one second.",
+        "becquerel": "The SI unit of radioactivity. It is defined as the quantity of one disintegration per second.",
+        "alpha_decay": "A nuclear reaction in which an unstable parent nucleus emits an alpha particle and forms a stable daughter nucleus, is called 'alpha decay'.",
+        "beta_decay": "A nuclear reaction in which an unstable parent nucleus emits a beta particle and forms a stable daughter nucleus, is called 'beta decay'.",
+        "nuclear_fission": "The process of breaking (splitting) up of a heavier nucleus into two smaller nuclei with the release of a large amount of energy and a few neutrons is called 'nuclear fission'.",
+        "nuclear_fusion": "The process in which two lighter nuclei combine to form a heavier nucleus is termed as 'nuclear fusion'.",
+        "chain_reaction": "A chain reaction is a self-propagating process in which the number of neutrons goes on multiplying rapidly almost in a geometrical progression.",
+        "critical_mass": "The minimum mass of a fissile material necessary to sustain the chain reaction is called 'critical mass'."
+      },
+      "explanations": [
+        {
+          "name": "Radioactive Displacement Law",
+          "text": "(i) When a radioactive element emits an alpha particle, a daughter nucleus is formed whose mass number is less by 4 units and the atomic number is less by 2 units. (ii) When a radioactive element emits a beta particle, a daughter nucleus is formed whose mass number is the same and the atomic number is more by 1 unit."
+        },
+        {
+          "name": "Controlled and Uncontrolled Chain Reactions",
+          "text": "Controlled chain reaction: The number of neutrons released is maintained to be one by absorbing extra neutrons. Used in nuclear reactors. Uncontrolled chain reaction: The number of neutrons multiplies indefinitely, causing a huge release of energy in a short time. Used in atom bombs."
+        }
+      ],
+      "key_points": [
+        "Natural radioactivity is the spontaneous emission of radiation from elements like uranium and radium.",
+        "Curie is the traditional unit of radioactivity (3.7 × 10¹⁰ disintegrations per second).",
+        "Becquerel (Bq) is the SI unit of radioactivity (1 disintegration per second).",
+        "Alpha particles are helium nuclei (₂He⁴), beta particles are electrons (₋₁e⁰), and gamma rays are electromagnetic radiation.",
+        "Alpha decay: Mass number decreases by 4, atomic number decreases by 2.",
+        "Beta decay: Mass number remains the same, atomic number increases by 1.",
+        "Nuclear fission: Splitting of a heavy nucleus into smaller nuclei, releasing energy.",
+        "Nuclear fusion: Combining of lighter nuclei to form a heavier nucleus, releasing energy.",
+        "Controlled chain reaction: Used in nuclear reactors. Uncontrolled chain reaction: Used in atom bombs.",
+        "The safe limit of radiation exposure is 100 mR per week."
+      ],
+      "examples": [
+        {
+          "name": "Alpha Decay",
+          "description": "₉₂U²³⁸ → ₉₀Th²³⁴ + ₂He⁴"
+        },
+        {
+          "name": "Beta Decay",
+          "description": "₁₅P³² → ₁₆S³² + ₋₁e⁰"
+        },
+        {
+          "name": "Nuclear Fission",
+          "description": "₉₂U²³⁵ + ₀n¹ → ₅₆Ba¹⁴¹ + ₃₆Kr⁹² + 3₀n¹ + Q (energy)"
+        },
+        {
+          "name": "Nuclear Fusion",
+          "description": "₁H² + ₁H² → ₂He⁴ + Q (Energy)"
+        }
+      ],
+      "formulae": [
+        {
+          "name": "Mass-Energy Equivalence",
+          "equation": "E = mc²"
+        }
+      ],
+      "numericals": [
+        {
+          "problem": "Identify A, B, C, and D from the following nuclear reactions. (i) ₁₃Al²⁷ + A → ₁₅P³⁰ + B (ii) ₁₂Mg²⁴ + B → ₁₁Na²⁴ + C (iii) ₉₂U²³⁸ + B → ₉₃Np²³⁹ + D.",
+          "solution": "(i) ₁₃Al²⁷ + ₂He⁴ → ₁₅P³⁰ + ₀n¹. (ii) ₁₂Mg²⁴ + ₀n¹ → ₁₁Na²⁴ + ₁H¹. (iii) ₉₂U²³⁸ + ₀n¹ → ₉₃Np²³⁹ + ₋₁e⁰. A is alpha particle, B is neutron, C is proton, D is electron."
+        },
+        {
+          "problem": "A radon specimen emits radiation of 3.7 × 10³ GBq per second. Convert this disintegration in terms of curie. (one curie = 3.7 × 10¹⁰ disintegrations per second).",
+          "solution": "1 Bq = 1 dps. 1 curie = 3.7 × 10¹⁰ Bq. 1 Bq = 1/(3.7 × 10¹⁰) curie. 3.7 × 10³ GBq = 3.7 × 10³ × 10⁹ × 1/(3.7 × 10¹⁰) = 100 curie."
+        },
+        {
+          "problem": "₉₂U²³⁵ experiences one α-decay and one β-decay. Find the number of neutrons in the final daughter nucleus that is formed.",
+          "solution": "₉₂U²³⁵ → α → ₉₀X²³¹ + ₂He⁴. ₉₀X²³¹ → β → ₉₁Y²³¹ + ₋₁e⁰. Number of neutrons = Mass number - Atomic number = 231 - 91 = 140."
+        },
+        {
+          "problem": "Calculate the amount of energy released when a radioactive substance undergoes fusion and results in a mass defect of 2 kg.",
+          "solution": "E = mc² = 2 × (3 × 10⁸)² = 1.8 × 10¹⁷ J."
+        }
+      ],
+      "questionBank": {
+        "multiple_choice": [
+          {
+            "question": "Man-made radioactivity is also known as",
+            "options": ["Induced radioactivity", "Spontaneous radioactivity", "Artificial radioactivity", "a & c"],
+            "answer": "a & c"
+          },
+          {
+            "question": "Unit of radioactivity is",
+            "options": ["roentgen", "curie", "becquerel", "all the above"],
+            "answer": "all the above"
+          },
+          {
+            "question": "Artificial radioactivity was discovered by",
+            "options": ["Bequerel", "Irene Curie", "Roentgen", "Neils Bohr"],
+            "answer": "Irene Curie"
+          },
+          {
+            "question": "In which of the following, no change in mass number of the daughter nuclei takes place",
+            "options": ["i) α decay", "ii) β decay", "iii) γ decay", "iv) neutron decay"],
+            "answer": "(ii) and (iii) are correct"
+          },
+          {
+            "question": "_____ isotope is used for the treatment of cancer.",
+            "options": ["Radio Iodine", "Radio Carbon", "Radio Cobalt", "Radio Nickel"],
+            "answer": "Radio Cobalt"
+          },
+          {
+            "question": "Gamma radiations are dangerous because",
+            "options": ["it affects eyes & bones", "it affects tissues", "it produces genetic disorder", "it produces enormous amount of heat"],
+            "answer": "it produces genetic disorder"
+          },
+          {
+            "question": "_____ aprons are used to protect us from gamma radiations.",
+            "options": ["Lead oxide", "Iron", "Lead", "Aluminium"],
+            "answer": "Lead"
+          },
+          {
+            "question": "Which of the following statements is/are correct? i. α particles are photons ii. Penetrating power of γ radiation is very low iii. Ionization power is maximum for α rays iv. Penetrating power of γ radiation is very high",
+            "options": ["(i) & (ii) are correct", "(ii) & (iii) are correct", "(iv) only correct", "(iii) & (iv) are correct"],
+            "answer": "(iii) & (iv) are correct"
+          },
+          {
+            "question": "Proton-Proton chain reaction is an example of",
+            "options": ["Nuclear fission", "α-decay", "Nuclear fusion", "β-decay"],
+            "answer": "Nuclear fusion"
+          },
+          {
+            "question": "In the nuclear reaction ᵢXᵃ → α → zY^A, the value of A & Z are",
+            "options": ["8,6", "8,4", "4,8", "cannot be determined"],
+            "answer": "8,4"
+          },
+          {
+            "question": "Kamini reactor is located at",
+            "options": ["Kalpakkam", "Koodankulam", "Mumbai", "Rajasthan"],
+            "answer": "Kalpakkam"
+          },
+          {
+            "question": "Which of the following is/are correct? i. Chain reaction takes place in a nuclear reactor and an atomic bomb. ii. The chain reaction in a nuclear reactor is controlled iii. The chain reaction in a nuclear reactor is not controlled iv. No chain reaction takes place in an atom bomb",
+            "options": ["(i) only correct", "(i) & (ii) are correct", "(iv) only correct", "(iii) & (iv) are correct"],
+            "answer": "(i) & (ii) are correct"
+          }
+        ],
+        "fill_in_the_blanks": [
+          {
+            "question": "One roentgen is equal to _____ disintegrations per second.",
+            "answer": "2.58 × 10⁻⁴ C/kg"
+          },
+          {
+            "question": "Positron is an _____.",
+            "answer": "antiparticle (positive electron)"
+          },
+          {
+            "question": "Anemia can be cured by _____ isotope.",
+            "answer": "Radio-iron (Fe-59)"
+          },
+          {
+            "question": "Abbreviation of ICRP is _____.",
+            "answer": "International Commission on Radiological Protection"
+          },
+          {
+            "question": "_____ is used to measure exposure rate of radiation in humans.",
+            "answer": "Dosimeter"
+          },
+          {
+            "question": "_____ has the greatest penetration power.",
+            "answer": "Gamma rays"
+          },
+          {
+            "question": "zY^A → z₊₁Y^A + X; Then, X is _____.",
+            "answer": "β particle (electron)"
+          },
+          {
+            "question": "zX^A → zY^A, This reaction is possible in _____ decay.",
+            "answer": "γ"
+          },
+          {
+            "question": "The average energy released in each fusion reaction is about _____ J.",
+            "answer": "3.84 × 10⁻¹²"
+          },
+          {
+            "question": "Nuclear fusion is possible only at an extremely high temperature of the order of _____ K.",
+            "answer": "10⁷ to 10⁹"
+          },
+          {
+            "question": "The radio isotope of _____ helps to increase the productivity of crops.",
+            "answer": "phosphorous (P-32)"
+          },
+          {
+            "question": "If the radiation exposure is 100 R, it may cause _____.",
+            "answer": "leukemia"
+          }
+        ],
+        "true_false": [
+          {
+            "question": "Plutonium -239 is a fissionable material.",
+            "answer": "True"
+          },
+          {
+            "question": "Elements having atomic number greater than 83 can undergo nuclear fusion.",
+            "answer": "False. Correct statement: Elements having atomic number greater than 83 can undergo nuclear fission."
+          },
+          {
+            "question": "Nuclear fusion is more dangerous than nuclear fission.",
+            "answer": "True"
+          },
+          {
+            "question": "Natural uranium U-238 is the core fuel used in a nuclear reactor.",
+            "answer": "False. Correct statement: Natural uranium U-235 is the core fuel used in a nuclear reactor."
+          },
+          {
+            "question": "If a moderator is not present, then a nuclear reactor will behave as an atom bomb.",
+            "answer": "True"
+          },
+          {
+            "question": "During one nuclear fission on an average, 2 to 3 neutrons are produced.",
+            "answer": "True"
+          },
+          {
+            "question": "Einstein's theory of mass energy equivalence is used in nuclear fission and fusion.",
+            "answer": "True"
+          }
+        ],
+        "matching": [
+          {
+            "column1": ["a. BARC", "b. India's first atomic power", "c. IGCAR", "d. First nuclear reactor in India"],
+            "column2": ["Kalpakkam", "Apsara", "Mumbai", "Tarapur"],
+            "matches": {"a": "Mumbai", "b": "Tarapur", "c": "Kalpakkam", "d": "Apsara"}
+          },
+          {
+            "column1": ["a. Fuel", "b. Moderator", "c. Control rods", "d. Shield"],
+            "column2": ["lead", "heavy water", "cadmium rods", "uranium"],
+            "matches": {"a": "uranium", "b": "heavy water", "c": "cadmium rods", "d": "lead"}
+          },
+          {
+            "column1": ["a. Soddy Fajan", "b. Irene Curie", "c. Henry Becquerel", "d. Albert Einstein"],
+            "column2": ["Natural radioactivity", "Displacement law", "Mass energy equivalence", "Artificial Radioactivity"],
+            "matches": {"a": "Displacement law", "b": "Artificial Radioactivity", "c": "Natural radioactivity", "d": "Mass energy equivalence"}
+          },
+          {
+            "column1": ["a. Uncontrolled fission reaction", "b. Fertile material", "c. Controlled fission reaction", "d. Fusion reaction"],
+            "column2": ["Hydrogen Bomb", "Breeder reactor", "Nuclear Reactor", "Atom bomb"],
+            "matches": {"a": "Atom bomb", "b": "Breeder reactor", "c": "Nuclear Reactor", "d": "Hydrogen Bomb"}
+          },
+          {
+            "column1": ["a. Fe-59", "b. I-131", "c. Na-24", "d. C-14"],
+            "column2": ["Age of fossil", "Function of Heart", "Leukemia", "Thyroid disease"],
+            "matches": {"a": "Leukemia", "b": "Thyroid disease", "c": "Function of Heart", "d": "Age of fossil"}
+          }
+        ],
+        "assertion_reasoning": [
+          {
+            "assertion": "A neutron impinging on U²³⁵ splits it to produce Barium and Krypton.",
+            "reason": "U - 235 is a fissile material.",
+            "answer": "a) If both the assertion and the reason are true and the reason is the correct explanation of the assertion."
+          },
+          {
+            "assertion": "In a β - decay, the neutron number decreases by one.",
+            "reason": "In β - decay atomic number increases by one.",
+            "answer": "a) If both the assertion and the reason are true and the reason is the correct explanation of the assertion."
+          },
+          {
+            "assertion": "Extreme temperature is necessary to execute nuclear fusion.",
+            "reason": "In a nuclear fusion, the nuclei of the reactants combine releasing high energy.",
+            "answer": "a) If both the assertion and the reason are true and the reason is the correct explanation of the assertion."
+          },
+          {
+            "assertion": "Control rods are known as 'neutron seeking rods'.",
+            "reason": "Control rods are used to perform sustained nuclear fission reaction.",
+            "answer": "a) If both the assertion and the reason are true and the reason is the correct explanation of the assertion."
+          }
+        ],
+        "short_answer": [
+          {
+            "question": "Who discovered natural radioactivity?",
+            "answer": "Henri Becquerel."
+          },
+          {
+            "question": "Which radioactive material is present in the ore of pitchblende?",
+            "answer": "Uranium and Radium."
+          },
+          {
+            "question": "Write any two elements which are used for inducing radioactivity?",
+            "answer": "Boron, Aluminium."
+          },
+          {
+            "question": "Write the name of the electromagnetic radiation which is emitted during a natural radioactivity.",
+            "answer": "Gamma rays."
+          },
+          {
+            "question": "If A is a radioactive element which emits an α - particle and produces ₁₀₄Rf²⁵⁹. Write the atomic number and mass number of the element A.",
+            "answer": "Atomic number = 106, Mass number = 263."
+          },
+          {
+            "question": "What is the average energy released from a single fission process?",
+            "answer": "200 MeV."
+          },
+          {
+            "question": "Which hazardous radiation is the cause for the genetic disease?",
+            "answer": "Gamma rays."
+          },
+          {
+            "question": "What is the amount of radiation that may cause death of a person when exposed to it?",
+            "answer": "600 R."
+          },
+          {
+            "question": "When and where was the first nuclear reactor built?",
+            "answer": "1942, Chicago, USA."
+          },
+          {
+            "question": "Give the SI unit of radioactivity.",
+            "answer": "Becquerel (Bq)."
+          },
+          {
+            "question": "Which material protects us from radiation?",
+            "answer": "Lead."
+          }
+        ],
+        "long_answer": [
+          {
+            "question": "Explain the process of controlled and uncontrolled chain reactions.",
+            "answer": "Controlled chain reaction: The number of neutrons released is maintained to be one by absorbing extra neutrons with a neutron absorber. Used in nuclear reactors to produce energy in a sustained and controlled manner. Uncontrolled chain reaction: The number of neutrons multiplies indefinitely and causes fission in a large amount of the fissile material. This results in the release of a huge amount of energy within a fraction of a second. Used in atom bombs."
+          },
+          {
+            "question": "Compare the properties of alpha, beta and gamma radiations.",
+            "answer": "Alpha: Helium nucleus, +2e charge, 100 times more ionizing than beta, 10,000 times more than gamma, low penetrating power (stopped by paper). Beta: Electrons, -e charge, moderate ionizing power, moderate penetrating power (stopped by thin metal foil). Gamma: Electromagnetic waves, no charge, very low ionizing power, very high penetrating power (stopped by thick metal blocks)."
+          },
+          {
+            "question": "What is a nuclear reactor? Explain its essential parts with their functions.",
+            "answer": "A nuclear reactor is a device in which nuclear fission reaction takes place in a self-sustained and controlled manner to produce electricity. Essential parts: 1. Fuel: Fissile material (U-235). 2. Moderator: Slows down high-energy neutrons (Graphite, heavy water). 3. Control rods: Absorb neutrons to control the reaction (Boron, Cadmium). 4. Coolant: Removes heat to produce steam (Water, air). 5. Protection wall: Thick concrete and lead wall to prevent radiation leakage."
+          }
+        ]
+      },
+      "pyqs": [
+        {
+          "source": "PYQ_2019",
+          "question": "What is the difference between natural and artificial radioactivity?",
+          "answer": "Natural radioactivity is spontaneous emission of radiation from elements on their own (e.g., uranium). Artificial radioactivity is induced in lighter elements by bombarding them with particles like alpha particles."
+        },
+        {
+          "source": "PYQ_2020",
+          "question": "Define nuclear fission.",
+          "answer": "The process of breaking (splitting) up of a heavier nucleus into two smaller nuclei with the release of a large amount of energy and a few neutrons is called 'nuclear fission'."
+        },
+        {
+          "source": "PYQ_2021",
+          "question": "What is a chain reaction?",
+          "answer": "A chain reaction is a self-propagating process in which the number of neutrons goes on multiplying rapidly, leading to a series of fission reactions."
+        },
+        {
+          "source": "PYQ_2022",
+          "question": "Name the components of a nuclear reactor.",
+          "answer": "1. Fuel, 2. Moderator, 3. Control rods, 4. Coolant, 5. Protection wall."
+        }
+      ],
+      "lab_experiments": [],
+      "tamil_glossary": {
+        "radioactivity": "கதிரியக்கம்",
+        "alpha_ray": "ஆல்பா கதிர்",
+        "beta_ray": "பீட்டா கதிர்",
+        "gamma_ray": "காமா கதிர்",
+        "nuclear_fission": "அணுக்கரு பிளவு",
+        "nuclear_fusion": "அணுக்கரு இணைவு",
+        "chain_reaction": "தொடர்வினை",
+        "critical_mass": "மாற்றிலை நிறை",
+        "atom_bomb": "அணுகுண்டு",
+        "hydrogen_bomb": "ஹைட்ரஜன் குண்டு",
+        "nuclear_reactor": "அணுக்கரு உலை",
+        "curie": "கியூரி",
+        "becquerel": "பெக்கொரல்"
+      },
+      "keywords": {
+        "Radioactivity": "The spontaneous emission of radiation from unstable nuclei.",
+        "Alpha Particle": "A helium nucleus (2 protons, 2 neutrons).",
+        "Beta Particle": "An electron emitted from a nucleus.",
+        "Gamma Ray": "High-energy electromagnetic radiation.",
+        "Fission": "The splitting of a heavy nucleus into lighter nuclei.",
+        "Fusion": "The combining of light nuclei to form a heavier nucleus.",
+        "Chain Reaction": "A self-sustaining sequence of fission reactions.",
+        "Half-life": "The time taken for half of a radioactive sample to decay."
+      }
+    }
+  ]
+}

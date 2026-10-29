@@ -1,0 +1,3529 @@
+[
+  {
+    "Board": "TN Board",
+    "Class": 9,
+    "Chapter": 1,
+    "Chapter Name": "MEASUREMENT",
+    "Learning Objectives": [
+      "understand the fundamental and derived quantities and their units.",
+      "know the rules to be followed while expressing physical quantities in SI units.",
+      "get familiar with the usage of scientific notations.",
+      "know the characteristics of measuring instruments.",
+      "use Vernier caliper and screw gauge for small measurements.",
+      "find the weight of an object using a spring balance.",
+      "know the importance of accurate measurements."
+    ],
+    "Topics": [
+      {
+        "Topic Name": "1.1 Physical Quantities and Units",
+        "Subtopics": [
+          {
+            "Subtopic Name": "1.1.1 Physical quantities",
+            "Definition": "A quantity that can be measured.",
+            "Explanation": "Physical quantities can be classified into two: fundamental quantities and derived quantities.",
+            "Key Points": "Quantities which cannot be expressed in terms of any other physical quantities are called fundamental quantities. Example: Length, mass, time, temperature etc. Quantities which can be expressed in terms of fundamental quantities are called derived quantities. Example: Area, volume, density etc.",
+            "Examples": ["Length", "Mass", "Time", "Temperature", "Area", "Volume", "Density"]
+          },
+          {
+            "Subtopic Name": "1.1.2 Units",
+            "Definition": "A standard quantity with which the unknown quantities are compared.",
+            "Explanation": "A unit is defined as a specific magnitude of a physical quantity that has been adopted by law or convention.",
+            "Examples": ["feet"]
+          }
+        ]
+      },
+      {
+        "Topic Name": "1.2 SI System of Units",
+        "Subtopics": [
+          {
+            "Subtopic Name": "1.2 SI System of Units",
+            "Explanation": "SI system of units is the modernised and improved form of the previous system of units. It is based on a certain set of fundamental units from which derived units are obtained by proper combination.",
+            "Key Points": "There are seven fundamental units in the SI system of units. They are also known as base units.",
+            "Examples": ["metre", "kilogram", "second", "kelvin", "ampere", "candela", "mole"]
+          }
+        ]
+      },
+      {
+        "Topic Name": "1.3 Fundamental Quantities and Units",
+        "Subtopics": [
+          {
+            "Subtopic Name": "1.3.1 Length",
+            "Definition": "The extent of something between two points.",
+            "Explanation": "The SI unit of length is metre. One metre is the distance travelled by light through vacuum in 1/29,97,92,458 second.",
+            "Key Points": "In order to measure very large distance (distance of astronomical objects) we use Astronomical unit, Light year and Parsec. 1AU = 1.496 × 10¹¹ m. 1 Light year = 9.46 × 10¹⁵ m. 1 Parsec = 3.08 × 10¹⁶ m",
+            "Examples": ["Astronomical unit", "Light year", "Parsec"]
+          },
+          {
+            "Subtopic Name": "1.3.2 Mass",
+            "Definition": "The quantity of matter contained in a body.",
+            "Explanation": "The SI unit of mass is kilogram (kg). One kilogram is the mass of a particular international prototype cylinder made of platinum-iridium alloy, kept at the International Bureau of Weights and Measures at Sevres, France.",
+            "Key Points": "1g = 0.001kg, 1mg = 0.000001kg, 1 quintal = 100kg, 1 metric tonne = 1000kg",
+            "Examples": ["gram", "milligram", "quintal", "metric tonne"]
+          },
+          {
+            "Subtopic Name": "1.3.3 Time",
+            "Definition": "A measure of duration of events and the intervals between them.",
+            "Explanation": "The SI unit of time is second. One second is the time required for the light to propagate 29,97,92,458 metres through vacuum.",
+            "Key Points": "1 millennium = 3.16 × 10⁹ s",
+            "Examples": ["day", "month", "year", "millennium"]
+          },
+          {
+            "Subtopic Name": "1.3.4 Temperature",
+            "Definition": "The measure of hotness or coldness of a body.",
+            "Explanation": "SI unit of temperature is kelvin (K). One kelvin is the fraction (1/273.16) of the thermodynamic temperature of the triple point of water.",
+            "Key Points": "Zero kelvin (0K) is commonly known as absolute zero.",
+            "Examples": ["degree celsius", "fahrenheit"]
+          }
+        ]
+      },
+      {
+        "Topic Name": "1.4 Unit Prefixes",
+        "Definition": "Unit prefixes are the symbols placed before the symbol of a unit to specify the order of magnitude of the quantity.",
+        "Explanation": "They are useful to express very large and very small quantities. A unit prefix stands for a specific positive or negative power of 10.",
+        "Examples": ["kilo (k)", "mega (M)", "giga (G)", "milli (m)", "micro (μ)", "nano (n)"]
+      },
+      {
+        "Topic Name": "1.5 Rules and Conventions for writing SI Units and their Symbols",
+        "Key Points": [
+          "The units named after scientists are not written with a capital initial letter.",
+          "The symbols of the units named after scientists should be written by the initial capital letter.",
+          "Small letters are used as symbols for units not derived from a proper noun.",
+          "No full stop or other punctuation marks should be used within or at the end of symbols.",
+          "The symbols of the units are not expressed in plural form.",
+          "When temperature is expressed in kelvin, the degree sign is omitted.",
+          "Use of solidus is recommended for indicating a division of one unit symbol by another unit symbol.",
+          "The number and units should be separated by a space.",
+          "Accepted symbols alone should be used.",
+          "The numerical values of physical quantities should be written in scientific form."
+        ]
+      },
+      {
+        "Topic Name": "1.6 Vernier Caliper and Screw Gauge",
+        "Subtopics": [
+          {
+            "Subtopic Name": "1.6.1 Description of Vernier caliper",
+            "Definition": "An instrument used to measure lengths accurately up to 0.1 mm.",
+            "Explanation": "The Vernier caliper consists of a thin long steel scale graduated in cm and mm called main scale. To the left end of the main scale an upper and a lower jaw are fixed perpendicular to the bar. These are named as fixed jaws. To the right of the fixed jaws, a slider with an upper and a lower moveable jaw is fixed.",
+            "Key Points": "The lower jaws are used to measure the external dimensions and the upper jaws are used to measure the internal dimensions of the objects. The thin bar attached to the right side of the Vernier scale is used to measure the depth of hollow objects."
+          },
+          {
+            "Subtopic Name": "1.6.2 Usage of Vernier caliper",
+            "Explanation": "The first step in using the Vernier caliper is to find out its least count, range and zero error.",
+            "Key Points": "Least count = Value of one main scale division / Total number of vernier scale division. Zero error may be positive or negative. If the zero of a vernier is shifted to the right of main scale, it is called positive error. If the zero of the vernier is shifted to the left of the zero of main scale, then the error is negative."
+          },
+          {
+            "Subtopic Name": "1.6.3 Digital Vernier caliper",
+            "Explanation": "Digital Vernier caliper has a digital display on the slider, which calculates and displays the measured value. The user need not manually calculate the least count, zero error etc."
+          }
+        ]
+      },
+      {
+        "Topic Name": "1.7 Screw Gauge",
+        "Subtopics": [
+          {
+            "Subtopic Name": "1.7.1 Description of screw gauge",
+            "Definition": "An instrument that can measure the dimensions upto 1/100th of a millimetre or 0.01 mm.",
+            "Explanation": "The screw gauge consists of a U shaped metal frame. A hollow cylinder is attached to one end of the frame. Grooves are cut on the inner surface of the cylinder through which a screw passes."
+          },
+          {
+            "Subtopic Name": "1.7.2 Using the screw gauge",
+            "Explanation": "The screw gauge works on the principal that when a screw rotates in a nut, the distance moved by the tip of the screw is directly proportional to the number of rotations.",
+            "Key Points": "Pitch of the screw = Distance moved by the Pitch / No.of rotations by Head scale. Least count = Value of one smallest pitch scale reading / Total number of Head scale division."
+          }
+        ]
+      },
+      {
+        "Topic Name": "1.8 Measuring Mass",
+        "Subtopics": [
+          {
+            "Subtopic Name": "Common (beam) balance",
+            "Definition": "A balance that compares the sample mass with a standard reference mass.",
+            "Key Points": "This balance can measure mass accurately up to 5g."
+          },
+          {
+            "Subtopic Name": "Physical balance",
+            "Definition": "A more sensitive balance used in labs.",
+            "Key Points": "Can measure mass of an object correct to a milligram."
+          },
+          {
+            "Subtopic Name": "Digital balance",
+            "Definition": "An electrical device used for accurate measurements.",
+            "Key Points": "Can measure mass accurately even up to a few milligrams, the least value being 10mg."
+          },
+          {
+            "Subtopic Name": "Spring balance",
+            "Definition": "A balance that helps to find the weight of an object.",
+            "Explanation": "It works by Hooke's law which states that the addition of weight produces a proportional increase in the length of the spring."
+          },
+          {
+            "Subtopic Name": "1.8.1 Difference between mass and weight",
+            "Key Points": [
+              "Mass is a fundamental quantity while weight is a derived quantity.",
+              "Mass has magnitude alone while weight has magnitude and direction.",
+              "Mass is the amount of matter contained in a body while weight is the normal force exerted by the surface on the object against gravitational pull.",
+              "Mass remains the same everywhere while weight varies from place to place.",
+              "Mass is measured using physical balance while weight is measured using spring balance.",
+              "The unit of mass is kilogram while the unit of weight is newton."
+            ]
+          }
+        ]
+      },
+      {
+        "Topic Name": "1.9 Accuracy in Measurements",
+        "Definition": "Accuracy represents how close a measurement comes to a true value.",
+        "Explanation": "Faulty instruments and human error can lead to inaccurate values. In order to get accurate values of measurement, it is always important to check the correctness of the measuring instruments. Also, repeating the measurement and getting the average value can correct the errors and give us accurate value of the measured quantity."
+      }
+    ],
+    "Formulae": [
+      {
+        "Formula Name": "Density",
+        "Formula": "Density = Mass / Volume",
+        "Variables": ["Mass", "Volume"],
+        "Units": ["kg/m³"],
+        "Usage": "To find the mass per unit volume of a substance."
+      }
+    ],
+    "Numericals": [
+      {
+        "Question": "Calculate the correct reading, if the main scale reading is 8cm, vernier coincidence is 4 and positive zero error is 0.05cm.",
+        "Difficulty": "Medium",
+        "Given": ["MSR = 8 cm", "VC = 4", "Positive zero error = 0.05 cm"],
+        "Formula": "Correct reading = MSR + (VC × LC) - zero error",
+        "Solution": "Correct reading = 8cm + (4 × 0.01cm) - 0.05cm = 8 + 0.04 - 0.05 = 7.99cm",
+        "Answer": "7.99 cm"
+      },
+      {
+        "Question": "The main scale reading is 8cm and vernier coincidence is 4 and negative zero error is 0.02cm. Then calculate the correct reading:",
+        "Difficulty": "Medium",
+        "Given": ["MSR = 8 cm", "VC = 4", "Negative zero error = 0.02 cm"],
+        "Formula": "Correct reading = MSR + (VC × LC) + zero error",
+        "Solution": "Correct reading = 8cm + (4 × 0.01cm) + (0.02cm) = 8 + 0.04 + 0.02 = 8.06cm",
+        "Answer": "8.06 cm"
+      },
+      {
+        "Question": "If a man has a mass 50kg on the earth, then what is his weight?",
+        "Difficulty": "Easy",
+        "Given": ["Mass = 50 kg", "g = 9.8 m/s²"],
+        "Formula": "Weight = mass × gravity",
+        "Solution": "Weight = 50 × 9.8 = 490 N",
+        "Answer": "490 N"
+      },
+      {
+        "Question": "Can you calculate the orbital velocity of a satellite orbiting at an altitude of 500 km? Data: G = 6.673 × 10⁻¹¹ SI units; M = 5.972 × 10²⁴ kg; R = 6371000 m; h = 500000 m",
+        "Difficulty": "Hard",
+        "Given": ["G = 6.673 × 10⁻¹¹ Nm²/kg²", "M = 5.972 × 10²⁴ kg", "R = 6371000 m", "h = 500000 m"],
+        "Formula": "v = √(GM/(R+h))",
+        "Solution": "v = √((6.67 × 10⁻¹¹ × 5.972 × 10²⁴) / (6371000 + 500000))",
+        "Answer": "7613 m/s or 7.613 km/s"
+      },
+      {
+        "Question": "Find the mass of an object weighing 98N",
+        "Difficulty": "Easy",
+        "Given": ["Weight = 98 N", "g = 9.8 m/s²"],
+        "Formula": "Mass = Weight / g",
+        "Solution": "Mass = 98 / 9.8 = 10 kg",
+        "Answer": "10 kg"
+      }
+    ],
+    "Question Bank": {
+      "MCQ": [
+        {
+          "Question": "Choose the correct one. a) mm < cm < m < km b) mm > cm > m > km c) km < m < cm < mm d) mm > m > cm > km",
+          "Answer": "a"
+        },
+        {
+          "Question": "Rulers, measuring tapes and metre scales are used to measure",
+          "Options": ["mass", "weight", "time", "length"],
+          "Answer": "length"
+        },
+        {
+          "Question": "1 metric ton is equal to",
+          "Options": ["100 quintals", "10 quintals", "1/10 quintals", "1/100 quintals"],
+          "Answer": "10 quintals"
+        },
+        {
+          "Question": "Which among the following is not a device to measure mass?",
+          "Options": ["Spring balance", "Beam balance", "Physical balance", "Digital balance"],
+          "Answer": "Spring balance"
+        }
+      ],
+      "Fill in the Blanks": [
+        {
+          "Question": "Metre is the unit of",
+          "Answer": "length"
+        },
+        {
+          "Question": "1 kg of rice is weighed by",
+          "Answer": "beam balance"
+        },
+        {
+          "Question": "Thickness of a cricket ball is measured by",
+          "Answer": "Vernier caliper"
+        },
+        {
+          "Question": "Radius of a thin wire is measured by",
+          "Answer": "screw gauge"
+        },
+        {
+          "Question": "A physical balance measures small differences in mass up to",
+          "Answer": "1 mg"
+        }
+      ],
+      "True or False": [
+        {
+          "Question": "The SI unit of electric current is kilogram.",
+          "Answer": "False"
+        },
+        {
+          "Question": "Kilometre is one of the SI units of measurement.",
+          "Answer": "False"
+        },
+        {
+          "Question": "In everyday life, we use the term weight instead of mass.",
+          "Answer": "True"
+        },
+        {
+          "Question": "A physical balance is more sensitive than a beam balance.",
+          "Answer": "True"
+        },
+        {
+          "Question": "One Celsius degree is an interval of 1K and zero degree Celsius is 273.15 K.",
+          "Answer": "True"
+        },
+        {
+          "Question": "With the help of Vernier caliper we can have an accuracy of 0.1 mm and with screw gauge we can have an accuracy of 0.01 mm.",
+          "Answer": "True"
+        }
+      ],
+      "Assertion Reason": [
+        {
+          "Assertion": "The scientifically correct expression is 'The mass of the bag is 10kg'",
+          "Reason": "In everyday life, we use the term weight instead of mass.",
+          "Answer": "Both A and R are true but R is not the correct reason."
+        },
+        {
+          "Assertion": "0°C = 273.16 K. For our convenience we take it as 273 K after rounding off the decimal.",
+          "Reason": "To convert a temperature on the Celsius scale we have to add 273 to the given temperature.",
+          "Answer": "Both A and R are true and R is the correct reason."
+        },
+        {
+          "Assertion": "Distance between two celestial bodies is measured in terms of light year.",
+          "Reason": "The distance travelled by the light in one year is one light year.",
+          "Answer": "Both A and R are true and R is the correct reason."
+        }
+      ],
+      "2 Mark Questions": [
+        {
+          "Question": "Define measurement.",
+          "Answer": "Measurement is the determination of the size or magnitude of a quantity. It is about assigning a number to a characteristic of an object or event which can be compared with other objects or events."
+        },
+        {
+          "Question": "Define standard unit.",
+          "Answer": "A standard unit is a standard quantity with which the unknown quantities are compared. It is defined as a specific magnitude of a physical quantity that has been adopted by law or convention."
+        },
+        {
+          "Question": "What is the full form of SI system?",
+          "Answer": "International System of Units"
+        },
+        {
+          "Question": "Define least count of any device.",
+          "Answer": "The least count of an instrument is the smallest value that can be measured accurately with that instrument."
+        },
+        {
+          "Question": "What do you know about pitch of screw gauge?",
+          "Answer": "The pitch of the screw is the distance moved by the tip of the screw for one complete rotation of the head. It is equal to 1 mm in typical screw gauges."
+        }
+      ],
+      "3 Mark Questions": [
+        {
+          "Question": "Write the rules that are followed in writing the symbols of units in SI system.",
+          "Answer": "1. The units named after scientists are not written with a capital initial letter. 2. The symbols of the units named after scientists should be written by the initial capital letter. 3. Small letters are used as symbols for units not derived from a proper noun. 4. No full stop or other punctuation marks should be used within or at the end of symbols. 5. The symbols of the units are not expressed in plural form. 6. When temperature is expressed in kelvin, the degree sign is omitted. 7. Use of solidus is recommended for indicating a division of one unit symbol by another unit symbol. 8. The number and units should be separated by a space. 9. Accepted symbols alone should be used. 10. The numerical values of physical quantities should be written in scientific form."
+        },
+        {
+          "Question": "Write the need of a standard unit.",
+          "Answer": "A standard unit is needed for uniformity and consistency in measurements. Without a standard unit, measurements would be arbitrary and could vary from person to person or place to place, causing confusion and errors in scientific research, trade, and everyday life."
+        },
+        {
+          "Question": "Differentiate mass and weight.",
+          "Answer": "Mass is a fundamental quantity while weight is a derived quantity. Mass has magnitude alone while weight has magnitude and direction. Mass is the amount of matter contained in a body while weight is the normal force exerted by the surface on the object against gravitational pull. Mass remains the same everywhere while weight varies from place to place. Mass is measured using physical balance while weight is measured using spring balance. The unit of mass is kilogram while the unit of weight is newton."
+        },
+        {
+          "Question": "How will you measure the least count of Vernier caliper?",
+          "Answer": "The least count of a Vernier caliper is calculated by dividing the value of one main scale division by the total number of vernier scale divisions. For example, if the main scale division is 1 mm and there are 10 vernier scale divisions, the least count is 1 mm / 10 = 0.1 mm."
+        }
+      ],
+      "5 Mark Questions": [
+        {
+          "Question": "Explain a method to find the thickness of a hollow tea cup.",
+          "Answer": "The thickness of a hollow tea cup can be measured using a Vernier caliper. The thickness is the difference between the outer and inner diameters. 1. Find the outer diameter of the cup using the lower jaws of the Vernier caliper. Record the main scale reading and vernier coincidence. 2. Find the inner diameter of the cup using the upper jaws of the Vernier caliper. Record the main scale reading and vernier coincidence. 3. Calculate the thickness by subtracting the inner diameter from the outer diameter and dividing by 2."
+        },
+        {
+          "Question": "How will you find the thickness of a one rupee coin?",
+          "Answer": "The thickness of a one rupee coin can be measured using a screw gauge. 1. Find the least count of the screw gauge. 2. Find the zero error of the screw gauge. 3. Place the coin between the two faces of the screw gauge. 4. Note the pitch scale reading and head scale coincidence. 5. Calculate the thickness using the formula: Thickness = PSR + (HSC × LC) ± zero correction. 6. Repeat the measurement at different positions on the coin and take the average."
+        }
+      ]
+    },
+    "PYQs": [
+      {
+        "Year": 2023,
+        "Question": "What is the SI unit of length?",
+        "Marks": 1,
+        "Answer": "metre"
+      },
+      {
+        "Year": 2022,
+        "Question": "Define least count.",
+        "Marks": 2,
+        "Answer": "The least count of an instrument is the smallest value that can be measured accurately with that instrument."
+      }
+    ],
+    "Lab Experiments": [
+      {
+        "Lab Name": "TO FIND THE DIAMETER OF A SPHERICAL BODY",
+        "Objective": "To determine the diameter of a spherical body using Vernier Caliper.",
+        "Equipment": ["Vernier Caliper", "given spherical body (cricket ball)"],
+        "Procedure": "1. Find the least count of the Vernier caliper. 2. Find the zero correction of the Vernier caliper. 3. Fix the object firmly in between the two lower jaws of the Vernier. 4. Measure the main scale reading and the Vernier scale coincidence. 5. Repeat the experiment by placing the jaws of the Vernier at different position of the object. 6. Using the formula find the diameter of the object.",
+        "Observation": "Tabulate the readings of MSR, VC and diameter.",
+        "Result": "The diameter of the given spherical object (Cricket ball) is _______ cm",
+        "Viva Questions": [
+          {
+            "Question": "What is a vernier caliper?",
+            "Answer": "A vernier caliper is a measuring instrument used to measure lengths accurately up to 0.1 mm."
+          },
+          {
+            "Question": "What is least count?",
+            "Answer": "The least count is the smallest value that can be measured accurately with an instrument."
+          }
+        ],
+        "Common Mistakes": [
+          "Not finding the zero error before taking measurements.",
+          "Reading the main scale incorrectly.",
+          "Not taking multiple readings for accuracy."
+        ]
+      },
+      {
+        "Lab Name": "TO FIND THE THICKNESS OF GIVEN IRON NAIL",
+        "Objective": "To find the thickness of the given iron nail.",
+        "Equipment": ["Screw gauge and iron nail"],
+        "Procedure": "1. The Least count of screw gauge is 0.01 mm. 2. The zero error is to be found when the two faces of the screw gauge touch each other. 3. Then place the iron nail between the two faces of the screw gauge. The pitch scale reading (PSR) and head scale coincidence (HSC) are to be noted. 4. Repeat the process by placing other parts of the iron nail in the screw gauge. 5. Tabulate the readings.",
+        "Observation": "Tabulate the readings of PSR, HSC and thickness.",
+        "Result": "The diameter (Thickness) of the iron nail is _______ mm.",
+        "Viva Questions": [
+          {
+            "Question": "What is a screw gauge?",
+            "Answer": "A screw gauge is an instrument used to measure dimensions accurately up to 0.01 mm."
+          },
+          {
+            "Question": "What is pitch of a screw gauge?",
+            "Answer": "The pitch of a screw gauge is the distance moved by the tip of the screw for one complete rotation of the head."
+          }
+        ],
+        "Common Mistakes": [
+          "Not finding the zero error before taking measurements.",
+          "Not using the ratchet properly.",
+          "Not taking multiple readings for accuracy."
+        ]
+      },
+      {
+        "Lab Name": "MELTING POINT OF WAX",
+        "Objective": "To determine the melting point of wax using cooling curve.",
+        "Equipment": ["Beaker", "burner", "thermometer", "boiling tube", "retort stand and clamp", "wire gauze", "tripod stand", "candle wax", "stop watch", "bowl of sand"],
+        "Procedure": "1. Melt the wax in a warm water bath. 2. When the wax is melted entirely, remove it from the bath, dry it and then bury it in sand. 3. Record the temperature each 30 seconds while the liquid is being converted to solid. 4. At the same time watch for constant temperature at which liquid and solid are present.",
+        "Observation": "Record the temperature at regular intervals.",
+        "Result": "The melting point of wax is the constant temperature at which the liquid and solid phases coexist.",
+        "Viva Questions": [
+          {
+            "Question": "What is latent heat?",
+            "Answer": "Latent heat is the amount of heat energy absorbed or released by a substance during a change in its physical states without any change in its temperature."
+          },
+          {
+            "Question": "What is the melting point of wax?",
+            "Answer": "The melting point of wax is the temperature at which it changes from solid to liquid state."
+          }
+        ],
+        "Common Mistakes": [
+          "Not stirring the wax while heating.",
+          "Not recording the temperature at regular intervals.",
+          "Not burying the test tube properly in sand."
+        ]
+      }
+    ],
+    "Diagrams": [
+      {
+        "Name": "Vernier Caliper",
+        "Description": "A diagram of a vernier caliper showing its main parts: main scale, vernier scale, fixed jaws, movable jaws, and depth probe."
+      },
+      {
+        "Name": "Screw Gauge",
+        "Description": "A diagram of a screw gauge showing its main parts: U-shaped frame, anvil, spindle, pitch scale, head scale, and ratchet."
+      },
+      {
+        "Name": "Spring Balance",
+        "Description": "A diagram of a spring balance showing the spring, hook, pointer, and scale."
+      }
+    ],
+    "Tamil Glossary": [
+      {
+        "English Term": "Length",
+        "Tamil Term": "நீளம்",
+        "Definition": "The extent of something between two points."
+      },
+      {
+        "English Term": "Mass",
+        "Tamil Term": "நிறை",
+        "Definition": "The quantity of matter contained in a body."
+      },
+      {
+        "English Term": "Time",
+        "Tamil Term": "காலம்",
+        "Definition": "A measure of duration of events and the intervals between them."
+      },
+      {
+        "English Term": "Temperature",
+        "Tamil Term": "வெப்பநிலை",
+        "Definition": "The measure of hotness or coldness of a body."
+      }
+    ],
+    "Keywords": ["measurement", "units", "SI system", "fundamental quantities", "derived quantities", "Vernier caliper", "screw gauge", "mass", "weight", "accuracy"],
+    "Revision Notes": "1. Measurement is the basis of all important scientific study. 2. Physical quantities can be classified into fundamental and derived quantities. 3. The SI system has seven fundamental units. 4. Vernier caliper can measure up to 0.1 mm and screw gauge up to 0.01 mm. 5. Mass is a fundamental quantity while weight is a derived quantity. 6. Accuracy in measurement is important and can be improved by using correct instruments and taking multiple readings.",
+    "Metadata": {
+      "Board": "TN Board",
+      "Class": 9,
+      "Chapter": 1,
+      "Chapter Name": "MEASUREMENT",
+      "Difficulty": "Medium"
+    }
+  },
+  {
+    "Board": "TN Board",
+    "Class": 9,
+    "Chapter": 2,
+    "Chapter Name": "MOTION",
+    "Learning Objectives": [
+      "list the objects which are at rest and which are in motion.",
+      "understand distance and displacement.",
+      "determine the distance covered by an object describing a circular path.",
+      "classify uniform motion and non-uniform motion.",
+      "distinguish between speed and velocity.",
+      "relate accelerated and unaccelerated motion.",
+      "deduce the equations of motion of an object from velocity - time graph.",
+      "write the equations of motion for a freely falling body.",
+      "understand the nature of circular motion.",
+      "identify centripetal force and centrifugal force in day to day life."
+    ],
+    "Topics": [
+      {
+        "Topic Name": "2.1 Rest and Motion",
+        "Definition": "Objects which do not change their position are said to be at rest, while those which change their position are said to be in motion.",
+        "Explanation": "Motion is a relative phenomenon. An object appearing to be in motion to one person can appear to be at rest as viewed by another person.",
+        "Examples": ["A book lying on a table (rest)", "Cars and buses running on the road (motion)"]
+      },
+      {
+        "Topic Name": "2.2 Types of Motion",
+        "Subtopics": [
+          {
+            "Subtopic Name": "Linear motion",
+            "Definition": "Motion along a straight line."
+          },
+          {
+            "Subtopic Name": "Circular motion",
+            "Definition": "Motion along a circular path."
+          },
+          {
+            "Subtopic Name": "Oscillatory motion",
+            "Definition": "Repetitive to and fro motion of an object at regular interval of time."
+          },
+          {
+            "Subtopic Name": "Random motion",
+            "Definition": "Motion of the object which does not fall in any of the above categories."
+          }
+        ]
+      },
+      {
+        "Topic Name": "2.2.1 Uniform and Non-uniform motion",
+        "Subtopics": [
+          {
+            "Subtopic Name": "Uniform motion",
+            "Definition": "An object is said to be in uniform motion if it covers equal distances in equal intervals of time howsoever big or small these time intervals may be.",
+            "Examples": ["A car covering 60 km in the first hour, 60 km in the second hour, and another 60 km in the third hour"]
+          },
+          {
+            "Subtopic Name": "Non-uniform motion",
+            "Definition": "An object is said to be in nonuniform motion if it covers unequal distances in equal intervals of time.",
+            "Examples": ["A bus starting from one stop, travelling 100m in 5 minutes due to heavy traffic and 2km in 5 minutes when the road is clear"]
+          }
+        ]
+      },
+      {
+        "Topic Name": "2.3 Distance and Displacement",
+        "Subtopics": [
+          {
+            "Subtopic Name": "2.3.1 Distance",
+            "Definition": "The actual length of the path travelled by a moving body irrespective of the direction.",
+            "Key Points": "It is a scalar quantity having magnitude only. Its SI unit is metre."
+          },
+          {
+            "Subtopic Name": "2.3.2 Displacement",
+            "Definition": "The change in position of a moving body in a particular direction.",
+            "Key Points": "It is a vector quantity having both magnitude and direction. Its SI unit is metre."
+          }
+        ]
+      },
+      {
+        "Topic Name": "2.4 Speed, Velocity and Acceleration",
+        "Subtopics": [
+          {
+            "Subtopic Name": "2.4.1 Speed",
+            "Definition": "The rate of change of distance or the distance travelled in unit time.",
+            "Key Points": "It is a scalar quantity. Its SI unit is ms⁻¹.",
+            "Formula": "Speed = Distance travelled / Time taken"
+          },
+          {
+            "Subtopic Name": "2.4.2 Velocity",
+            "Definition": "The rate of change of displacement. It is the displacement in unit time.",
+            "Key Points": "It is a vector quantity. Its SI unit is ms⁻¹.",
+            "Formula": "Velocity = Displacement / Time taken"
+          },
+          {
+            "Subtopic Name": "2.4.3 Acceleration",
+            "Definition": "The rate of change of velocity or it is the change of velocity in unit time.",
+            "Key Points": "It is a vector quantity. Its SI unit is ms⁻².",
+            "Formula": "Acceleration = Change in velocity / Time = (Final velocity - Initial velocity) / Time"
+          }
+        ]
+      },
+      {
+        "Topic Name": "2.5 Graphical representation of motion along a straight line",
+        "Subtopics": [
+          {
+            "Subtopic Name": "2.5.1 The distance - time graph for Uniform motion",
+            "Explanation": "When we look at the distance - time graph, we notice few things. First, it is a straight line. We also notice that the person covers equal distances in equal intervals of time. We can therefore conclude that he walked at a constant speed.",
+            "Key Points": "Speed = Slope of the straight line. Steeper the slope, the greater is the speed."
+          },
+          {
+            "Subtopic Name": "2.5.2 The distance time graph for Non-uniform motion",
+            "Explanation": "The graph is not a straight line as we got in the case of uniform motion. This nature of the graph shows non-linear variation of the distance travelled by the car with time. Thus, the graph represents motion with nonuniform speed."
+          },
+          {
+            "Subtopic Name": "2.5.3 Velocity - Time graph",
+            "Explanation": "The variation in velocity of an object with time can be represented by velocity - time graph. The area under the velocity - time graph is equal to the magnitude of the displacement."
+          }
+        ]
+      },
+      {
+        "Topic Name": "2.6 Equations of Motion",
+        "Explanation": "Newton studied the motion of an object and gave a set of three equations. These equations relate displacement, velocity, acceleration and time of an object under motion.",
+        "Formulae": ["v = u + at", "s = ut + ½ at²", "v² = u² + 2as"]
+      },
+      {
+        "Topic Name": "2.7 Motion of freely falling body",
+        "Explanation": "This acceleration experienced by an object is independent of mass. The equation of motion for a freely falling body can be obtained by replacing a in equations with g the acceleration due to gravity. For a freely falling body which is initially at rest, u = 0.",
+        "Formulae": ["v = gt", "s = ½ gt²", "v² = 2gh"]
+      },
+      {
+        "Topic Name": "2.8 Uniform circular motion",
+        "Explanation": "When an object is moving with a constant speed along a circular path, the velocity changes due to the change in direction. Hence, it is an accelerated motion.",
+        "Formula": "Speed = Circumference / Time taken = 2πr / T"
+      },
+      {
+        "Topic Name": "2.9 Centripetal Acceleration and Centripetal Force",
+        "Explanation": "The acceleration is known as centripetal acceleration and the force is known as centripetal force. Since the centripetal acceleration is directed radially towards the centre of the circle, the centripetal force must act on the object radially towards the centre.",
+        "Formulae": ["a = v²/r", "F = mv²/r"]
+      },
+      {
+        "Topic Name": "2.10 Centrifugal Force",
+        "Definition": "Force acting on a body away from the centre of circular path is called centrifugal force.",
+        "Explanation": "Thus, centrifugal force acts in a direction which is opposite to the direction of centripetal force. Its magnitude is same as that of centripetal force."
+      }
+    ],
+    "Formulae": [
+      {
+        "Formula Name": "First Equation of Motion",
+        "Formula": "v = u + at",
+        "Variables": ["v (final velocity)", "u (initial velocity)", "a (acceleration)", "t (time)"],
+        "Units": ["m/s", "m/s", "m/s²", "s"],
+        "Usage": "Used to find the final velocity of an object when initial velocity, acceleration, and time are known."
+      },
+      {
+        "Formula Name": "Second Equation of Motion",
+        "Formula": "s = ut + ½ at²",
+        "Variables": ["s (displacement)", "u (initial velocity)", "t (time)", "a (acceleration)"],
+        "Units": ["m", "m/s", "s", "m/s²"],
+        "Usage": "Used to find the displacement of an object when initial velocity, acceleration, and time are known."
+      },
+      {
+        "Formula Name": "Third Equation of Motion",
+        "Formula": "v² = u² + 2as",
+        "Variables": ["v (final velocity)", "u (initial velocity)", "a (acceleration)", "s (displacement)"],
+        "Units": ["m/s", "m/s", "m/s²", "m"],
+        "Usage": "Used to find the displacement or velocity of an object when acceleration, initial velocity, and final velocity are known."
+      },
+      {
+        "Formula Name": "Equations for Freely Falling Body",
+        "Formula": "v = gt, s = ½ gt², v² = 2gh",
+        "Variables": ["v (final velocity)", "g (acceleration due to gravity)", "t (time)", "s (displacement)", "h (height)"],
+        "Units": ["m/s", "m/s²", "s", "m", "m"],
+        "Usage": "Used to find the velocity, displacement, or height of a freely falling body."
+      },
+      {
+        "Formula Name": "Speed in Uniform Circular Motion",
+        "Formula": "v = 2πr / T",
+        "Variables": ["v (speed)", "r (radius)", "T (time period)"],
+        "Units": ["m/s", "m", "s"],
+        "Usage": "Used to find the speed of an object in uniform circular motion."
+      },
+      {
+        "Formula Name": "Centripetal Acceleration",
+        "Formula": "a = v²/r",
+        "Variables": ["a (centripetal acceleration)", "v (speed)", "r (radius)"],
+        "Units": ["m/s²", "m/s", "m"],
+        "Usage": "Used to find the centripetal acceleration of an object in uniform circular motion."
+      },
+      {
+        "Formula Name": "Centripetal Force",
+        "Formula": "F = mv²/r",
+        "Variables": ["F (centripetal force)", "m (mass)", "v (speed)", "r (radius)"],
+        "Units": ["N", "kg", "m/s", "m"],
+        "Usage": "Used to find the centripetal force acting on an object in uniform circular motion."
+      }
+    ],
+    "Numericals": [
+      {
+        "Question": "An object travels 16m in 4s and then another 16m in 2s. What is the average speed of the object?",
+        "Difficulty": "Easy",
+        "Given": ["Distance1 = 16 m", "Time1 = 4 s", "Distance2 = 16 m", "Time2 = 2 s"],
+        "Formula": "Average speed = Total distance travelled / Total time taken",
+        "Solution": "Total distance = 16 + 16 = 32 m, Total time = 4 + 2 = 6 s, Average speed = 32 / 6 = 5.33 m/s",
+        "Answer": "5.33 m/s"
+      },
+      {
+        "Question": "A sound is heard 5s later than the lightning is seen in the sky on a rainy day. Find the distance of location of lightning. Given the speed of sound = 346 ms⁻¹",
+        "Difficulty": "Easy",
+        "Given": ["Time = 5 s", "Speed of sound = 346 m/s"],
+        "Formula": "Distance = Speed × Time",
+        "Solution": "Distance = 346 × 5 = 1730 m",
+        "Answer": "1730 m"
+      },
+      {
+        "Question": "The brakes applied to a car produce an acceleration of 6 ms⁻² in the opposite direction to the motion. If the car takes 2 s to stop after the application of brakes, calculate the distance traveled during this time.",
+        "Difficulty": "Medium",
+        "Given": ["a = -6 m/s²", "t = 2 s", "v = 0 m/s"],
+        "Formula": "v = u + at, s = ut + ½ at²",
+        "Solution": "0 = u + (-6 × 2) => u = 12 m/s, s = (12 × 2) + ½(-6 × 2 × 2) = 24 - 12 = 12 m",
+        "Answer": "12 m"
+      },
+      {
+        "Question": "A 900kg car moving at 10 ms⁻¹ takes a turn around a circle with a radius of 25m. Determine the acceleration and the net force acting upon the car.",
+        "Difficulty": "Medium",
+        "Given": ["m = 900 kg", "v = 10 m/s", "r = 25 m"],
+        "Formula": "a = v²/r, F = ma",
+        "Solution": "a = 10² / 25 = 4 m/s², F = 900 × 4 = 3600 N",
+        "Answer": "Acceleration = 4 m/s², Net force = 3600 N"
+      },
+      {
+        "Question": "A ball is gently dropped from a height of 20m. If its velocity increases uniformly at the rate of 10 ms⁻², with what velocity will it strike the ground? After what time will it strike the ground?",
+        "Difficulty": "Medium",
+        "Given": ["s = 20 m", "u = 0 m/s", "a = 10 m/s²"],
+        "Formula": "v² = u² + 2as, v = u + at",
+        "Solution": "v² = 0 + 2 × 10 × 20 = 400, v = 20 m/s, 20 = 0 + 10t, t = 2 s",
+        "Answer": "Velocity = 20 m/s, Time = 2 s"
+      },
+      {
+        "Question": "An athlete completes one round of a circular track of diameter 200m in 40s. What will be the distance covered and the displacement at the end of 2 minutes and 20 seconds?",
+        "Difficulty": "Medium",
+        "Given": ["Diameter = 200 m", "Radius = 100 m", "Time for one round = 40 s", "Total time = 140 s"],
+        "Formula": "Circumference = 2πr, Distance = Speed × Time, Displacement = 0 for full rounds",
+        "Solution": "Number of rounds = 140 / 40 = 3.5, Distance = 3.5 × 2 × π × 100 = 2200 m, Displacement = Diameter = 200 m (after half round)",
+        "Answer": "Distance = 2200 m, Displacement = 200 m"
+      },
+      {
+        "Question": "A racing car has a uniform acceleration of 4 ms⁻². What distance it covers in 10s after the start?",
+        "Difficulty": "Easy",
+        "Given": ["u = 0 m/s", "a = 4 m/s²", "t = 10 s"],
+        "Formula": "s = ut + ½ at²",
+        "Solution": "s = 0 + ½ × 4 × 100 = 200 m",
+        "Answer": "200 m"
+      }
+    ],
+    "Question Bank": {
+      "MCQ": [
+        {
+          "Question": "The area under velocity - time graph represents the",
+          "Options": ["velocity of the moving object.", "displacement covered by the moving object.", "speed of the moving object.", "acceleration of the moving object."],
+          "Answer": "displacement covered by the moving object."
+        },
+        {
+          "Question": "Which one of the following is most likely not a case of uniform circular motion?",
+          "Options": ["Motion of the Earth around the Sun.", "Motion of a toy train on a circular track.", "Motion of a racing car on a circular track.", "Motion of hours' hand on the dial of the clock."],
+          "Answer": "Motion of a racing car on a circular track."
+        },
+        {
+          "Question": "Which of the following graph represents uniform motion of a moving particle?",
+          "Options": ["Graph 1", "Graph 2", "Graph 3", "Graph 4"],
+          "Answer": "Graph with constant slope"
+        },
+        {
+          "Question": "The centrifugal force is",
+          "Options": ["a real force.", "the force of reaction of centripetal force.", "a virtual force.", "directed towards the centre of the circular path."],
+          "Answer": "a virtual force."
+        }
+      ],
+      "Fill in the Blanks": [
+        {
+          "Question": "Speed is a quantity whereas velocity is a quantity.",
+          "Answer": "scalar, vector"
+        },
+        {
+          "Question": "The slope of the distance - time graph at any point gives",
+          "Answer": "speed"
+        },
+        {
+          "Question": "Negative acceleration is called",
+          "Answer": "retardation or deceleration"
+        },
+        {
+          "Question": "Area under velocity - time graph shows",
+          "Answer": "displacement"
+        }
+      ],
+      "True or False": [
+        {
+          "Question": "The motion of a city bus in a heavy traffic road is an example for uniform motion.",
+          "Answer": "False"
+        },
+        {
+          "Question": "Acceleration can get negative value also.",
+          "Answer": "True"
+        },
+        {
+          "Question": "Distance covered by a particle never becomes zero but displacement becomes zero.",
+          "Answer": "True"
+        },
+        {
+          "Question": "The velocity - time graph of a particle falling freely under gravity would be a straight line parallel to the x axis.",
+          "Answer": "False"
+        },
+        {
+          "Question": "If the velocity - time graph of a particle is a straight line inclined to X-axis then its displacement - time graph will be a straight line.",
+          "Answer": "False"
+        }
+      ],
+      "Assertion Reason": [
+        {
+          "Assertion": "The accelerated motion of an object may be due to change in magnitude of velocity or direction or both of them.",
+          "Reason": "Acceleration can be produced only by change in magnitude of the velocity. It does not depend the direction.",
+          "Answer": "Assertion is true but reason is false."
+        },
+        {
+          "Assertion": "The Speedometer of a car or a motor-cycle measures its average speed.",
+          "Reason": "Average velocity is equal to total displacement divided by total time taken.",
+          "Answer": "Both A and R are true but R is not the correct explanation of assertion."
+        },
+        {
+          "Assertion": "Displacement of a body may be zero when distance travelled by it is not zero.",
+          "Reason": "The displacement is the shortest distance between initial and final position.",
+          "Answer": "Both A and R are true and R is the correct explanation of assertion."
+        }
+      ],
+      "2 Mark Questions": [
+        {
+          "Question": "Define velocity.",
+          "Answer": "Velocity is the rate of change of displacement. It is the displacement in unit time. It is a vector quantity."
+        },
+        {
+          "Question": "Distinguish distance and displacement.",
+          "Answer": "Distance is the actual length of the path travelled by a moving body irrespective of the direction. It is a scalar quantity. Displacement is the change in position of a moving body in a particular direction. It is a vector quantity."
+        },
+        {
+          "Question": "What do you mean by uniform motion?",
+          "Answer": "An object is said to be in uniform motion if it covers equal distances in equal intervals of time howsoever big or small these time intervals may be."
+        },
+        {
+          "Question": "Compare speed and velocity.",
+          "Answer": "Speed is the rate of change of distance. It is a scalar quantity. Velocity is the rate of change of displacement. It is a vector quantity."
+        },
+        {
+          "Question": "What do you understand about negative acceleration?",
+          "Answer": "Negative acceleration is called retardation or deceleration. It occurs when the velocity of an object decreases with time."
+        },
+        {
+          "Question": "Is the uniform circular motion accelerated? Give reasons for your answer.",
+          "Answer": "Yes, uniform circular motion is accelerated because the velocity changes due to the change in direction, even though the speed is constant."
+        },
+        {
+          "Question": "What is meant by uniform circular motion? Give two examples of uniform circular motion.",
+          "Answer": "Uniform circular motion is the motion of an object in a circular path with constant speed. Examples: Motion of the Earth around the Sun, motion of the tip of the seconds hand of a clock."
+        }
+      ],
+      "3 Mark Questions": [
+        {
+          "Question": "Derive the equations of motion by graphical method.",
+          "Answer": "The three equations of motion can be derived from a velocity-time graph. 1. v = u + at: From the graph, acceleration a = (v - u)/t, so v = u + at. 2. s = ut + ½ at²: The area under the graph gives displacement, s = area of rectangle + area of triangle = ut + ½ (v-u)t = ut + ½ at². 3. v² = u² + 2as: From the graph, s = area of trapezium = ½ (u+v)t. Substituting t = (v-u)/a gives v² = u² + 2as."
+        },
+        {
+          "Question": "Explain different types of motion.",
+          "Answer": "Linear motion: Motion along a straight line. Circular motion: Motion along a circular path. Oscillatory motion: Repetitive to and fro motion of an object at regular interval of time. Random motion: Motion of the object which does not fall in any of the above categories."
+        }
+      ],
+      "5 Mark Questions": []
+    },
+    "PYQs": [
+      {
+        "Year": 2023,
+        "Question": "What is uniform circular motion?",
+        "Marks": 2,
+        "Answer": "Uniform circular motion is the motion of an object in a circular path with constant speed."
+      },
+      {
+        "Year": 2022,
+        "Question": "Derive the second equation of motion by graphical method.",
+        "Marks": 5,
+        "Answer": "The second equation of motion, s = ut + ½ at², can be derived from a velocity-time graph. The area under the graph gives displacement, s = area of rectangle + area of triangle = ut + ½ (v-u)t = ut + ½ at²."
+      }
+    ],
+    "Lab Experiments": [],
+    "Diagrams": [
+      {
+        "Name": "Distance-Time Graph for Uniform Motion",
+        "Description": "A graph showing a straight line with a constant slope, indicating uniform speed."
+      },
+      {
+        "Name": "Distance-Time Graph for Non-uniform Motion",
+        "Description": "A graph showing a curved line, indicating non-uniform speed."
+      },
+      {
+        "Name": "Velocity-Time Graph for Uniform Acceleration",
+        "Description": "A graph showing a straight line with a positive slope, indicating uniform acceleration."
+      }
+    ],
+    "Tamil Glossary": [
+      {
+        "English Term": "Motion",
+        "Tamil Term": "இயக்கம்",
+        "Definition": "The change in the position of an object with respect to its surrounding."
+      },
+      {
+        "English Term": "Distance",
+        "Tamil Term": "தொலைவு",
+        "Definition": "The actual length of the path travelled by a moving body irrespective of the direction."
+      },
+      {
+        "English Term": "Displacement",
+        "Tamil Term": "இடப்பெயர்ச்சி",
+        "Definition": "The change in position of a moving body in a particular direction."
+      },
+      {
+        "English Term": "Speed",
+        "Tamil Term": "வேகம்",
+        "Definition": "The rate of change of distance or the distance travelled in unit time."
+      },
+      {
+        "English Term": "Velocity",
+        "Tamil Term": "திசைவேகம்",
+        "Definition": "The rate of change of displacement. It is the displacement in unit time."
+      },
+      {
+        "English Term": "Acceleration",
+        "Tamil Term": "முடுக்கம்",
+        "Definition": "The rate of change of velocity or it is the change of velocity in unit time."
+      }
+    ],
+    "Keywords": ["motion", "distance", "displacement", "speed", "velocity", "acceleration", "equations of motion", "circular motion", "centripetal force", "centrifugal force"],
+    "Revision Notes": "1. Motion is a change of position, which can be described in terms of the distance moved or the displacement. 2. Motion of an object could be uniform or non-uniform depending on its velocity. 3. Speed of an object is the distance covered per unit time and velocity is the displacement per unit time. 4. Rate of change of velocity is called acceleration. 5. The motion of an object at uniform acceleration can be described with the help of three equations: v = u + at, s = ut + ½ at², v² = u² + 2as. 6. For a freely falling body, the acceleration, a is replaced by g. 7. An object under uniform circular motion experiences centripetal force. 8. Centrifugal force acts in a direction which is opposite to the direction of the centripetal force.",
+    "Metadata": {
+      "Board": "TN Board",
+      "Class": 9,
+      "Chapter": 2,
+      "Chapter Name": "MOTION",
+      "Difficulty": "Hard"
+    }
+  },
+  {
+    "Board": "TN Board",
+    "Class": 9,
+    "Chapter": 3,
+    "Chapter Name": "FLUIDS",
+    "Learning Objectives": [
+      "define pressure in terms of weight.",
+      "explain the variation of pressure with respect to depth in a fluid.",
+      "learn the fact that liquid exerts an upward force on objects immersed in it.",
+      "calculate the density of a liquid when pressure and altitude are given.",
+      "learn the formula for finding the relative density of an object and apply the same.",
+      "understand the behaviour of floating bodies."
+    ],
+    "Topics": [
+      {
+        "Topic Name": "3.1 Thrust and Pressure",
+        "Definition": "Thrust is the force acting perpendicular to the surface. Pressure is the force per unit area acting on an object.",
+        "Explanation": "The effect of thrust depends on the area on which it acts. For the same given force, if the area is large pressure is low and vice versa.",
+        "Formula": "Pressure = Thrust / Area of contact",
+        "Key Points": "The SI unit of thrust is newton (N). The SI unit of pressure is pascal (Pa). 1 Pa = 1 N/m².",
+        "Examples": ["Pushing a pin into a board by its pointed end is easy because the area is small, so pressure is high.", "A camel can run in a desert easily because its feet have a large area, so pressure is low."]
+      },
+      {
+        "Topic Name": "3.2 Pressure in Fluids",
+        "Subtopics": [
+          {
+            "Subtopic Name": "3.2.1 Pressure due to liquids",
+            "Explanation": "The pressure of a liquid on a body submerged in it and on the walls of the container is always perpendicular to the surface."
+          },
+          {
+            "Subtopic Name": "3.2.2 Factors determining liquid pressure in liquids",
+            "Explanation": "Pressure exerted by a liquid at a point is determined by: (i) depth of the liquid (h), (ii) density of the liquid (ρ), (iii) acceleration due to gravity (g)."
+          },
+          {
+            "Subtopic Name": "3.2.3 Pressure due to a liquid column",
+            "Explanation": "The pressure at the bottom of a liquid column is given by P = hρg.",
+            "Formula": "P = hρg"
+          }
+        ]
+      },
+      {
+        "Topic Name": "3.3 Atmospheric pressure",
+        "Subtopics": [
+          {
+            "Subtopic Name": "3.3.1 Measurement of atmospheric pressure",
+            "Explanation": "The instrument used to measure atmospheric pressure is called a barometer. A mercury barometer, first designed by Torricelli, consists of a long glass tube filled with mercury and turned upside down into a container of mercury.",
+            "Key Points": "At sea level, the height of the mercury column is 760 mm. 1 atm = 1.013 × 10⁵ Pa."
+          },
+          {
+            "Subtopic Name": "3.3.2 Gauge pressure and absolute pressure",
+            "Explanation": "Absolute pressure is zero-referenced against a perfect vacuum, and gauge pressure is zero-referenced against atmospheric pressure. For pressures higher than atmospheric pressure, absolute pressure = atmospheric pressure + gauge pressure. For pressures lower than atmospheric pressure, absolute pressure = atmospheric pressure - gauge pressure."
+          }
+        ]
+      },
+      {
+        "Topic Name": "3.4 Pascal's Law",
+        "Definition": "The external pressure applied on an incompressible liquid is transmitted uniformly throughout the liquid.",
+        "Explanation": "This principle is applied in various machines used in our daily life."
+      },
+      {
+        "Topic Name": "3.4.1 Hydraulic press",
+        "Explanation": "It consists of two cylinders of different cross-sectional areas fitted with pistons. The force applied on the small piston is transmitted to the large piston, resulting in a much larger force.",
+        "Formula": "F₁/A₁ = F₂/A₂ or F₂ = F₁ × A₂/A₁",
+        "Key Points": "Hydraulic systems working in this way are known as force multipliers."
+      },
+      {
+        "Topic Name": "3.5 Density",
+        "Definition": "Density is the mass per unit volume of a given substance.",
+        "Formula": "Density = Mass / Volume",
+        "Key Points": "The SI unit of density is kg/m³."
+      },
+      {
+        "Topic Name": "3.5.1 Relative Density",
+        "Definition": "The ratio of the density of a substance to the density of water at 4°C.",
+        "Formula": "Relative density = Density of the substance / Density of water at 4°C"
+      },
+      {
+        "Topic Name": "3.5.2 Measurement of relative density",
+        "Explanation": "Relative density can be measured using a pycnometer (density bottle)."
+      },
+      {
+        "Topic Name": "3.5.3 Floating and sinking",
+        "Explanation": "Whether an object will sink or float in a liquid is determined by the density of the object compared to the density of the liquid. If the density of a substance is less than the density of the liquid it will float. If it is greater, it will sink."
+      },
+      {
+        "Topic Name": "3.5.4 Application of principle of flotation",
+        "Subtopics": [
+          {
+            "Subtopic Name": "Hydrometer",
+            "Definition": "A direct-reading instrument used for measuring the density or relative density of the liquid.",
+            "Explanation": "Hydrometer is based on the principle of flotation, i.e., the weight of the liquid displaced by the immersed portion of the hydrometer is equal to the weight of the hydrometer."
+          },
+          {
+            "Subtopic Name": "Lactometer",
+            "Definition": "An instrument used to check the purity of milk.",
+            "Explanation": "The lactometer works on the principle of gravity of milk. It measures the cream content of milk. More the cream, lower the lactometer floats in the milk."
+          }
+        ]
+      },
+      {
+        "Topic Name": "3.6 Buoyancy",
+        "Definition": "The upward force experienced by an object when partially or fully immersed in a fluid.",
+        "Explanation": "This force is called buoyant force, and the phenomenon is called buoyancy. If the object weighs less than the amount of water it has displaced (density is less), buoyant force will be more and it will float. If it weighs more, it will sink."
+      },
+      {
+        "Topic Name": "3.6.1 Cartesian diver",
+        "Explanation": "An experiment that demonstrates the principle of buoyancy. It is a pen cap with clay. The Cartesian diver contains just enough liquid that it barely floats. When pressing the bath, the additional water enters the diver, thus increasing the average density of the diver, and thus it sinks."
+      },
+      {
+        "Topic Name": "3.7 Archimedes' Principle",
+        "Definition": "A body immersed in a fluid experiences a vertical upward buoyant force equal to the weight of the fluid it displaces.",
+        "Explanation": "When a body is partially or completely immersed in a fluid at rest, it experiences an upthrust which is equal to the weight of the fluid displaced by it. Upthrust = Weight of the fluid displaced = Apparent loss of weight of the body."
+      }
+    ],
+    "Formulae": [
+      {
+        "Formula Name": "Pressure",
+        "Formula": "P = F/A",
+        "Variables": ["P (pressure)", "F (thrust)", "A (area)"],
+        "Units": ["Pa (N/m²)", "N", "m²"],
+        "Usage": "Used to calculate pressure exerted by a force on a surface."
+      },
+      {
+        "Formula Name": "Pressure due to a liquid column",
+        "Formula": "P = hρg",
+        "Variables": ["P (pressure)", "h (depth of liquid)", "ρ (density of liquid)", "g (acceleration due to gravity)"],
+        "Units": ["Pa", "m", "kg/m³", "m/s²"],
+        "Usage": "Used to calculate pressure exerted by a liquid column."
+      },
+      {
+        "Formula Name": "Density",
+        "Formula": "Density = Mass / Volume",
+        "Variables": ["Mass", "Volume"],
+        "Units": ["kg/m³"],
+        "Usage": "Used to find the mass per unit volume of a substance."
+      },
+      {
+        "Formula Name": "Relative Density",
+        "Formula": "Relative density = Density of the substance / Density of water at 4°C",
+        "Variables": ["Density of the substance", "Density of water at 4°C"],
+        "Units": ["No unit", "kg/m³", "kg/m³"],
+        "Usage": "Used to compare the density of a substance with the density of water."
+      },
+      {
+        "Formula Name": "Hydraulic Press",
+        "Formula": "F₁/A₁ = F₂/A₂ or F₂ = F₁ × A₂/A₁",
+        "Variables": ["F₁ (force on small piston)", "A₁ (area of small piston)", "F₂ (force on large piston)", "A₂ (area of large piston)"],
+        "Units": ["N", "m²", "N", "m²"],
+        "Usage": "Used to calculate the force multiplication in a hydraulic press."
+      }
+    ],
+    "Numericals": [
+      {
+        "Question": "A man whose mass is 90kg stands on his feet on a floor. The total area of contact of his two feet with the floor is 0.036m² (Take, g = 10ms⁻²). How much is the pressure exerted by him on the floor?",
+        "Difficulty": "Easy",
+        "Given": ["m = 90 kg", "A = 0.036 m²", "g = 10 m/s²"],
+        "Formula": "Pressure = Force / Area",
+        "Solution": "Force = mg = 90 × 10 = 900 N, Pressure = 900 / 0.036 = 25000 Pa",
+        "Answer": "25000 Pa"
+      },
+      {
+        "Question": "Calculate the pressure exerted by a column of water of height 0.85m density of water, ρw = 1000 kg m⁻³ and kerosene of same height (density of kerosene, ρk = 800 kg m⁻³)",
+        "Difficulty": "Easy",
+        "Given": ["h = 0.85 m", "ρw = 1000 kg/m³", "ρk = 800 kg/m³", "g = 10 m/s²"],
+        "Formula": "P = hρg",
+        "Solution": "Pressure due to water = 0.85 × 1000 × 10 = 8500 Pa, Pressure due to kerosene = 0.85 × 800 × 10 = 6800 Pa",
+        "Answer": "Water = 8500 Pa, Kerosene = 6800 Pa"
+      },
+      {
+        "Question": "A mercury barometer in a physics laboratory shows a 732mm vertical column of mercury. Calculate the atmospheric pressure in pascal. [Given density of mercury, ρ = 1.36 × 10⁴ kg m⁻³, g = 9.8 m s⁻²]",
+        "Difficulty": "Medium",
+        "Given": ["h = 732 mm = 0.732 m", "ρ = 1.36 × 10⁴ kg/m³", "g = 9.8 m/s²"],
+        "Formula": "P = hρg",
+        "Solution": "P = 0.732 × 1.36 × 10⁴ × 9.8 = 9.76 × 10⁴ Pa",
+        "Answer": "9.76 × 10⁴ Pa"
+      },
+      {
+        "Question": "A hydraulic system is used to lift a 2000kg vehicle in an auto garage. If the vehicle sits on a piston of area 0.5m², and a force is applied to a piston of area 0.03m², what is the minimum force that must be applied to lift the vehicle?",
+        "Difficulty": "Medium",
+        "Given": ["F₁ = 2000 × 9.8 = 19600 N", "A₁ = 0.5 m²", "A₂ = 0.03 m²"],
+        "Formula": "F₁/A₁ = F₂/A₂",
+        "Solution": "F₂ = (19600 × 0.03) / 0.5 = 1176 N",
+        "Answer": "1176 N"
+      },
+      {
+        "Question": "You have a block of a mystery material, 12cm long, 11cm wide and 3.5cm thick. Its mass is 1155 grams. (a) What is its density? (b) Will it float in a tank of water, or sink?",
+        "Difficulty": "Easy",
+        "Given": ["Length = 12 cm", "Width = 11 cm", "Thickness = 3.5 cm", "Mass = 1155 g"],
+        "Formula": "Density = Mass / Volume",
+        "Solution": "Volume = 12 × 11 × 3.5 = 462 cm³, Density = 1155 / 462 = 2.5 g/cm³, Since density > 1 g/cm³, it will sink.",
+        "Answer": "Density = 2.5 g/cm³, It will sink."
+      }
+    ],
+    "Question Bank": {
+      "MCQ": [
+        {
+          "Question": "The size of an air bubble rising up in water",
+          "Options": ["decreases", "increases", "remains same", "may increase or decrease"],
+          "Answer": "increases"
+        },
+        {
+          "Question": "Clouds float in atmosphere because of their low",
+          "Options": ["density", "pressure", "velocity", "mass"],
+          "Answer": "density"
+        },
+        {
+          "Question": "In a pressure cooker, the food is cooked faster because",
+          "Options": ["increased pressure lowers the boiling point.", "increased pressure raises the boiling point.", "decreased pressure raises the boiling point.", "increased pressure lowers the melting point."],
+          "Answer": "increased pressure raises the boiling point."
+        },
+        {
+          "Question": "An empty plastic bottle closed with an airtight stopper is pushed down into a bucket filled with water. As the bottle is pushed down, there is an increasing force on the bottom. This is because,",
+          "Options": ["more volume of liquid is displaced.", "more weight of liquid is displaced.", "pressure increases with depth.", "All the above."],
+          "Answer": "All the above."
+        }
+      ],
+      "Fill in the Blanks": [
+        {
+          "Question": "The weight of the body immersed in a liquid appears to be than its actual weight.",
+          "Answer": "less"
+        },
+        {
+          "Question": "The instrument used to measure atmospheric pressure is",
+          "Answer": "barometer"
+        },
+        {
+          "Question": "The magnitude of buoyant force acting on an object immersed in a liquid depends on of the liquid.",
+          "Answer": "density"
+        },
+        {
+          "Question": "A drinking straw works on the existence of",
+          "Answer": "atmospheric pressure"
+        }
+      ],
+      "True or False": [
+        {
+          "Question": "The weight of fluid displaced determines the buoyant force on an object.",
+          "Answer": "True"
+        },
+        {
+          "Question": "The shape of an object helps to determine whether the object will float or not.",
+          "Answer": "False"
+        },
+        {
+          "Question": "The foundations of high-rise buildings are kept wide so that they may exert more pressure on the ground.",
+          "Answer": "False"
+        },
+        {
+          "Question": "Archimedes' principle can also be applied to gases.",
+          "Answer": "True"
+        },
+        {
+          "Question": "Hydraulic press is used in the extraction of oil from oil seeds.",
+          "Answer": "True"
+        }
+      ],
+      "Assertion Reason": [
+        {
+          "Assertion": "To float, body must displace liquid whose weight is equal to the actual weight.",
+          "Reason": "The body will experience no net downward force in that case.",
+          "Answer": "Both A and R are true and R is the correct explanation of assertion."
+        },
+        {
+          "Assertion": "Pascal's law is the working principle of a hydraulic lift.",
+          "Reason": "Pressure is thrust per unit area.",
+          "Answer": "Both A and R are true but R is not the correct explanation of assertion."
+        }
+      ],
+      "2 Mark Questions": [
+        {
+          "Question": "On what factors the pressure exerted by the liquid depends on?",
+          "Answer": "Pressure exerted by a liquid at a point is determined by: (i) depth of the liquid (h), (ii) density of the liquid (ρ), (iii) acceleration due to gravity (g)."
+        },
+        {
+          "Question": "Why does a helium balloon float in air?",
+          "Answer": "A helium balloon floats in air because the density of helium is less than the density of air. The buoyant force acting on the balloon is greater than its weight, causing it to float."
+        },
+        {
+          "Question": "Why it is easy to swim in sea water than in river water?",
+          "Answer": "It is easier to swim in sea water than in river water because sea water has a higher density due to the presence of salt. The higher density provides more buoyant force, making it easier to float."
+        },
+        {
+          "Question": "What is meant by atmospheric pressure?",
+          "Answer": "Atmospheric pressure is the pressure exerted by the atmosphere. It is the weight of the air above a given point. At sea level, the atmospheric pressure is 1.013 × 10⁵ Pa."
+        },
+        {
+          "Question": "State Pascal's law.",
+          "Answer": "Pascal's law states that the external pressure applied on an incompressible liquid is transmitted uniformly throughout the liquid."
+        }
+      ],
+      "3 Mark Questions": [
+        {
+          "Question": "With an appropriate illustration prove that the force acting on a smaller area exerts a greater pressure.",
+          "Answer": "Consider a sharp pin and a blunt pin. If the same force is applied to both, the sharp pin will penetrate the surface easily because the force is concentrated over a small area, resulting in high pressure. The blunt pin will not penetrate because the force is spread over a large area, resulting in low pressure. This illustrates that for a given force, pressure is inversely proportional to the area."
+        },
+        {
+          "Question": "Describe the construction and working of mercury barometer.",
+          "Answer": "A mercury barometer consists of a long glass tube closed at one end and open at the other. The tube is filled with mercury and then inverted into a container of mercury. The mercury in the tube falls until the pressure exerted by the mercury column balances the atmospheric pressure. The height of the mercury column gives a measure of the atmospheric pressure."
+        },
+        {
+          "Question": "How does an object's density determine whether the object will sink or float in water?",
+          "Answer": "If the density of the object is less than the density of water, it will float because the buoyant force is greater than its weight. If the density of the object is greater than the density of water, it will sink because its weight is greater than the buoyant force. If the densities are equal, the object will remain suspended in the water."
+        },
+        {
+          "Question": "Explain the construction and working of a hydrometer with diagram.",
+          "Answer": "A hydrometer consists of a cylindrical stem with a spherical bulb at its lower end and a narrow tube at its upper end. The bulb is partially filled with lead shots or mercury to help it float vertically. The liquid to be tested is poured into a glass jar, and the hydrometer is gently lowered into it. The reading against the level of the liquid touching the tube gives the relative density of the liquid."
+        },
+        {
+          "Question": "State the laws of flotation.",
+          "Answer": "1. The weight of a floating body in a fluid is equal to the weight of the fluid displaced by the body. 2. The centre of gravity of the floating body and the centre of buoyancy are in the same vertical line."
+        }
+      ],
+      "5 Mark Questions": []
+    },
+    "PYQs": [
+      {
+        "Year": 2023,
+        "Question": "State Pascal's law.",
+        "Marks": 2,
+        "Answer": "Pascal's law states that the external pressure applied on an incompressible liquid is transmitted uniformly throughout the liquid."
+      },
+      {
+        "Year": 2022,
+        "Question": "Explain Archimedes' principle.",
+        "Marks": 5,
+        "Answer": "Archimedes' principle states that a body immersed in a fluid experiences a vertical upward buoyant force equal to the weight of the fluid it displaces. When a body is partially or completely immersed in a fluid at rest, it experiences an upthrust which is equal to the weight of the fluid displaced by it. Upthrust = Weight of the fluid displaced = Apparent loss of weight of the body."
+      }
+    ],
+    "Lab Experiments": [],
+    "Diagrams": [
+      {
+        "Name": "Mercury Barometer",
+        "Description": "A diagram of a mercury barometer showing the glass tube, mercury column, and the container of mercury."
+      },
+      {
+        "Name": "Hydraulic Press",
+        "Description": "A diagram of a hydraulic press showing two cylinders with pistons of different areas, connected by a tube filled with liquid."
+      },
+      {
+        "Name": "Hydrometer",
+        "Description": "A diagram of a hydrometer showing the cylindrical stem, spherical bulb, and the liquid level."
+      }
+    ],
+    "Tamil Glossary": [
+      {
+        "English Term": "Thrust",
+        "Tamil Term": "உந்து விசை",
+        "Definition": "The force acting perpendicular to the surface."
+      },
+      {
+        "English Term": "Pressure",
+        "Tamil Term": "அழுத்தம்",
+        "Definition": "The force per unit area acting on an object."
+      },
+      {
+        "English Term": "Density",
+        "Tamil Term": "அடர்த்தி",
+        "Definition": "The mass per unit volume of a given substance."
+      },
+      {
+        "English Term": "Buoyancy",
+        "Tamil Term": "மிதப்புத் தன்மை",
+        "Definition": "The upward force experienced by an object when partially or fully immersed in a fluid."
+      }
+    ],
+    "Keywords": ["thrust", "pressure", "fluid", "liquid", "atmospheric pressure", "Pascal's law", "hydraulic press", "density", "relative density", "buoyancy", "Archimedes' principle"],
+    "Revision Notes": "1. Thrust is the force acting perpendicular to the surface. 2. Pressure is the force per unit area. 3. Pressure in a liquid column is given by P = hρg. 4. Atmospheric pressure is the pressure exerted by the atmosphere. 5. Pascal's law states that the external pressure applied on an incompressible liquid is transmitted uniformly throughout the liquid. 6. Density is the mass per unit volume. 7. Relative density is the ratio of the density of a substance to the density of water at 4°C. 8. An object floats if its density is less than the density of the liquid. 9. Archimedes' principle states that a body immersed in a fluid experiences an upward buoyant force equal to the weight of the fluid displaced.",
+    "Metadata": {
+      "Board": "TN Board",
+      "Class": 9,
+      "Chapter": 3,
+      "Chapter Name": "FLUIDS",
+      "Difficulty": "Medium"
+    }
+  },
+  {
+    "Board": "TN Board",
+    "Class": 9,
+    "Chapter": 4,
+    "Chapter Name": "ELECTRIC CHARGE AND ELECTRIC CURRENT",
+    "Learning Objectives": [
+      "understand the electric charge, electric field and Coulomb's law.",
+      "explain the concepts of electric current, voltage, resistance and Ohm's law.",
+      "draw electrical circuit diagrams for series and parallel circuits.",
+      "explain the effects of electric current like. heating or thermal effect, chemical effect, and magnetic effect.",
+      "understand direct and alternating currents.",
+      "know the safety aspects related to electricity."
+    ],
+    "Topics": [
+      {
+        "Topic Name": "4.1 Electric charges",
+        "Subtopics": [
+          {
+            "Subtopic Name": "4.1.1 Measuring electric charge",
+            "Definition": "Electric charge is measured in coulomb (C).",
+            "Explanation": "The charge of an electron is a fundamental unit with a charge equal to 1.6 × 10⁻¹⁹ C. Any charge (q) has to be an integral multiple (n) of this fundamental unit of electron charge (e). q = ne.",
+            "Key Points": "Electric charge is additive in nature. 1 μC = 10⁻⁶ C, 1 nC = 10⁻⁹ C, 1 pC = 10⁻¹² C."
+          },
+          {
+            "Subtopic Name": "4.1.2 Electric force",
+            "Definition": "The force existing between electric charges.",
+            "Explanation": "Like charges repel and unlike charges attract. These forces can be experienced even when the charges are not in contact."
+          },
+          {
+            "Subtopic Name": "4.1.3 Electric field",
+            "Definition": "The region in which a charge experiences electric force.",
+            "Explanation": "The electric field is represented by lines and arrowheads indicating the direction of the electric field. The direction of the electric field is the direction of the force that would act on a small positive charge."
+          },
+          {
+            "Subtopic Name": "4.1.4 Electric potential",
+            "Definition": "A measure of the work done on unit positive charge to bring it to that point against all electrical forces."
+          }
+        ]
+      },
+      {
+        "Topic Name": "4.2 Electric current",
+        "Subtopics": [
+          {
+            "Subtopic Name": "4.2.1 Direction of current",
+            "Explanation": "The movement of the positive charge is called 'conventional current'. The flow of electrons is termed as 'electron current'.",
+            "Key Points": "In electrical circuits the positive terminal is represented by a long line and negative terminal as a short line. Battery is the combination of more than one cell."
+          },
+          {
+            "Subtopic Name": "4.2.2 Measurement of electric current",
+            "Definition": "Current is the rate at which charges flow past a point on a circuit.",
+            "Formula": "I = q/t",
+            "Key Points": "The SI unit for current is ampere (A). 1 ampere = 1 coulomb / 1 second. An ammeter is used to measure the strength of the electric current in a circuit."
+          },
+          {
+            "Subtopic Name": "4.2.3 Electromotive force (e.m.f)",
+            "Definition": "The work done by the source in driving a unit charge around the complete circuit.",
+            "Formula": "ε = W/q",
+            "Key Points": "The SI unit of e.m.f is joules per coulomb (JC⁻¹) or volt (V)."
+          },
+          {
+            "Subtopic Name": "4.2.4 Potential difference (pd)",
+            "Definition": "The amount of electrical energy converted to other forms of energy per unit charge.",
+            "Formula": "V = W/q",
+            "Key Points": "The SI unit for potential difference is volt (V). A voltmeter is used to measure the potential difference."
+          },
+          {
+            "Subtopic Name": "4.2.5 Resistance",
+            "Definition": "The measure of opposition offered by the component to the flow of electric current through it.",
+            "Key Points": "The SI unit of resistance is ohm (Ω). One ohm is the resistance of a component when a potential difference of one volt applied across it drives a current of one ampere through it."
+          }
+        ]
+      },
+      {
+        "Topic Name": "4.3 Electric circuit diagram",
+        "Subtopics": [
+          {
+            "Subtopic Name": "Series circuits",
+            "Explanation": "In a series circuit the components are connected one after another in a single loop. There is only one pathway through which the electric charge flow. The current is the same at every point in a series circuit."
+          },
+          {
+            "Subtopic Name": "Parallel circuits",
+            "Explanation": "In parallel circuits, the components are connected to the e.m.f source in two or more loops. There is more than one path for the electric charge to flow. The sum of the individual currents in each of the parallel branches is equal to the main current. The potential difference across separate parallel branches are same."
+          }
+        ]
+      },
+      {
+        "Topic Name": "4.4 Effects of electric current",
+        "Subtopics": [
+          {
+            "Subtopic Name": "4.4.1 Heating effect",
+            "Explanation": "When the flow of current is 'resisted' generally heat is produced. This conversion of electrical energy into heating energy is called 'Joule heating'."
+          },
+          {
+            "Subtopic Name": "4.4.2 Chemical effect",
+            "Explanation": "When current passes through an electrolyte like copper sulphate solution, both the electron and the positive copper ion conduct electricity. The process of conduction of electric current through solutions is called 'electrolysis'. The positive terminal is called 'anode' and the negative terminal 'cathode'."
+          },
+          {
+            "Subtopic Name": "4.4.3 Magnetic effect of electricity",
+            "Explanation": "A wire or a conductor carrying current develops a magnetic field perpendicular to the direction of the flow of current."
+          }
+        ]
+      },
+      {
+        "Topic Name": "4.5 Types of current",
+        "Subtopics": [
+          {
+            "Subtopic Name": "4.5.1 Direct current",
+            "Definition": "Current due to the unidirectional flow of electric charges.",
+            "Explanation": "Battery is one of the sources for dc current. Some other sources of dc are solar cells, thermocouples etc."
+          },
+          {
+            "Subtopic Name": "4.5.2 Alternating current",
+            "Definition": "Current in a resistor or in any other element changes its direction alternately.",
+            "Explanation": "The alternating current varies sinusoidally with time. This variation is characterised by a term called as frequency. The device used to convert ac to dc is called rectifier. The device used to convert dc into ac is called inverter."
+          },
+          {
+            "Subtopic Name": "4.5.3 Advantages of ac over dc",
+            "Key Points": [
+              "The voltage of ac can be varied easily using a transformer.",
+              "The ac can be carried over long distances using step up transformers.",
+              "The loss of energy while distributing current in the form of ac is negligible.",
+              "Direct current cannot be transmitted as such.",
+              "The ac can be easily converted into dc and generating ac is easier than dc.",
+              "The ac can produce electromagnetic induction which is useful in several ways."
+            ]
+          },
+          {
+            "Subtopic Name": "4.5.4 Advantage of dc",
+            "Key Points": [
+              "Electroplating, electro refining and electrotyping can be done only using dc.",
+              "Electricity can be stored only in the form of dc."
+            ]
+          }
+        ]
+      },
+      {
+        "Topic Name": "4.6 Dangers of electricity and precautions to be taken",
+        "Key Points": [
+          "Damaged insulation: Do not touch the bare wire. Use safety glows and stand on insulating stool or rubber slippers while handling electricity.",
+          "Overload of power sockets: Do not connect too many electrical devices to a single electrical socket.",
+          "Inappropriate use of electrical appliances: Always use the electrical appliances according to the power rating of the device.",
+          "Environment with moisture and dampness: Keep the place, where there is electricity, out of moisture and wetness.",
+          "Beyond the reach of children: The electrical sockets are to be kept away from the reach of little children."
+        ]
+      }
+    ],
+    "Formulae": [
+      {
+        "Formula Name": "Electric Current",
+        "Formula": "I = q/t",
+        "Variables": ["I (current)", "q (charge)", "t (time)"],
+        "Units": ["A (C/s)", "C", "s"],
+        "Usage": "Used to calculate the current flowing through a circuit."
+      },
+      {
+        "Formula Name": "Electromotive Force (e.m.f)",
+        "Formula": "ε = W/q",
+        "Variables": ["ε (e.m.f)", "W (work done)", "q (charge)"],
+        "Units": ["V (J/C)", "J", "C"],
+        "Usage": "Used to calculate the work done by a source to drive a unit charge."
+      },
+      {
+        "Formula Name": "Potential Difference",
+        "Formula": "V = W/q",
+        "Variables": ["V (potential difference)", "W (work done)", "q (charge)"],
+        "Units": ["V (J/C)", "J", "C"],
+        "Usage": "Used to calculate the potential difference across a component."
+      }
+    ],
+    "Numericals": [
+      {
+        "Question": "How many electrons will be there in one coulomb of charge?",
+        "Difficulty": "Easy",
+        "Given": ["q = 1 C", "e = 1.6 × 10⁻¹⁹ C"],
+        "Formula": "q = ne",
+        "Solution": "n = 1 / (1.6 × 10⁻¹⁹) = 6.25 × 10¹⁸ electrons",
+        "Answer": "6.25 × 10¹⁸ electrons"
+      },
+      {
+        "Question": "If, 25 C of charge is determined to pass through a wire of any cross section in 50 s, what is the measure of current?",
+        "Difficulty": "Easy",
+        "Given": ["q = 25 C", "t = 50 s"],
+        "Formula": "I = q/t",
+        "Solution": "I = 25 / 50 = 0.5 A",
+        "Answer": "0.5 A"
+      },
+      {
+        "Question": "The current flowing through a lamp is 0.2A. If the lamp is switched on for one hour, what is the total electric charge that passes through the lamp?",
+        "Difficulty": "Easy",
+        "Given": ["I = 0.2 A", "t = 1 hour = 3600 s"],
+        "Formula": "q = It",
+        "Solution": "q = 0.2 × 3600 = 720 C",
+        "Answer": "720 C"
+      },
+      {
+        "Question": "The e.m.f of a cell is 1.5 V. What is the energy provided by the cell to drive 0.5 C of charge around the circuit?",
+        "Difficulty": "Easy",
+        "Given": ["ε = 1.5 V", "q = 0.5 C"],
+        "Formula": "ε = W/q",
+        "Solution": "W = ε × q = 1.5 × 0.5 = 0.75 J",
+        "Answer": "0.75 J"
+      },
+      {
+        "Question": "A charge of 2 × 10⁴ C flows through an electric heater. The amount of electrical energy converted into thermal energy is 5 × 10⁶ J. Compute the potential difference across the ends of the heater.",
+        "Difficulty": "Medium",
+        "Given": ["q = 2 × 10⁴ C", "W = 5 × 10⁶ J"],
+        "Formula": "V = W/q",
+        "Solution": "V = (5 × 10⁶) / (2 × 10⁴) = 250 V",
+        "Answer": "250 V"
+      },
+      {
+        "Question": "Rubbing a comb on hair makes the comb get -0.4C. (a) Find which material has lost electron and which one gained it. (b) Find how many electrons are transferred in this process.",
+        "Difficulty": "Medium",
+        "Given": ["q = -0.4 C"],
+        "Formula": "q = ne",
+        "Solution": "Hair has lost electrons (becomes positive), comb has gained electrons (becomes negative). n = 0.4 / (1.6 × 10⁻¹⁹) = 2.5 × 10¹⁸ electrons",
+        "Answer": "Hair lost, comb gained. 2.5 × 10¹⁸ electrons"
+      },
+      {
+        "Question": "Calculate the amount of charge that would flow in 2 hours through an element of an electric bulb drawing a current of 2.5 A.",
+        "Difficulty": "Easy",
+        "Given": ["I = 2.5 A", "t = 2 hours = 7200 s"],
+        "Formula": "q = It",
+        "Solution": "q = 2.5 × 7200 = 18000 C",
+        "Answer": "18000 C"
+      },
+      {
+        "Question": "The values of current (I) flowing through a resistor for various potential differences V across the resistor are given below. What is the value of resistor?",
+        "Difficulty": "Medium",
+        "Given": ["V = 1.6, 3.4, 6.7, 10.2, 13.2 V", "I = 0.5, 1.0, 2.0, 3.0, 4.0 A"],
+        "Formula": "R = V/I",
+        "Solution": "Plot V-I graph, slope gives resistance. R = 3.4 / 1.0 = 3.4 Ω",
+        "Answer": "3.4 Ω"
+      }
+    ],
+    "Question Bank": {
+      "MCQ": [
+        {
+          "Question": "In current electricity, a positive charge refers to,",
+          "Options": ["presence of electron", "presence of proton", "absence of electron", "absence of proton"],
+          "Answer": "absence of electron"
+        },
+        {
+          "Question": "Rubbing of comb with hair",
+          "Options": ["creates electric charge", "transfers electric charge", "either (a) or (b)", "neither (a) nor (b)"],
+          "Answer": "transfers electric charge"
+        },
+        {
+          "Question": "Electric field lines from positive charge and in negative charge.",
+          "Options": ["start; start", "start; end", "end : start", "end; end"],
+          "Answer": "start; end"
+        },
+        {
+          "Question": "Potential near a charge is the measure of its to bring a positive charge at that point.",
+          "Options": ["force", "ability", "tendency", "work"],
+          "Answer": "work"
+        },
+        {
+          "Question": "Heating effect of current is called,",
+          "Options": ["Joule heating", "Coulomb heating", "Voltage heating", "Ampere heating"],
+          "Answer": "Joule heating"
+        },
+        {
+          "Question": "In an electrolyte the current is due to the flow of",
+          "Options": ["electrons", "positive ions", "both (a) and (b)", "neither (a) nor (b)"],
+          "Answer": "both (a) and (b)"
+        },
+        {
+          "Question": "Electroplating is an example for",
+          "Options": ["heating effect", "chemical effect", "flowing effect", "magnetic effect"],
+          "Answer": "chemical effect"
+        },
+        {
+          "Question": "Resistance of a wire depends on,",
+          "Options": ["temperature", "geometry", "nature of material", "all the above"],
+          "Answer": "all the above"
+        }
+      ],
+      "Fill in the Blanks": [
+        {
+          "Question": "Electrons move from potential to potential.",
+          "Answer": "lower, higher"
+        },
+        {
+          "Question": "The direction opposite to the movement of electron is called current.",
+          "Answer": "conventional"
+        },
+        {
+          "Question": "The e.m.f of a cell is analogues to of a pipe line.",
+          "Answer": "pump"
+        },
+        {
+          "Question": "The domestic electricity in India is an ac with a frequency of Hz.",
+          "Answer": "50"
+        }
+      ],
+      "True or False": [
+        {
+          "Question": "Electrically neutral means it is either zero or equal positive and negative charges.",
+          "Answer": "True"
+        },
+        {
+          "Question": "Ammeter is connected in parallel in any electric circuit.",
+          "Answer": "False"
+        },
+        {
+          "Question": "The anode in electrolyte is negative.",
+          "Answer": "False"
+        },
+        {
+          "Question": "Current can produce magnetic field.",
+          "Answer": "True"
+        }
+      ],
+      "Assertion Reason": [],
+      "2 Mark Questions": [
+        {
+          "Question": "On what factors does the electrostatic force between two charges depend?",
+          "Answer": "The electrostatic force between two charges depends on the magnitude of the charges and the distance between them."
+        },
+        {
+          "Question": "What are electric lines of force?",
+          "Answer": "Electric lines of force are straight or curved paths along which a unit positive charge tends to move in the electric field. They are imaginary lines."
+        },
+        {
+          "Question": "Define electric field.",
+          "Answer": "Electric field at a point is a measure of force acting on a unit positive charge placed at that point."
+        },
+        {
+          "Question": "Define electric current and give its unit.",
+          "Answer": "Electric current is the rate at which charges flow past a point on a circuit. Its SI unit is ampere (A)."
+        },
+        {
+          "Question": "State Ohm's law.",
+          "Answer": "Ohm's law states that the current flowing through a conductor is directly proportional to the potential difference across its ends, provided the temperature and other physical conditions remain constant."
+        },
+        {
+          "Question": "Name any two appliances which work under the principle of heating effect of current.",
+          "Answer": "Iron box, water heater, toaster."
+        },
+        {
+          "Question": "How are the home appliances connected in general, in series or parallel. Give reasons.",
+          "Answer": "Home appliances are generally connected in parallel. This ensures that each appliance gets the same voltage and can be operated independently. If one appliance fails, the others continue to work."
+        },
+        {
+          "Question": "List the safety features while handling electricity.",
+          "Answer": "1. Do not touch bare wires. 2. Use safety gloves and stand on insulating surfaces. 3. Do not overload power sockets. 4. Keep electrical appliances away from moisture. 5. Keep electrical sockets away from children's reach."
+        }
+      ],
+      "3 Mark Questions": [],
+      "5 Mark Questions": []
+    },
+    "PYQs": [
+      {
+        "Year": 2023,
+        "Question": "Define electric current and give its unit.",
+        "Marks": 2,
+        "Answer": "Electric current is the rate at which charges flow past a point on a circuit. Its SI unit is ampere (A)."
+      },
+      {
+        "Year": 2022,
+        "Question": "State Ohm's law.",
+        "Marks": 2,
+        "Answer": "Ohm's law states that the current flowing through a conductor is directly proportional to the potential difference across its ends, provided the temperature and other physical conditions remain constant."
+      }
+    ],
+    "Lab Experiments": [],
+    "Diagrams": [
+      {
+        "Name": "Electric Field Lines",
+        "Description": "A diagram showing electric field lines originating from a positive charge and terminating at a negative charge."
+      },
+      {
+        "Name": "Electric Circuit with Ammeter",
+        "Description": "A diagram showing an ammeter connected in series in an electric circuit."
+      },
+      {
+        "Name": "Electric Circuit with Voltmeter",
+        "Description": "A diagram showing a voltmeter connected in parallel across a component in an electric circuit."
+      }
+    ],
+    "Tamil Glossary": [
+      {
+        "English Term": "Electric Charge",
+        "Tamil Term": "மின்னூட்டம்",
+        "Definition": "A fundamental property of matter."
+      },
+      {
+        "English Term": "Electric Current",
+        "Tamil Term": "மின்னோட்டம்",
+        "Definition": "The rate at which charges flow across a conductor in a circuit."
+      },
+      {
+        "English Term": "Voltage",
+        "Tamil Term": "மின்னழுத்த வேறுபாடு",
+        "Definition": "The potential difference between two points in an electric circuit."
+      },
+      {
+        "English Term": "Resistance",
+        "Tamil Term": "மின்தடை",
+        "Definition": "The measure of opposition offered by the component to the flow of electric current through it."
+      }
+    ],
+    "Keywords": ["electric charge", "electric field", "electric current", "voltage", "resistance", "Ohm's law", "series circuit", "parallel circuit", "heating effect", "chemical effect", "magnetic effect", "direct current", "alternating current"],
+    "Revision Notes": "1. Electric charge is a fundamental property of all matter. 2. Like charges repel and unlike charges attract. 3. Electric field is the region around a charge in which another charge experiences electric force. 4. Electric current flows from higher electric potential to lower electric potential. 5. The opposition to the flow of current is called resistance. 6. The SI unit of resistance is ohm (Ω). 7. The main components of any circuit are: cell, connecting wire, switch and resistor. 8. In a parallel circuit there is more than one path for the electric charge to flow. 9. The main effects when current flows in a circuit are heating, chemical and magnetic effects. 10. There are two distinct types of electric currents: direct current (dc) and alternating current (ac).",
+    "Metadata": {
+      "Board": "TN Board",
+      "Class": 9,
+      "Chapter": 4,
+      "Chapter Name": "ELECTRIC CHARGE AND ELECTRIC CURRENT",
+      "Difficulty": "Medium"
+    }
+  },
+  {
+    "Board": "TN Board",
+    "Class": 9,
+    "Chapter": 5,
+    "Chapter Name": "MAGNETISM AND ELECTROMAGNETISM",
+    "Learning Objectives": [
+      "understand the concept of magnetic field.",
+      "know the properties of magnetic field lines.",
+      "calculate the force exerted on a current carrying conductor in a magnetic field.",
+      "understand the force between two parallel current carrying conductors.",
+      "know the concept of electromagnetic induction and apply it in the case of generators.",
+      "appreciate how voltage can be increased or decreased using transformers.",
+      "understand the applications of electromagnet and apply the knowledge in constructing devices using electromagnets."
+    ],
+    "Topics": [
+      {
+        "Topic Name": "5.1 Magnetic field (B)",
+        "Definition": "The region around the magnet where its magnetic influence can be felt.",
+        "Key Points": "The direction of the magnetic field around a magnet can be found by placing a small compass in the magnetic field. Its unit is Tesla."
+      },
+      {
+        "Topic Name": "5.2 Magnetic Field Lines",
+        "Subtopics": [
+          {
+            "Subtopic Name": "5.2.1 Magnetic flux",
+            "Definition": "The number of magnetic field lines passing through a given area.",
+            "Key Points": "It is denoted by φ and its unit is weber (Wb)."
+          },
+          {
+            "Subtopic Name": "5.2.2 Properties of magnetic lines of force",
+            "Key Points": [
+              "Magnetic lines of force are closed, continuous curves, extending through the body of the magnet.",
+              "Magnetic lines of force start from the North Pole and end at the South Pole.",
+              "Magnetic lines of force never intersect.",
+              "The Magnetic field strength will be maximum at the poles than at the equator.",
+              "The tangent drawn at any point on the curved line gives the direction of magnetic field."
+            ]
+          }
+        ]
+      },
+      {
+        "Topic Name": "5.3 Magnetic effect of current",
+        "Explanation": "A current carrying conductor produces a magnetic field around it. The direction of the magnetic lines around a current carrying conductor can be easily understood using the right hand thumb rule."
+      },
+      {
+        "Topic Name": "5.4 Force on a current carrying conductor in a magnetic field",
+        "Explanation": "A charge moving in a magnetic field, in a direction other than the direction of magnetic field, experiences a force. This is called the magnetic Lorentz force. The direction is often found using Fleming's Left hand Rule.",
+        "Formula": "F = ILB",
+        "Key Points": "When the conductor is perpendicular to the magnetic field, the force will be maximum (BIL). When it is parallel to the magnetic field, the force will be zero."
+      },
+      {
+        "Topic Name": "5.5 Force on parallel current carrying conductors",
+        "Explanation": "If the current in both of them are flowing in the same direction, the wires would experience an attractive force. If the direction of the flow of current is in opposite direction, then the force on each of the wire will be in opposite direction."
+      },
+      {
+        "Topic Name": "5.6 Electric motor",
+        "Definition": "A device which converts electrical energy into mechanical energy.",
+        "Explanation": "A current carrying coil experiences a turning effect when placed inside a permanent magnetic field. This is harnessed to construct an electric motor.",
+        "Key Points": "The speed of rotation of coil can be increased by: i. increasing the strength of current in the coil. ii. increasing the number of turns in the coil. iii. increasing the area of the coil and iv. increasing the strength of the magnetic field."
+      },
+      {
+        "Topic Name": "5.7 Electromagnetic Induction",
+        "Explanation": "Whenever there is a change in the magnetic flux linked with a closed circuit an emf is produced and the amount of emf induced varies directly as the rate at which the flux changes. This emf is known as induced emf and the phenomenon of producing an induced emf due to change in the magnetic flux linked with a closed circuit is known as electromagnetic induction.",
+        "Key Points": "The direction of the induced current was given by Lenz's law. The direction of induced current can also be given by Fleming's Right Hand Rule."
+      },
+      {
+        "Topic Name": "5.8 Electric generator",
+        "Definition": "A device used to convert mechanical energy into electrical energy.",
+        "Explanation": "An alternating current (AC) generator consists of a rotating rectangular coil called armature placed between the two poles of a permanent magnet. When the coil is rotated, the magnetic flux linked with the coil changes, generating induced current."
+      },
+      {
+        "Topic Name": "5.9 Transformer",
+        "Definition": "A device used for converting low voltage into high voltage and high voltage into low voltage.",
+        "Explanation": "It works on the principle of electromagnetic induction. Depending upon the number of turns in the primary and secondary coils, we can stepup or step-down the voltage.",
+        "Key Points": "A transformer cannot be used with the direct current (DC) source because current in the primary coil is constant. Then there will be no change in the number of magnetic field lines linked with the secondary coil and hence no emf will be induced in the secondary coil."
+      },
+      {
+        "Topic Name": "5.10 Applications of Electromagnets",
+        "Subtopics": [
+          {
+            "Subtopic Name": "5.10.1 Speaker",
+            "Explanation": "Inside the speaker, an electromagnet placed in front of a permanent magnet. As pulses of electricity pass through the coil, the direction of its magnetic field is rapidly changed, causing the electromagnet to vibrate, producing sound waves."
+          },
+          {
+            "Subtopic Name": "5.10.2 Magnetic Levitation Trains",
+            "Explanation": "Magnetic levitation (Maglev) is a method by which an object is suspended with no support other than magnetic fields. In maglev trains two sets of magnets are used, one set to repel and push the train up off the track, then another set to move the floating train ahead at great speed without friction."
+          },
+          {
+            "Subtopic Name": "5.10.3 Medical System",
+            "Explanation": "Electromagnetic fields play a key role in advanced medical equipments such as hyperthermia treatments for cancer, implants and magnetic resonance imaging (MRI)."
+          }
+        ]
+      }
+    ],
+    "Formulae": [
+      {
+        "Formula Name": "Force on a current carrying conductor",
+        "Formula": "F = ILB",
+        "Variables": ["F (force)", "I (current)", "L (length)", "B (magnetic field)"],
+        "Units": ["N", "A", "m", "T"],
+        "Usage": "Used to calculate the force on a current carrying conductor in a magnetic field."
+      },
+      {
+        "Formula Name": "Transformer Formula",
+        "Formula": "Vₚ/Vₛ = Nₚ/Nₛ = Iₛ/Iₚ",
+        "Variables": ["Vₚ (primary voltage)", "Vₛ (secondary voltage)", "Nₚ (primary turns)", "Nₛ (secondary turns)", "Iₚ (primary current)", "Iₛ (secondary current)"],
+        "Units": ["V", "V", "", "", "A", "A"],
+        "Usage": "Used to calculate the voltage, current, or number of turns in a transformer."
+      }
+    ],
+    "Numericals": [
+      {
+        "Question": "A conductor of length 50 cm carrying a current of 5 A is placed perpendicular to a magnetic field of induction 2 × 10⁻³ T. Find the force on the conductor.",
+        "Difficulty": "Easy",
+        "Given": ["L = 50 cm = 0.5 m", "I = 5 A", "B = 2 × 10⁻³ T"],
+        "Formula": "F = ILB",
+        "Solution": "F = 5 × 0.5 × 2 × 10⁻³ = 5 × 10⁻³ N",
+        "Answer": "5 × 10⁻³ N"
+      },
+      {
+        "Question": "A current carrying conductor of certain length, kept perpendicular to the magnetic field experiences a force F. What will be the force if the current is increased four times, length is halved and magnetic field is tripled?",
+        "Difficulty": "Medium",
+        "Given": ["Current becomes 4I", "Length becomes L/2", "Magnetic field becomes 3B"],
+        "Formula": "F = ILB",
+        "Solution": "F' = (4I)(L/2)(3B) = 6F",
+        "Answer": "6F"
+      }
+    ],
+    "Question Bank": {
+      "MCQ": [
+        {
+          "Question": "Which of the following converts electrical energy into mechanical energy?",
+          "Options": ["Motor", "Battery", "Generator", "Switch"],
+          "Answer": "Motor"
+        },
+        {
+          "Question": "Transformer works on",
+          "Options": ["AC only", "DC only", "Both AC and DC"],
+          "Answer": "AC only"
+        },
+        {
+          "Question": "The part of the AC generator that passes the current from the armature coil to the external circuit is",
+          "Options": ["field magnet", "split rings", "slip rings", "brushes"],
+          "Answer": "slip rings"
+        },
+        {
+          "Question": "The unit of magnetic flux density is",
+          "Options": ["Weber", "weber/metre", "weber/meter²", "weber.meter²"],
+          "Answer": "weber/meter²"
+        }
+      ],
+      "Fill in the Blanks": [
+        {
+          "Question": "The SI Unit of magnetic field induction is",
+          "Answer": "tesla"
+        },
+        {
+          "Question": "Devices which is used to convert high alternating current to low alternating current is",
+          "Answer": "step down transformer"
+        },
+        {
+          "Question": "An electric motor converts",
+          "Answer": "electrical energy to mechanical energy"
+        },
+        {
+          "Question": "A device for producing electric current is",
+          "Answer": "generator"
+        }
+      ],
+      "True or False": [
+        {
+          "Question": "A generator converts mechanical energy into electrical energy.",
+          "Answer": "True"
+        },
+        {
+          "Question": "Magnetic field lines always repel each other and do not intersect.",
+          "Answer": "True"
+        },
+        {
+          "Question": "Fleming's Left hand rule is also known as Dynamo rule.",
+          "Answer": "False"
+        },
+        {
+          "Question": "The speed of rotation of an electric motor can be increased by decreasing the area of the coil.",
+          "Answer": "False"
+        },
+        {
+          "Question": "A transformer can step up direct current.",
+          "Answer": "False"
+        },
+        {
+          "Question": "In a step down transformer the number of turns in primary coil is greater than that of the number of turns in the secondary coil.",
+          "Answer": "True"
+        }
+      ],
+      "Assertion Reason": [],
+      "2 Mark Questions": [
+        {
+          "Question": "State Fleming's Left Hand Rule.",
+          "Answer": "The law states that while stretching the three fingers of left hand in perpendicular manner with each other, if the direction of the current is denoted by the middle finger of the left hand and the second finger is for direction of the magnetic field, then the thumb of the left hand denotes the direction of the force or movement of the conductor."
+        },
+        {
+          "Question": "Define magnetic flux density.",
+          "Answer": "The number of magnetic field lines crossing unit area kept normal to the direction of field lines is called magnetic flux density. Its unit is Wb/m²."
+        },
+        {
+          "Question": "List the main parts of an electric motor.",
+          "Answer": "The main parts of an electric motor are: armature coil, magnetic field (permanent magnet or electromagnet), split ring commutator, and carbon brushes."
+        },
+        {
+          "Question": "State the advantages of ac over dc.",
+          "Answer": "1. The voltage of ac can be varied easily using a transformer. 2. The ac can be carried over long distances using step up transformers. 3. The loss of energy while distributing current in the form of ac is negligible. 4. The ac can be easily converted into dc and generating ac is easier than dc. 5. The ac can produce electromagnetic induction which is useful in several ways."
+        },
+        {
+          "Question": "Differentiate step up and step down transformer.",
+          "Answer": "A step up transformer changes a low alternating voltage to a high alternating voltage. In a step up transformer, the number of turns in the secondary coil is more than the number of turns in the primary coil. A step down transformer changes a high alternating voltage to a low alternating voltage. In a step down transformer, the number of turns in the secondary coils are less than the number of turns in the primary coil."
+        },
+        {
+          "Question": "State Faraday's laws of electromagnetic induction.",
+          "Answer": "Faraday's law states that whenever there is a change in the magnetic flux linked with a closed circuit an emf is produced and the amount of emf induced varies directly as the rate at which the flux changes. This emf is known as induced emf and the phenomenon of producing an induced emf due to change in the magnetic flux linked with a closed circuit is known as electromagnetic induction."
+        }
+      ],
+      "3 Mark Questions": [
+        {
+          "Question": "Explain the principle, construction and working of a dc motor.",
+          "Answer": "Principle: A current carrying coil experiences a turning effect when placed inside a permanent magnetic field. Construction: It consists of a rectangular coil placed between the poles of a magnet. The ends of the coil are connected to a split ring commutator which rotates with the coil. Carbon brushes are pressed against the commutator to supply current to the coil. Working: When current flows through the coil, it experiences a force due to the magnetic field, causing it to rotate. The commutator reverses the direction of current every half rotation to maintain the rotation in the same direction."
+        },
+        {
+          "Question": "Explain two types of transformer.",
+          "Answer": "Step up transformer: The transformer used to change a low alternating voltage to a high alternating voltage. In a step up transformer, the number of turns in the secondary coil is more than the number of turns in the primary coil (Ns > Np). Step down transformer: The transformer used to change a high alternating voltage to a low alternating voltage. In a step down transformer, the number of turns in the secondary coils are less than the number of turns in the primary coil (Ns < Np)."
+        },
+        {
+          "Question": "Draw a neat diagram of an AC generator and explain its working.",
+          "Answer": "An AC generator consists of a rotating rectangular coil (armature) placed between the two poles of a permanent magnet. The ends of the coil are connected to two slip rings. Brushes are kept separately on the rings to pass current to the external circuit. When the coil is rotated, the magnetic flux linked with the coil changes, generating induced current. The direction of the induced current changes every half rotation, producing an alternating current."
+        }
+      ],
+      "5 Mark Questions": []
+    },
+    "PYQs": [
+      {
+        "Year": 2023,
+        "Question": "State Fleming's Left Hand Rule.",
+        "Marks": 2,
+        "Answer": "The law states that while stretching the three fingers of left hand in perpendicular manner with each other, if the direction of the current is denoted by the middle finger of the left hand and the second finger is for direction of the magnetic field, then the thumb of the left hand denotes the direction of the force or movement of the conductor."
+      },
+      {
+        "Year": 2022,
+        "Question": "Explain the working of an electric motor.",
+        "Marks": 5,
+        "Answer": "Principle: A current carrying coil experiences a turning effect when placed inside a permanent magnetic field. Construction: It consists of a rectangular coil placed between the poles of a magnet. The ends of the coil are connected to a split ring commutator which rotates with the coil. Carbon brushes are pressed against the commutator to supply current to the coil. Working: When current flows through the coil, it experiences a force due to the magnetic field, causing it to rotate. The commutator reverses the direction of current every half rotation to maintain the rotation in the same direction."
+      }
+    ],
+    "Lab Experiments": [],
+    "Diagrams": [
+      {
+        "Name": "Magnetic Field Lines",
+        "Description": "A diagram showing magnetic field lines originating from the north pole and ending at the south pole."
+      },
+      {
+        "Name": "Right Hand Thumb Rule",
+        "Description": "A diagram illustrating the right hand thumb rule for determining the direction of the magnetic field around a current carrying conductor."
+      },
+      {
+        "Name": "Fleming's Left Hand Rule",
+        "Description": "A diagram illustrating Fleming's left hand rule for determining the direction of force on a current carrying conductor in a magnetic field."
+      },
+      {
+        "Name": "Electric Motor",
+        "Description": "A diagram of an electric motor showing the armature coil, magnetic field, split ring commutator, and carbon brushes."
+      },
+      {
+        "Name": "AC Generator",
+        "Description": "A diagram of an AC generator showing the rotating coil, slip rings, and brushes."
+      }
+    ],
+    "Tamil Glossary": [
+      {
+        "English Term": "Magnetic Field",
+        "Tamil Term": "காந்தப்புலம்",
+        "Definition": "The region surrounding a magnet in which the force of the magnet can be detected."
+      },
+      {
+        "English Term": "Electromagnetic Induction",
+        "Tamil Term": "மின்காந்தத் தூண்டல்",
+        "Definition": "The phenomenon of producing an induced emf due to change in the magnetic lines of forces associated with a conductor."
+      },
+      {
+        "English Term": "Transformer",
+        "Tamil Term": "மின்மாற்றி",
+        "Definition": "A device which converts low alternating current to high alternating current and vice versa."
+      },
+      {
+        "English Term": "Motor",
+        "Tamil Term": "மோட்டார்",
+        "Definition": "A device which converts electrical energy into mechanical energy."
+      }
+    ],
+    "Keywords": ["magnetic field", "magnetic field lines", "force on a conductor", "Fleming's left hand rule", "electric motor", "electromagnetic induction", "generator", "transformer", "applications of electromagnets"],
+    "Revision Notes": "1. Magnetic field is the region around a magnet where its influence can be felt. 2. Magnetic field lines start from the north pole and end at the south pole. 3. A current carrying conductor produces a magnetic field around it. 4. Fleming's left hand rule gives the direction of force on a current carrying conductor in a magnetic field. 5. An electric motor converts electrical energy into mechanical energy. 6. Electromagnetic induction is the phenomenon of producing an induced emf due to a change in magnetic flux. 7. Fleming's right hand rule gives the direction of induced current. 8. A generator converts mechanical energy into electrical energy. 9. A transformer converts low AC voltage to high AC voltage and vice versa.",
+    "Metadata": {
+      "Board": "TN Board",
+      "Class": 9,
+      "Chapter": 5,
+      "Chapter Name": "MAGNETISM AND ELECTROMAGNETISM",
+      "Difficulty": "Hard"
+    }
+  },
+  {
+    "Board": "TN Board",
+    "Class": 9,
+    "Chapter": 6,
+    "Chapter Name": "LIGHT",
+    "Learning Objectives": [
+      "apply the laws of reflection for plane mirrors and spherical mirrors.",
+      "draw ray diagrams to find the position and size of the image for spherical mirrors.",
+      "distinguish between real and virtual images.",
+      "apply the mirror equation to calculate position, size and nature of images for spherical mirrors.",
+      "identify the direction of bending when light passes from one medium to another.",
+      "solve problems using Snell's law.",
+      "predict whether light will be refracted or undergo total internal reflection."
+    ],
+    "Topics": [
+      {
+        "Topic Name": "6.1 Reflection of Light",
+        "Subtopics": [
+          {
+            "Subtopic Name": "6.1.1 Laws of reflection",
+            "Key Points": [
+              "The incident ray, the reflected ray and the normal at the point of incidence, all lie in the same plane.",
+              "The angle of incidence is equal to angle of reflection."
+            ]
+          },
+          {
+            "Subtopic Name": "6.1.2 Lateral inversion",
+            "Definition": "The apparent inversion of left and right that occurs in a plane mirror.",
+            "Explanation": "Mirrors do not actually reverse left and right and they do not reverse up and down also. What actually mirrors do is reverse inside out."
+          }
+        ]
+      },
+      {
+        "Topic Name": "6.2 Real and Virtual Image",
+        "Definition": "A real image is formed when light rays actually meet after reflection. It is always inverted and can be produced on a screen. A virtual image is formed when light rays do not actually meet but appear to meet when produced backwards. It is always erect and cannot be caught on a screen."
+      },
+      {
+        "Topic Name": "6.3 Curved Mirrors",
+        "Subtopics": [
+          {
+            "Subtopic Name": "6.3.1 Spherical mirrors",
+            "Definition": "Mirrors whose reflecting surfaces are spherical. Concave mirror: reflecting surface is curved inwards. Convex mirror: reflecting surface is curved outward."
+          },
+          {
+            "Subtopic Name": "6.3.2 Image formed by spherical mirrors",
+            "Explanation": "The behaviour of the concave mirror is much more complicated than the plane mirror. However, with the use of geometrical technique we can simplify and understand the behaviour of the image formed by a concave mirror."
+          },
+          {
+            "Subtopic Name": "6.3.3 Rules for the construction of image",
+            "Key Points": [
+              "A ray passing through the centre of curvature is reflected back along its own path.",
+              "A ray parallel to the principal axis passes through or appears to be coming from the principal focus (in case of convex mirror) after reflection.",
+              "A ray passing through the focus gets reflected and travels parallel to the principal axis.",
+              "A ray incident at the pole of the mirror gets reflected along a path such that the angle of incidence is equal to the angle of reflection."
+            ]
+          }
+        ]
+      },
+      {
+        "Topic Name": "6.4 Concave Mirror",
+        "Subtopics": [
+          {
+            "Subtopic Name": "6.4.1 Image Formation",
+            "Key Points": [
+              "Object at infinity: Image at focus F, real, inverted, highly diminished.",
+              "Object beyond C: Image between F and C, real, inverted, smaller.",
+              "Object at C: Image at C, real, inverted, same size.",
+              "Object between C and F: Image beyond C, real, inverted, magnified.",
+              "Object at F: No image.",
+              "Object between F and P: Image behind mirror, virtual, erect, magnified."
+            ]
+          },
+          {
+            "Subtopic Name": "6.4.2 Sign convention for measurement of distances",
+            "Key Points": "All distances are measured from the pole of the mirror. Distances measured in the direction of incident light are taken as positive and those measured in the opposite direction are taken as negative."
+          },
+          {
+            "Subtopic Name": "6.4.3 Mirror equation",
+            "Formula": "1/f = 1/u + 1/v"
+          },
+          {
+            "Subtopic Name": "6.4.4 Linear magnification (m)",
+            "Definition": "The ratio of the height of the image to the height of the object.",
+            "Formula": "m = hᵢ/hₒ = -v/u",
+            "Key Points": "A negative sign in the value of magnification indicates that the image is real. A positive sign indicates that the image is virtual."
+          },
+          {
+            "Subtopic Name": "6.4.5 Uses of concave mirror",
+            "Examples": ["Dentist's head mirror", "Make-up mirror", "Reflectors in torches, head lights in vehicles and search lights", "Solar heaters"]
+          }
+        ]
+      },
+      {
+        "Topic Name": "6.5 Convex Mirror",
+        "Subtopics": [
+          {
+            "Subtopic Name": "6.5.1 Image Formation",
+            "Explanation": "The image formed by a convex mirror is always virtual, erect and smaller than the object."
+          },
+          {
+            "Subtopic Name": "6.5.2 Uses of convex mirrors",
+            "Examples": ["Rear-view mirrors in vehicles", "Traffic safety devices on public roads", "Acute bends of narrow roads"]
+          }
+        ]
+      },
+      {
+        "Topic Name": "6.6 Speed of Light",
+        "Explanation": "The speed of light in vacuum is 3,00,000 km/s."
+      },
+      {
+        "Topic Name": "6.7 Refraction",
+        "Subtopics": [
+          {
+            "Subtopic Name": "6.7.1 Refraction of light from a plane transparent surface",
+            "Key Points": [
+              "When a ray of light travels from optically rarer medium to optically denser medium, it bends towards the normal.",
+              "When a ray of light travels from an optically denser medium to an optically rarer medium it bends away from the normal.",
+              "A ray of light incident normally on a denser medium, goes without any deviation."
+            ]
+          },
+          {
+            "Subtopic Name": "6.7.2 The laws of refraction of light",
+            "Definition": "The ratio of the sine of the angle of incidence to the sine of the angle of refraction is a constant for a light of given colour and for the given pair of media.",
+            "Formula": "sin i / sin r = μ",
+            "Key Points": "The refractive index has no unit as it is the ratio of two similar quantities."
+          }
+        ]
+      },
+      {
+        "Topic Name": "6.8 Total Internal Reflection",
+        "Definition": "The angle of incidence at which the angle of refraction is 90° is called the critical angle. When the angle of incidence exceeds the critical angle, the ray is totally reflected back to the same medium. This is called total internal reflection.",
+        "Key Points": [
+          "Conditions to achieve total internal reflection: 1. Light must travel from denser medium to rarer medium. 2. The angle of incidence inside the denser medium must be greater than that of the critical angle."
+        ],
+        "Examples": ["Mirage", "Diamonds", "Twinkling of stars", "Optical fibres"]
+      }
+    ],
+    "Formulae": [
+      {
+        "Formula Name": "Mirror Equation",
+        "Formula": "1/f = 1/u + 1/v",
+        "Variables": ["f (focal length)", "u (object distance)", "v (image distance)"],
+        "Units": ["m", "m", "m"],
+        "Usage": "Used to find the focal length, object distance, or image distance of a spherical mirror."
+      },
+      {
+        "Formula Name": "Magnification",
+        "Formula": "m = hᵢ/hₒ = -v/u",
+        "Variables": ["m (magnification)", "hᵢ (image height)", "hₒ (object height)", "v (image distance)", "u (object distance)"],
+        "Units": ["", "m", "m", "m", "m"],
+        "Usage": "Used to find the magnification, image height, or object height of a spherical mirror."
+      },
+      {
+        "Formula Name": "Snell's Law",
+        "Formula": "sin i / sin r = μ",
+        "Variables": ["i (angle of incidence)", "r (angle of refraction)", "μ (refractive index)"],
+        "Units": ["°", "°", ""],
+        "Usage": "Used to find the angle of incidence, angle of refraction, or refractive index."
+      },
+      {
+        "Formula Name": "Refractive Index",
+        "Formula": "μ = c/v",
+        "Variables": ["μ (refractive index)", "c (speed of light in vacuum)", "v (speed of light in the medium)"],
+        "Units": ["", "m/s", "m/s"],
+        "Usage": "Used to find the refractive index of a medium or the speed of light in a medium."
+      }
+    ],
+    "Numericals": [
+      {
+        "Question": "Find the size, nature and position of the image formed when an object of size 1 cm is placed at a distance of 15 cm from a concave mirror of focal length 10 cm.",
+        "Difficulty": "Medium",
+        "Given": ["u = -15 cm", "f = -10 cm", "hₒ = 1 cm"],
+        "Formula": "1/f = 1/u + 1/v, m = -v/u = hᵢ/hₒ",
+        "Solution": "1/v = 1/f - 1/u = -1/10 + 1/15 = (-3+2)/30 = -1/30, v = -30 cm. m = -(-30)/(-15) = -2, hᵢ = m × hₒ = -2 × 1 = -2 cm. The image is real, inverted, magnified, located 30 cm in front of the mirror.",
+        "Answer": "v = -30 cm, m = -2, hᵢ = -2 cm"
+      },
+      {
+        "Question": "An object 2 cm high is placed at a distance of 16 cm from a concave mirror which produces a real image 3 cm high. Find the position of the image.",
+        "Difficulty": "Medium",
+        "Given": ["hₒ = 2 cm", "hᵢ = -3 cm", "u = -16 cm"],
+        "Formula": "m = hᵢ/hₒ = -v/u",
+        "Solution": "m = -3/2 = -1.5, -1.5 = -v/(-16) => v = -24 cm. The image is located 24 cm in front of the mirror.",
+        "Answer": "v = -24 cm"
+      },
+      {
+        "Question": "A concave mirror produces three times magnified real image of an object placed at 7cm in front of it. Where is the image located?",
+        "Difficulty": "Medium",
+        "Given": ["m = -3", "u = -7 cm"],
+        "Formula": "m = -v/u",
+        "Solution": "-3 = -v/(-7) => v = -21 cm. The image is located 21 cm in front of the mirror.",
+        "Answer": "v = -21 cm"
+      },
+      {
+        "Question": "Light enters from air into a glass plate having refractive index 1.5. What is the speed of light in glass?",
+        "Difficulty": "Easy",
+        "Given": ["μ = 1.5", "c = 3 × 10⁸ m/s"],
+        "Formula": "μ = c/v",
+        "Solution": "v = c/μ = (3 × 10⁸) / 1.5 = 2 × 10⁸ m/s",
+        "Answer": "2 × 10⁸ m/s"
+      },
+      {
+        "Question": "The speed of light in water is 2.25 × 10⁸ ms⁻¹. If the speed of light in vacuum is 3 × 10⁸ ms⁻¹, calculate the refractive index of water.",
+        "Difficulty": "Easy",
+        "Given": ["v = 2.25 × 10⁸ m/s", "c = 3 × 10⁸ m/s"],
+        "Formula": "μ = c/v",
+        "Solution": "μ = (3 × 10⁸) / (2.25 × 10⁸) = 1.33",
+        "Answer": "1.33"
+      }
+    ],
+    "Question Bank": {
+      "MCQ": [
+        {
+          "Question": "A ray of light passes from one medium to another medium. Refraction takes place when angle of incidence is",
+          "Options": ["0°", "45°", "90°"],
+          "Answer": "45°"
+        },
+        {
+          "Question": "is used as reflectors in torchlight.",
+          "Options": ["Concave mirror", "Plane mirror", "Convex mirror"],
+          "Answer": "Concave mirror"
+        },
+        {
+          "Question": "We can create enlarged, virtual images with",
+          "Options": ["concave mirror", "plane mirror", "convex mirror"],
+          "Answer": "concave mirror"
+        },
+        {
+          "Question": "When the reflecting surface is curved outwards the mirror formed will be",
+          "Options": ["concave mirror", "convex mirror", "plane mirror"],
+          "Answer": "convex mirror"
+        },
+        {
+          "Question": "When a beam of white light passes through a prism it gets",
+          "Options": ["reflected", "only deviated", "deviated and dispersed"],
+          "Answer": "deviated and dispersed"
+        },
+        {
+          "Question": "The speed of light is maximum in",
+          "Options": ["vacuum", "glass", "diamond"],
+          "Answer": "vacuum"
+        }
+      ],
+      "Fill in the Blanks": [
+        {
+          "Question": "In going from a rarer to denser medium, the ray of light bends",
+          "Answer": "towards the normal"
+        },
+        {
+          "Question": "The mirror used in search light is",
+          "Answer": "concave"
+        },
+        {
+          "Question": "The angle of deviation of light ray in a prism depends on the angle of",
+          "Answer": "incidence"
+        },
+        {
+          "Question": "The radius of curvature of a concave mirror whose focal length is 5cm is",
+          "Answer": "10 cm"
+        },
+        {
+          "Question": "Large mirrors are used to concentrate sunlight to produce heat in solar furnaces.",
+          "Answer": "concave"
+        }
+      ],
+      "True or False": [
+        {
+          "Question": "The angle of deviation depends on the refractive index of the glass.",
+          "Answer": "True"
+        },
+        {
+          "Question": "If a ray of light passes obliquely from one medium to another, it does not suffer any deviation.",
+          "Answer": "False"
+        },
+        {
+          "Question": "The convex mirror always produces a virtual, diminished and erect image of the object.",
+          "Answer": "True"
+        },
+        {
+          "Question": "When an object is at the centre of curvature of concave mirror the image formed will be virtual and erect.",
+          "Answer": "False"
+        },
+        {
+          "Question": "The reason for brilliance of diamonds is total internal reflection of light.",
+          "Answer": "True"
+        }
+      ],
+      "Assertion Reason": [
+        {
+          "Assertion": "For observing the traffic at a hairpin bend in mountain paths a plane mirror is preferred over convex mirror and concave mirror.",
+          "Reason": "A convex mirror has a much larger field of view than a plane mirror or a concave mirror.",
+          "Answer": "Assertion is false but reason is true."
+        },
+        {
+          "Assertion": "Incident ray is directed towards the centre of curvature of",
+          "Reason": "Because the angle of incidence is equal to angle of reflection.",
+          "Answer": "Both A and R are true and R is the correct explanation."
+        }
+      ],
+      "2 Mark Questions": [
+        {
+          "Question": "According to cartesian sign convention, which mirror and which lens has negative focal length?",
+          "Answer": "Concave mirror has negative focal length according to the cartesian sign convention."
+        },
+        {
+          "Question": "Name the mirror(s) that can give (i) an erect and enlarged image, (ii) same sized, inverted image.",
+          "Answer": "(i) Concave mirror when the object is placed between the focus and the pole. (ii) Concave mirror when the object is placed at the centre of curvature."
+        },
+        {
+          "Question": "If an object is placed at the focus of a concave mirror, where is the image formed?",
+          "Answer": "The image is formed at infinity."
+        },
+        {
+          "Question": "Why does a ray of light bend when it travels from one medium to another?",
+          "Answer": "A ray of light bends when it travels from one medium to another because the speed of light changes in different media."
+        },
+        {
+          "Question": "What is the speed of light in vacuum?",
+          "Answer": "The speed of light in vacuum is 3 × 10⁸ m/s."
+        },
+        {
+          "Question": "Concave mirrors are used by dentists to examine teeth. Why?",
+          "Answer": "Concave mirrors are used by dentists because they can produce a magnified, erect, and virtual image of the teeth, allowing for a closer examination."
+        }
+      ],
+      "3 Mark Questions": [
+        {
+          "Question": "a) Complete the diagram to show how a concave mirror forms the image of the object. b) What is the nature of the image?",
+          "Answer": "The image is real, inverted, and diminished if the object is beyond C. The image is real, inverted, and magnified if the object is between C and F. The image is virtual, erect, and magnified if the object is between F and P."
+        },
+        {
+          "Question": "Pick out the concave and convex mirrors from the following and tabulate them. Rear-view mirror, Dentist's mirror, Torchlight mirror, Mirrors in shopping malls, Make-up mirror.",
+          "Answer": "Concave mirrors: Dentist's mirror, Torchlight mirror, Make-up mirror. Convex mirrors: Rear-view mirror, Mirrors in shopping malls."
+        },
+        {
+          "Question": "State the direction of incident ray which after reflection from a spherical mirror retraces its path. Give reason for your answer.",
+          "Answer": "The incident ray directed towards the centre of curvature retraces its path after reflection because it strikes the mirror normally, so the angle of incidence is 0° and the angle of reflection is also 0°."
+        },
+        {
+          "Question": "What is meant by magnification? Write its expression. What is its sign for real image and virtual image?",
+          "Answer": "Magnification is the ratio of the height of the image to the height of the object. Its expression is m = hᵢ/hₒ = -v/u. The sign is negative for a real image and positive for a virtual image."
+        },
+        {
+          "Question": "Write the spherical mirror formula and explain the meaning of each symbol used in it.",
+          "Answer": "The spherical mirror formula is 1/f = 1/u + 1/v. f is the focal length, u is the object distance, and v is the image distance."
+        }
+      ],
+      "5 Mark Questions": [
+        {
+          "Question": "a) Draw ray diagrams to show how the image is formed using a concave mirror, when the position of object is: i) at C ii) between C and F iii) between F and P of the mirror. b) Mention the position and nature of image in each case.",
+          "Answer": "i) Object at C: Image at C, real, inverted, same size. ii) Object between C and F: Image beyond C, real, inverted, magnified. iii) Object between F and P: Image behind the mirror, virtual, erect, magnified."
+        },
+        {
+          "Question": "Explain with diagrams how refraction of incident light takes place from a) rarer to denser medium b) denser to rarer medium c) normal to the surface separating the two media.",
+          "Answer": "a) When light travels from rarer to denser medium, it bends towards the normal. b) When light travels from denser to rarer medium, it bends away from the normal. c) When light is incident normally on the surface, it passes without deviation."
+        }
+      ]
+    },
+    "PYQs": [
+      {
+        "Year": 2023,
+        "Question": "What is the speed of light in vacuum?",
+        "Marks": 1,
+        "Answer": "3 × 10⁸ m/s"
+      },
+      {
+        "Year": 2022,
+        "Question": "State Snell's law.",
+        "Marks": 2,
+        "Answer": "Snell's law states that the ratio of the sine of the angle of incidence to the sine of the angle of refraction is a constant for a light of given colour and for the given pair of media."
+      }
+    ],
+    "Lab Experiments": [],
+    "Diagrams": [
+      {
+        "Name": "Reflection by a Plane Mirror",
+        "Description": "A diagram showing the incident ray, reflected ray, and normal at the point of incidence."
+      },
+      {
+        "Name": "Image Formation by Concave Mirror",
+        "Description": "Ray diagrams showing image formation by a concave mirror for different object positions."
+      },
+      {
+        "Name": "Image Formation by Convex Mirror",
+        "Description": "A ray diagram showing image formation by a convex mirror."
+      },
+      {
+        "Name": "Refraction of Light",
+        "Description": "Diagrams showing refraction of light from rarer to denser medium, denser to rarer medium, and normal incidence."
+      },
+      {
+        "Name": "Total Internal Reflection",
+        "Description": "A diagram showing total internal reflection in a prism or water-air interface."
+      }
+    ],
+    "Tamil Glossary": [
+      {
+        "English Term": "Reflection",
+        "Tamil Term": "எதிரொளிப்பு",
+        "Definition": "The bouncing back of light from a surface."
+      },
+      {
+        "English Term": "Refraction",
+        "Tamil Term": "ஒளிவிலகல்",
+        "Definition": "The bending of light when it passes from one medium to another."
+      },
+      {
+        "English Term": "Concave Mirror",
+        "Tamil Term": "குழியாடி",
+        "Definition": "A spherical mirror with the reflecting surface curved inwards."
+      },
+      {
+        "English Term": "Convex Mirror",
+        "Tamil Term": "குவியாடி",
+        "Definition": "A spherical mirror with the reflecting surface curved outwards."
+      }
+    ],
+    "Keywords": ["reflection", "refraction", "concave mirror", "convex mirror", "mirror equation", "magnification", "Snell's law", "total internal reflection", "optical fibres"],
+    "Revision Notes": "1. Laws of reflection: (i) The incident ray, reflected ray, and normal lie in the same plane. (ii) The angle of incidence is equal to the angle of reflection. 2. A real image is formed when light rays actually meet after reflection. A virtual image is formed when light rays do not actually meet but appear to meet when produced backwards. 3. Concave mirrors can form real, inverted images or virtual, erect images depending on the object position. 4. Convex mirrors always form virtual, erect, and diminished images. 5. The mirror equation is 1/f = 1/u + 1/v. 6. Magnification is m = hᵢ/hₒ = -v/u. 7. Snell's law states that sin i / sin r = μ. 8. Total internal reflection occurs when light travels from a denser to a rarer medium and the angle of incidence is greater than the critical angle.",
+    "Metadata": {
+      "Board": "TN Board",
+      "Class": 9,
+      "Chapter": 6,
+      "Chapter Name": "LIGHT",
+      "Difficulty": "Hard"
+    }
+  },
+  {
+    "Board": "TN Board",
+    "Class": 9,
+    "Chapter": 7,
+    "Chapter Name": "HEAT",
+    "Learning Objectives": [
+      "understand the nature and the effects of heat.",
+      "differentiate the conducting powers of various substances.",
+      "list out good and bad conductors of heat and their uses.",
+      "explain conduction using kinetic theory.",
+      "describe the experiments to show convection in fluids.",
+      "understand the concept of radiation.",
+      "define specific heat capacity and thermal capacity.",
+      "describe the concept of change of state.",
+      "define specific latent heat of fusion and specific latent heat of vaporisation."
+    ],
+    "Topics": [
+      {
+        "Topic Name": "7.1 Effects of Heat",
+        "Key Points": [
+          "Expansion: When heat is added to a substance, the molecules gain energy and vibrate, causing expansion.",
+          "Change in State: Solid becomes liquid and liquid becomes gas when heat is added.",
+          "Change in Temperature: The kinetic energy of particles increases, causing a rise in temperature.",
+          "Chemical changes: Heat plays a major role in chemical changes."
+        ]
+      },
+      {
+        "Topic Name": "7.2 Transfer of Heat",
+        "Subtopics": [
+          {
+            "Subtopic Name": "7.2.1 Conduction",
+            "Definition": "The process of transfer of heat in solids from a region of higher temperature to a region of lower temperature without the actual movement of molecules.",
+            "Examples": ["Metals are good conductors of heat.", "Mercury is used in thermometers because it is a good conductor of heat.", "Woolen clothes are worn in winter to keep warm because air is a bad conductor."]
+          },
+          {
+            "Subtopic Name": "7.2.2 Convection",
+            "Definition": "The flow of heat through a fluid from places of higher temperature to places of lower temperature by movement of the fluid itself.",
+            "Examples": ["Hot air balloons", "Sea breeze and land breeze", "Winds", "Chimneys"]
+          },
+          {
+            "Subtopic Name": "7.2.3 Radiation",
+            "Definition": "The flow of heat from one place to another by means of electromagnetic waves.",
+            "Examples": ["White or light coloured cloths are good reflectors of heat.", "Base of cooking utensils is blackened because black surface absorbs more heat.", "Surface of airplane is highly polished to reflect most of the heat radiation from the sun."]
+          }
+        ]
+      },
+      {
+        "Topic Name": "7.3 Concept of Temperature",
+        "Subtopics": [
+          {
+            "Subtopic Name": "7.3.1 Unit of Temperature",
+            "Key Points": "The SI unit of temperature is kelvin (K). For day to day applications, Celsius (°C) is used."
+          },
+          {
+            "Subtopic Name": "7.3.2 Temperature scales",
+            "Key Points": [
+              "Fahrenheit scale: 32°F and 212°F are freezing and boiling points.",
+              "Celsius scale: 0°C and 100°C are freezing and boiling points.",
+              "Kelvin scale: 0K represents absolute zero.",
+              "Formulae: F = (9/5)C + 32, C = (5/9)(F - 32), K = C + 273.15"
+            ]
+          }
+        ]
+      },
+      {
+        "Topic Name": "7.4 Specific Heat Capacity",
+        "Definition": "The amount of heat required to raise the temperature of 1 kg of the substance by 1°C or 1 K.",
+        "Formula": "Q = mCΔT",
+        "Key Points": "The SI unit of specific heat capacity is J kg⁻¹ K⁻¹. Among all the substances, water has the highest specific heat capacity (4200 J/kg K)."
+      },
+      {
+        "Topic Name": "7.5 Heat capacity or Thermal capacity",
+        "Definition": "The amount of heat energy required to raise the temperature of a body by 1°C.",
+        "Formula": "Heat Capacity = Q / ΔT",
+        "Key Points": "The SI unit of heat capacity is J/K."
+      },
+      {
+        "Topic Name": "7.6 Change of state",
+        "Subtopics": [
+          {
+            "Subtopic Name": "Melting-Freezing",
+            "Definition": "Melting: The process in which a solid is converted to liquid by absorbing heat. Freezing: The process in which a liquid is converted to solid by releasing heat."
+          },
+          {
+            "Subtopic Name": "Boiling-Condensation",
+            "Definition": "Boiling: The process in which a liquid is converted to vapor by absorbing heat. Condensation: The process in which a vapor is converted to liquid by releasing heat."
+          },
+          {
+            "Subtopic Name": "Sublimation",
+            "Definition": "The process in which a solid is converted to gaseous state directly without becoming liquid."
+          }
+        ]
+      },
+      {
+        "Topic Name": "7.7 Latent heat",
+        "Definition": "The amount of heat energy absorbed or released by a substance during a change in its physical states without any change in its temperature.",
+        "Key Points": "Latent heat of fusion: Heat energy absorbed during melting. Latent heat of vaporization: Heat energy absorbed during vaporization.",
+        "Formula": "L = Q/m",
+        "Key Points": "The SI unit of specific latent heat is J/kg."
+      }
+    ],
+    "Formulae": [
+      {
+        "Formula Name": "Heat Equation",
+        "Formula": "Q = mCΔT",
+        "Variables": ["Q (heat energy)", "m (mass)", "C (specific heat capacity)", "ΔT (change in temperature)"],
+        "Units": ["J", "kg", "J kg⁻¹ K⁻¹", "K"],
+        "Usage": "Used to calculate the heat energy required to change the temperature of a substance."
+      },
+      {
+        "Formula Name": "Heat Capacity",
+        "Formula": "C = Q/ΔT",
+        "Variables": ["C (heat capacity)", "Q (heat energy)", "ΔT (change in temperature)"],
+        "Units": ["J/K", "J", "K"],
+        "Usage": "Used to calculate the heat capacity of a body."
+      },
+      {
+        "Formula Name": "Specific Latent Heat",
+        "Formula": "L = Q/m",
+        "Variables": ["L (specific latent heat)", "Q (heat energy)", "m (mass)"],
+        "Units": ["J/kg", "J", "kg"],
+        "Usage": "Used to calculate the heat energy required for a change of state."
+      },
+      {
+        "Formula Name": "Temperature Conversion",
+        "Formula": "F = (9/5)C + 32, C = (5/9)(F - 32), K = C + 273.15",
+        "Variables": ["F (Fahrenheit)", "C (Celsius)", "K (Kelvin)"],
+        "Units": ["°F", "°C", "K"],
+        "Usage": "Used to convert temperature between different scales."
+      }
+    ],
+    "Numericals": [
+      {
+        "Question": "Convert the following: i. 25°C to Kelvin ii. 200K to °C",
+        "Difficulty": "Easy",
+        "Given": ["T_C = 25°C", "T_K = 200 K"],
+        "Formula": "T_K = T_C + 273.15, T_C = T_K - 273.15",
+        "Solution": "T_K = 25 + 273.15 = 298.15 K, T_C = 200 - 273.15 = -73.15°C",
+        "Answer": "298.15 K, -73.15°C"
+      },
+      {
+        "Question": "Convert the following: i. 35°C to Fahrenheit (F) ii. 14°F to °C",
+        "Difficulty": "Easy",
+        "Given": ["T_C = 35°C", "T_F = 14°F"],
+        "Formula": "T_F = T_C × 1.8 + 32, T_C = (T_F - 32) / 1.8",
+        "Solution": "T_F = 35 × 1.8 + 32 = 95°F, T_C = (14 - 32) / 1.8 = -10°C",
+        "Answer": "95°F, -10°C"
+      },
+      {
+        "Question": "Calculate the heat energy required to raise the temperature of 2kg of water from 10°C to 50°C. Specific heat capacity of water is 4200 J kg⁻¹ K⁻¹.",
+        "Difficulty": "Easy",
+        "Given": ["m = 2 kg", "ΔT = 40 K", "C = 4200 J kg⁻¹ K⁻¹"],
+        "Formula": "Q = mCΔT",
+        "Solution": "Q = 2 × 4200 × 40 = 336000 J",
+        "Answer": "336000 J"
+      },
+      {
+        "Question": "An iron ball requires 5000 J heat energy to raise its temperature by 20 K. Calculate the heat capacity of the iron ball.",
+        "Difficulty": "Easy",
+        "Given": ["Q = 5000 J", "ΔT = 20 K"],
+        "Formula": "Heat Capacity = Q / ΔT",
+        "Solution": "Heat Capacity = 5000 / 20 = 250 J/K",
+        "Answer": "250 J/K"
+      },
+      {
+        "Question": "How much heat energy is required to melt 5 kg of ice? (Specific latent heat of ice = 336 J g⁻¹)",
+        "Difficulty": "Easy",
+        "Given": ["m = 5 kg = 5000 g", "L = 336 J g⁻¹"],
+        "Formula": "Q = mL",
+        "Solution": "Q = 5000 × 336 = 1680000 J = 1.68 × 10⁶ J",
+        "Answer": "1.68 × 10⁶ J"
+      },
+      {
+        "Question": "How much boiling water at 100°C is needed to melt 2 kg of ice so that the mixture which is all water is at 0°C? [Specific heat capacity of water = 4.2 J kg⁻¹ and Specific latent heat of ice = 336 J g⁻¹].",
+        "Difficulty": "Medium",
+        "Given": ["m_ice = 2 kg = 2000 g", "L = 336 J g⁻¹", "c_water = 4.2 J/g°C"],
+        "Formula": "Heat lost = Heat gained",
+        "Solution": "m_water × 4.2 × (100 - 0) = 2000 × 336, m_water = (2000 × 336) / (4.2 × 100) = 1600 g = 1.6 kg",
+        "Answer": "1.6 kg"
+      },
+      {
+        "Question": "What is the heat in joules required to raise the temperature of 25 grams of water from 0°C to 100°C? What is the heat in Calories? (Specific heat of water = 4.18 J/g°C)",
+        "Difficulty": "Easy",
+        "Given": ["m = 25 g", "ΔT = 100°C", "C = 4.18 J/g°C"],
+        "Formula": "Q = mCΔT",
+        "Solution": "Q = 25 × 4.18 × 100 = 10450 J, 1 cal = 4.18 J, Q = 10450 / 4.18 = 2500 cal",
+        "Answer": "10450 J, 2500 cal"
+      },
+      {
+        "Question": "What could be the final temperature of a mixture of 100g of water at 90°C and 600g of water at 20°C?",
+        "Difficulty": "Medium",
+        "Given": ["m₁ = 100 g", "T₁ = 90°C", "m₂ = 600 g", "T₂ = 20°C"],
+        "Formula": "Heat lost = Heat gained, m₁C(T₁ - T) = m₂C(T - T₂)",
+        "Solution": "100(90 - T) = 600(T - 20), 9000 - 100T = 600T - 12000, 21000 = 700T, T = 30°C",
+        "Answer": "30°C"
+      },
+      {
+        "Question": "How much heat energy is required to change 2 kg of ice at 0°C into water at 20°C? (Specific latent heat of fusion of water = 3,34,000 J/kg, Specific heat capacity of water = 4200 J/kg K)",
+        "Difficulty": "Medium",
+        "Given": ["m = 2 kg", "L = 334000 J/kg", "C = 4200 J/kg K", "ΔT = 20 K"],
+        "Formula": "Q = mL + mCΔT",
+        "Solution": "Q = (2 × 334000) + (2 × 4200 × 20) = 668000 + 168000 = 836000 J",
+        "Answer": "836000 J"
+      }
+    ],
+    "Question Bank": {
+      "MCQ": [
+        {
+          "Question": "Calorie is the unit of",
+          "Options": ["heat", "work", "temperature", "food"],
+          "Answer": "heat"
+        },
+        {
+          "Question": "SI unit of temperature is",
+          "Options": ["fahrenheit", "joule", "celsius", "kelvin"],
+          "Answer": "kelvin"
+        },
+        {
+          "Question": "Two cylindrical rods of same length have the area of cross section in the ratio 2:1. If both the rods are made up of same material, which of them conduct heat faster?",
+          "Options": ["Both rods", "Rod-2", "Rod-1", "None of them"],
+          "Answer": "Rod-1"
+        },
+        {
+          "Question": "In which mode of transfer of heat, molecules pass on heat energy to neighbouring molecules without actually moving from their positions?",
+          "Options": ["Radiation", "Conduction", "Convection", "Both B and C"],
+          "Answer": "Conduction"
+        },
+        {
+          "Question": "A device in which the loss of heat due to conduction, convection and radiation is minimized is",
+          "Options": ["solar cell", "solar cooker", "thermometer", "thermos flask"],
+          "Answer": "thermos flask"
+        }
+      ],
+      "Fill in the Blanks": [
+        {
+          "Question": "The fastest mode of heat transfer is",
+          "Answer": "radiation"
+        },
+        {
+          "Question": "During day time, air blows from to",
+          "Answer": "sea, land"
+        },
+        {
+          "Question": "Liquids and gases are generally conductors of heat.",
+          "Answer": "bad"
+        },
+        {
+          "Question": "The fixed temperature at which matter changes state from solid to liquid is called",
+          "Answer": "melting point"
+        }
+      ],
+      "True or False": [],
+      "Assertion Reason": [
+        {
+          "Assertion": "Food can be cooked faster in vessels with copper bottom.",
+          "Reason": "Copper is the best conductor of heat.",
+          "Answer": "Both A and R are true and R is the correct explanation of assertion."
+        },
+        {
+          "Assertion": "Maximum sunlight reaches earth's surface during the noon time.",
+          "Reason": "Heat from the sun reaches earth's surface by radiation.",
+          "Answer": "Both A and R are true but R is not the correct explanation of assertion."
+        },
+        {
+          "Assertion": "When water is heated up to 100°C there is no raise in temperature until all water gets converted into water vapour.",
+          "Reason": "Boiling point of water is 100°C.",
+          "Answer": "Both A and R are true but R is not the correct explanation of assertion."
+        }
+      ],
+      "2 Mark Questions": [
+        {
+          "Question": "Define conduction.",
+          "Answer": "Conduction is the process of transfer of heat in solids from a region of higher temperature to a region of lower temperature without the actual movement of molecules."
+        },
+        {
+          "Question": "Ice is kept in a double-walled container. Why?",
+          "Answer": "Ice is kept in a double-walled container to prevent heat from entering the container and melting the ice. The air between the walls acts as a bad conductor of heat."
+        },
+        {
+          "Question": "How does the water kept in an earthen pot remain cool?",
+          "Answer": "Water kept in an earthen pot remains cool because water seeps through the pores of the pot and evaporates from the surface, taking away latent heat of vaporization from the water, cooling it."
+        },
+        {
+          "Question": "Differentiate convection and radiation.",
+          "Answer": "Convection is the transfer of heat through a fluid by the movement of the fluid itself. Radiation is the transfer of heat by electromagnetic waves, which does not require a medium."
+        },
+        {
+          "Question": "Why do people prefer wearing white clothes during summer?",
+          "Answer": "People prefer wearing white clothes during summer because white clothes reflect most of the heat radiation and keep the body cool."
+        },
+        {
+          "Question": "What is specific heat capacity?",
+          "Answer": "Specific heat capacity is the amount of heat required to raise the temperature of 1 kg of the substance by 1°C or 1 K."
+        },
+        {
+          "Question": "Define thermal capacity.",
+          "Answer": "Thermal capacity is the amount of heat energy required to raise the temperature of a body by 1°C."
+        },
+        {
+          "Question": "Define specific latent heat capacity.",
+          "Answer": "Specific latent heat capacity is the amount of heat energy absorbed or liberated by unit mass of a substance during a change of state without causing any change in temperature."
+        }
+      ],
+      "3 Mark Questions": [
+        {
+          "Question": "Explain convection in daily life.",
+          "Answer": "Convection in daily life includes: Hot air balloons (air molecules get heated and rise), Sea breeze and land breeze (air flows between land and sea due to temperature differences), Winds (warm air rises, creating low pressure, causing wind), Chimneys (hot gases and smoke rise up in the atmosphere)."
+        },
+        {
+          "Question": "What are the changes of state in water? Explain.",
+          "Answer": "The changes of state in water include: Melting (ice to water), Freezing (water to ice), Boiling (water to steam), Condensation (steam to water), and Sublimation (ice directly to steam). These changes occur at specific temperatures: melting and freezing at 0°C, boiling and condensation at 100°C."
+        },
+        {
+          "Question": "How can you experimentally prove water is a bad conductor of heat? How is it possible to heat water easily while cooking?",
+          "Answer": "Water can be shown to be a bad conductor of heat by heating water in a test tube only at the top. The top part may boil while the bottom remains cold. Water can be heated easily while cooking by convection currents, where hot water rises and cold water sinks, circulating the heat throughout."
+        }
+      ],
+      "5 Mark Questions": []
+    },
+    "PYQs": [
+      {
+        "Year": 2023,
+        "Question": "Define specific heat capacity.",
+        "Marks": 2,
+        "Answer": "Specific heat capacity is the amount of heat required to raise the temperature of 1 kg of the substance by 1°C or 1 K."
+      },
+      {
+        "Year": 2022,
+        "Question": "What is latent heat?",
+        "Marks": 2,
+        "Answer": "Latent heat is the amount of heat energy absorbed or released by a substance during a change in its physical states without any change in its temperature."
+      }
+    ],
+    "Lab Experiments": [
+      {
+        "Lab Name": "MELTING POINT OF WAX",
+        "Objective": "To determine the melting point of wax using cooling curve.",
+        "Equipment": ["Beaker", "burner", "thermometer", "boiling tube", "retort stand and clamp", "wire gauze", "tripod stand", "candle wax", "stop watch", "bowl of sand"],
+        "Procedure": "1. Melt the wax in a warm water bath. 2. When the wax is melted entirely, remove it from the bath, dry it and then bury it in sand. 3. Record the temperature each 30 seconds while the liquid is being converted to solid. 4. At the same time watch for constant temperature at which liquid and solid are present.",
+        "Observation": "Record the temperature at regular intervals.",
+        "Result": "The melting point of wax is the constant temperature at which the liquid and solid phases coexist.",
+        "Viva Questions": [
+          {
+            "Question": "What is latent heat?",
+            "Answer": "Latent heat is the amount of heat energy absorbed or released by a substance during a change in its physical states without any change in its temperature."
+          },
+          {
+            "Question": "What is the melting point of wax?",
+            "Answer": "The melting point of wax is the temperature at which it changes from solid to liquid state."
+          }
+        ],
+        "Common Mistakes": [
+          "Not stirring the wax while heating.",
+          "Not recording the temperature at regular intervals.",
+          "Not burying the test tube properly in sand."
+        ]
+      }
+    ],
+    "Diagrams": [
+      {
+        "Name": "Temperature Scales",
+        "Description": "A diagram showing the three temperature scales: Fahrenheit, Celsius, and Kelvin."
+      },
+      {
+        "Name": "Change of State",
+        "Description": "A diagram showing the various stages of conversion of state of matter by heat."
+      },
+      {
+        "Name": "Latent Heat",
+        "Description": "A graph showing the temperature change during the heating of ice to steam."
+      }
+    ],
+    "Tamil Glossary": [
+      {
+        "English Term": "Heat",
+        "Tamil Term": "வெப்பம்",
+        "Definition": "The internal energy that flows from hot substances to cold substances."
+      },
+      {
+        "English Term": "Temperature",
+        "Tamil Term": "வெப்பநிலை",
+        "Definition": "The degree of hotness or coolness of a body."
+      },
+      {
+        "English Term": "Specific Heat Capacity",
+        "Tamil Term": "தன் வெப்ப ஏற்புத் திறன்",
+        "Definition": "The amount of heat required to raise the temperature of 1 kg of the substance by 1°C or 1 K."
+      },
+      {
+        "English Term": "Latent Heat",
+        "Tamil Term": "உள்ளுறை வெப்பம்",
+        "Definition": "The amount of heat energy absorbed or released by a substance during a change in its physical states without any change in its temperature."
+      }
+    ],
+    "Keywords": ["heat", "temperature", "conduction", "convection", "radiation", "specific heat capacity", "thermal capacity", "latent heat", "change of state", "melting", "boiling", "sublimation"],
+    "Revision Notes": "1. Heat is transferred from hot region to cold region. 2. Heat is transferred in three forms: conduction, convection, and radiation. 3. Conduction takes place in solids, and convection takes place in liquids and gases. 4. Radiation takes place in the form of electromagnetic waves. 5. There are three scales of temperature: Fahrenheit, Celsius, and Kelvin. 6. The SI unit of specific heat capacity is J kg⁻¹ K⁻¹. 7. Among all the substances, water has the highest specific heat capacity. 8. Latent heat is the heat energy absorbed or released during a change of state without a change in temperature.",
+    "Metadata": {
+      "Board": "TN Board",
+      "Class": 9,
+      "Chapter": 7,
+      "Chapter Name": "HEAT",
+      "Difficulty": "Medium"
+    }
+  },
+  {
+    "Board": "TN Board",
+    "Class": 9,
+    "Chapter": 8,
+    "Chapter Name": "SOUND",
+    "Learning Objectives": [
+      "understand the properties of sound.",
+      "know that sound requires a medium to travel.",
+      "understand that sound waves are longitudinal in nature.",
+      "explain the characteristics of sound.",
+      "gain knowledge about reflection of sound.",
+      "explain ultrasonic sound and understand the applications of ultrasonic sound."
+    ],
+    "Topics": [
+      {
+        "Topic Name": "8.1 Production of Sound",
+        "Explanation": "Sound is produced by vibrations of substances. Vibrations cause the nearby molecules to vibrate, producing sound."
+      },
+      {
+        "Topic Name": "8.2 Propagation of Sound Waves",
+        "Subtopics": [
+          {
+            "Subtopic Name": "8.2.1 Sound needs a medium for propagation",
+            "Explanation": "Sound needs a material medium like air, water, steel etc., for its propagation. It cannot travel through vacuum. This is demonstrated by the Bell-Jar experiment."
+          },
+          {
+            "Subtopic Name": "8.2.2 Sound is a wave",
+            "Explanation": "Sound moves from the point of generation to the ear through a medium. The disturbance created by a source of sound travels through the medium, not the particles of the medium."
+          },
+          {
+            "Subtopic Name": "8.2.3 Longitudinal nature of sound waves",
+            "Explanation": "Sound waves propagate with compressions and rarefactions. Compressions are regions where particles are crowded together, and rarefactions are regions of low pressure where particles are spread apart."
+          }
+        ]
+      },
+      {
+        "Topic Name": "8.3 Characteristics of a Sound Wave",
+        "Key Points": [
+          "Amplitude (A): The maximum displacement of the particles of the medium from their original undisturbed positions.",
+          "Frequency (n): The number of vibrations (complete waves or cycles) produced in one second.",
+          "Time period (T): The time required to produce one complete vibration.",
+          "Wavelength (λ): The minimum distance in which a sound wave repeats itself.",
+          "Velocity or speed (v): The distance travelled by the sound wave in one second."
+        ],
+        "Formulae": ["T = 1/n", "v = nλ"]
+      },
+      {
+        "Topic Name": "8.4 Distinguishing different Sounds",
+        "Key Points": [
+          "Loudness: A quantity by virtue of which a sound can be distinguished from another one, both having the same frequency. It depends on amplitude.",
+          "Pitch: The characteristic by which we can distinguish whether a sound is shrill or base. High pitch sound is shrill and low pitch sound is flat.",
+          "Timbre (or quality): The characteristic which distinguishes two sounds of same loudness and pitch emitted by two different instruments."
+        ]
+      },
+      {
+        "Topic Name": "8.5 Speed of Sound",
+        "Definition": "The distance travelled by a sound wave per unit time as it propagates through an elastic medium.",
+        "Formula": "v = nλ",
+        "Key Points": "The speed of sound depends on the properties of the medium. The speed of sound is less in gaseous medium compared to solid medium. In any medium, the speed of sound increases with an increase in temperature."
+      },
+      {
+        "Topic Name": "8.6 Reflection of Sound",
+        "Key Points": [
+          "The angle in which the sound is incident is equal to the angle in which it is reflected.",
+          "Direction of incident sound, the reflected sound and the normal are in the same plane."
+        ],
+        "Examples": ["Megaphones", "Stethoscope"]
+      },
+      {
+        "Topic Name": "8.7 Echo",
+        "Definition": "The sound heard again after reflection from a suitable reflecting surface.",
+        "Explanation": "To hear a distinct echo, the time interval between the original sound and the reflected sound must be at least 0.1s. The minimum distance of the obstacle from the source of sound must be 17m.",
+        "Formula": "2d = v × t"
+      },
+      {
+        "Topic Name": "8.8 Reverberation",
+        "Definition": "The repeated reflection that results in the persistence of sound.",
+        "Explanation": "In an auditorium or big hall, excessive reverberation is undesirable. To reduce reverberation, the roof and walls are covered with sound-absorbing materials."
+      },
+      {
+        "Topic Name": "8.9 Ultrasonic Sound or Ultrasound",
+        "Definition": "Sound waves with frequencies greater than 20,000 Hz.",
+        "Examples": ["Cleaning technology", "Detecting cracks in metal blocks", "Echocardiography", "Breaking kidney stones"],
+        "Key Points": "The audible range of hearing for an average human being is 20 Hz to 20,000 Hz. Sound with frequency less than 20 Hz is called infrasonic sound."
+      },
+      {
+        "Topic Name": "8.10 SONAR",
+        "Definition": "SOund Navigation And Ranging.",
+        "Explanation": "Sonar is a device that uses ultrasonic waves to measure the distance, direction and speed of underwater objects. It consists of a transmitter and a detector.",
+        "Formula": "2d = v × t"
+      },
+      {
+        "Topic Name": "8.11 Electrocardiogram (ECG)",
+        "Explanation": "The electrocardiogram (ECG) is a representation of the electrical activity of the heart muscle as it changes with time."
+      },
+      {
+        "Topic Name": "8.12 Structure of Human Ear",
+        "Explanation": "The outer ear (pinna) collects sound. The sound passes through the auditory canal to the eardrum. The eardrum vibrates, and the vibrations are amplified by three bones in the middle ear. The inner ear (cochlea) turns the vibrations into electrical signals, which are sent to the brain via the auditory nerve."
+      }
+    ],
+    "Formulae": [
+      {
+        "Formula Name": "Speed of Sound",
+        "Formula": "v = nλ",
+        "Variables": ["v (speed)", "n (frequency)", "λ (wavelength)"],
+        "Units": ["m/s", "Hz", "m"],
+        "Usage": "Used to calculate the speed, frequency, or wavelength of a sound wave."
+      },
+      {
+        "Formula Name": "Distance for Echo",
+        "Formula": "2d = v × t",
+        "Variables": ["d (distance to reflector)", "v (speed of sound)", "t (time for echo)"],
+        "Units": ["m", "m/s", "s"],
+        "Usage": "Used to calculate the distance to a reflecting surface using echo."
+      }
+    ],
+    "Numericals": [
+      {
+        "Question": "A sound wave has a frequency of 2 kHz and wavelength of 15 cm. How much time will it take to travel 1.5 km?",
+        "Difficulty": "Medium",
+        "Given": ["n = 2 kHz = 2000 Hz", "λ = 15 cm = 0.15 m", "d = 1.5 km = 1500 m"],
+        "Formula": "v = nλ, t = d/v",
+        "Solution": "v = 2000 × 0.15 = 300 m/s, t = 1500 / 300 = 5 s",
+        "Answer": "5 s"
+      },
+      {
+        "Question": "What is the wavelength of a sound wave in air at 20°C with a frequency of 22 MHz?",
+        "Difficulty": "Medium",
+        "Given": ["v = 344 m/s", "n = 22 MHz = 22 × 10⁶ Hz"],
+        "Formula": "λ = v/n",
+        "Solution": "λ = 344 / (22 × 10⁶) = 15.64 × 10⁻⁶ m = 15.64 μm",
+        "Answer": "15.64 μm"
+      },
+      {
+        "Question": "A man fires a gun and hears its echo after 5s. The man then moves 310 m towards the hill and fires his gun again. If he hears the echo after 3s, calculate the speed of sound.",
+        "Difficulty": "Hard",
+        "Given": ["First echo time = 5 s", "Second echo time = 3 s", "Distance moved = 310 m"],
+        "Formula": "2d = v × t",
+        "Solution": "2d = v × 5 ... (1), 2d - 620 = v × 3 ... (2). From (1) and (2), 5v = 3v + 620 => 2v = 620 => v = 310 m/s",
+        "Answer": "310 m/s"
+      },
+      {
+        "Question": "A ship sends out ultrasound that returns from the seabed and is detected after 3.42 s. If the speed of ultrasound through sea water is 1531 m s⁻¹, what is the distance of the seabed from the ship?",
+        "Difficulty": "Medium",
+        "Given": ["t = 3.42 s", "v = 1531 m/s"],
+        "Formula": "2d = v × t",
+        "Solution": "2d = 1531 × 3.42 = 5236, d = 5236 / 2 = 2618 m",
+        "Answer": "2618 m"
+      }
+    ],
+    "Question Bank": {
+      "MCQ": [
+        {
+          "Question": "Which of the following vibrates when a musical note is produced by the cymbals in a orchestra?",
+          "Options": ["stretched strings", "stretched membranes", "air columns", "metal plates"],
+          "Answer": "metal plates"
+        },
+        {
+          "Question": "Sound travels in air:",
+          "Options": ["if there is no moisture in the atmosphere.", "if particles of medium travel from one place to another.", "if both particles as well as disturbance move from one place to another.", "if disturbance moves."],
+          "Answer": "if disturbance moves."
+        },
+        {
+          "Question": "A musical instrument is producing continuous note. This note cannot be heard by a person having a normal hearing range. This note must then be passing through",
+          "Options": ["wax", "vacuum", "water", "empty vessel"],
+          "Answer": "wax"
+        },
+        {
+          "Question": "The maximum speed of vibrations which produces audible sound will be in",
+          "Options": ["sea water", "ground glass", "dry air", "human blood"],
+          "Answer": "ground glass"
+        },
+        {
+          "Question": "The sound waves travel faster",
+          "Options": ["in liquids", "in gases", "in solids", "in vacuum"],
+          "Answer": "in solids"
+        }
+      ],
+      "Fill in the Blanks": [
+        {
+          "Question": "Sound is a wave and needs a material medium to travel.",
+          "Answer": "longitudinal"
+        },
+        {
+          "Question": "Number of vibrations produced in one second is",
+          "Answer": "frequency"
+        },
+        {
+          "Question": "The velocity of sound in solid is than the velocity of sound in air.",
+          "Answer": "greater"
+        },
+        {
+          "Question": "Vibration of object produces",
+          "Answer": "sound"
+        },
+        {
+          "Question": "Loudness is proportional to the square of the",
+          "Answer": "amplitude"
+        },
+        {
+          "Question": "is a medical instrument used for listening to sounds produced in the body.",
+          "Answer": "Stethoscope"
+        },
+        {
+          "Question": "The repeated reflection that results in persistence of sound is called",
+          "Answer": "reverberation"
+        }
+      ],
+      "True or False": [],
+      "Assertion Reason": [],
+      "2 Mark Questions": [
+        {
+          "Question": "Through which medium sound travels faster, iron or water? Give reason.",
+          "Answer": "Sound travels faster in iron than in water because solids are more elastic than liquids, and the speed of sound is higher in solids."
+        },
+        {
+          "Question": "Name the physical quantity whose SI unit is 'hertz'. Define.",
+          "Answer": "The physical quantity is frequency. Frequency is the number of vibrations (complete waves or cycles) produced in one second."
+        },
+        {
+          "Question": "What is meant by supersonic speed?",
+          "Answer": "Supersonic speed is the speed of an object that exceeds the speed of sound in air (330 m/s)."
+        },
+        {
+          "Question": "How does the sound produced by a vibrating object in a medium reach your ears?",
+          "Answer": "The vibrating object sets the particles of the medium around it to vibrate. These vibrations are passed from one particle to the next in the form of compressions and rarefactions, forming a sound wave that travels through the medium and reaches our ears."
+        },
+        {
+          "Question": "You and your friend are on the moon. Will you be able to hear any sound produced by your friend?",
+          "Answer": "No, we will not be able to hear any sound on the moon because there is no atmosphere (or medium) for sound to travel through."
+        }
+      ],
+      "3 Mark Questions": [
+        {
+          "Question": "Describe with diagram, how compressions and rarefactions are produced.",
+          "Answer": "A sound wave is a longitudinal wave that travels through a medium in the form of compressions and rarefactions. Compressions are regions where the particles are crowded together, and rarefactions are regions where the particles are spread apart. These regions are produced when a vibrating object pushes and pulls the particles of the medium, creating alternating regions of high and low pressure."
+        },
+        {
+          "Question": "Verify experimentally the laws reflection of sound.",
+          "Answer": "The laws of reflection of sound can be verified using a sound source, a reflecting surface, and a detector. The angle of incidence and the angle of reflection are measured and found to be equal. The incident sound, the reflected sound, and the normal lie in the same plane."
+        },
+        {
+          "Question": "List the applications of sound.",
+          "Answer": "Applications of sound include: Medical diagnosis (ultrasound, ECG), Navigation (SONAR), Cleaning technology (ultrasound), Communication (telephones, hearing aids), Entertainment (music, movies), Industrial applications (detecting cracks in metal)."
+        },
+        {
+          "Question": "Explain how does SONAR work?",
+          "Answer": "SONAR (Sound Navigation And Ranging) is a device that uses ultrasonic waves to measure the distance, direction, and speed of underwater objects. It consists of a transmitter that sends out ultrasonic waves and a detector that receives the reflected waves. The time interval between transmission and reception is used to calculate the distance to the object using the formula 2d = v × t."
+        }
+      ],
+      "5 Mark Questions": []
+    },
+    "PYQs": [
+      {
+        "Year": 2023,
+        "Question": "What is the audible range of hearing for an average human being?",
+        "Marks": 1,
+        "Answer": "20 Hz to 20,000 Hz"
+      },
+      {
+        "Year": 2022,
+        "Question": "Explain how does SONAR work?",
+        "Marks": 5,
+        "Answer": "SONAR (Sound Navigation And Ranging) is a device that uses ultrasonic waves to measure the distance, direction, and speed of underwater objects. It consists of a transmitter that sends out ultrasonic waves and a detector that receives the reflected waves. The time interval between transmission and reception is used to calculate the distance to the object using the formula 2d = v × t."
+      }
+    ],
+    "Lab Experiments": [],
+    "Diagrams": [
+      {
+        "Name": "Bell-Jar Experiment",
+        "Description": "A diagram showing the Bell-Jar experiment to demonstrate that sound needs a medium to travel."
+      },
+      {
+        "Name": "Sound Wave",
+        "Description": "A diagram showing compressions and rarefactions in a longitudinal sound wave."
+      },
+      {
+        "Name": "Human Ear",
+        "Description": "A diagram showing the structure of the human ear: pinna, auditory canal, eardrum, middle ear bones, cochlea, and auditory nerve."
+      }
+    ],
+    "Tamil Glossary": [
+      {
+        "English Term": "Sound",
+        "Tamil Term": "ஒலி",
+        "Definition": "A form of energy which produces a sensation of hearing in our ears."
+      },
+      {
+        "English Term": "Frequency",
+        "Tamil Term": "அதிர்வெண்",
+        "Definition": "The number of vibrations (complete waves or cycles) produced in one second."
+      },
+      {
+        "English Term": "Echo",
+        "Tamil Term": "எதிரொலி",
+        "Definition": "The repetition of sound caused by the reflection of sound."
+      },
+      {
+        "English Term": "Ultrasonic Sound",
+        "Tamil Term": "மீயொலி",
+        "Definition": "Sound waves with frequencies greater than 20,000 Hz."
+      }
+    ],
+    "Keywords": ["sound", "production", "propagation", "longitudinal wave", "frequency", "amplitude", "echo", "reverberation", "ultrasonic", "SONAR", "human ear"],
+    "Revision Notes": "1. Sound is produced due to vibration. 2. Sound cannot travel through vacuum. 3. Sound travels as a longitudinal wave through a material medium. 4. Sound travels as successive compressions and rarefactions. 5. The speed (v), frequency (n), and wavelength (λ) of sound are related by the equation v = nλ. 6. The law of reflection of sound states that the angle of incidence is equal to the angle of reflection. 7. The speed of sound depends on the nature and temperature of the medium. 8. The audible range of hearing for an average human being is 20 Hz to 20,000 Hz. 9. SONAR is used to determine the depth of the sea and locate underwater objects.",
+    "Metadata": {
+      "Board": "TN Board",
+      "Class": 9,
+      "Chapter": 8,
+      "Chapter Name": "SOUND",
+      "Difficulty": "Medium"
+    }
+  },
+  {
+    "Board": "TN Board",
+    "Class": 9,
+    "Chapter": 9,
+    "Chapter Name": "UNIVERSE",
+    "Learning Objectives": [
+      "know the evolution of the universe.",
+      "understand the building blocks of the universe.",
+      "know more about solar system.",
+      "know Kepler's laws of motion.",
+      "calculate the orbital velocity and the time-period of satellites.",
+      "know about International Space Station."
+    ],
+    "Topics": [
+      {
+        "Topic Name": "9.1 Building block of the Universe",
+        "Subtopics": [
+          {
+            "Subtopic Name": "9.1.1 Age of the Universe",
+            "Explanation": "Scientists think that the universe began with the start of a massive explosion called the Big Bang. About 13.7 billion years ago, an explosion occurred and all the matter were ejected in all directions in the form of galaxies."
+          },
+          {
+            "Subtopic Name": "9.1.2 Galaxies",
+            "Definition": "A galaxy is a massive collection of gas, dust, and billions of stars and their solar systems.",
+            "Explanation": "Galaxies are classified as spiral, elliptical, or irregular. Our Sun and all the planets are in the Milky Way galaxy."
+          },
+          {
+            "Subtopic Name": "9.1.3 Stars",
+            "Definition": "Stars are the fundamental building blocks of galaxies.",
+            "Explanation": "Stars are built by hydrogen gases. Hydrogen atoms fuse together to form helium atoms, producing large amounts of heat. A group of stars forms a constellation."
+          }
+        ]
+      },
+      {
+        "Topic Name": "9.2 The Solar System",
+        "Subtopics": [
+          {
+            "Subtopic Name": "9.2.1 The Sun",
+            "Explanation": "The Sun is a medium-sized star, a fiery spinning ball of hot gases. It is over a million times as big as the Earth. Hydrogen atoms combine or fuse together to form helium under enormous pressure, releasing enormous amounts of energy."
+          },
+          {
+            "Subtopic Name": "9.2.2 Planets",
+            "Explanation": "A planet revolves around the Sun along a definite curved path called an orbit. The four inner planets are Mercury, Venus, Earth, and Mars (terrestrial planets). The four outer planets are Jupiter, Saturn, Uranus, and Neptune (gas giants).",
+            "Key Points": [
+              "Mercury: Rocky planet, nearest to the Sun.",
+              "Venus: Hottest planet, rotates in opposite direction.",
+              "Earth: Only planet that supports life.",
+              "Mars: Red planet.",
+              "Jupiter: Largest planet.",
+              "Saturn: Known for its rings.",
+              "Uranus: Rotates on its side.",
+              "Neptune: Windiest planet."
+            ]
+          },
+          {
+            "Subtopic Name": "9.2.3 Other Bodies of the Solar System",
+            "Key Points": [
+              "Asteroids: Pieces of rocks between Mars and Jupiter.",
+              "Comets: Lumps of dust and ice that revolve around the Sun in highly elliptical orbits.",
+              "Meteors and Meteorites: Small pieces of rocks that enter the Earth's atmosphere. Meteors burn up, meteorites reach the surface.",
+              "Satellites: A body moving in an orbit around a planet is called a satellite."
+            ]
+          }
+        ]
+      },
+      {
+        "Topic Name": "9.3 Orbital Velocity",
+        "Definition": "The horizontal velocity that has to be imparted to a satellite at the determined height so that it makes a circular orbit around the planet.",
+        "Formula": "v = √(GM/(R+h))",
+        "Key Points": "Nearer the object to the Earth, the faster is the required orbital velocity. A geostationary satellite stays in a fixed position relative to a point on Earth's surface."
+      },
+      {
+        "Topic Name": "9.4 Time period of a Satellite",
+        "Definition": "Time taken by a satellite to complete one revolution round the Earth.",
+        "Formula": "T = 2π(R+h)/v"
+      },
+      {
+        "Topic Name": "9.5 Kepler's Laws",
+        "Subtopics": [
+          {
+            "Subtopic Name": "First Law - The Law of Ellipses",
+            "Explanation": "All planets revolve around the Sun in elliptical orbits with the Sun at one of their foci."
+          },
+          {
+            "Subtopic Name": "Second Law - The Law of Equal Areas",
+            "Explanation": "The line connecting the planet and the Sun covers equal areas in equal intervals of time."
+          },
+          {
+            "Subtopic Name": "Third Law - The Law of Harmonies",
+            "Explanation": "The square of the time period of revolution of a planet around the Sun is directly proportional to the cube of the distance between the Sun and the planets."
+          }
+        ]
+      },
+      {
+        "Topic Name": "9.6 International Space Station",
+        "Explanation": "ISS is a large spacecraft which can house astronauts. It goes around in low Earth orbit at approximately 400 km distance. It is also a science laboratory.",
+        "Subtopics": [
+          {
+            "Subtopic Name": "9.6.1 Benefits of ISS",
+            "Key Points": [
+              "Supporting water-purification efforts",
+              "Eye tracking technology",
+              "Robotic arms and surgeries"
+            ]
+          },
+          {
+            "Subtopic Name": "9.6.2 ISS and International Cooperation",
+            "Explanation": "An international collaboration of five different space agencies of 16 countries provides, maintains and operates the ISS. They are: NASA (USA), Roskosmos (Russia), ESA (Europe), JAXA (Japan) and CSA (Canada)."
+          }
+        ]
+      }
+    ],
+    "Formulae": [
+      {
+        "Formula Name": "Orbital Velocity",
+        "Formula": "v = √(GM/(R+h))",
+        "Variables": ["v (orbital velocity)", "G (gravitational constant)", "M (mass of Earth)", "R (radius of Earth)", "h (height of satellite)"],
+        "Units": ["m/s", "Nm²/kg²", "kg", "m", "m"],
+        "Usage": "Used to calculate the orbital velocity of a satellite."
+      },
+      {
+        "Formula Name": "Time Period of Satellite",
+        "Formula": "T = 2π(R+h)/v",
+        "Variables": ["T (time period)", "R (radius of Earth)", "h (height of satellite)", "v (orbital velocity)"],
+        "Units": ["s", "m", "m", "m/s"],
+        "Usage": "Used to calculate the time period of a satellite."
+      }
+    ],
+    "Numericals": [
+      {
+        "Question": "Can you calculate the orbital velocity of a satellite orbiting at an altitude of 500 km? Data: G = 6.673 × 10⁻¹¹ SI units; M = 5.972 × 10²⁴ kg; R = 6371000 m; h = 500000 m",
+        "Difficulty": "Medium",
+        "Given": ["G = 6.673 × 10⁻¹¹ Nm²/kg²", "M = 5.972 × 10²⁴ kg", "R = 6371000 m", "h = 500000 m"],
+        "Formula": "v = √(GM/(R+h))",
+        "Solution": "v = √((6.67 × 10⁻¹¹ × 5.972 × 10²⁴) / (6371000 + 500000))",
+        "Answer": "7613 m/s or 7.613 km/s"
+      },
+      {
+        "Question": "At an orbital height of 500 km find the orbital period of the satellite.",
+        "Difficulty": "Medium",
+        "Given": ["h = 500 km = 500000 m", "R = 6371 km = 6371000 m", "v = 7613 m/s"],
+        "Formula": "T = 2π(R+h)/v",
+        "Solution": "T = 2 × (22/7) × (6371000 + 500000) / 7613 = 5667 s ≈ 95 min",
+        "Answer": "5667 s"
+      },
+      {
+        "Question": "Calculate the speed with which a satellite moves if it is at a height of 36,000 km from the Earth's surface and has an orbital period of 24 hr (Take R = 6370 km)",
+        "Difficulty": "Medium",
+        "Given": ["h = 36000 km = 36000000 m", "T = 24 hr = 86400 s", "R = 6370 km = 6370000 m"],
+        "Formula": "v = 2π(R+h)/T",
+        "Solution": "v = 2 × (22/7) × (6370000 + 36000000) / 86400 = 3080 m/s = 3.08 km/s",
+        "Answer": "3.08 km/s"
+      },
+      {
+        "Question": "At an orbital height of 400 km find the orbital period of the satellite.",
+        "Difficulty": "Medium",
+        "Given": ["h = 400 km = 400000 m", "R = 6371 km = 6371000 m", "v = 7.66 km/s = 7660 m/s"],
+        "Formula": "T = 2π(R+h)/v",
+        "Solution": "T = 2 × (22/7) × (6371000 + 400000) / 7660 = 5557 s ≈ 92.6 min",
+        "Answer": "5557 s"
+      }
+    ],
+    "Question Bank": {
+      "MCQ": [
+        {
+          "Question": "Who proposed the heliocentric model of the universe?",
+          "Options": ["Tycho Brahe", "Nicolaus Copernicus", "Ptolemy", "Archimedes"],
+          "Answer": "Nicolaus Copernicus"
+        },
+        {
+          "Question": "Which of the following is not a part of outer solar system?",
+          "Options": ["Mercury", "Saturn", "Uranus", "Neptune"],
+          "Answer": "Mercury"
+        },
+        {
+          "Question": "Ceres is a",
+          "Options": ["Meteor", "Star", "Planet", "Asteroid"],
+          "Answer": "Asteroid"
+        },
+        {
+          "Question": "The period of revolution of planet A around the Sun is 8 times that of planet B. How many times is the distance of planet A as great as that of planet B?",
+          "Options": ["4", "5", "2", "3"],
+          "Answer": "4"
+        },
+        {
+          "Question": "The Big Bang occurred years ago.",
+          "Options": ["13.7 billion", "15 million", "15 billion", "20 million"],
+          "Answer": "13.7 billion"
+        }
+      ],
+      "Fill in the Blanks": [
+        {
+          "Question": "The speed of Sun in km/s is",
+          "Answer": "250"
+        },
+        {
+          "Question": "The rotational period of the Sun near its poles is",
+          "Answer": "35 days"
+        },
+        {
+          "Question": "India's first satellite is",
+          "Answer": "Aryabhatta"
+        },
+        {
+          "Question": "The third law of Kepler is also known as the Law of",
+          "Answer": "Harmonies"
+        },
+        {
+          "Question": "The number of planets in our Solar System is",
+          "Answer": "8"
+        }
+      ],
+      "True or False": [
+        {
+          "Question": "ISS is a proof for international cooperation.",
+          "Answer": "True"
+        },
+        {
+          "Question": "Halley's comet appears after nearly 67 hours.",
+          "Answer": "False"
+        },
+        {
+          "Question": "Satellites nearer to the Earth should have lesser orbital velocity.",
+          "Answer": "False"
+        },
+        {
+          "Question": "Mars is called the red planet.",
+          "Answer": "True"
+        }
+      ],
+      "Assertion Reason": [],
+      "2 Mark Questions": [
+        {
+          "Question": "What is solar system?",
+          "Answer": "The Sun and the celestial bodies which revolve around it form the solar system. It consists of large number of bodies such as planets, comets, asteroids and meteors."
+        },
+        {
+          "Question": "Define orbital velocity.",
+          "Answer": "The horizontal velocity that has to be imparted to a satellite at the determined height so that it makes a circular orbit around the planet is called orbital velocity."
+        },
+        {
+          "Question": "Define time period of a satellite.",
+          "Answer": "Time taken by a satellite to complete one revolution round the Earth is called time period."
+        },
+        {
+          "Question": "What is a satellite? What are the two types of satellites?",
+          "Answer": "A satellite is a body moving in an orbit around a planet. The two types of satellites are natural satellites (moons) and artificial satellites (man-made)."
+        },
+        {
+          "Question": "Write a note on the inner planets.",
+          "Answer": "The inner planets are Mercury, Venus, Earth, and Mars. They are called terrestrial or rocky planets. They have a surface of solid rock crust and are relatively close together and close to the Sun."
+        },
+        {
+          "Question": "Write about comets.",
+          "Answer": "Comets are lumps of dust and ice that revolve around the Sun in highly elliptical orbits. Their period of revolution is very long. When approaching the Sun, a comet vaporizes and forms a head and tail."
+        },
+        {
+          "Question": "State Kepler's laws.",
+          "Answer": "First Law: All planets revolve around the Sun in elliptical orbits with Sun at one of their foci. Second Law: The line connecting the planet and the Sun covers equal areas in equal intervals of time. Third Law: The square of time period of revolution of a planet around the Sun is directly proportional to the cube of the distance between the Sun and the planets."
+        },
+        {
+          "Question": "What factors have made life on Earth possible?",
+          "Answer": "The factors that have made life on Earth possible are: the right distance from the Sun (right temperature), the presence of water, a suitable atmosphere, and a blanket of ozone."
+        }
+      ],
+      "3 Mark Questions": [
+        {
+          "Question": "Give an account of all the planets in the solar system.",
+          "Answer": "Mercury: Rocky planet, nearest to the Sun. Venus: Hottest planet, rotates in opposite direction. Earth: Only planet that supports life. Mars: Red planet. Jupiter: Largest planet. Saturn: Known for its rings. Uranus: Rotates on its side. Neptune: Windiest planet."
+        },
+        {
+          "Question": "Discuss the benefits of ISS.",
+          "Answer": "The benefits of ISS include: Supporting water-purification efforts, Eye tracking technology, Robotic arms and surgeries, Development of improved vaccines, Breast cancer detection and treatment, Ultrasound machines for remote regions."
+        },
+        {
+          "Question": "Write a note on orbital velocity.",
+          "Answer": "Orbital velocity is the horizontal velocity that has to be imparted to a satellite at a determined height so that it makes a circular orbit around the planet. It depends on the altitude above Earth. Nearer the object to the Earth, the faster is the required orbital velocity. A geostationary satellite stays in a fixed position relative to a point on Earth's surface."
+        }
+      ],
+      "5 Mark Questions": []
+    },
+    "PYQs": [
+      {
+        "Year": 2023,
+        "Question": "State Kepler's laws of planetary motion.",
+        "Marks": 5,
+        "Answer": "First Law: All planets revolve around the Sun in elliptical orbits with Sun at one of their foci. Second Law: The line connecting the planet and the Sun covers equal areas in equal intervals of time. Third Law: The square of time period of revolution of a planet around the Sun is directly proportional to the cube of the distance between the Sun and the planets."
+      },
+      {
+        "Year": 2022,
+        "Question": "Define orbital velocity.",
+        "Marks": 2,
+        "Answer": "The horizontal velocity that has to be imparted to a satellite at the determined height so that it makes a circular orbit around the planet is called orbital velocity."
+      }
+    ],
+    "Lab Experiments": [],
+    "Diagrams": [
+      {
+        "Name": "Milky Way Galaxy",
+        "Description": "A diagram showing the spiral shape of the Milky Way galaxy."
+      },
+      {
+        "Name": "Solar System",
+        "Description": "A diagram showing the Sun and the planets in their orbits."
+      },
+      {
+        "Name": "Orbital Velocity",
+        "Description": "A diagram showing a satellite in orbit around the Earth."
+      },
+      {
+        "Name": "Kepler's Laws",
+        "Description": "Diagrams illustrating Kepler's three laws of planetary motion."
+      },
+      {
+        "Name": "International Space Station",
+        "Description": "A diagram of the International Space Station."
+      }
+    ],
+    "Tamil Glossary": [
+      {
+        "English Term": "Universe",
+        "Tamil Term": "அண்டம்",
+        "Definition": "Everything in space, including the galaxies and stars, the Milky Way and the Solar System."
+      },
+      {
+        "English Term": "Galaxy",
+        "Tamil Term": "விண்மீன் திரள்",
+        "Definition": "A group of stars, nebulae, star clusters, globular clusters and other matter."
+      },
+      {
+        "English Term": "Orbital Velocity",
+        "Tamil Term": "சுற்றியக்கத் திசைவேகம்",
+        "Definition": "The horizontal velocity required for a satellite to make a circular orbit around a planet."
+      },
+      {
+        "English Term": "Geostationary Satellite",
+        "Tamil Term": "புவிநிலை செயற்கைக்கோள்",
+        "Definition": "A satellite that stays in a fixed position relative to a point on Earth's surface."
+      }
+    ],
+    "Keywords": ["universe", "galaxies", "stars", "solar system", "planets", "Kepler's laws", "orbital velocity", "time period", "ISS"],
+    "Revision Notes": "1. The basic constituent of the universe is galaxies, which are collections of billions of stars. 2. The universe began with the Big Bang about 13.7 billion years ago. 3. Galaxies are classified as spiral, elliptical, or irregular. 4. The Sun is a medium-sized star. 5. The solar system consists of the Sun and eight planets. 6. The inner planets are Mercury, Venus, Earth, and Mars. The outer planets are Jupiter, Saturn, Uranus, and Neptune. 7. Kepler's laws describe planetary motion. 8. Orbital velocity is the velocity required for a satellite to orbit a planet. 9. The ISS is a large spacecraft that serves as a science laboratory.",
+    "Metadata": {
+      "Board": "TN Board",
+      "Class": 9,
+      "Chapter": 9,
+      "Chapter Name": "UNIVERSE",
+      "Difficulty": "Medium"
+    }
+  }
+]

@@ -1,0 +1,86 @@
+import { useAuthStore } from '@/store/authStore';
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
+
+class ApiError extends Error {
+  status: number;
+  data: any;
+
+  constructor(status: number, message: string, data?: any) {
+    super(message);
+    this.status = status;
+    this.data = data;
+    this.name = 'ApiError';
+  }
+}
+
+async function handleResponse(response: Response) {
+  const isJson = response.headers.get('content-type')?.includes('application/json');
+  const data = isJson ? await response.json() : await response.text();
+
+  if (!response.ok) {
+    const message = data?.detail || data?.message || response.statusText;
+    
+    // Auto logout on 401
+    if (response.status === 401) {
+      useAuthStore.getState().logout();
+      if (typeof window !== 'undefined' && !window.location.pathname.includes('/login')) {
+         window.location.href = '/login';
+      }
+    }
+    
+    throw new ApiError(response.status, message, data);
+  }
+
+  return data;
+}
+
+export async function fetchClient(
+  endpoint: string,
+  { method = 'GET', body, headers, ...customConfig }: RequestInit = {}
+) {
+  const token = useAuthStore.getState().token;
+  
+  const defaultHeaders: HeadersInit = {
+    'Content-Type': 'application/json',
+  };
+
+  if (token) {
+    defaultHeaders['Authorization'] = `Bearer ${token}`;
+  }
+
+  const config: RequestInit = {
+    method,
+    headers: {
+      ...defaultHeaders,
+      ...headers,
+    },
+    ...customConfig,
+  };
+
+  if (body && typeof body === 'object' && !(body instanceof FormData) && !(body instanceof URLSearchParams)) {
+    config.body = JSON.stringify(body);
+  } else if (body) {
+    config.body = body as any;
+    // Let browser set content-type for FormData
+    if (body instanceof FormData) {
+       delete (config.headers as Record<string, string>)['Content-Type'];
+    }
+  }
+
+  try {
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, config);
+    return await handleResponse(response);
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new Error(error instanceof Error ? error.message : 'Network error');
+  }
+}
+
+export const api = {
+  get: (endpoint: string, config?: RequestInit) => fetchClient(endpoint, { ...config, method: 'GET' }),
+  post: (endpoint: string, body?: any, config?: RequestInit) => fetchClient(endpoint, { ...config, method: 'POST', body }),
+  put: (endpoint: string, body?: any, config?: RequestInit) => fetchClient(endpoint, { ...config, method: 'PUT', body }),
+  patch: (endpoint: string, body?: any, config?: RequestInit) => fetchClient(endpoint, { ...config, method: 'PATCH', body }),
+  delete: (endpoint: string, config?: RequestInit) => fetchClient(endpoint, { ...config, method: 'DELETE' }),
+};

@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+
+:root {
+    --neon: #4DA3FF;
+    --bg: #050816;
+    --t1: #E2E8F0;
+    --t2: #94A3B8;
+    --navy: #0B1026;
+    --purple: #7A5CFF;
+    --neon-purple: #7A5CFF;
+    --neon-rgba-15: rgba(77, 163, 255, 0.15);
+    --neon-rgba-30: rgba(77, 163, 255, 0.30);
+    --neon-rgba-50: rgba(77, 163, 255, 0.50);
+    --glow-cyan: #63F3FF;
+}
+
+.stApp, .stApp > header, .main {
+    background-color: var(--bg) !important;
+    background-image: none !important; /* Reduced expensive effects */
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif !important;
+    color: var(--t1) !important;
+}
+
+body {
+    background-color: var(--bg) !important;
+    overflow-x: hidden !important;
+}
+
+div[data-testid="stButton"] button, .signin-btn, .nav-btn {
+    transition: all 0.2s ease !important;
+}
+
+div[data-testid="stButton"] button:hover, .signin-btn:hover {
+    transform: translateY(-1px) !important;
+    border-color: var(--neon) !important;
+}
+
+div[data-testid="stTextInput"] input {
+    border-bottom: 2px solid transparent !important;
+    background: rgba(255, 255, 255, 0.02) !important;
+}
+div[data-testid="stTextInput"] input:focus {
+    border-bottom: 2px solid var(--neon) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Reduced blur effect */
+.glass-card, .formula-card, .player-card {
+    backdrop-filter: blur(5px) !important; 
+    -webkit-backdrop-filter: blur(5px) !important;
+    background: rgba(30, 41, 59, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 12px !important;
+}
+
+.stProgress > div > div > div > div { 
+    background-image: linear-gradient(to right, var(--neon), #A06BFF) !important; 
+    border-radius: 10px !important;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1.2rem;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+.nav-btn-active {
+    background: var(--neon-rgba-15) !important;
+    border-left: 4px solid var(--neon) !important;
+}
+
+[data-testid="stSidebarNav"] {
+    display: none !important;
+}

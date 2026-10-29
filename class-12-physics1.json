@@ -1,0 +1,3073 @@
+{
+  "book_title": "Class 12 Physics Volume 1 - English Medium (Tamil Nadu Board)",
+  "units": [
+    {
+      "unit_id": 1,
+      "unit_name": "Electrostatics",
+      "learning_objectives": [
+        "Historical background of electricity and magnetism",
+        "The role of electrostatic force in day-to-day life",
+        "Coulomb's law and superposition principle",
+        "The concept of electric field",
+        "Calculation of electric field for various charge configurations",
+        "Electrostatic potential and electrostatic potential energy",
+        "Electric dipole and dipole moment",
+        "Electric field and electrostatic potential for a dipole",
+        "Electric flux",
+        "Gauss law and its various applications",
+        "Electrostatic properties of conductors and dielectrics",
+        "Polarisation",
+        "Capacitors in series and parallel combinations",
+        "Effect of a dielectric in a capacitor",
+        "Distribution of charges in conductors, corona discharge",
+        "Working of a Van de Graaff generator"
+      ],
+      "topics": [
+        {
+          "topic_name": "Introduction",
+          "subtopics": [
+            {
+              "subtopic_name": "Historical background of electric charges",
+              "content": {
+                "explanation": "The Greeks noticed that amber (a fossilized tree resin) after rubbing with animal fur attracted small pieces of leaves and dust. Later, it was found that a glass rod rubbed with silk cloth also attracts pieces of paper. Benjamin Franklin in the 18th century called one type of charge as positive (+) and another as negative (-).",
+                "definitions": {
+                  "Electric Charge": "An intrinsic and fundamental property of particles.",
+                  "Electrically Neutral": "An object with zero net charge."
+                },
+                "key_points": [
+                  "Like charges repel each other.",
+                  "Unlike charges attract each other.",
+                  "There are only two types of charges in the universe: positive and negative."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Basic properties of charges",
+              "content": {
+                "definitions": {
+                  "Electric Charge": "An intrinsic and fundamental property of particles.",
+                  "Conservation of Charges": "The total electric charge in the universe is constant. Charge can neither be created nor be destroyed, only transferred from one object to another.",
+                  "Quantisation of Charges": "The charge on any object is equal to an integral multiple of the fundamental unit of charge (e)."
+                },
+                "formulae": {
+                  "Quantisation of Charge": "q = ne, where n is an integer (0, ±1, ±2, ...) and e = 1.6 × 10⁻¹⁹ C."
+                },
+                "key_points": [
+                  "The SI unit of charge is coulomb (C).",
+                  "Charge of an electron is -e, and charge of a proton is +e."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Coulomb's Law",
+          "subtopics": [
+            {
+              "subtopic_name": "Statement and Explanation",
+              "content": {
+                "definition": "Coulomb's law states that the electrostatic force between two stationary point charges in vacuum is directly proportional to the product of their magnitudes and inversely proportional to the square of the distance between them.",
+                "formulae": {
+                  "Coulomb's Law": "\\vec{F}_{21} = k \\frac{q_1 q_2}{r^2} \\hat{r}_{12}, where k = \\frac{1}{4\\pi\\epsilon_0} and \\epsilon_0 is the permittivity of free space.",
+                  "Permittivity of Free Space": "\\epsilon_0 = 8.85 \\times 10^{-12} \\text{ C}^2 \\text{N}^{-1} \\text{m}^{-2}."
+                },
+                "key_points": [
+                  "k = 9 × 10⁹ Nm²C⁻².",
+                  "Coulomb force is a central force, acting along the line joining the two charges.",
+                  "It is a conservative force.",
+                  "Coulomb's law is analogous to Newton's law of gravitation."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Superposition Principle",
+              "content": {
+                "definition": "The total force acting on a given charge is the vector sum of forces exerted on it by all the other charges.",
+                "formulae": {
+                  "Superposition Principle": "\\vec{F}_1^{tot} = \\vec{F}_{12} + \\vec{F}_{13} + \\dots = k \\sum_{i=2}^n \\frac{q_1 q_i}{r_{i1}^2} \\hat{r}_{i1}"
+                },
+                "key_points": [
+                  "It is a fundamental principle of electrostatics.",
+                  "Coulomb's law without the superposition principle is incomplete for more than two charges."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Electric Field and Electric Field Lines",
+          "subtopics": [
+            {
+              "subtopic_name": "Electric Field",
+              "content": {
+                "definition": "The electric field at a point is the force experienced by a unit positive charge placed at that point.",
+                "formulae": {
+                  "Electric Field": "\\vec{E} = \\frac{\\vec{F}}{q_0} = \\frac{1}{4\\pi\\epsilon_0} \\frac{q}{r^2} \\hat{r}"
+                },
+                "key_points": [
+                  "Electric field is a vector quantity.",
+                  "Its SI unit is N C⁻¹.",
+                  "The electric field due to a positive charge points away from it, and towards a negative charge.",
+                  "Electric field is independent of the test charge."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Electric Field Lines",
+              "content": {
+                "definition": "Electric field lines are continuous lines that are the visual representation of the electric field in a region of space.",
+                "key_points": [
+                  "Electric field lines start from a positive charge and end at a negative charge or at infinity.",
+                  "They are tangential to the electric field vector at every point.",
+                  "The number of lines is proportional to the magnitude of the charge.",
+                  "They never intersect each other.",
+                  "They are denser in regions of stronger electric field."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Uniform and Non-uniform Electric Field",
+              "content": {
+                "definition": "A uniform electric field has the same magnitude and direction at all points, while a non-uniform field varies in magnitude or direction or both.",
+                "key_points": [
+                  "The electric field created by a point charge is non-uniform.",
+                  "A uniform electric field is represented by equally spaced, parallel field lines."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Electric Dipole and Its Properties",
+          "subtopics": [
+            {
+              "subtopic_name": "Electric Dipole and Dipole Moment",
+              "content": {
+                "definition": "An electric dipole consists of two equal and opposite charges separated by a small distance.",
+                "formulae": {
+                  "Electric Dipole Moment": "\\vec{p} = q \\vec{r}_+ + (-q) \\vec{r}_- = 2qa \\hat{i} (for charges on the x-axis)."
+                },
+                "key_points": [
+                  "The dipole moment is a vector quantity directed from the negative charge to the positive charge.",
+                  "Its SI unit is C m."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Electric Field due to a Dipole",
+              "content": {
+                "explanation": "The electric field of a dipole can be calculated along its axial line and equatorial plane. At far distances, the field due to a dipole varies as 1/r³.",
+                "formulae": {
+                  "Axial field": "\\vec{E}_{\\text{axial}} = \\frac{1}{4\\pi\\epsilon_0} \\frac{2\\vec{p}}{r^3} (r >> a)",
+                  "Equatorial field": "\\vec{E}_{\\text{equatorial}} = -\\frac{1}{4\\pi\\epsilon_0} \\frac{\\vec{p}}{r^3} (r >> a)",
+                  "Torque on a dipole": "\\vec{\\tau} = \\vec{p} \\times \\vec{E}"
+                },
+                "key_points": [
+                  "The magnitude of the electric field on the axial line is twice that on the equatorial line at the same distance.",
+                  "The dipole field falls off faster (1/r³) than a point charge field (1/r²)."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Potential Energy of a Dipole in a Uniform Field",
+              "content": {
+                "definition": "The potential energy of a dipole in a uniform electric field is the work done to rotate it from a reference orientation.",
+                "formulae": {
+                  "Potential Energy": "U = -\\vec{p} \\cdot \\vec{E} = -pE \\cos \\theta"
+                },
+                "key_points": [
+                  "The potential energy is minimum when the dipole is aligned parallel to the field (θ = 0°).",
+                  "It is maximum when the dipole is aligned anti-parallel to the field (θ = 180°)."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Electrostatic Potential and Potential Energy",
+          "subtopics": [
+            {
+              "subtopic_name": "Electrostatic Potential",
+              "content": {
+                "definition": "The electric potential at a point is the work done by an external force to bring a unit positive charge from infinity to that point.",
+                "formulae": {
+                  "Potential due to a point charge": "V = \\frac{1}{4\\pi\\epsilon_0} \\frac{q}{r}",
+                  "Potential due to a dipole": "V = \\frac{1}{4\\pi\\epsilon_0} \\frac{\\vec{p} \\cdot \\hat{r}}{r^2} (r >> a)",
+                  "Relation between E and V": "\\vec{E} = -\\nabla V"
+                },
+                "key_points": [
+                  "Electric potential is a scalar quantity.",
+                  "Its SI unit is volt (V) (J C⁻¹).",
+                  "A positive charge moves from higher to lower potential; a negative charge moves from lower to higher potential."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Equipotential Surface",
+              "content": {
+                "definition": "A surface on which all points are at the same electric potential.",
+                "key_points": [
+                  "Work done to move a charge on an equipotential surface is zero.",
+                  "The electric field is always perpendicular to the equipotential surface."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Electrostatic Potential Energy of a System of Charges",
+              "content": {
+                "definition": "The potential energy of a system of charges is the work required to assemble the charges from infinity.",
+                "formulae": {
+                  "PE of two charges": "U = \\frac{1}{4\\pi\\epsilon_0} \\frac{q_1 q_2}{r}",
+                  "PE of three charges": "U = \\frac{1}{4\\pi\\epsilon_0} \\left( \\frac{q_1 q_2}{r_{12}} + \\frac{q_1 q_3}{r_{13}} + \\frac{q_2 q_3}{r_{23}} \\right)"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Gauss Law and Its Applications",
+          "subtopics": [
+            {
+              "subtopic_name": "Electric Flux",
+              "content": {
+                "definition": "The number of electric field lines passing through a given area is called electric flux.",
+                "formulae": {
+                  "Electric Flux": "\\Phi_E = \\int \\vec{E} \\cdot d\\vec{A} = EA \\cos \\theta"
+                },
+                "key_points": [
+                  "It is a scalar quantity.",
+                  "Its SI unit is N m² C⁻¹."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Gauss Law",
+              "content": {
+                "definition": "The total electric flux through any closed surface is equal to the net charge enclosed by the surface divided by ε₀.",
+                "formulae": {
+                  "Gauss Law": "\\Phi_E = \\oint \\vec{E} \\cdot d\\vec{A} = \\frac{Q_{\\text{enclosed}}}{\\epsilon_0}"
+                },
+                "key_points": [
+                  "It is valid for any closed surface (Gaussian surface).",
+                  "It is useful for calculating the electric field of symmetric charge distributions."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Applications of Gauss Law",
+              "content": {
+                "subtopics": [
+                  {
+                    "subtopic_name": "Electric field due to an infinitely long charged wire",
+                    "formulae": {
+                      "Electric Field": "E = \\frac{1}{2\\pi\\epsilon_0} \\frac{\\lambda}{r}"
+                    },
+                    "key_points": [
+                      "The field varies as 1/r."
+                    ]
+                  },
+                  {
+                    "subtopic_name": "Electric field due to an infinite plane sheet of charge",
+                    "formulae": {
+                      "Electric Field": "E = \\frac{\\sigma}{2\\epsilon_0}"
+                    },
+                    "key_points": [
+                      "The field is constant and does not depend on distance from the sheet."
+                    ]
+                  },
+                  {
+                    "subtopic_name": "Electric field due to a uniformly charged spherical shell",
+                    "formulae": {
+                      "Field inside": "E = 0",
+                      "Field on the surface": "E = \\frac{Q}{4\\pi\\epsilon_0 R^2}",
+                      "Field outside": "E = \\frac{Q}{4\\pi\\epsilon_0 r^2}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Conductors and Dielectrics",
+          "subtopics": [
+            {
+              "subtopic_name": "Electrostatic Properties of Conductors",
+              "content": {
+                "key_points": [
+                  "The electric field inside a conductor is zero.",
+                  "The net charge inside a conductor is zero; charges reside only on the surface.",
+                  "The electric field at the surface of a conductor is perpendicular to the surface.",
+                  "The entire conductor is at the same potential (equipotential).",
+                  "Electrostatic shielding: The electric field inside a cavity within a conductor is zero."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Dielectrics or Insulators",
+              "content": {
+                "definition": "Non-conducting materials that can be polarized by an external electric field.",
+                "subtopics": [
+                  {
+                    "subtopic_name": "Non-polar molecules",
+                    "content": "Molecules in which the centres of positive and negative charges coincide, e.g., H₂, O₂, CO₂."
+                  },
+                  {
+                    "subtopic_name": "Polar molecules",
+                    "content": "Molecules with a permanent dipole moment, e.g., H₂O, HCl."
+                  }
+                ],
+                "key_points": [
+                  "Polarization: The dipole moment induced per unit volume in a dielectric.",
+                  "Dielectric strength: The maximum electric field a dielectric can withstand before breakdown."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Capacitors and Capacitance",
+          "subtopics": [
+            {
+              "subtopic_name": "Parallel Plate Capacitor",
+              "content": {
+                "definition": "A capacitor is a device used to store electric charge and energy, consisting of two conductors separated by an insulator.",
+                "formulae": {
+                  "Capacitance": "C = \\frac{Q}{V}",
+                  "Parallel Plate Capacitance": "C = \\frac{\\epsilon_0 A}{d}"
+                },
+                "key_points": [
+                  "The SI unit of capacitance is the farad (F)."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Energy Stored in a Capacitor",
+              "content": {
+                "formulae": {
+                  "Energy": "U = \\frac{Q^2}{2C} = \\frac{1}{2} CV^2 = \\frac{1}{2} \\epsilon_0 E^2 (\\text{Volume})"
+                },
+                "key_points": [
+                  "The energy is stored in the electric field between the plates."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Effect of a Dielectric in a Capacitor",
+              "content": {
+                "key_points": [
+                  "When a dielectric is inserted between the plates of a capacitor, its capacitance increases by a factor of the dielectric constant (εᵣ).",
+                  "If the battery is disconnected, the charge Q remains constant, V decreases, and C increases. Energy stored decreases.",
+                  "If the battery remains connected, the voltage V remains constant, Q increases, and C increases. Energy stored increases."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Capacitors in Series and Parallel",
+              "content": {
+                "formulae": {
+                  "Series": "\\frac{1}{C_s} = \\frac{1}{C_1} + \\frac{1}{C_2} + \\frac{1}{C_3}",
+                  "Parallel": "C_p = C_1 + C_2 + C_3"
+                },
+                "key_points": [
+                  "In series, the charge on each capacitor is the same.",
+                  "In parallel, the voltage across each capacitor is the same."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Distribution of Charges in a Conductor",
+          "subtopics": [
+            {
+              "subtopic_name": "Charge Distribution and Action at Points",
+              "content": {
+                "key_points": [
+                  "The surface charge density (σ) on a conductor is inversely proportional to its radius of curvature (σr = constant).",
+                  "For a sharper edge (smaller radius), the surface charge density and electric field are larger.",
+                  "Action of points (Corona discharge): Due to the high electric field at sharp points, the air gets ionized, leading to a discharge."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Van de Graaff Generator",
+              "content": {
+                "explanation": "A Van de Graaff generator works on the principle of electrostatic induction and action at points to produce a very high potential difference (up to several million volts). It consists of a large hollow conducting sphere, a belt, and combs. The belt carries charges to the inside of the sphere, which then moves to the outer surface.",
+                "key_points": [
+                  "It is used to accelerate charged particles for nuclear disintegration and other applications."
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "id": 1.1,
+          "problem": "Calculate the number of electrons in one coulomb of negative charge.",
+          "solution": "Using q = ne, n = q/e = 1 / (1.6 × 10⁻¹⁹) = 6.25 × 10¹⁸ electrons."
+        },
+        {
+          "id": 1.2,
+          "problem": "Two point charges q1 = +2 μC and q2 = +3 μC are placed 1 m apart. Calculate the force between them.",
+          "solution": "Using F = k q1 q2 / r², F = (9 × 10⁹ × 2 × 10⁻⁶ × 3 × 10⁻⁶) / 1² = 54 × 10⁻³ N (repulsive)."
+        },
+        {
+          "id": 1.3,
+          "problem": "Two equally charged spheres of mass 1 g each are hanging in equilibrium at an angle of 30° with the vertical. The string length is 10 cm. Calculate the charge on each sphere.",
+          "solution": "Using tan θ = Fe / mg, Fe = k q² / (2L sin θ)², we get q = 2L sin θ √(mg tan θ / k) = 8.01 × 10⁻⁸ C = 80.1 nC."
+        },
+        {
+          "id": 1.5,
+          "problem": "Four equal charges of +1 μC are on a circle of radius 1 m. Calculate the total force on one charge.",
+          "solution": "Using superposition, F₁² = 4.5 × 10⁻³ N, F₁³ = 2.25 × 10⁻³ N, F₁⁴ = 4.5 × 10⁻³ N. The resultant is 8.61 × 10⁻³ N along +x."
+        },
+        {
+          "id": 1.6,
+          "problem": "Calculate the electric field at points P and Q for a +1 μC charge at the origin and then for a -2 μC charge.",
+          "solution": "For +1 μC at P (2m): E_p = 2.25 × 10³ N/C. For -2 μC at P (2m): E_p = -4.5 × 10³ N/C."
+        },
+        {
+          "id": 1.10,
+          "problem": "Calculate the electric dipole moment for various charge configurations.",
+          "solution": "The dipole moment is the vector sum of q_i * r_i."
+        },
+        {
+          "id": 1.11,
+          "problem": "A HCl molecule with p = 3.4 × 10⁻³⁰ Cm is in a field of 3 × 10⁴ N/C. Calculate the maximum torque.",
+          "solution": "τ_max = pE = 3.4 × 10⁻³⁰ × 3 × 10⁴ = 10.2 × 10⁻²⁶ Nm."
+        },
+        {
+          "id": 1.12,
+          "problem": "Calculate the potential at points P and Q for a +9 μC charge, and the work done to bring a +2 μC charge from infinity to Q.",
+          "solution": "V_p = 8.1 × 10³ V, V_Q = 5.06 × 10³ V. W = qV = 2 × 10⁻⁶ × 5.06 × 10³ = 10.12 × 10⁻³ J."
+        },
+        {
+          "id": 1.13,
+          "problem": "Where is the potential zero between a +q and -2q charge placed 9m apart?",
+          "solution": "Using V = 0, 1/x - 2/(9-x) = 0, solving gives x = 3m."
+        },
+        {
+          "id": 1.15,
+          "problem": "Find the work required to assemble four charges at the corners of a square, and to bring another charge to the center.",
+          "solution": "The work done is the sum of potential energies of each pair. The potential at the center is zero, so extra work is zero."
+        },
+        {
+          "id": 1.17,
+          "problem": "Calculate the electric flux through a 5cm × 10cm rectangle in a 100 N/C field at 60°.",
+          "solution": "Φ = E A cos θ = 100 × 5 × 10 × 10⁻⁴ × cos 60° = 0.25 N m² C⁻¹."
+        },
+        {
+          "id": 1.18,
+          "problem": "Calculate the electric flux through closed surfaces enclosing charges.",
+          "solution": "By Gauss law, Φ = Q_enclosed / ε₀."
+        },
+        {
+          "id": 1.19,
+          "problem": "Calculate the trajectory of a charged ball in a uniform electric field (including gravitational field).",
+          "solution": "The acceleration is a = (g + qE/m). The range, max height, and time of flight are modified accordingly."
+        },
+        {
+          "id": 1.20,
+          "problem": "Find the capacitance of a parallel plate capacitor with 5 cm sides and 1 mm separation. If connected to 10 V, find the charge.",
+          "solution": "C = ε₀ A / d = 8.85 × 10⁻¹² × 25 × 10⁻⁴ / 1 × 10⁻³ = 22.12 pF. Q = CV = 22.12 × 10⁻¹² × 10 = 221.2 pC."
+        },
+        {
+          "id": 1.21,
+          "problem": "A parallel plate capacitor with mica (εr=5) is connected to 10V. Its area is 6 cm² and separation is 6 mm. Calculate C, Q, and U. If the battery is disconnected and the dielectric is removed, find the new C, Q, and U.",
+          "solution": "With dielectric: C = 4.425 pF, Q = 44.25 pC, U = 2.21 × 10⁻¹⁰ J. After removal: C₀ = 0.885 pF, Q = 44.25 pC, U₀ = 1.105 × 10⁻⁹ J."
+        },
+        {
+          "id": 1.22,
+          "problem": "Find the equivalent capacitance between P and Q for a configuration of capacitors.",
+          "solution": "By identifying series and parallel combinations, C_eq = 6 µF."
+        },
+        {
+          "id": 1.23,
+          "problem": "Two conducting spheres of radii 8 cm and 2 cm are connected by a wire and a total charge of 100 nC is introduced. Find the charge and surface charge density on each sphere.",
+          "solution": "q₁ = 80 nC, q₂ = 20 nC. σ₁ = 0.99 × 10⁻⁶ C/m², σ₂ = 3.9 × 10⁻⁶ C/m²."
+        },
+        {
+          "id": 1.24,
+          "problem": "Calculate the maximum potential of a Van de Graaff generator with R = 0.5 m, given the dielectric strength of air is 3 × 10⁶ V/m.",
+          "solution": "V_max = E_max R = 3 × 10⁶ × 0.5 = 1.5 × 10⁶ V."
+        }
+      ],
+      "numericals": [
+        {
+          "id": 1,
+          "problem": "When two objects are rubbed, a charge of 50 nC is produced. Calculate the number of electrons transferred.",
+          "answer": "31.25 × 10¹⁰ electrons"
+        },
+        {
+          "id": 2,
+          "problem": "Calculate the electrostatic force between two people if they lose 1% of their electrons. Mass of each is 60 kg and distance is 1 m.",
+          "answer": "F_e = 23 × 10²³ N, F_e/W = 3.9 × 10²¹"
+        },
+        {
+          "id": 3,
+          "problem": "Five charges Q are placed on a semicircle. Find the force on a charge q at the center.",
+          "answer": "F = (1/4πε₀) (qQ/R²) (1 + √2) N"
+        },
+        {
+          "id": 4,
+          "problem": "Calculate the charge required to balance the gravitational attraction between Earth and Moon.",
+          "answer": "q ≈ +5.87 × 10¹³ C"
+        },
+        {
+          "id": 5,
+          "problem": "Draw free body diagrams for charges in given configurations.",
+          "answer": "Standard FBDs with mg, T, and Fe."
+        },
+        {
+          "id": 6,
+          "problem": "An electron enters a uniform electric field perpendicular to its velocity. Find its acceleration, velocity, and position.",
+          "answer": "a = -eE/m j, v = v₀ i - (eE/m)t j, r = v₀t i - (1/2)(eE/m)t² j."
+        },
+        {
+          "id": 7,
+          "problem": "Calculate the electric flux through the surfaces of a closed triangular box in a uniform electric field.",
+          "answer": "(a) -15 N m² C⁻¹, (b) 15 N m² C⁻¹, (c) zero."
+        },
+        {
+          "id": 8,
+          "problem": "Given the potential V(x), find the electric field.",
+          "answer": "Using E = -dV/dx. Regions with constant slope have constant E. Example: region A: E = 15 Vm⁻¹, region C: E = -10 Vm⁻¹."
+        },
+        {
+          "id": 9,
+          "problem": "A spark plug with a 0.6 mm gap requires 3 × 10⁶ V/m. Find the potential difference. What if the gap is 1 mm?",
+          "answer": "V = 1800 V. For 1 mm, V = 3000 V."
+        },
+        {
+          "id": 10,
+          "problem": "A +10 μC charge and a -2 μC charge are moved. Find the change in potential energy.",
+          "answer": "ΔU = +1.12 J."
+        },
+        {
+          "id": 11,
+          "problem": "Find the equivalent capacitance for different capacitor configurations.",
+          "answer": "For (a): 6 μF, etc."
+        },
+        {
+          "id": 12,
+          "problem": "An electron and a proton are allowed to fall through a potential difference of 5V between plates separated by 1 mm. Find the time of flight.",
+          "answer": "t_e = 1.5 ns, t_p = 63 ns, t_n = 14.1 ms. The electron reaches first."
+        },
+        {
+          "id": 13,
+          "problem": "Lightning: Potential difference of 3 × 10⁶ V over 1000m. Find the V and U for 25C of charge.",
+          "answer": "V = 3 × 10⁹ V, U = 75 × 10⁹ J."
+        },
+        {
+          "id": 14,
+          "problem": "For a given capacitor network, find the charge, voltage, and energy on each capacitor.",
+          "answer": "Q_a = 24 μC, V_a = 3V, U_a = 36 μJ, etc."
+        },
+        {
+          "id": 15,
+          "problem": "Find the capacitance of capacitors P and Q filled with a dielectric.",
+          "answer": "C_p = (ε₀A/2d)(1+ε_r), C_Q = (2ε₀A/d)(ε_r/(1+ε_r))."
+        }
+      ],
+      "question_bank": {
+        "multiple_choice": [
+          {
+            "question": "Two identical point charges of magnitude -q are fixed. A third charge +q is placed midway. In which direction(s) will the +q charge be stable?",
+            "options": ["A1 and A2", "B1 and B2", "Both directions", "No stable"],
+            "answer": "b"
+          },
+          {
+            "question": "Which charge configuration produces a uniform electric field?",
+            "options": ["Point charge", "Uniformly charged infinite line", "Uniformly charged infinite plane", "Uniformly charged spherical shell"],
+            "answer": "c"
+          },
+          {
+            "question": "What is the ratio of charges q1/q2 from the electric field line pattern?",
+            "options": ["1/5", "25/11", "5", "11/25"],
+            "answer": "d"
+          },
+          {
+            "question": "An electric dipole at 30° to a 2 × 10⁵ N/C field experiences a torque of 8 Nm. If the dipole length is 1 cm, what is the charge?",
+            "options": ["4 mC", "8 mC", "5 mC", "7 mC"],
+            "answer": "b"
+          },
+          {
+            "question": "Rank the electric flux through four Gaussian surfaces.",
+            "options": ["D < C < B < A", "A < B = C < D", "C < A = B < D", "D > C > B > A"],
+            "answer": "a"
+          },
+          {
+            "question": "The total electric flux for a closed surface kept inside water is:",
+            "options": ["80q", "40q", "80ε₀", "160ε₀"],
+            "answer": "b"
+          },
+          {
+            "question": "Two identical conducting balls with positive charges q1 and q2 are touched and separated. The force between them will be:",
+            "options": ["less than before", "same as before", "more than before", "zero"],
+            "answer": "c"
+          },
+          {
+            "question": "Rank the electrostatic potential energies for the given system of charges.",
+            "options": ["1 = 4 < 2 < 3", "2 = 4 < 3 < 1", "2 = 3 < 1 < 4", "3 < 1 < 2 < 4"],
+            "answer": "a"
+          },
+          {
+            "question": "An electric field E = 10x i exists. What is the potential difference V_o - V_A?",
+            "options": ["10 V", "-20 V", "+20 V", "-10 V"],
+            "answer": "c"
+          },
+          {
+            "question": "The correct plot for electrostatic potential due to a uniformly charged spherical shell is:",
+            "options": ["A", "B", "C", "D"],
+            "answer": "b"
+          },
+          {
+            "question": "Work done in moving 50 electrons from 7 V to -4 V is:",
+            "options": ["8.80 × 10⁻¹⁷ J", "-8.80 × 10⁻¹⁷ J", "4.40 × 10⁻¹⁷ J", "5.80 × 10⁻¹⁷ J"],
+            "answer": "a"
+          },
+          {
+            "question": "If the voltage on a capacitor is increased from V to 2V, the conclusion is:",
+            "options": ["Q remains same, C is doubled", "Q is doubled, C doubled", "C remains same, Q doubled", "Both Q and C remain same"],
+            "answer": "c"
+          },
+          {
+            "question": "A parallel plate capacitor stores a charge Q at voltage V. If the area and distance between plates are each doubled, which quantity changes?",
+            "options": ["Capacitance", "Charge", "Voltage", "Energy density"],
+            "answer": "d"
+          },
+          {
+            "question": "The equivalent capacitance between points A and C for a triangular arrangement of three capacitors is:",
+            "options": ["1μF", "2μF", "3μF", "1/4 μF"],
+            "answer": "b"
+          },
+          {
+            "question": "Two metallic spheres of radii 1 cm and 3 cm are given charges. When connected, the final charge on the bigger sphere is:",
+            "options": ["3 × 10⁻² C", "4 × 10⁻² C", "1 × 10⁻² C", "2 × 10⁻² C"],
+            "answer": "a"
+          }
+        ],
+        "short_answer": [
+          {"question": "What is meant by quantisation of charges?"},
+          {"question": "Write down Coulomb's law in vector form and mention what each term represents."},
+          {"question": "What are the differences between Coulomb force and gravitational force?"},
+          {"question": "Write a short note on superposition principle."},
+          {"question": "Define 'electric field'."},
+          {"question": "What is meant by 'electric field lines'?"},
+          {"question": "The electric field lines never intersect. Justify."},
+          {"question": "Define 'electric dipole'. Give the expression for the magnitude of its electric dipole moment and the direction."},
+          {"question": "Write the general definition of electric dipole moment for a collection of point charge."},
+          {"question": "Define 'electrostatic potential'."},
+          {"question": "What is an equipotential surface?"},
+          {"question": "What are the properties of an equipotential surface?"},
+          {"question": "Give the relation between electric field and electric potential."},
+          {"question": "Define 'electrostatic potential energy'."},
+          {"question": "Define 'electric flux'."},
+          {"question": "What is meant by electrostatic energy density?"},
+          {"question": "Write a short note on 'electrostatic shielding'."},
+          {"question": "What is polarisation?"},
+          {"question": "What is dielectric strength?"},
+          {"question": "Define 'capacitance'. Give its unit."},
+          {"question": "What is corona discharge?"}
+        ],
+        "long_answer": [
+          {"question": "Discuss the basic properties of electric charges."},
+          {"question": "Explain in detail Coulomb's law and its various aspects."},
+          {"question": "Define 'electric field' and discuss its various aspects."},
+          {"question": "Calculate the electric field due to a dipole on its axial line and equatorial plane."},
+          {"question": "Derive an expression for the torque experienced by a dipole due to a uniform electric field."},
+          {"question": "Derive an expression for electrostatic potential due to a point charge."},
+          {"question": "Derive an expression for electrostatic potential due to an electric dipole."},
+          {"question": "Obtain an expression for potential energy due to a collection of three point charges which are separated by finite distances."},
+          {"question": "Derive an expression for electrostatic potential energy of the dipole in a uniform electric field."},
+          {"question": "Obtain Gauss law from Coulomb's law."},
+          {"question": "Obtain the expression for electric field due to an infinitely long charged wire."},
+          {"question": "Obtain the expression for electric field due to a charged infinite plane sheet."},
+          {"question": "Obtain the expression for electric field due to a uniformly charged spherical shell."},
+          {"question": "Discuss the various properties of conductors in electrostatic equilibrium."},
+          {"question": "Explain the process of electrostatic induction."},
+          {"question": "Explain dielectrics in detail and how an electric field is induced inside a dielectric."},
+          {"question": "Obtain the expression for capacitance for a parallel plate capacitor."},
+          {"question": "Obtain the expression for energy stored in the parallel plate capacitor."},
+          {"question": "Explain in detail the effect of a dielectric placed in a parallel plate capacitor."},
+          {"question": "Derive the expression for resultant capacitance, when capacitors are connected in series and in parallel."},
+          {"question": "Explain in detail how charges are distributed in a conductor, and the principle behind the lightning conductor."},
+          {"question": "Explain in detail the construction and working of a Van de Graaff generator."}
+        ]
+      },
+      "pyqs": [
+        {
+          "question": "When two objects are rubbed with each other, approximately a charge of 50 nC can be produced in each object. Calculate the number of electrons that must be transferred to produce this charge.",
+          "answer": "31.25 × 10¹⁰ electrons"
+        },
+        {
+          "question": "A wire of resistance 2 ohms per meter is bent to form a circle of radius 1 m. The equivalent resistance between its two diametrically opposite points, A and B is:",
+          "options": ["π Ω", "π/2 Ω", "2π Ω", "π/4 Ω"],
+          "answer": "b"
+        },
+        {
+          "question": "Two identical conducting balls having positive charges q1 and q2 are separated by a centre to centre distance r. If they are made to touch each other and then separated to the same distance, the force between them will be (NSEP 04-05)",
+          "options": ["less than before", "same as before", "more than before", "zero"],
+          "answer": "c"
+        },
+        {
+          "question": "An electric dipole is placed at an alignment angle of 30° with an electric field of 2 × 10⁵ N C⁻¹. It experiences a torque equal to 8 N m. The charge on the dipole if the dipole length is 1 cm is",
+          "options": ["4 mC", "8 mC", "5 mC", "7 mC"],
+          "answer": "b"
+        },
+        {
+          "question": "If voltage applied on a capacitor is increased from V to 2V, choose the correct conclusion.",
+          "options": ["Q remains the same, C is doubled", "Q is doubled, C doubled", "C remains same, Q doubled", "Both Q and C remain same"],
+          "answer": "c"
+        }
+      ]
+    },
+    {
+      "unit_id": 2,
+      "unit_name": "Current Electricity",
+      "learning_objectives": [
+        "Flow of charges in a metallic conductor.",
+        "Ohm's law, electrical resistance, V-I characteristics.",
+        "Carbon resistors and combination of resistors.",
+        "Kirchhoff's laws - Wheatstone's bridge and its applications.",
+        "Electric power and Electric energy.",
+        "Heating effect - Joule's law - applications.",
+        "Thermoelectric effects - Seebeck effect - Peltier effect - Thomson effect."
+      ],
+      "topics": [
+        {
+          "topic_name": "Electric Current",
+          "subtopics": [
+            {
+              "subtopic_name": "Introduction and Definition",
+              "content": {
+                "definition": "Electric current is the rate of flow of electric charge through a given cross-sectional area.",
+                "formulae": {
+                  "Current": "I = dQ/dt"
+                },
+                "key_points": [
+                  "The SI unit of current is the ampere (A).",
+                  "Current is a scalar quantity."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Conventional Current",
+              "content": {
+                "definition": "The direction of current flow from the positive terminal of a battery to the negative terminal.",
+                "key_points": [
+                  "Electrons flow from the negative to the positive terminal.",
+                  "Conventional current is in the opposite direction of electron flow."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Drift Velocity and Mobility",
+              "content": {
+                "definition": "The average velocity acquired by electrons in a conductor under an electric field is called drift velocity.",
+                "formulae": {
+                  "Drift Velocity": "\\vec{v}_d = -\\frac{e\\tau}{m} \\vec{E}",
+                  "Mobility": "\\mu = \\frac{|\\vec{v}_d|}{|\\vec{E}|}"
+                },
+                "key_points": [
+                  "Drift velocity is very small (~10⁻⁴ m/s).",
+                  "Mobility is defined as the drift velocity per unit electric field."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Microscopic Model of Current",
+              "content": {
+                "formulae": {
+                  "Current": "I = neAv_d",
+                  "Current Density": "\\vec{J} = \\sigma \\vec{E} = -\\frac{ne^2\\tau}{m} \\vec{E}"
+                },
+                "key_points": [
+                  "This is the microscopic form of Ohm's law."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Ohm's Law",
+          "subtopics": [
+            {
+              "subtopic_name": "Statement and Explanation",
+              "content": {
+                "definition": "At a constant temperature, the potential difference across a conductor is directly proportional to the current flowing through it.",
+                "formulae": {
+                  "Ohm's Law": "V = IR",
+                  "Resistance": "R = \\rho \\frac{l}{A}"
+                },
+                "key_points": [
+                  "The SI unit of resistance is the ohm (Ω).",
+                  "Ohm's law has limitations; it is not valid for all materials (e.g., non-ohmic devices)."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Resistivity and its Temperature Dependence",
+              "content": {
+                "definition": "Resistivity is the resistance of a material of unit length and unit cross-sectional area.",
+                "formulae": {
+                  "Temperature Dependence": "\\rho_T = \\rho_0 [1 + \\alpha (T - T_0)]"
+                },
+                "key_points": [
+                  "For conductors, resistivity increases with temperature (positive temperature coefficient).",
+                  "For semiconductors, resistivity decreases with temperature (negative temperature coefficient).",
+                  "The temperature coefficient of resistance is denoted by α."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Combination of Resistors",
+          "subtopics": [
+            {
+              "subtopic_name": "Resistors in Series and Parallel",
+              "content": {
+                "formulae": {
+                  "Series": "R_s = R_1 + R_2 + R_3 + ...",
+                  "Parallel": "\\frac{1}{R_p} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\frac{1}{R_3} + ..."
+                },
+                "key_points": [
+                  "In a series combination, the current is the same through all resistors.",
+                  "In a parallel combination, the voltage is the same across all resistors."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Carbon Resistors and Color Coding",
+              "content": {
+                "explanation": "Carbon resistors have color bands to indicate their resistance value and tolerance.",
+                "key_points": [
+                  "The first two bands are significant digits.",
+                  "The third band is a multiplier.",
+                  "The fourth band indicates tolerance."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Kirchhoff's Rules",
+          "subtopics": [
+            {
+              "subtopic_name": "Kirchhoff's Current Rule (Junction Rule)",
+              "content": {
+                "definition": "The algebraic sum of the currents at a junction is zero.",
+                "key_points": [
+                  "This is based on the conservation of charge."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Kirchhoff's Voltage Rule (Loop Rule)",
+              "content": {
+                "definition": "The algebraic sum of the products of current and resistance in a closed loop is equal to the total emf in the loop.",
+                "key_points": [
+                  "This is based on the conservation of energy."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Wheatstone's Bridge",
+          "subtopics": [
+            {
+              "subtopic_name": "Principle and Construction",
+              "content": {
+                "definition": "A circuit used to measure an unknown resistance by comparing it to known resistances.",
+                "formulae": {
+                  "Balance Condition": "\\frac{P}{Q} = \\frac{R}{S}"
+                },
+                "key_points": [
+                  "The bridge is balanced when the galvanometer shows zero deflection."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Meter Bridge",
+              "content": {
+                "formulae": {
+                  "Unknown Resistance": "X = \\frac{R}{100 - l} \\times l"
+                },
+                "key_points": [
+                  "It is a practical form of the Wheatstone's bridge."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Potentiometer",
+          "subtopics": [
+            {
+              "subtopic_name": "Principle",
+              "content": {
+                "definition": "A device used to measure the emf of a cell or compare emfs accurately.",
+                "key_points": [
+                  "The emf of a cell is proportional to the balancing length."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Comparison of emf of Cells",
+              "content": {
+                "formulae": {
+                  "Ratio of emfs": "\\frac{\\epsilon_1}{\\epsilon_2} = \\frac{l_1}{l_2}"
+                }
+              }
+            },
+            {
+              "subtopic_name": "Measurement of Internal Resistance",
+              "content": {
+                "formulae": {
+                  "Internal Resistance": "r = R \\left( \\frac{l_1 - l_2}{l_2} \\right)"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Energy and Power in Electrical Circuits",
+          "subtopics": [
+            {
+              "subtopic_name": "Electric Power",
+              "content": {
+                "definition": "The rate at which electrical energy is delivered to a circuit.",
+                "formulae": {
+                  "Power": "P = VI = I^2R = \\frac{V^2}{R}"
+                },
+                "key_points": [
+                  "The SI unit of power is the watt (W)."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Electric Energy",
+              "content": {
+                "definition": "The total work done by an electrical device.",
+                "formulae": {
+                  "Energy": "E = Pt = VIt = I^2Rt"
+                },
+                "key_points": [
+                  "The commercial unit of electrical energy is the kilowatt-hour (kWh).",
+                  "1 kWh = 3.6 × 10⁶ J."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Cells and Batteries",
+          "subtopics": [
+            {
+              "subtopic_name": "EMF and Internal Resistance",
+              "content": {
+                "definition": "EMF is the potential difference of a cell when no current flows. Internal resistance is the resistance offered by the electrolyte.",
+                "formulae": {
+                  "Terminal Voltage": "V = \\epsilon - Ir"
+                }
+              }
+            },
+            {
+              "subtopic_name": "Cells in Series and Parallel",
+              "content": {
+                "key_points": [
+                  "Cells in series increase the voltage.",
+                  "Cells in parallel increase the current capacity."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Heating Effect of Electric Current",
+          "subtopics": [
+            {
+              "subtopic_name": "Joule's Law of Heating",
+              "content": {
+                "definition": "The heat produced in a resistor is proportional to the square of the current, the resistance, and the time.",
+                "formulae": {
+                  "Heat Produced": "H = I^2Rt = VIt"
+                },
+                "key_points": [
+                  "Applications: Electric heaters, fuses, electric bulbs."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Thermoelectric Effects",
+          "subtopics": [
+            {
+              "subtopic_name": "Seebeck Effect",
+              "content": {
+                "definition": "The production of an emf in a circuit of two different metals when their junctions are at different temperatures."
+              }
+            },
+            {
+              "subtopic_name": "Peltier Effect",
+              "content": {
+                "definition": "The absorption or evolution of heat at a junction when current flows through a thermocouple."
+              }
+            },
+            {
+              "subtopic_name": "Thomson Effect",
+              "content": {
+                "definition": "The absorption or evolution of heat when a current flows through a conductor with a temperature gradient."
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "id": 2.1,
+          "problem": "Compute the current in a wire if a charge of 120 C flows in 1 minute.",
+          "solution": "I = Q/t = 120/60 = 2A."
+        },
+        {
+          "id": 2.2,
+          "problem": "Find the acceleration of an electron in a field of 570 N/C.",
+          "solution": "a = eE/m = 570 × 1.6 × 10⁻¹⁹ / 9.11 × 10⁻³¹ = 1.001 × 10¹⁴ m/s²."
+        },
+        {
+          "id": 2.3,
+          "problem": "A copper wire of 0.5 mm² area carries 0.2 A. Find the drift velocity.",
+          "solution": "v_d = I/(neA) = 0.2 / (8.4 × 10²⁸ × 1.6 × 10⁻¹⁹ × 0.5 × 10⁻⁶) = 0.03 × 10⁻³ m/s."
+        },
+        {
+          "id": 2.4,
+          "problem": "Determine the number of electrons flowing per second when a current of 32 A flows.",
+          "solution": "n = I/e = 32 / 1.6 × 10⁻¹⁹ = 2 × 10²⁰ electrons."
+        },
+        {
+          "id": 2.5,
+          "problem": "Find the current through a 24 Ω resistor when 12 V is applied.",
+          "solution": "I = V/R = 12/24 = 0.5 A."
+        },
+        {
+          "id": 2.6,
+          "problem": "A wire of resistance 20 Ω is stretched to 8 times its original length. Find the new resistance.",
+          "solution": "R₂ = 64 × R₁ = 64 × 20 = 1280 Ω."
+        },
+        {
+          "id": 2.7,
+          "problem": "Find the current through different faces of a rectangular block.",
+          "solution": "I_BC = (C²/A²) * I_AB."
+        },
+        {
+          "id": 2.8,
+          "problem": "Find the equivalent resistance and voltage across each resistor in a series circuit.",
+          "solution": "R_eq = 10 Ω, I = 2.4 A. V₁ = 9.6 V, V₂ = 14.4 V."
+        },
+        {
+          "id": 2.9,
+          "problem": "Find the equivalent resistance and current in a parallel circuit.",
+          "solution": "R_p = 12/5 Ω, I₁ = 6A, I₂ = 4A, I = 10A."
+        },
+        {
+          "id": 2.10,
+          "problem": "Find two resistors whose series equivalent is 15 Ω and parallel equivalent is 56/15 Ω.",
+          "solution": "R₁ = 8 Ω, R₂ = 7 Ω (or R₁ = 7 Ω, R₂ = 8 Ω)."
+        },
+        {
+          "id": 2.11,
+          "problem": "Find the equivalent resistance between A and B for a given network.",
+          "solution": "Solving by series and parallel combinations, R_eq = 6 Ω."
+        },
+        {
+          "id": 2.12,
+          "problem": "Find the equivalent resistance for a bridge-type resistor network.",
+          "solution": "By symmetry, the 5 Ω resistor is redundant. R_eq = 1 Ω."
+        },
+        {
+          "id": 2.13,
+          "problem": "A coil has resistance 3 Ω at 20°C and α = 0.004/°C. Find its resistance at 100°C.",
+          "solution": "R_T = R₀(1 + α(T - T₀)) = 3(1 + 0.004 × 80) = 3.96 Ω."
+        },
+        {
+          "id": 2.14,
+          "problem": "Find the temperature coefficient of resistance if resistance changes from 45 Ω to 85 Ω between 20°C and 40°C.",
+          "solution": "α = (1/R₀)(ΔR/ΔT) = (1/45)(40/20) = 0.044/°C."
+        },
+        {
+          "id": 2.15,
+          "problem": "Identify which bulb glows brighter in parallel and series. Given a 30W and 60W bulb.",
+          "solution": "In parallel, the 60W bulb is brighter. In series, the 30W bulb is brighter."
+        },
+        {
+          "id": 2.16,
+          "problem": "Two bulbs, 20W-220V and 100W-220V, are connected in series to 440V. Which will fuse?",
+          "solution": "R₁ = 2420 Ω, R₂ = 484 Ω. V₁ = 366.6 V, V₂ = 73.3 V. The 20W bulb will fuse."
+        },
+        {
+          "id": 2.17,
+          "problem": "A battery of emf 12V is connected to a 3Ω resistor, current is 3.93 A. Find the terminal voltage and internal resistance.",
+          "solution": "V = IR = 11.79 V. r = ((ε - V)/V) * R = 0.05 Ω."
+        },
+        {
+          "id": 2.18,
+          "problem": "Find the equivalent emf, internal resistance, total current, and terminal voltage for four 9V cells with 0.1Ω each in series.",
+          "solution": "ε_eq = 36 V, r_eq = 0.4 Ω, I = 3.46 A, V = 34.6 V."
+        },
+        {
+          "id": 2.19,
+          "problem": "Find the equivalent emf, internal resistance, and currents for four 5V cells with 0.5Ω each in parallel.",
+          "solution": "ε_eq = 5 V, r_eq = 0.125 Ω, I = 0.5 A."
+        },
+        {
+          "id": 2.20,
+          "problem": "Find the current I in a circuit using Kirchhoff's current rule.",
+          "solution": "I = 0.6 A."
+        },
+        {
+          "id": 2.21,
+          "problem": "Apply Kirchhoff's voltage rule to a complex network.",
+          "solution": "For loop EACE: I₁R₁ + I₂R₂ + I₃R₃ = ε. For loop ABCA: I₄R₄ + I₅R₅ - I₂R₂ = 0."
+        },
+        {
+          "id": 2.22,
+          "problem": "Find the current in the 1 Ω resistor in a given circuit.",
+          "solution": "I₁ = 1.83 A, I₂ = -0.13 A. Current in 1 Ω is from F to E."
+        },
+        {
+          "id": 2.23,
+          "problem": "In a Wheatstone's bridge, P=100Ω, Q=1000Ω, R=40Ω, find S.",
+          "solution": "S = (Q/P)*R = (1000/100)*40 = 400 Ω."
+        },
+        {
+          "id": 2.24,
+          "problem": "Find the value of x in a Wheatstone's bridge with P=500Ω, Q=800Ω, S=1000Ω, R=x+400Ω.",
+          "solution": "500/800 = (x+400)/1000 => x = 225 Ω."
+        },
+        {
+          "id": 2.25,
+          "problem": "In a meter bridge, with Q=15Ω and balancing length ratio 3:2, find P.",
+          "solution": "P = Q * (l₁/l₂) = 15 * (3/2) = 22.5 Ω."
+        },
+        {
+          "id": 2.26,
+          "problem": "In a meter bridge, Q=10Ω and l₁=55cm, find P.",
+          "solution": "P = Q * (l₁/(100-l₁)) = 10 * (55/45) = 12.22 Ω."
+        },
+        {
+          "id": 2.27,
+          "problem": "Find the heat produced in a 10Ω resistor when 5A flows for 5 minutes.",
+          "solution": "H = I²Rt = 25 × 10 × 300 = 75000 J."
+        },
+        {
+          "id": 2.28,
+          "problem": "An electric heater of 10Ω is connected to 220V. How long to heat 1kg of water from 30°C to 60°C?",
+          "solution": "I = 22A, P = I²R = 4840 W. Q = mSΔT = 126 kJ. t = Q/P = 126000/4840 ≈ 26 s."
+        }
+      ],
+      "numericals": [
+        {
+          "id": 1,
+          "problem": "Find the least and maximum resistance from given V-I graphs.",
+          "answer": "Least: R_F = 0.4 Ω, Maximum: R_C = 2.5 Ω."
+        },
+        {
+          "id": 2,
+          "problem": "Lightning: Find the charge, current, and power for 10⁹ J at 5 × 10⁷ V for 0.2s.",
+          "answer": "Q = 20 C, I = 100 A, P = 5 GW."
+        },
+        {
+          "id": 3,
+          "problem": "Calculate current density and drift velocity for a copper wire.",
+          "answer": "J = 2 × 10⁶ A/m², v_d = 15.6 × 10⁻⁵ m/s."
+        },
+        {
+          "id": 4,
+          "problem": "Find the resistance of a nichrome wire at 100°C.",
+          "answer": "R_T = 13.2 Ω."
+        },
+        {
+          "id": 5,
+          "problem": "Find the resistance of a rod made of two different materials.",
+          "answer": "500 Ω."
+        },
+        {
+          "id": 6,
+          "problem": "Calculate the current, voltage, and power for three identical lamps with a switch.",
+          "answer": "S open: I = ε/3R. S closed: I = ε/2R. Power increases."
+        },
+        {
+          "id": 7,
+          "problem": "How to connect 220Ω, 79Ω, and 92Ω resistors to get 150Ω?",
+          "answer": "Parallel combination of 220Ω and 79Ω in series with 92Ω."
+        },
+        {
+          "id": 8,
+          "problem": "A cell gives 0.9A through 2Ω and 0.3A through 7Ω. Find internal resistance.",
+          "answer": "0.5Ω."
+        },
+        {
+          "id": 9,
+          "problem": "Calculate the currents in a given circuit.",
+          "answer": "I₁ = 0.070 A, I₂ = -0.010 A, I₃ = 0.080 A."
+        },
+        {
+          "id": 10,
+          "problem": "Find the potential gradient for a potentiometer of length 4m and resistance 20Ω connected to 4V.",
+          "answer": "0.65 × 10⁻² V/m."
+        },
+        {
+          "id": 11,
+          "problem": "Determine the current through the galvanometer in a given circuit.",
+          "answer": "I_g = 1/11 A."
+        },
+        {
+          "id": 12,
+          "problem": "Two 5V cells in series with an 8Ω resistor and three parallel resistors. Find the currents.",
+          "answer": "Total current = 1A. Currents through 4Ω, 6Ω, 12Ω are 0.5A, 0.33A, 0.17A."
+        },
+        {
+          "id": 13,
+          "problem": "Draw the circuit diagram for four bulbs based on the given observation table.",
+          "answer": "This requires a diagram based on the logic."
+        },
+        {
+          "id": 14,
+          "problem": "A potentiometer gives a balance point at 35cm for 1.25V. What is the emf of a cell that gives a balance point of 63cm?",
+          "answer": "ε₂ = 2.25 V."
+        }
+      ],
+      "question_bank": {
+        "multiple_choice": [
+          {
+            "question": "The following graph shows current versus voltage values of some unknown conductor. What is the resistance of this conductor?",
+            "options": ["2 ohm", "4 ohm", "8 ohm", "1 ohm"],
+            "answer": "a"
+          },
+          {
+            "question": "A wire of resistance 2 ohms per meter is bent to form a circle of radius 1m. The equivalent resistance between its two diametrically opposite points, A and B is:",
+            "options": ["π Ω", "π/2 Ω", "2π Ω", "π/4 Ω"],
+            "answer": "a"
+          },
+          {
+            "question": "A toaster operating at 240V has a resistance of 120Ω. Its power is:",
+            "options": ["400W", "2W", "480W", "240W"],
+            "answer": "c"
+          },
+          {
+            "question": "A carbon resistor of (47 ± 4.7) kΩ to be marked with rings of different colours for its identification. The colour code sequence will be:",
+            "options": ["Yellow - Green - Violet - Gold", "Yellow - Violet - Orange - Silver", "Violet - Yellow - Orange - Silver", "Green - Orange - Violet - Gold"],
+            "answer": "b"
+          },
+          {
+            "question": "What is the value of resistance of the following resistor?",
+            "options": ["100 kΩ", "10 kΩ", "1 kΩ", "1000 kΩ"],
+            "answer": "a"
+          },
+          {
+            "question": "Two wires A and B with circular cross section are made of the same material with equal lengths. Suppose R_A = 3 R_B, then what is the ratio of radius of wire A to that of B?",
+            "options": ["3", "√3", "1/√3", "1/3"],
+            "answer": "c"
+          },
+          {
+            "question": "A wire connected to a power supply of 230 V has power dissipation P1. Suppose the wire is cut into two equal pieces and connected parallel to the same power supply. In this case power dissipation is P2. The ratio P2/P1 is:",
+            "options": ["1", "2", "3", "4"],
+            "answer": "d"
+          },
+          {
+            "question": "In India electricity is supplied at 220V. It is supplied at 110V in USA. If the resistance of a 60W bulb for use in India is R, the resistance of a 60W bulb for use in USA will be:",
+            "options": ["R", "2R", "R/4", "R/2"],
+            "answer": "c"
+          },
+          {
+            "question": "In a large building, there are 15 bulbs of 40W, 5 bulbs of 100W, 5 fans of 80W and 1 heater of 1kW are connected. The voltage of electric mains is 220V. The maximum capacity of the main fuse of the building will be (IIT-JEE 2014)",
+            "options": ["14 A", "8 A", "10 A", "12 A"],
+            "answer": "d"
+          },
+          {
+            "question": "There is a current of 1.0A in the circuit shown below. What is the resistance of P?",
+            "options": ["1.5 Ω", "2.5 Ω", "3.5 Ω", "4.5 Ω"],
+            "answer": "c"
+          },
+          {
+            "question": "What is the current drawn out from the battery?",
+            "options": ["1A", "2A", "3A", "4A"],
+            "answer": "a"
+          },
+          {
+            "question": "The temperature coefficient of resistance of a wire is 0.00125 per °C. At 20°C, its resistance is 1Ω. The resistance of the wire will be 2Ω at:",
+            "options": ["800°C", "700°C", "850°C", "820°C"],
+            "answer": "d"
+          },
+          {
+            "question": "The internal resistance of a 2.1V cell which gives a current of 0.2A through a resistance of 10Ω is:",
+            "options": ["0.2Ω", "0.5Ω", "0.8Ω", "1.0Ω"],
+            "answer": "b"
+          },
+          {
+            "question": "A piece of copper and another of germanium are cooled from room temperature to 80K. The resistance of:",
+            "options": ["each of them increases", "each of them decreases", "copper increases and germanium decreases", "copper decreases and germanium increases"],
+            "answer": "d"
+          },
+          {
+            "question": "In Joule's heating law, when R and t are constant, if the H is taken along the y axis and I² along the x axis, the graph is:",
+            "options": ["straight line", "parabola", "circle", "ellipse"],
+            "answer": "a"
+          }
+        ],
+        "short_answer": [
+          {"question": "Why current is a scalar?"},
+          {"question": "Define current density."},
+          {"question": "Distinguish between drift velocity and mobility."},
+          {"question": "State microscopic form of Ohm's law."},
+          {"question": "State macroscopic form of Ohm's law."},
+          {"question": "What are ohmic and non ohmic devices?"},
+          {"question": "Define electrical resistivity."},
+          {"question": "Define temperature coefficient of resistance."},
+          {"question": "Write a short note on superconductors."},
+          {"question": "What is electric power and electric energy?"},
+          {"question": "Derive the expression for power P = VI in electrical circuit."},
+          {"question": "Write down the various forms of expression for power in electrical circuit."},
+          {"question": "State Kirchhoff's current rule."},
+          {"question": "State Kirchhoff's voltage rule."},
+          {"question": "State the principle of potentiometer."},
+          {"question": "What do you mean by internal resistance of a cell?"},
+          {"question": "State Joule's law of heating."},
+          {"question": "What is Seebeck effect?"},
+          {"question": "What is Thomson effect?"},
+          {"question": "What is Peltier effect?"},
+          {"question": "State the applications of Seebeck effect."}
+        ],
+        "long_answer": [
+          {"question": "Describe the microscopic model of current and obtain microscopic form of Ohm's law."},
+          {"question": "Obtain the macroscopic form of Ohm's law from its microscopic form and discuss its limitation."},
+          {"question": "Explain the equivalent resistance of a series and parallel resistor network."},
+          {"question": "Explain the determination of the internal resistance of a cell using voltmeter."},
+          {"question": "State and explain Kirchhoff's rules."},
+          {"question": "Obtain the condition for bridge balance in Wheatstone's bridge."},
+          {"question": "Explain the determination of unknown resistance using meter bridge."},
+          {"question": "How the emf of two cells are compared using potentiometer?"}
+        ]
+      },
+      "pyqs": [
+        {
+          "question": "The following graph shows current versus voltage values of some unknown conductor. What is the resistance of this conductor?",
+          "options": ["2 ohm", "4 ohm", "8 ohm", "1 ohm"],
+          "answer": "a"
+        },
+        {
+          "question": "The internal resistance of a 2.1V cell which gives a current of 0.2A through a resistance of 10Ω is:",
+          "options": ["0.2Ω", "0.5Ω", "0.8Ω", "1.0Ω"],
+          "answer": "b"
+        },
+        {
+          "question": "A piece of copper and another of germanium are cooled from room temperature to 80K. The resistance of:",
+          "options": ["each of them increases", "each of them decreases", "copper increases and germanium decreases", "copper decreases and germanium increases"],
+          "answer": "d"
+        }
+      ]
+    },
+    {
+      "unit_id": 3,
+      "unit_name": "Magnetism and Magnetic Effects of Electric Current",
+      "learning_objectives": [
+        "Earth's magnetic field and magnetic elements",
+        "Basic properties of magnets",
+        "Statement of Coulomb inverse square law of magnetism",
+        "Magnetic dipole",
+        "Magnetic field due to a dipole along axial line and equatorial line",
+        "Torque acting on a bar magnet in a uniform magnetic field",
+        "Potential energy of a bar magnet placed in a uniform magnetic field",
+        "Magnetic properties - permeability, susceptibility etc",
+        "Classification of magnetic materials - dia, para and ferro magnetic materials",
+        "Concept of Hysteresis",
+        "Magnetic effects of electric current - long straight conductor and circular coil",
+        "Right hand thumb rule and Maxwell's right hand cork screw rule",
+        "Biot- Savart's law - applications",
+        "Tangent law and Tangent Galvanometer",
+        "Current loop as a magnetic dipole",
+        "Magnetic dipole moment of revolving electron",
+        "Ampere's circuital law - applications",
+        "Solenoid and toroid",
+        "Lorentz force - charged particle moving in an electromagnetic field",
+        "Cyclotron",
+        "Force on a current carrying conductor in a magnetic field",
+        "Force between two long parallel current carrying conductor",
+        "Torque on a current loop in a magnetic field",
+        "Moving Coil Galvanometer"
+      ],
+      "topics": [
+        {
+          "topic_name": "Introduction to Magnetism",
+          "subtopics": [
+            {
+              "subtopic_name": "Earth's Magnetic Field and Magnetic Elements",
+              "content": {
+                "key_points": [
+                  "Earth's magnetic field resembles that of a bar magnet.",
+                  "Magnetic declination (D), magnetic dip or inclination (I), and the horizontal component of Earth's magnetic field (B_H).",
+                  "The angle of dip is 0° at the magnetic equator and 90° at the magnetic poles."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Basic Properties of Magnets",
+              "content": {
+                "definitions": {
+                  "Magnetic Dipole Moment": "The product of its pole strength and magnetic length (p_m = q_m * 2l).",
+                  "Magnetic Field": "The force experienced by a unit north pole placed at that point."
+                },
+                "key_points": [
+                  "A magnet always has two poles.",
+                  "Like poles repel, unlike poles attract.",
+                  "A freely suspended magnet aligns itself in the north-south direction."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Coulomb's Law in Magnetism",
+          "subtopics": [
+            {
+              "subtopic_name": "Statement and Explanation",
+              "content": {
+                "definition": "The force between two magnetic poles is directly proportional to the product of their pole strengths and inversely proportional to the square of the distance between them.",
+                "formulae": {
+                  "Coulomb's Law in Magnetism": "F = \\frac{\\mu_0}{4\\pi} \\frac{q_{m1} q_{m2}}{r^2}"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Magnetic Dipole",
+          "subtopics": [
+            {
+              "subtopic_name": "Magnetic Field on Axial and Equatorial Lines",
+              "content": {
+                "formulae": {
+                  "Axial Field": "B_{\\text{axial}} = \\frac{\\mu_0}{4\\pi} \\frac{2p_m}{r^3}",
+                  "Equatorial Field": "B_{\\text{equatorial}} = -\\frac{\\mu_0}{4\\pi} \\frac{p_m}{r^3}"
+                },
+                "key_points": [
+                  "The axial field is twice the equatorial field at the same distance."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Torque on a Bar Magnet",
+              "content": {
+                "formulae": {
+                  "Torque": "\\vec{\\tau} = \\vec{p}_m \\times \\vec{B}"
+                }
+              }
+            },
+            {
+              "subtopic_name": "Potential Energy of a Bar Magnet",
+              "content": {
+                "formulae": {
+                  "Potential Energy": "U = -\\vec{p}_m \\cdot \\vec{B} = -p_m B \\cos \\theta"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Magnetic Properties",
+          "subtopics": [
+            {
+              "subtopic_name": "Magnetising Field, Permeability, and Susceptibility",
+              "content": {
+                "definitions": {
+                  "Magnetising Field (H)": "The magnetic field used to magnetize a specimen.",
+                  "Magnetic Permeability (μ)": "The ability of a material to allow magnetic field lines to pass through it.",
+                  "Relative Permeability (μ_r)": "μ/μ₀.",
+                  "Intensity of Magnetisation (M)": "The net magnetic moment per unit volume.",
+                  "Magnetic Susceptibility (χ_m)": "M/H."
+                }
+              }
+            },
+            {
+              "subtopic_name": "Classification of Magnetic Materials",
+              "content": {
+                "subtopics": [
+                  {
+                    "subtopic_name": "Diamagnetic Materials",
+                    "key_points": [
+                      "Negative susceptibility, slightly less than unity relative permeability.",
+                      "Weakly repelled by a magnetic field.",
+                      "Examples: Bismuth, Copper, Water."
+                    ]
+                  },
+                  {
+                    "subtopic_name": "Paramagnetic Materials",
+                    "key_points": [
+                      "Positive and small susceptibility, greater than unity relative permeability.",
+                      "Weakly attracted by a magnetic field.",
+                      "Examples: Aluminium, Platinum, Oxygen."
+                    ]
+                  },
+                  {
+                    "subtopic_name": "Ferromagnetic Materials",
+                    "key_points": [
+                      "Large positive susceptibility, large relative permeability.",
+                      "Strongly attracted by a magnetic field.",
+                      "Exhibit hysteresis.",
+                      "Examples: Iron, Nickel, Cobalt."
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Hysteresis",
+          "subtopics": [
+            {
+              "subtopic_name": "Concept and Applications",
+              "content": {
+                "definition": "The lagging of magnetic induction (B) behind the magnetising field (H).",
+                "key_points": [
+                  "The area of the hysteresis loop represents the energy loss per unit volume per cycle.",
+                  "Soft magnetic materials have a small hysteresis loop (low coercivity and retentivity).",
+                  "Hard magnetic materials have a large hysteresis loop (high coercivity and retentivity)."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Magnetic Effects of Electric Current",
+          "subtopics": [
+            {
+              "subtopic_name": "Magnetic Field due to a Current Carrying Conductor",
+              "content": {
+                "key_points": [
+                  "A current-carrying conductor produces a magnetic field around it.",
+                  "The field lines are concentric circles around the wire."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Right Hand Thumb Rule and Maxwell's Cork Screw Rule",
+              "content": {
+                "definition": "Rules to find the direction of the magnetic field around a current-carrying conductor."
+              }
+            },
+            {
+              "subtopic_name": "Biot-Savart Law",
+              "content": {
+                "definition": "The magnetic field produced by a current element at a point is proportional to the current, the length of the element, the sine of the angle between the element and the line joining the point, and inversely proportional to the square of the distance.",
+                "formulae": {
+                  "Biot-Savart Law": "d\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{I d\\vec{l} \\times \\hat{r}}{r^2}"
+                }
+              }
+            },
+            {
+              "subtopic_name": "Applications of Biot-Savart Law",
+              "content": {
+                "subtopics": [
+                  {
+                    "subtopic_name": "Magnetic field due to a long straight conductor",
+                    "formulae": {
+                      "Field": "B = \\frac{\\mu_0 I}{2\\pi r}"
+                    }
+                  },
+                  {
+                    "subtopic_name": "Magnetic field at the centre of a circular coil",
+                    "formulae": {
+                      "Field": "B = \\frac{\\mu_0 N I}{2R}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Tangent Galvanometer",
+              "content": {
+                "principle": "Works on the tangent law, B = B_H tan θ.",
+                "formulae": {
+                  "Current": "I = \\frac{2R B_H}{\\mu_0 N} \\tan \\theta"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Current Loop as a Magnetic Dipole",
+          "subtopics": [
+            {
+              "subtopic_name": "Magnetic Dipole Moment of a Current Loop",
+              "content": {
+                "definition": "A current loop behaves as a magnetic dipole with a magnetic moment equal to the product of the current and the area of the loop.",
+                "formulae": {
+                  "Magnetic Moment": "\\vec{p}_m = I \\vec{A}"
+                }
+              }
+            },
+            {
+              "subtopic_name": "Magnetic Dipole Moment of a Revolving Electron",
+              "content": {
+                "formulae": {
+                  "Magnetic Moment": "\\mu_L = \\frac{e}{2m} L = n \\frac{eh}{4\\pi m}",
+                  "Bohr Magneton": "\\mu_B = \\frac{eh}{4\\pi m} = 9.27 \\times 10^{-24} \\text{ A m}^2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Ampere's Circuital Law",
+          "subtopics": [
+            {
+              "subtopic_name": "Statement and Explanation",
+              "content": {
+                "definition": "The line integral of the magnetic field around a closed loop is equal to μ₀ times the net current enclosed by the loop.",
+                "formulae": {
+                  "Ampere's Law": "\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 I_{\\text{enclosed}}"
+                }
+              }
+            },
+            {
+              "subtopic_name": "Applications",
+              "content": {
+                "subtopics": [
+                  {
+                    "subtopic_name": "Magnetic field due to a long straight conductor",
+                    "formulae": {
+                      "Field": "B = \\frac{\\mu_0 I}{2\\pi r}"
+                    }
+                  },
+                  {
+                    "subtopic_name": "Magnetic field inside a solenoid",
+                    "formulae": {
+                      "Field": "B = \\mu_0 n I"
+                    }
+                  },
+                  {
+                    "subtopic_name": "Magnetic field inside a toroid",
+                    "formulae": {
+                      "Field": "B = \\mu_0 n I"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Lorentz Force",
+          "subtopics": [
+            {
+              "subtopic_name": "Motion of a Charge in a Magnetic Field",
+              "content": {
+                "formulae": {
+                  "Lorentz Force": "\\vec{F} = q(\\vec{E} + \\vec{v} \\times \\vec{B})"
+                },
+                "key_points": [
+                  "The magnetic force is always perpendicular to the velocity, so it does no work.",
+                  "The path of a charge in a uniform magnetic field is circular (if v perpendicular to B) or helical (if v has a component parallel to B)."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Cyclotron",
+              "content": {
+                "definition": "A device used to accelerate charged particles.",
+                "principle": "Uses a uniform magnetic field to make the particle follow a circular path and an alternating electric field to accelerate it.",
+                "formulae": {
+                  "Cyclotron Frequency": "f = \\frac{qB}{2\\pi m}"
+                },
+                "key_points": [
+                  "Limitations: The speed is limited by relativistic effects, it cannot accelerate electrons or uncharged particles."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Force on a Current Carrying Conductor",
+          "subtopics": [
+            {
+              "subtopic_name": "Force and Torque",
+              "content": {
+                "formulae": {
+                  "Force on a current element": "d\\vec{F} = I d\\vec{l} \\times \\vec{B}",
+                  "Force between two parallel conductors": "\\frac{F}{l} = \\frac{\\mu_0 I_1 I_2}{2\\pi r}",
+                  "Torque on a current loop": "\\vec{\\tau} = N I \\vec{A} \\times \\vec{B}"
+                },
+                "key_points": [
+                  "Parallel conductors with current in the same direction attract; with opposite directions, they repel.",
+                  "The definition of the ampere is based on the force between two parallel conductors."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Moving Coil Galvanometer",
+              "content": {
+                "definition": "A device used to detect and measure small currents.",
+                "principle": "A current-carrying coil in a magnetic field experiences a torque.",
+                "formulae": {
+                  "Current": "I = G\\theta",
+                  "Current Sensitivity": "I_s = \\frac{NAB}{K}",
+                  "Voltage Sensitivity": "V_s = \\frac{I_s}{R_g}"
+                },
+                "conversion": {
+                  "Ammeter": "By connecting a low resistance (shunt) in parallel.",
+                  "Voltmeter": "By connecting a high resistance in series."
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "id": 3.1,
+          "problem": "The horizontal and vertical components of Earth's magnetic field are 0.15 G and 0.26 G. Find the angle of dip and resultant magnetic field.",
+          "solution": "tan I = 0.26/0.15 = 1.732, I = 60°. B = √(0.15² + 0.26²) = 0.3 G."
+        },
+        {
+          "id": 3.5,
+          "problem": "The repulsive force between two equal magnetic poles in air is 9 × 10⁻³ N at a distance of 10 cm. Find the pole strength.",
+          "solution": "F = (μ₀/4π) * (q_m²/r²) => q_m = 30 N T⁻¹."
+        },
+        {
+          "id": 3.6,
+          "problem": "A short bar magnet has a magnetic moment of 0.5 J/T. Find B at 0.1 m on the axial and equatorial lines.",
+          "solution": "B_axial = 1 × 10⁻⁴ T, B_equatorial = 0.5 × 10⁻⁴ T."
+        },
+        {
+          "id": 3.7,
+          "problem": "Find the energy for a magnetic dipole when aligned parallel and anti-parallel to the field.",
+          "solution": "U_parallel = -p_m B, U_anti-parallel = p_m B."
+        },
+        {
+          "id": 3.12,
+          "problem": "Determine the direction of current in a wire from the given magnetic field pattern.",
+          "solution": "Using the right-hand rule, the current flows upwards."
+        },
+        {
+          "id": 3.13,
+          "problem": "What is the magnetic field at the centre of a loop made of two semicircles?",
+          "solution": "The fields due to the two semicircles are in opposite directions and cancel out, so B = 0."
+        },
+        {
+          "id": 3.14,
+          "problem": "A tangent galvanometer has a coil of diameter 0.24 m with 100 turns. B_H = 25 × 10⁻⁶ T. Find the current for a deflection of 60°.",
+          "solution": "I = (2R B_H)/(μ₀ N) * tan 60° = 0.082 A."
+        },
+        {
+          "id": 3.15,
+          "problem": "Compute the magnetic field of a long, straight wire carrying 1A at a distance of 1m. Compare with Earth's magnetic field.",
+          "solution": "B = (μ₀ I)/(2πr) = 2 × 10⁻⁷ T. It is 100 times smaller than B_Earth (~10⁻⁵ T)."
+        },
+        {
+          "id": 3.17,
+          "problem": "Find the Lorentz force on a charge moving in a magnetic field in different directions.",
+          "solution": "F = q(v × B). Using the right-hand rule, the direction of the force is found."
+        },
+        {
+          "id": 3.18,
+          "problem": "Compute the work done by the Lorentz force on a moving charge.",
+          "solution": "W = 0, as the force is always perpendicular to the velocity."
+        },
+        {
+          "id": 3.19,
+          "problem": "An electron moves in a circle of radius 2.50 mm in a 0.500 T field. Find its speed.",
+          "solution": "v = q r B / m = 2.195 × 10⁸ m/s."
+        },
+        {
+          "id": 3.20,
+          "problem": "A proton moves in a magnetic field with a velocity having components along x and z. Find its acceleration and path.",
+          "solution": "a = 9.58 × 10¹² N/kg. The path is helical with radius 4.18 mm and pitch 25.5 mm."
+        },
+        {
+          "id": 3.21,
+          "problem": "Find the separation distance between two uranium isotopes after a semi-circle in a mass spectrometer.",
+          "solution": "Δd = 1.2 cm."
+        },
+        {
+          "id": 3.22,
+          "problem": "Find the velocity and potential for an electron to move undeflected in crossed E and B fields.",
+          "solution": "v = E/B = 7.23 × 10⁶ m/s. V = 148.65 V."
+        },
+        {
+          "id": 3.24,
+          "problem": "A metallic rod of linear density 0.25 kg/m is on a smooth inclined plane at 45°. A magnetic field of 0.25 T is vertical. Find the current required to keep it stationary.",
+          "solution": "I = (1/B)(m/l)g tan 45° = 9.8 A."
+        },
+        {
+          "id": 3.25,
+          "problem": "Find the current sensitivity and voltage sensitivity of a moving coil galvanometer.",
+          "solution": "I_s = 1 div/μA, V_s = 2 × 10³ div/V, R_g = 0.5 kΩ."
+        },
+        {
+          "id": 3.26,
+          "problem": "Find the percentage change in voltage sensitivity when the resistance of a galvanometer is doubled and current sensitivity is increased by 50%.",
+          "solution": "Voltage sensitivity decreases by 25%."
+        }
+      ],
+      "numericals": [
+        {
+          "id": 1,
+          "problem": "A bar magnet is cut into four equal pieces. What is the magnetic moment of each piece?",
+          "answer": "p_m' = 1/4 p_m."
+        },
+        {
+          "id": 2,
+          "problem": "A conductor of linear mass density 0.2 g/m is suspended in a 1T field. Find the current.",
+          "answer": "2 mA."
+        },
+        {
+          "id": 3,
+          "problem": "A circular coil of area 0.1 cm² is in a 0.2 T field with 3A current. Find torque and force.",
+          "answer": "Torque = 0, Force = 0, average force on each electron = 0.6 × 10⁻²³ N."
+        },
+        {
+          "id": 4,
+          "problem": "A bar magnet in a 0.8 T field at 30° experiences a torque of 0.2 Nm. Find its magnetic moment and work done.",
+          "answer": "p_m = 0.5 A m², W = 0.8 J."
+        },
+        {
+          "id": 5,
+          "problem": "Find the current required to rest a non-conducting sphere of mass 100g and radius 20cm with 5 turns in a 0.5T field.",
+          "answer": "2/π A."
+        },
+        {
+          "id": 6,
+          "problem": "Calculate the magnetic field at the centre of a square loop of side 50 cm carrying 1.5A.",
+          "answer": "3.4 × 10⁻⁶ T."
+        }
+      ],
+      "question_bank": {
+        "multiple_choice": [
+          {
+            "question": "The magnetic field at the centre O of the following current loop is:",
+            "options": ["(a) μI/4r ⊗", "(b) μI/4r ⊙", "(c) μI/2r ⊗", "(d) μI/2r ⊙"],
+            "answer": "a"
+          },
+          {
+            "question": "An electron moves in a straight line inside a charged parallel plate capacitor of uniform charge density σ. The time taken by the electron to cross the parallel plate capacitor undeflected when the plates of the capacitor are kept under constant magnetic field of induction (B) is:",
+            "options": ["(a) ε₀ e l B / σ", "(b) ε₀ l B / σ", "(c) ε₀ l B / eσ", "(d) ε₀ l B / σ"],
+            "answer": "d"
+          },
+          {
+            "question": "A particle of mass m and charge q accelerated through a potential difference V. Find the force experienced when it is kept under perpendicular magnetic field B.",
+            "options": ["(a) √(2q³BV/m)", "(b) √(q³B²V/2m)", "(c) √(2q³B²V/m)", "(d) √(2q³BV/m³)"],
+            "answer": "c"
+          },
+          {
+            "question": "A circular coil of radius 5cm and 50 turns carries 3A. The magnetic dipole moment is nearly:",
+            "options": ["1.0 A m²", "1.2 A m²", "0.5 A m²", "0.8 A m²"],
+            "answer": "b"
+          },
+          {
+            "question": "A thin insulated wire forms a plane spiral of N=100 turns carrying 8mA. The magnetic induction at the centre is:",
+            "options": ["5 μT", "7 μT", "8 μT", "10 μT"],
+            "answer": "b"
+          },
+          {
+            "question": "Three wires of equal lengths are bent into loops (circle, semi-circle, square). Which experiences the greatest torque in a uniform magnetic field?",
+            "options": ["Circle", "Semi-circle", "Square", "All of them"],
+            "answer": "a"
+          },
+          {
+            "question": "Two identical coils of N turns and radius R are placed coaxially at a distance R. Find the magnetic field at a point P at R/2 from each centre.",
+            "options": ["(a) 8Nμ₁I / (√5 R)", "(b) 8Nμ₁I / (5³/² R)", "(c) 8Nμ₁I / (5R)", "(d) 4Nμ₁I / (√5 R)"],
+            "answer": "b"
+          },
+          {
+            "question": "A wire of length l carrying current I along Y direction is kept in a magnetic field. Find the Lorentz force.",
+            "options": ["(a) √(2/3) βIl", "(b) √(1/3) βIl", "(c) √2 βIl", "(d) √(1/2) βIl"],
+            "answer": "a"
+          },
+          {
+            "question": "A bar magnet of length l and magnetic moment p_m is bent in the form of an arc. The new magnetic dipole moment is:",
+            "options": ["(a) p_m", "(b) (3/π) p_m", "(c) (2/π) p_m", "(d) (1/2) p_m"],
+            "answer": "b"
+          },
+          {
+            "question": "A non-conducting charged ring of charge q, mass m, radius r is rotated with angular speed ω. Find the ratio of magnetic moment to angular momentum.",
+            "options": ["(a) q/m", "(b) 2q/m", "(c) q/2m", "(d) q/4m"],
+            "answer": "c"
+          },
+          {
+            "question": "The BH curve for a ferromagnetic material is given. Find the current required to demagnetise it.",
+            "options": ["(a) 1.00 mA", "(b) 1.25 mA", "(c) 1.50 mA", "(d) 1.75 mA"],
+            "answer": "c"
+          },
+          {
+            "question": "Two short bar magnets with moments 1.20 A m² and 1.00 A m² are placed parallel to each other at a distance of 20cm. Find the resultant horizontal magnetic induction at the midpoint.",
+            "options": ["3.60 × 10⁻⁵ Wb/m²", "3.5 × 10⁻⁵ Wb/m²", "2.56 × 10⁻⁴ Wb/m²", "2.2 × 10⁻⁴ Wb/m²"],
+            "answer": "c"
+          },
+          {
+            "question": "If the vertical component of Earth's magnetic field is equal to the horizontal component, what is the angle of dip?",
+            "options": ["30°", "45°", "60°", "90°"],
+            "answer": "b"
+          },
+          {
+            "question": "A flat dielectric disc of radius R with surface charge density σ rotates with angular velocity ω in a magnetic field B. Find the torque.",
+            "options": ["(a) 1/4 σωπBR", "(b) 1/2 σωπBR²", "(c) 1/4 σωπBR³", "(d) 1/4 σωπBR⁴"],
+            "answer": "d"
+          },
+          {
+            "question": "The potential energy of a magnetic dipole with p_m = (-0.5i + 0.4j) Am² in a uniform magnetic field B = 0.2i T is:",
+            "options": ["-0.1J", "-0.8J", "0.1J", "0.8J"],
+            "answer": "c"
+          }
+        ],
+        "short_answer": [
+          {"question": "What is magnetic field?"},
+          {"question": "Define magnetic flux."},
+          {"question": "Define magnetic dipole moment."},
+          {"question": "State Coulomb's inverse law."},
+          {"question": "What is magnetic susceptibility?"},
+          {"question": "State Biot-Savart's law."},
+          {"question": "What is magnetic permeability?"},
+          {"question": "State Ampere's circuital law."},
+          {"question": "Compare dia, para and ferro-magnetism."},
+          {"question": "What is meant by hysteresis?"},
+          {"question": "Define magnetic declination and inclination."},
+          {"question": "What is resonance condition in cyclotron?"},
+          {"question": "Define ampere."},
+          {"question": "State Fleming's left hand rule."},
+          {"question": "Is an ammeter connected in series or parallel in a circuit? Why?"},
+          {"question": "Explain the concept of velocity selector."},
+          {"question": "Why is the path of a charged particle not a circle when its velocity is not perpendicular to the magnetic field?"},
+          {"question": "Give the properties of dia / para / ferromagnetic materials."},
+          {"question": "What happens to the domains in a ferromagnetic material in the presence of external magnetic field?"},
+          {"question": "How is a galvanometer converted into (i) an ammeter and (ii) a voltmeter?"}
+        ],
+        "long_answer": [
+          {"question": "Discuss Earth's magnetic field in detail."},
+          {"question": "Deduce the relation for the magnetic field at a point due to an infinitely long straight conductor carrying current using Biot-Savart law."},
+          {"question": "Obtain a relation for the magnetic field at a point along the axis of a circular coil carrying current using Biot-Savart law."},
+          {"question": "Compute the torque experienced by a magnetic needle in a uniform magnetic field."},
+          {"question": "Calculate the magnetic field at a point on the axial line of a bar magnet."},
+          {"question": "Obtain the magnetic field at a point on the equatorial line of a bar magnet."},
+          {"question": "Find the magnetic field due to a long straight conductor using Ampere's law."},
+          {"question": "Discuss the working of cyclotron in detail."},
+          {"question": "What is tangent law? Discuss in detail."},
+          {"question": "Derive the expression for the torque on a current-carrying coil in a magnetic field."},
+          {"question": "Discuss the conversion of galvanometer into an ammeter and also a voltmeter."},
+          {"question": "Calculate the magnetic field inside and outside of the long solenoid using Ampere's law."},
+          {"question": "Derive the expression for the force between two parallel, current-carrying conductors."},
+          {"question": "Give an account of magnetic Lorentz force."},
+          {"question": "Compare the properties of soft and hard ferromagnetic materials."},
+          {"question": "Derive the expression for the force on a current-carrying conductor in a magnetic field."},
+          {"question": "Explain the principle and working of a moving coil galvanometer."}
+        ]
+      },
+      "pyqs": [
+        {
+          "question": "The magnetic field at the centre O of the following current loop is:",
+          "options": ["(a) μI/4r ⊗", "(b) μI/4r ⊙", "(c) μI/2r ⊗", "(d) μI/2r ⊙"],
+          "answer": "a"
+        },
+        {
+          "question": "A particle of mass m and charge q accelerated through a potential difference V. Find the force experienced when it is kept under perpendicular magnetic field B.",
+          "options": ["(a) √(2q³BV/m)", "(b) √(q³B²V/2m)", "(c) √(2q³B²V/m)", "(d) √(2q³BV/m³)"],
+          "answer": "c"
+        },
+        {
+          "question": "Two identical coils, each with N turns and radius R are placed coaxially at a distance R as shown in the figure. If I is the current passing through the loops in the same direction, then the magnetic field at a point P at a distance of R/2 from the centre of each coil is",
+          "options": ["(a) 8Nμ₁I / (√5 R)", "(b) 8Nμ₁I / (5³/² R)", "(c) 8Nμ₁I / (5R)", "(d) 4Nμ₁I / (√5 R)"],
+          "answer": "b"
+        },
+        {
+          "question": "A non-conducting charged ring carrying a charge of q mass m and radius r is rotated about its axis with constant angular speed ω. Find the ratio of its magnetic moment with angular momentum is",
+          "options": ["(a) q/m", "(b) 2q/m", "(c) q/2m", "(d) q/4m"],
+          "answer": "c"
+        }
+      ]
+    },
+    {
+      "unit_id": 4,
+      "unit_name": "Electromagnetic Induction and Alternating Current",
+      "learning_objectives": [
+        "The phenomenon of electromagnetic induction",
+        "The application of Lenz's law to find the direction of induced emf",
+        "The concept of Eddy current and its uses",
+        "The phenomenon of self-induction and mutual-induction",
+        "The various methods of producing induced emfs",
+        "The construction and working of AC generators",
+        "The principle of transformers and its role in long distance power communication",
+        "The notion of root mean square value of alternating current",
+        "The idea of phasors and phase relationships in different AC circuits",
+        "The insight about power in an AC circuit and wattless current",
+        "The understanding of energy conservation during LC oscillations"
+      ],
+      "topics": [
+        {
+          "topic_name": "Electromagnetic Induction",
+          "subtopics": [
+            {
+              "subtopic_name": "Faraday's Experiments and Laws",
+              "content": {
+                "definitions": {
+                  "Electromagnetic Induction": "The phenomenon of inducing an emf in a coil by changing the magnetic flux linked with it.",
+                  "Induced Current": "The current generated due to induced emf."
+                },
+                "key_points": [
+                  "Faraday's first law: An emf is induced in a circuit whenever the magnetic flux linked with it changes.",
+                  "Faraday's second law: The magnitude of induced emf is equal to the rate of change of magnetic flux."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Lenz's Law",
+              "content": {
+                "definition": "The direction of induced current is such that it opposes the cause responsible for its production.",
+                "key_points": [
+                  "Lenz's law is a consequence of the law of conservation of energy."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Fleming's Right Hand Rule",
+              "content": {
+                "definition": "Used to find the direction of induced current when a conductor moves in a magnetic field."
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Methods of Producing Induced EMF",
+          "subtopics": [
+            {
+              "subtopic_name": "Motional EMF",
+              "content": {
+                "explanation": "When a conductor moves in a magnetic field, an emf is induced.",
+                "formulae": {
+                  "Motional EMF": "ε = Blv"
+                }
+              }
+            },
+            {
+              "subtopic_name": "Changing Magnetic Field and Area",
+              "content": {
+                "explanation": "Changing the magnetic field (B) or the area (A) of the coil can induce an emf."
+              }
+            },
+            {
+              "subtopic_name": "Rotating Coil in a Magnetic Field",
+              "content": {
+                "explanation": "When a coil rotates in a magnetic field, the flux changes sinusoidally, producing an alternating emf.",
+                "formulae": {
+                  "Alternating EMF": "ε = NBAω sin(ωt)"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Eddy Currents",
+          "subtopics": [
+            {
+              "subtopic_name": "Production and Applications",
+              "content": {
+                "definition": "Eddy currents are induced currents in a bulk piece of conductor when the magnetic flux through it changes.",
+                "key_points": [
+                  "They flow in circular paths.",
+                  "They are undesirable in some cases (cause energy loss) and useful in others (e.g., induction heating, braking)."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Self and Mutual Induction",
+          "subtopics": [
+            {
+              "subtopic_name": "Self-Induction",
+              "content": {
+                "definition": "The phenomenon of inducing an emf in a coil due to a change in the current flowing through the same coil.",
+                "formulae": {
+                  "Self-Inductance": "L = \\frac{N \\Phi_B}{i}",
+                  "Induced EMF": "ε = -L \\frac{di}{dt}",
+                  "Self-inductance of a solenoid": "L = \\mu_0 n^2 A l"
+                },
+                "key_points": [
+                  "The SI unit of inductance is the henry (H).",
+                  "Energy stored in an inductor: U = 1/2 L i²."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Mutual Induction",
+              "content": {
+                "definition": "The phenomenon of inducing an emf in a coil due to a change in current in a neighbouring coil.",
+                "formulae": {
+                  "Mutual Inductance": "M = \\frac{N_2 \\Phi_{21}}{i_1}",
+                  "Induced EMF in coil 2": "ε_2 = -M \\frac{di_1}{dt}"
+                },
+                "key_points": [
+                  "The mutual inductance of two coils is the same (M_12 = M_21)."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "AC Generator",
+          "subtopics": [
+            {
+              "subtopic_name": "Construction and Working",
+              "content": {
+                "principle": "An AC generator works on the principle of electromagnetic induction, converting mechanical energy into electrical energy.",
+                "key_points": [
+                  "It consists of a stator (armature) and a rotor (field magnet).",
+                  "The induced emf is alternating in nature."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Single Phase and Three Phase Generators",
+              "content": {
+                "key_points": [
+                  "A single-phase generator produces one alternating emf.",
+                  "A three-phase generator produces three alternating emfs, 120° out of phase."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Transformer",
+          "subtopics": [
+            {
+              "subtopic_name": "Construction and Working",
+              "content": {
+                "principle": "A transformer works on the principle of mutual induction.",
+                "formulae": {
+                  "Voltage Ratio": "\\frac{V_s}{V_p} = \\frac{N_s}{N_p} = \\frac{I_p}{I_s}"
+                },
+                "key_points": [
+                  "Step-up transformer: N_s > N_p, V_s > V_p.",
+                  "Step-down transformer: N_s < N_p, V_s < V_p.",
+                  "The efficiency of a transformer is approximately 96-99%."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Energy Losses",
+              "content": {
+                "key_points": [
+                  "Core loss (hysteresis and eddy current loss)",
+                  "Copper loss (I²R loss)",
+                  "Flux leakage."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Alternating Current",
+          "subtopics": [
+            {
+              "subtopic_name": "Mean and RMS Values",
+              "content": {
+                "definitions": {
+                  "Mean Value": "The average of all values of current over a half-cycle.",
+                  "RMS Value": "The square root of the mean of the squares of all currents over one cycle."
+                },
+                "formulae": {
+                  "Mean Value": "I_{av} = \\frac{2 I_m}{\\pi} = 0.637 I_m",
+                  "RMS Value": "I_{rms} = \\frac{I_m}{\\sqrt{2}} = 0.707 I_m"
+                }
+              }
+            },
+            {
+              "subtopic_name": "Phasors",
+              "content": {
+                "definition": "A rotating vector that represents a sinusoidal alternating quantity."
+              }
+            },
+            {
+              "subtopic_name": "AC Circuits",
+              "content": {
+                "subtopics": [
+                  {
+                    "subtopic_name": "Resistive Circuit",
+                    "key_points": ["Voltage and current are in phase."]
+                  },
+                  {
+                    "subtopic_name": "Inductive Circuit",
+                    "key_points": ["Current lags the voltage by 90°.", "Inductive reactance: X_L = ωL"]
+                  },
+                  {
+                    "subtopic_name": "Capacitive Circuit",
+                    "key_points": ["Current leads the voltage by 90°.", "Capacitive reactance: X_C = 1/ωC"]
+                  }
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Series RLC Circuit",
+              "content": {
+                "definition": "A circuit containing a resistor, inductor, and capacitor in series.",
+                "formulae": {
+                  "Impedance": "Z = \\sqrt{R^2 + (X_L - X_C)^2}",
+                  "Phase Angle": "\\tan \\phi = \\frac{X_L - X_C}{R}"
+                }
+              }
+            },
+            {
+              "subtopic_name": "Resonance",
+              "content": {
+                "definition": "The condition in a series RLC circuit where the current is maximum.",
+                "formulae": {
+                  "Resonant Frequency": "f_r = \\frac{1}{2\\pi \\sqrt{LC}}",
+                  "Q-Factor": "Q = \\frac{\\omega_r L}{R} = \\frac{1}{R} \\sqrt{\\frac{L}{C}}"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Power in AC Circuits",
+          "subtopics": [
+            {
+              "subtopic_name": "Average Power and Power Factor",
+              "content": {
+                "formulae": {
+                  "Average Power": "P_{av} = V_{rms} I_{rms} \\cos \\phi",
+                  "Power Factor": "\\cos \\phi = \\frac{R}{Z}"
+                },
+                "key_points": [
+                  "Wattless current: The component of current that does not consume power."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "LC Oscillations",
+          "subtopics": [
+            {
+              "subtopic_name": "Energy Conservation",
+              "content": {
+                "explanation": "In an LC circuit, energy oscillates between the electric field of the capacitor and the magnetic field of the inductor.",
+                "key_points": [
+                  "The total energy remains constant.",
+                  "The angular frequency is ω = 1/√LC."
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "id": 4.1,
+          "problem": "A circular antenna of area 3 m² is inclined at 47° to Earth's magnetic field (4.1 × 10⁻⁵ T). Find the magnetic flux.",
+          "solution": "Φ = BA cos θ = 4.1 × 10⁻⁵ × 3 × cos 43° = 89.96 mWb."
+        },
+        {
+          "id": 4.2,
+          "problem": "A circular loop of area 5 × 10⁻² m² rotates in a 0.2T field. Find the flux for different orientations.",
+          "solution": "(i) Φ = 10⁻² Wb, (ii) Φ = 8.66 × 10⁻³ Wb, (iii) Φ = 0."
+        },
+        {
+          "id": 4.4,
+          "problem": "A coil of 40 turns and area 200 cm² rotates in a 2T field from 30° to 90° in 0.2s. Find the induced emf.",
+          "solution": "ε = 4V."
+        },
+        {
+          "id": 4.5,
+          "problem": "Will an emf be induced in a wire dropped horizontally?",
+          "solution": "Yes, because it cuts the horizontal component of Earth's magnetic field."
+        },
+        {
+          "id": 4.6,
+          "problem": "Find the direction of induced current in a loop when the current in a nearby straight wire decreases.",
+          "solution": "The induced current is clockwise to oppose the decrease in inward flux."
+        },
+        {
+          "id": 4.7,
+          "problem": "Find the induced emf in a loop at t=3s given Φ(t) = 2t³ + 3t² + 8t + 5 mWb.",
+          "solution": "ε = 80 mV. The current is anti-clockwise."
+        },
+        {
+          "id": 4.8,
+          "problem": "A rod of length 0.5m falls from a height of 7.2m. Find the induced emf just before it hits the ground.",
+          "solution": "ε = 242.4 µV."
+        },
+        {
+          "id": 4.9,
+          "problem": "A copper rod of length l rotates with angular velocity ω in a magnetic field B. Find the induced emf.",
+          "solution": "ε = (1/2) B ω l²."
+        },
+        {
+          "id": 4.10,
+          "problem": "A solenoid with 500 turns, relative permeability 800, length 40cm, and radius 3cm has a current change from 0 to 3A in 0.4s. Find the induced emf.",
+          "solution": "L = 1.77 H, ε = -13.275 V."
+        },
+        {
+          "id": 4.11,
+          "problem": "Find the relative permeability of iron if an iron core solenoid has L=1.8H and air-core solenoid has L=4.8mH.",
+          "solution": "μ_r = L_iron / L_air = 375."
+        },
+        {
+          "id": 4.12,
+          "problem": "Find the mutual inductance and induced emf between two coils.",
+          "solution": "M = 3 × 10⁻³ H, ε₂ = 1.2 V."
+        },
+        {
+          "id": 4.13,
+          "problem": "Find the mutual inductance and induced emf between two co-axial circular coils.",
+          "solution": "M = 7.89 × 10⁻⁴ H, ε = 78.9 mV."
+        },
+        {
+          "id": 4.14,
+          "problem": "A circular metal disc of area 0.03 m² rotates at 20 rps in a 0.4T field. Find the induced emf and current (R=4Ω).",
+          "solution": "ε = 0.24 V, I = 0.06 A."
+        },
+        {
+          "id": 4.15,
+          "problem": "A rectangular coil of area 70 cm² with 600 turns rotates at 500 rpm in a 0.4T field. Find the instantaneous emf.",
+          "solution": "(i) 0 V, (ii) 88 V, (iii) 44 V."
+        },
+        {
+          "id": 4.16,
+          "problem": "An ideal transformer has 460 and 40,000 turns. Find the voltage per turn in the secondary and power delivered to a 10⁴Ω load.",
+          "solution": "V_s = 20,000 V, V_per_turn = 0.5 V, P = 40 kW."
+        },
+        {
+          "id": 4.17,
+          "problem": "An inverter has a step-up transformer from 12V to 240V. If the primary has 100 turns and the output is 50mA, find N_s and primary current.",
+          "solution": "N_s = 2000 turns, I_p = 1 A."
+        },
+        {
+          "id": 4.18,
+          "problem": "Write the equation for a 50 Hz, 20 V peak sinusoidal voltage.",
+          "solution": "v = 20 sin(314t) V."
+        },
+        {
+          "id": 4.19,
+          "problem": "For i = 77 sin 314t, find the peak current, frequency, time period, and value at t=2ms.",
+          "solution": "I_m = 77A, f = 50 Hz, T = 0.02s, i(2ms) = 45.26 A."
+        },
+        {
+          "id": 4.20,
+          "problem": "A 400 mH coil carries 6mA at 1000Hz. Find the voltage across the coil.",
+          "solution": "X_L = 2512 Ω, V = 15.072 V."
+        },
+        {
+          "id": 4.21,
+          "problem": "A capacitor of 10²/π μF is connected to a 220V, 50Hz supply. Find X_C, I_rms, and the equations.",
+          "solution": "X_C = 100 Ω, I_rms = 2.2A, v = 311 sin 314t, i = 3.1 sin(314t + π/2)."
+        },
+        {
+          "id": 4.22,
+          "problem": "Find the impedance and phase angle for a series RLC circuit with X_L=184Ω, X_C=144Ω, R=30Ω.",
+          "solution": "Z = 50 Ω, φ = 53.1°."
+        },
+        {
+          "id": 4.23,
+          "problem": "For a series RLC circuit with L=500µH, C=80/(2π) pF, and R=628Ω, find the resonant frequency and Q-factor.",
+          "solution": "f_r = 2500 kHz, Q = 12.5."
+        },
+        {
+          "id": 4.24,
+          "problem": "Find the instantaneous voltage at t=0s, 50µs, and 75µs for v = 10 sin(104πt).",
+          "solution": "(i) 0 V, (ii) -10 V, (iii) 7.07 V."
+        },
+        {
+          "id": 4.25,
+          "problem": "For an inductive circuit with i = 0.3 sin(200t - 40°), L = 40mH, find the voltage equation.",
+          "solution": "v = 2.4 sin(200t + 50°) V."
+        },
+        {
+          "id": 4.26,
+          "problem": "A series RLC circuit resonates at 400kHz with L=80µH, C=2000pF, R=50Ω. Find the Q-factor and new C and Q when L is doubled.",
+          "solution": "Q₁ = 4, C₂ = 1000pF, Q₂ = 8."
+        },
+        {
+          "id": 4.27,
+          "problem": "A series RLC circuit with C=10⁻⁴/π F, L=2/π H, R=100Ω is connected to 220V, 50Hz. Find Z, peak current, and power factor.",
+          "solution": "Z = 141.4 Ω, I_m = 2.2A, cos φ = 0.707. At resonance, cos φ = 1."
+        }
+      ],
+      "numericals": [
+        {
+          "id": 1,
+          "problem": "A square coil of side 30cm with 500 turns in a 0.4T field inclined at 30° to the field. Find the flux.",
+          "answer": "9 Wb."
+        },
+        {
+          "id": 2,
+          "problem": "A straight wire crosses a magnetic field of flux 4mWb in 0.4s. Find the induced emf.",
+          "answer": "10 mV."
+        },
+        {
+          "id": 3,
+          "problem": "Given Φ(t) = 2t³ + 4t² + 8t + 8 Wb, find the induced current at t=3s if R=5Ω.",
+          "answer": "17.2 A."
+        },
+        {
+          "id": 4,
+          "problem": "A circular coil of radius 0.02m is in a field that changes from 8000T to 2000T in 6s. If the induced emf is 44V, find the number of turns.",
+          "answer": "35 turns."
+        },
+        {
+          "id": 5,
+          "problem": "A rectangular coil of area 6cm² with 3500 turns in a 0.4T field is rotated through 180°. If R=35Ω, find the charge.",
+          "answer": "48 × 10⁻³ C."
+        },
+        {
+          "id": 6,
+          "problem": "An induced current of 2.5mA flows through a 100Ω resistor. Find the rate of change of flux.",
+          "answer": "250 mWb/s."
+        },
+        {
+          "id": 7,
+          "problem": "A fan blade of length 0.4m rotates in a 4 × 10⁻³ T field. If the induced emf is 0.02V, find the rate of rotation.",
+          "answer": "9.95 rev/s."
+        },
+        {
+          "id": 8,
+          "problem": "A bicycle wheel with 1m long spokes rotates in Earth's magnetic field. If the induced emf is 31.4mV, find the rate of rotation.",
+          "answer": "250 rev/s."
+        },
+        {
+          "id": 9,
+          "problem": "Find the self-inductance of a 4000 turn air-core solenoid of length 2m and diameter 0.04m.",
+          "answer": "12.62 mH."
+        },
+        {
+          "id": 10,
+          "problem": "A coil of 200 turns carries 4A. If the flux is 6 × 10⁻⁵ Wb, find the stored energy.",
+          "answer": "0.024 J."
+        },
+        {
+          "id": 11,
+          "problem": "A 50cm long solenoid with 400 turns/cm and diameter 0.04m carries 1A. Find the flux per turn.",
+          "answer": "0.63 × 10⁻⁴ Wb."
+        },
+        {
+          "id": 12,
+          "problem": "A coil of 200 turns carries 0.4A. If the flux is 4mWb per turn, find the inductance.",
+          "answer": "2H."
+        },
+        {
+          "id": 13,
+          "problem": "Find the mutual inductance of two air-core solenoids of length 80cm and area 5cm² with 1200 and 400 turns.",
+          "answer": "0.38 mH."
+        },
+        {
+          "id": 14,
+          "problem": "A long solenoid with 400 turns/cm carries 2A. A 100 turn coil of area 4cm² is placed coaxially. Find the induced emf if the current reverses in 0.04s.",
+          "answer": "0.20 V."
+        },
+        {
+          "id": 15,
+          "problem": "A 200 turn circular coil of radius 2cm is placed coaxially inside a long solenoid of 3cm radius with turn density 90 turns/cm. Find the mutual inductance.",
+          "answer": "2.84 mH."
+        },
+        {
+          "id": 16,
+          "problem": "Two solenoids on an iron core with μ_r=900. Their area is 4cm² and length 0.04m. N₁=200, N₂=800. Find M and induced emf when current changes from 2A to 8A in 0.04s.",
+          "answer": "M = 1.81H, ε₂ = -271.5 V."
+        },
+        {
+          "id": 17,
+          "problem": "A step-down transformer used to operate an 11V, 88W lamp from 220V mains. Find the voltage ratio and primary current.",
+          "answer": "Voltage ratio = 1/20, I_p = 0.4A."
+        },
+        {
+          "id": 18,
+          "problem": "A 200V/120V step-down transformer of 90% efficiency is connected to a 40Ω load. Find the primary current.",
+          "answer": "2A."
+        },
+        {
+          "id": 19,
+          "problem": "A transformer has 300 primary turns (R=0.82Ω) and 1200 secondary turns (R=6.2Ω). The output is 32kW at 1600V. Find the primary voltage and power losses.",
+          "answer": "V_p = 400V, losses: 8.2 kW and 2.48 kW."
+        },
+        {
+          "id": 20,
+          "problem": "Calculate the instantaneous, average, and RMS values for a 20A peak AC at 60°.",
+          "answer": "Instantaneous = 17.32A, Average = 12.74A, RMS = 14.14A."
+        }
+      ],
+      "question_bank": {
+        "multiple_choice": [
+          {
+            "question": "An electron moves on a straight line path XY as shown in the figure. The coil abcd is adjacent to the path of the electron. What will be the direction of current, if any, induced in the coil? (NEET 2015)",
+            "options": ["The current will reverse its direction as the electron goes past the coil", "No current will be induced", "abcd", "adcb"],
+            "answer": "a"
+          },
+          {
+            "question": "A thin semi-circular conducting ring (PQR) of radius r is falling with its plane vertical in a horizontal magnetic field B, as shown in the figure. The potential difference developed across the ring when its speed v, is (NEET 2014)",
+            "options": ["Zero", "B π r²/2 v and P is at higher potential", "πrBv and R is at higher potential", "2rBv and R is at higher potential"],
+            "answer": "d"
+          },
+          {
+            "question": "The flux linked with a coil at any instant t is given by Φ_B = 10t² - 50t + 250. The induced emf at t=3s is:",
+            "options": ["-190V", "-10V", "10V", "190V"],
+            "answer": "b"
+          },
+          {
+            "question": "When the current changes from +2A to -2A in 0.05s, an emf of 8V is induced in a coil. The coefficient of self-induction of the coil is:",
+            "options": ["0.2H", "0.4H", "0.8H", "0.1H"],
+            "answer": "d"
+          },
+          {
+            "question": "The current i flowing in a coil varies with time as shown in the figure. The variation of induced emf with time would be: (NEET 2011)",
+            "options": ["(a)", "(b)", "(c)", "(d)"],
+            "answer": "a"
+          },
+          {
+            "question": "A circular coil with a cross-sectional area of 4 cm² has 10 turns. It is placed at the centre of a long solenoid that has 15 turns/cm and a cross-sectional area of 10 cm². The axis of the coil coincides with the axis of the solenoid. What is their mutual inductance?",
+            "options": ["7.54 µH", "8.54 µH", "9.54 µH", "10.54 µH"],
+            "answer": "a"
+          },
+          {
+            "question": "In a transformer, the number of turns in the primary and the secondary are 410 and 1230 respectively. If the current in primary is 6A, then that in the secondary coil is:",
+            "options": ["2A", "18A", "12A", "1A"],
+            "answer": "a"
+          },
+          {
+            "question": "A step-down transformer reduces the supply voltage from 220V to 11V and increase the current from 6A to 100A. Then its efficiency is:",
+            "options": ["1.2", "0.83", "0.12", "0.9"],
+            "answer": "b"
+          },
+          {
+            "question": "In an electrical circuit, R, L, C and AC voltage source are all connected in series. When L is removed from the circuit, the phase difference between the voltage and current in the circuit is π/3. Instead, if C is removed from the circuit, the phase difference is again π/3. The power factor of the circuit is (NEET 2012)",
+            "options": ["1/2", "1/2", "1", "√3/2"],
+            "answer": "c"
+          },
+          {
+            "question": "In a series RL circuit, the resistance and inductive reactance are the same. Then the phase difference between the voltage and current in the circuit is:",
+            "options": ["π/4", "π/2", "π/6", "zero"],
+            "answer": "a"
+          },
+          {
+            "question": "In a series resonant RLC circuit, the voltage across 100Ω resistor is 40V. The resonant frequency ω is 250 rad/s. If the value of C is 4µF, then the voltage across L is:",
+            "options": ["600V", "4000V", "400V", "1V"],
+            "answer": "c"
+          },
+          {
+            "question": "An inductor 20mH, a capacitor 50µF and a resistor 40Ω are connected in series across a source of emf V = 10 sin 340t. The power loss in AC circuit is:",
+            "options": ["0.76W", "0.89W", "0.46W", "0.67W"],
+            "answer": "c"
+          },
+          {
+            "question": "The instantaneous values of alternating current and voltage in a circuit are i = (1/√2) sin(100πt) A and v = (1/√2) sin(100πt + π/3) V. The average power in watts consumed in the circuit is: (IIT Main 2012)",
+            "options": ["1/4", "3/4", "1/2", "1/8"],
+            "answer": "d"
+          },
+          {
+            "question": "In an oscillating LC circuit, the maximum charge on the capacitor is Q. The charge on the capacitor when the energy is stored equally between the electric and magnetic fields is:",
+            "options": ["Q/2", "Q/3", "Q/√2", "Q"],
+            "answer": "c"
+          },
+          {
+            "question": "20/π² H inductor is connected to a capacitor of capacitance C. The value of C in order to impart maximum power at 50 Hz is:",
+            "options": ["50 µF", "0.5 µF", "500 µF", "5 µF"],
+            "answer": "d"
+          }
+        ],
+        "short_answer": [
+          {"question": "What is meant by electromagnetic induction?"},
+          {"question": "State Faraday's laws of electromagnetic induction."},
+          {"question": "State Lenz's law."},
+          {"question": "State Fleming's right hand rule."},
+          {"question": "How is Eddy current produced? How do they flow in a conductor?"},
+          {"question": "Mention the ways of producing induced emf."},
+          {"question": "What for an inductor is used? Give some examples."},
+          {"question": "What do you mean by self-induction?"},
+          {"question": "How will you define the unit of inductance?"},
+          {"question": "What do you understand by self-inductance of a coil? Give its physical significance."},
+          {"question": "What is meant by mutual induction?"},
+          {"question": "Give the principle of AC generator."},
+          {"question": "List out the advantages of stationary armature-rotating field system of AC generator."},
+          {"question": "What are step-up and step-down transformers?"},
+          {"question": "Define average value of an alternating current."},
+          {"question": "How will you define RMS value of an alternating current?"},
+          {"question": "What are phasors?"},
+          {"question": "Define electric resonance."},
+          {"question": "What do you mean by resonant frequency?"},
+          {"question": "How will you define Q-factor?"},
+          {"question": "What is meant by wattless current?"},
+          {"question": "Give any one definition of power factor."},
+          {"question": "What are LC oscillations?"}
+        ],
+        "long_answer": [
+          {"question": "Establish the fact that the relative motion between the coil and the magnet induces an emf in the coil of a closed circuit."},
+          {"question": "Give an illustration of determining direction of induced current by using Lenz's law."},
+          {"question": "Show that Lenz's law is in accordance with the law of conservation of energy."},
+          {"question": "Obtain an expression for motional emf from Lorentz force."},
+          {"question": "Give the uses of Foucault current."},
+          {"question": "Define self-inductance of a coil in terms of (i) magnetic flux and (ii) induced emf."},
+          {"question": "Assuming that the length of the solenoid is large when compared to its diameter, find the equation for its inductance."},
+          {"question": "An inductor of inductance L carries an electric current i. How much energy is stored while establishing the current in it?"},
+          {"question": "Show that the mutual inductance between a pair of coils is same (M12 = M21)."},
+          {"question": "How will you induce an emf by changing the area enclosed by the coil?"},
+          {"question": "Show mathematically that the rotation of a coil in a magnetic field over one rotation induces an alternating emf of one cycle."},
+          {"question": "Elaborate the standard construction details of AC generator."},
+          {"question": "Explain the working of a single-phase AC generator with necessary diagram."},
+          {"question": "How are the three different emfs generated in a three-phase AC generator? Show the graphical representation of these three emfs."},
+          {"question": "Explain the construction and working of transformer."},
+          {"question": "Mention the various energy losses in a transformer."},
+          {"question": "Give the advantage of AC in long distance power transmission with an illustration."},
+          {"question": "Find out the phase relationship between voltage and current in a pure inductive circuit."},
+          {"question": "Derive an expression for phase angle between the applied voltage and current in a series RLC circuit."},
+          {"question": "Define inductive and capacitive reactance. Give their units."},
+          {"question": "Obtain an expression for average power of AC over a cycle. Discuss its special cases."},
+          {"question": "Explain the generation of LC oscillations in a circuit containing an inductor of inductance L and a capacitor of capacitance C."},
+          {"question": "Prove that the total energy is conserved during LC oscillations."},
+          {"question": "Compare the electromagnetic oscillations of LC circuit with the mechanical oscillations of block-spring system qualitatively to find the expression for angular frequency of LC oscillator."}
+        ]
+      },
+      "pyqs": [
+        {
+          "question": "An electron moves on a straight line path XY as shown in the figure. The coil abcd is adjacent to the path of the electron. What will be the direction of current, if any, induced in the coil? (NEET 2015)",
+          "options": ["The current will reverse its direction as the electron goes past the coil", "No current will be induced", "abcd", "adcb"],
+          "answer": "a"
+        },
+        {
+          "question": "The flux linked with a coil at any instant t is given by Φ_B = 10t² - 50t + 250. The induced emf at t=3s is:",
+          "options": ["-190V", "-10V", "10V", "190V"],
+          "answer": "b"
+        },
+        {
+          "question": "When the current changes from +2A to -2A in 0.05s, an emf of 8V is induced in a coil. The coefficient of self-induction of the coil is:",
+          "options": ["0.2H", "0.4H", "0.8H", "0.1H"],
+          "answer": "d"
+        },
+        {
+          "question": "The current i flowing in a coil varies with time as shown in the figure. The variation of induced emf with time would be: (NEET 2011)",
+          "options": ["(a)", "(b)", "(c)", "(d)"],
+          "answer": "a"
+        },
+        {
+          "question": "In an electrical circuit, R, L, C and AC voltage source are all connected in series. When L is removed from the circuit, the phase difference between the voltage and current in the circuit is π/3. Instead, if C is removed from the circuit, the phase difference is again π/3. The power factor of the circuit is (NEET 2012)",
+          "options": ["1/2", "1/2", "1", "√3/2"],
+          "answer": "c"
+        },
+        {
+          "question": "The instantaneous values of alternating current and voltage in a circuit are i = (1/√2) sin(100πt) A and v = (1/√2) sin(100πt + π/3) V. The average power in watts consumed in the circuit is: (IIT Main 2012)",
+          "options": ["1/4", "3/4", "1/2", "1/8"],
+          "answer": "d"
+        }
+      ]
+    },
+    {
+      "unit_id": 5,
+      "unit_name": "Electromagnetic Waves",
+      "learning_objectives": [
+        "The displacement current",
+        "Maxwell's correction to Ampere's circuital law",
+        "Maxwell's equation in integral form",
+        "Production and properties of electromagnetic waves – Hertz's experiment",
+        "Sources of electromagnetic waves",
+        "Electromagnetic spectrum"
+      ],
+      "topics": [
+        {
+          "topic_name": "Introduction",
+          "subtopics": [
+            {
+              "subtopic_name": "Displacement Current and Maxwell's Correction",
+              "content": {
+                "definition": "Displacement current is the current that comes into play in a region where the electric field (or electric flux) is changing with time.",
+                "formulae": {
+                  "Displacement Current": "i_d = ε₀ dΦ_E/dt",
+                  "Ampere-Maxwell Law": "\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 (i_c + i_d)"
+                },
+                "key_points": [
+                  "Maxwell's correction to Ampere's law was crucial for the existence of electromagnetic waves.",
+                  "It implies that a time-varying electric field produces a magnetic field."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Maxwell's Equations in Integral Form",
+              "content": {
+                "formulae": {
+                  "Gauss Law for Electricity": "\\oint \\vec{E} \\cdot d\\vec{A} = \\frac{Q}{\\epsilon_0}",
+                  "Gauss Law for Magnetism": "\\oint \\vec{B} \\cdot d\\vec{A} = 0",
+                  "Faraday's Law": "\\oint \\vec{E} \\cdot d\\vec{l} = -\\frac{d\\Phi_B}{dt}",
+                  "Ampere-Maxwell Law": "\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 i_c + \\mu_0 \\epsilon_0 \\frac{d\\Phi_E}{dt}"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Electromagnetic Waves",
+          "subtopics": [
+            {
+              "subtopic_name": "Production and Properties",
+              "content": {
+                "definition": "Electromagnetic waves are waves produced by accelerating charges, consisting of oscillating electric and magnetic fields.",
+                "key_points": [
+                  "They are transverse in nature.",
+                  "They do not require a medium for propagation.",
+                  "In vacuum, they travel at the speed of light, c = 1/√(μ₀ε₀) ≈ 3 × 10⁸ m/s.",
+                  "They carry energy, momentum, and angular momentum."
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Sources of Electromagnetic Waves",
+              "content": {
+                "subtopics": [
+                  {"subtopic_name": "Radio waves", "sources": "Oscillating currents in circuits."},
+                  {"subtopic_name": "Microwaves", "sources": "Special vacuum tubes (magnetron, klystron)."},
+                  {"subtopic_name": "Infrared rays", "sources": "Hot bodies, molecular vibrations."},
+                  {"subtopic_name": "Visible light", "sources": "Incandescent bodies, excited atoms."},
+                  {"subtopic_name": "Ultraviolet rays", "sources": "Sun, arc, ionized gases."},
+                  {"subtopic_name": "X-rays", "sources": "High-speed electrons striking a metal target."},
+                  {"subtopic_name": "Gamma rays", "sources": "Radioactive nuclei, nuclear reactions."}
+                ]
+              }
+            },
+            {
+              "subtopic_name": "Electromagnetic Spectrum",
+              "content": {
+                "key_points": [
+                  "The spectrum is an ordered arrangement of EM waves by frequency or wavelength.",
+                  "It ranges from radio waves to gamma rays."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "topic_name": "Types of Spectrum",
+          "subtopics": [
+            {
+              "subtopic_name": "Emission and Absorption Spectra",
+              "content": {
+                "subtopics": [
+                  {
+                    "subtopic_name": "Emission Spectra",
+                    "key_points": [
+                      "Continuous spectrum: All wavelengths are present.",
+                      "Line spectrum: Only specific wavelengths are present.",
+                      "Band spectrum: Groups of closely spaced lines."
+                    ]
+                  },
+                  {
+                    "subtopic_name": "Absorption Spectra",
+                    "key_points": [
+                      "Continuous absorption: All wavelengths are absorbed.",
+                      "Line absorption: Specific wavelengths are absorbed.",
+                      "Band absorption: Groups of wavelengths are absorbed."
+                    ]
+                  }
+                ],
+                "key_points": [
+                  "Fraunhofer lines are dark lines in the solar spectrum, which is a line absorption spectrum."
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "id": 5.1,
+          "problem": "A parallel plate capacitor is connected to a 230V RMS, 50Hz supply. The plates have an area of 20cm² and separation 1mm. Find the displacement current at t=1s.",
+          "solution": "i_d = 1.81 A."
+        },
+        {
+          "id": 5.2,
+          "problem": "Find the refractive index of a medium with μ_r = 2.5 and ε_r = 2.25.",
+          "solution": "n = √(μ_r ε_r) = √(2.5 × 2.25) = 2.37."
+        },
+        {
+          "id": 5.3,
+          "problem": "Find the speed of an EM wave in a medium if E₀ = 3 × 10⁴ N/C and B₀ = 2 × 10⁻⁴ T.",
+          "solution": "v = E₀/B₀ = 1.5 × 10⁸ m/s."
+        },
+        {
+          "id": 5.4,
+          "problem": "A magnetron emits EM waves at 2450 MHz. Find the magnetic field required for electrons to move in circular paths at this frequency.",
+          "solution": "B = mω/q = 0.08768 T."
+        }
+      ],
+      "numericals": [
+        {
+          "id": 1,
+          "problem": "A parallel plate capacitor with radius R has a current of 5A. Find the displacement current.",
+          "answer": "I_d = 5A."
+        },
+        {
+          "id": 2,
+          "problem": "A transmitter has L=1µH and C=1µF. Find the wavelength.",
+          "answer": "18.84 × 10² m."
+        },
+        {
+          "id": 3,
+          "problem": "A pulse of light of duration 10⁻⁶s and power 60 × 10⁻³W is absorbed. Find the final momentum.",
+          "answer": "20 × 10⁻¹⁷ kg m/s."
+        },
+        {
+          "id": 4,
+          "problem": "An EM wave propagates along x, with B oscillating at 10¹⁰ Hz and amplitude 10⁻⁵ T. Find the wavelength and write the equation for E.",
+          "answer": "λ = 3 × 10⁻² m, E = 3 × 10³ sin(...)."
+        },
+        {
+          "id": 5,
+          "problem": "Find the speed of an EM wave in a medium with μ_r=1.0 and ε_r=2.25.",
+          "answer": "v = 2 × 10⁸ m/s."
+        }
+      ],
+      "question_bank": {
+        "multiple_choice": [
+          {
+            "question": "The dimension of 1/μ₀ε₀ is:",
+            "options": ["[L T⁻¹]", "[L² T⁻²]", "[L⁻¹ T]", "[L⁻² T²]"],
+            "answer": "b"
+          },
+          {
+            "question": "If the amplitude of the magnetic field is 3 × 10⁻⁶ T, then the amplitude of the electric field for an electromagnetic wave is:",
+            "options": ["100 V/m", "300 V/m", "600 V/m", "900 V/m"],
+            "answer": "d"
+          },
+          {
+            "question": "Which electromagnetic radiation is used for viewing objects through fog?",
+            "options": ["Microwave", "Gamma rays", "X-rays", "Infrared"],
+            "answer": "d"
+          },
+          {
+            "question": "Which of the following is false for electromagnetic waves?",
+            "options": ["Transverse", "Non-mechanical waves", "Longitudinal", "Produced by accelerating charges"],
+            "answer": "c"
+          },
+          {
+            "question": "An oscillator with a charged particle oscillating at 300MHz produces waves of what wavelength?",
+            "options": ["1m", "10m", "100m", "1000m"],
+            "answer": "a"
+          },
+          {
+            "question": "The electric and magnetic fields of an EM wave propagating along the negative X axis can be represented by:",
+            "options": ["E = E i, B = B k", "E = E k, B = B j", "E = E i, B = B j", "E = E j, B = B i"],
+            "answer": "b"
+          },
+          {
+            "question": "In an EM wave in free space, the rms value of E is 3 V/m. The peak value of B is:",
+            "options": ["1.414 × 10⁻⁸ T", "1.0 × 10⁻⁸ T", "2.828 × 10⁻⁸ T", "2.0 × 10⁻⁸ T"],
+            "answer": "a"
+          },
+          {
+            "question": "An EM wave is propagating in a medium with velocity v = v i. If E is along +y, then the direction of B is:",
+            "options": ["-y direction", "-x direction", "+z direction", "-z direction"],
+            "answer": "c"
+          },
+          {
+            "question": "If a magnetic monopole exists, which of Maxwell's equations would be modified?",
+            "options": ["Gauss's law for electricity", "Gauss's law for magnetism", "Ampere-Maxwell law", "Faraday's law"],
+            "answer": "b"
+          },
+          {
+            "question": "Fraunhofer lines are an example of _______ spectrum.",
+            "options": ["line emission", "line absorption", "band emission", "band absorption"],
+            "answer": "b"
+          },
+          {
+            "question": "Which of the following is an electromagnetic wave?",
+            "options": ["α-rays", "β-rays", "γ-rays", "All of them"],
+            "answer": "c"
+          },
+          {
+            "question": "Which is used to produce a propagating electromagnetic wave?",
+            "options": ["An accelerating charge", "A charge moving with constant velocity", "A stationary charge", "An uncharged particle"],
+            "answer": "a"
+          },
+          {
+            "question": "If E = E₀ sin(10⁶x - ωt) is the electric field of a plane EM wave, the value of ω is:",
+            "options": ["0.3 × 10⁻¹⁴ rad/s", "3 × 10⁻¹⁴ rad/s", "0.3 × 10¹⁴ rad/s", "3 × 10¹⁴ rad/s"],
+            "answer": "d"
+          },
+          {
+            "question": "Which of the following is NOT true for electromagnetic waves?",
+            "options": ["It transports energy", "It transports momentum", "It transports angular momentum", "In vacuum, it travels with different speeds which depend on their frequency"],
+            "answer": "d"
+          },
+          {
+            "question": "The electric and magnetic fields of an electromagnetic wave are:",
+            "options": ["In phase and perpendicular to each other", "Out of phase and not perpendicular", "In phase and not perpendicular", "Out of phase and perpendicular"],
+            "answer": "a"
+          }
+        ],
+        "short_answer": [
+          {"question": "What is displacement current?"},
+          {"question": "What are electromagnetic waves?"},
+          {"question": "Write down the integral form of modified Ampere's circuital law."},
+          {"question": "Write notes on Gauss' law in magnetism."},
+          {"question": "Give two uses each of (i) IR radiation, (ii) Microwaves and (iii) UV radiation."},
+          {"question": "What are Fraunhofer lines? How are they useful in the identification of elements present in the Sun?"},
+          {"question": "Write notes on Ampere-Maxwell law."},
+          {"question": "Why are EM waves non-mechanical?"}
+        ],
+        "long_answer": [
+          {"question": "Write down Maxwell equations in integral form."},
+          {"question": "Write short notes on (a) microwave (b) X-ray (c) radio waves (d) visible spectrum."},
+          {"question": "Discuss the Hertz experiment."},
+          {"question": "Explain the Maxwell's modification of Ampere's circuital law."},
+          {"question": "Explain the importance of Maxwell's correction."},
+          {"question": "Write down the properties of electromagnetic waves."},
+          {"question": "Discuss the source of electromagnetic waves."},
+          {"question": "Explain the types of emission spectrum."},
+          {"question": "Explain the types of absorption spectrum."}
+        ]
+      },
+      "pyqs": [
+        {
+          "question": "The dimension of 1/μ₀ε₀ is:",
+          "options": ["[L T⁻¹]", "[L² T⁻²]", "[L⁻¹ T]", "[L⁻² T²]"],
+          "answer": "b"
+        },
+        {
+          "question": "If the amplitude of the magnetic field is 3 × 10⁻⁶ T, then the amplitude of the electric field for an electromagnetic wave is:",
+          "options": ["100 V/m", "300 V/m", "600 V/m", "900 V/m"],
+          "answer": "d"
+        },
+        {
+          "question": "Which of the following is false for electromagnetic waves?",
+          "options": ["Transverse", "Non-mechanical waves", "Longitudinal", "Produced by accelerating charges"],
+          "answer": "c"
+        }
+      ]
+    }
+  ],
+  "lab_experiments": [
+    {
+      "id": 1,
+      "title": "Specific Resistance of the Material of the Coil using Metre Bridge",
+      "aim": "To determine the specific resistance of the material of the given coil using metre bridge.",
+      "formula": "ρ = (π X r²) / L, where X is the resistance, r is the radius, and L is the length of the coil.",
+      "procedure": "Connections are made as per the circuit diagram. The balancing length is found for different resistance values in the resistance box. The resistance of the unknown coil is calculated. The radius is measured using a screw gauge."
+    },
+    {
+      "id": 2,
+      "title": "Horizontal Component of Earth's Magnetic Field using Tangent Galvanometer",
+      "aim": "To determine the horizontal component of Earth's magnetic field.",
+      "formula": "B_H = (μ₀ n k) / (2r), where k = I / tan θ.",
+      "procedure": "The tangent galvanometer is adjusted. Current is passed, and the deflection θ is noted. The reduction factor k is calculated. B_H is calculated from the formula."
+    },
+    {
+      "id": 3,
+      "title": "Comparison of emf of Two Cells using Potentiometer",
+      "aim": "To compare the emf of the given two cells.",
+      "formula": "ε₁/ε₂ = l₁/l₂.",
+      "procedure": "The primary circuit is set up. The two cells are connected to the DPDT switch. The balancing lengths for each cell are found. The ratio of emfs is calculated."
+    },
+    {
+      "id": 4,
+      "title": "Refractive Index of the Material of the Prism",
+      "aim": "To determine the refractive index of the material of a prism.",
+      "formula": "μ = [sin((A+D)/2)] / [sin(A/2)].",
+      "procedure": "The angle of the prism (A) and the angle of minimum deviation (D) are found using a spectrometer. The refractive index is calculated."
+    },
+    {
+      "id": 5,
+      "title": "Wavelength of Constituent Colours of a Composite Light",
+      "aim": "To find the wavelength of the constituent colours of a composite light using a diffraction grating.",
+      "formula": "λ = (sin θ) / (nN).",
+      "procedure": "The grating is adjusted for normal incidence. The angles of diffraction for different colours (violet, blue, yellow, red) are measured. The wavelengths are calculated."
+    },
+    {
+      "id": 6,
+      "title": "V-I Characteristics of a PN Junction Diode",
+      "aim": "To draw the V-I characteristics of a PN junction diode and determine its knee voltage and forward resistance.",
+      "formula": "R_F = ΔV_F / ΔI_F.",
+      "procedure": "The circuit is connected for forward and reverse bias. Readings of voltage and current are tabulated. Graphs are plotted, and knee voltage and forward resistance are determined."
+    },
+    {
+      "id": 7,
+      "title": "V-I Characteristics of a Zener Diode",
+      "aim": "To draw the V-I characteristics of a Zener diode and determine its knee voltage, forward resistance, and reverse breakdown voltage.",
+      "formula": "R_F = ΔV_F / ΔI_F.",
+      "procedure": "Similar to the PN junction diode, but the reverse breakdown region is also explored."
+    },
+    {
+      "id": 8,
+      "title": "Static Characteristics of an NPN Transistor in CE Configuration",
+      "aim": "To study the characteristics and determine the current gain of an NPN transistor.",
+      "formula": "β = ΔI_C / ΔI_B.",
+      "procedure": "The input, output, and transfer characteristics are plotted. The input impedance, output impedance, and current gain are calculated."
+    },
+    {
+      "id": 9,
+      "title": "Verification of Truth Tables of Logic Gates",
+      "aim": "To verify the truth tables of AND, OR, NOT, EX-OR, NAND, and NOR gates.",
+      "procedure": "The ICs for each gate are connected. The truth tables are verified by applying all possible input combinations."
+    },
+    {
+      "id": 10,
+      "title": "Verification of De Morgan's Theorems",
+      "aim": "To verify De Morgan's first and second theorems.",
+      "procedure": "The circuits for the left-hand side and right-hand side of each theorem are built. The truth tables are compared to verify the theorems."
+    }
+  ],
+  "tamil_glossary": [
+    {"english_term": "Electrostatics", "tamil_term": "நிலை மின்னியல்"},
+    {"english_term": "Electric charge", "tamil_term": "மின்னூட்டம்"},
+    {"english_term": "Coulomb's law", "tamil_term": "கூலூம் விதி"},
+    {"english_term": "Electric field", "tamil_term": "மின்புலம்"},
+    {"english_term": "Electric dipole", "tamil_term": "மின் இருமுனை"},
+    {"english_term": "Electric potential", "tamil_term": "மின் அழுத்தம்"},
+    {"english_term": "Capacitance", "tamil_term": "மின்தேக்குத்திறன்"},
+    {"english_term": "Current Electricity", "tamil_term": "மின்னோட்டவியல்"},
+    {"english_term": "Ohm's law", "tamil_term": "ஓம் விதி"},
+    {"english_term": "Resistance", "tamil_term": "மின்தடை"},
+    {"english_term": "Kirchhoff's laws", "tamil_term": "கிர்க்காஃப் விதிகள்"},
+    {"english_term": "Electromagnetic Induction", "tamil_term": "மின்காந்தத்தூண்டல்"},
+    {"english_term": "Alternating Current", "tamil_term": "மாறுதிலை மின்னோட்டம்"},
+    {"english_term": "Transformer", "tamil_term": "மின்மாற்றி"},
+    {"english_term": "Magnetic field", "tamil_term": "காந்தப்புலம்"},
+    {"english_term": "Hysteresis", "tamil_term": "காந்தத்தயக்கம்"},
+    {"english_term": "Lorentz force", "tamil_term": "லாரன்ஸ் விசை"},
+    {"english_term": "Cyclotron", "tamil_term": "சைக்களோட்ரான்"},
+    {"english_term": "Electromagnetic Waves", "tamil_term": "மின்காந்த அலைகள்"},
+    {"english_term": "Displacement Current", "tamil_term": "இடப்பெயர்ச்சி மின்னோட்டம்"}
+  ],
+  "keywords": [
+    "Electrostatics",
+    "Coulomb's Law",
+    "Electric Field",
+    "Electric Potential",
+    "Gauss Law",
+    "Capacitance",
+    "Dielectric",
+    "Ohm's Law",
+    "Resistance",
+    "Kirchhoff's Laws",
+    "Wheatstone's Bridge",
+    "Potentiometer",
+    "Seebeck Effect",
+    "Magnetic Field",
+    "Biot-Savart Law",
+    "Ampere's Law",
+    "Lorentz Force",
+    "Cyclotron",
+    "Electromagnetic Induction",
+    "Faraday's Law",
+    "Lenz's Law",
+    "Eddy Currents",
+    "Self-Induction",
+    "Mutual-Induction",
+    "AC Generator",
+    "Transformer",
+    "RMS Value",
+    "Phasors",
+    "LC Oscillations",
+    "Displacement Current",
+    "Electromagnetic Spectrum"
+  ]
+}

@@ -1,0 +1,35 @@
+name: Deploy PhysicsAI Platform
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test_and_deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+        
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        
+    - name: Run Tests
+      run: |
+        pytest tests/
+        
+    - name: Build Docker Containers
+      run: |
+        docker-compose build
+        
+    - name: Deploy
+      run: |
+        echo "Deployment script executes here"

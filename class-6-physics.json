@@ -1,0 +1,119 @@
+[
+  {
+    "chapter_number": 1,
+    "chapter_name": "Measurements",
+    "term": 1,
+    "learning_objectives": [
+      "Understand fundamental physical quantities: Length, Mass, and Time",
+      "Learn SI Units and prefixes (milli, centi, deci, kilo)",
+      "Measure volume of liquids and irregular solids",
+      "Use measuring instruments like beam balance and ruler accurately"
+    ],
+    "topics": [
+      { "title": "Physical Quantities and Units", "desc": "Definition of unit, fundamental vs derived quantities, standard SI units." },
+      { "title": "Measurement of Length & Distance", "desc": "Ruler techniques, parallax error avoidance, units of astronomical distances." },
+      { "title": "Measurement of Mass & Weight", "desc": "Difference between mass and weight, beam balance and digital scales." },
+      { "title": "Measurement of Time", "desc": "Periodic events, sand clocks, sundials, modern quartz stopwatches." }
+    ],
+    "key_formulas": [
+      { "name": "Volume of Regular Solid", "formula": "V = l × b × h", "units": "m³ or cm³" },
+      { "name": "Density Relation", "formula": "d = m / V", "units": "kg/m³" }
+    ]
+  },
+  {
+    "chapter_number": 2,
+    "chapter_name": "Force and Motion",
+    "term": 1,
+    "learning_objectives": [
+      "Distinguish between rest and motion as relative states",
+      "Classify motion: linear, curvilinear, circular, oscillatory, and periodic",
+      "Compute speed from distance and time",
+      "Understand uniform vs non-uniform motion"
+    ],
+    "topics": [
+      { "title": "Concept of Rest and Motion", "desc": "Motion relative to observer frame of reference." },
+      { "title": "Types of Motion", "desc": "Linear, circular, periodic, oscillatory with everyday physical examples." },
+      { "title": "Speed and Velocity Basics", "desc": "Calculating average speed, units in km/h and m/s." },
+      { "title": "Introduction to Force", "desc": "Push or pull, contact forces vs non-contact forces like gravity and magnetism." }
+    ],
+    "key_formulas": [
+      { "name": "Average Speed", "formula": "Speed = Distance / Time", "units": "m/s" }
+    ]
+  },
+  {
+    "chapter_number": 3,
+    "chapter_name": "Electricity & Circuits",
+    "term": 2,
+    "learning_objectives": [
+      "Identify sources of electricity (chemical cells, thermal, hydel)",
+      "Understand electric circuits, switch functions, and schematics",
+      "Differentiate electrical conductors and insulators",
+      "Safety rules with electric mains"
+    ],
+    "topics": [
+      { "title": "Electric Cells and Batteries", "desc": "Primary cells vs secondary rechargeable cells." },
+      { "title": "Simple Electric Circuits", "desc": "Closed vs open circuits, key, bulb, cell polarity." },
+      { "title": "Conductors and Insulators", "desc": "Free charge carriers in metals; insulating properties of rubber, glass, wood." }
+    ],
+    "key_formulas": [
+      { "name": "Current definition", "formula": "I = Q / t", "units": "Ampere (A)" }
+    ]
+  },
+  {
+    "chapter_number": 4,
+    "chapter_name": "Heat and Temperature",
+    "term": 2,
+    "learning_objectives": [
+      "Differentiate heat energy from temperature",
+      "Understand thermal equilibrium and heat flow direction",
+      "Read clinical and laboratory thermometers",
+      "Convert between Celsius, Fahrenheit, and Kelvin scales"
+    ],
+    "topics": [
+      { "title": "Concept of Heat Energy", "desc": "Heat as kinetic energy of constituent particles." },
+      { "title": "Measurement of Temperature", "desc": "Mercury and alcohol thermometers, digital probes." },
+      { "title": "Thermal Expansion", "desc": "Expansion in solids, liquids, and gases when heated with railway track gap examples." }
+    ],
+    "key_formulas": [
+      { "name": "Celsius to Kelvin", "formula": "K = °C + 273.15", "units": "Kelvin (K)" }
+    ]
+  },
+  {
+    "chapter_number": 5,
+    "chapter_name": "Light & Optics",
+    "term": 3,
+    "learning_objectives": [
+      "Understand luminous and non-luminous sources",
+      "Demonstrate rectilinear propagation of light",
+      "Explain pinhole camera imaging and shadow formation",
+      "Formulate laws of regular and diffuse reflection"
+    ],
+    "topics": [
+      { "title": "Sources and Propagation of Light", "desc": "Natural vs artificial sources, straight-line travel proof." },
+      { "title": "Shadows and Eclipses", "desc": "Umbra and penumbra regions; solar and lunar eclipses." },
+      { "title": "Plane Mirrors and Reflection", "desc": "Lateral inversion, virtual images, angle of incidence = angle of reflection." }
+    ],
+    "key_formulas": [
+      { "name": "Law of Reflection", "formula": "∠i = ∠r", "units": "degrees (°)" }
+    ]
+  },
+  {
+    "chapter_number": 6,
+    "chapter_name": "Magnetism",
+    "term": 3,
+    "learning_objectives": [
+      "Discover magnetic vs non-magnetic materials",
+      "Understand magnetic poles: North and South",
+      "Formulate the law of magnetic attraction and repulsion",
+      "Explore Earth as a giant natural magnet"
+    ],
+    "topics": [
+      { "title": "Discovery and Types of Magnets", "desc": "Lodestone, artificial bar, horse-shoe, and ring magnets." },
+      { "title": "Magnetic Poles & Directive Property", "desc": "Freely suspended magnet points North-South; compass needle." },
+      { "title": "Magnetic Fields and Care", "desc": "Demagnetization through heating, dropping, or hammering; magnetic keepers." }
+    ],
+    "key_formulas": [
+      { "name": "Pole Interaction Law", "formula": "Like poles repel, unlike attract", "units": "Qualitative Law" }
+    ]
+  }
+]

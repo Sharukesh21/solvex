@@ -1,0 +1,2 @@
+1. Gauss Law relates flux to charge.
+2. Electric fields are perpendicular to equipotentials.

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhysicsAI — 12th Grade Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+
+<!-- Toast container -->
+<div id="toast-container"></div>
+
+<!-- Quiz Modal -->
+<div id="quiz-modal" class="modal-overlay" style="display:none">
+  <div class="modal">
+    <div class="modal-header">
+      <span>⚡ Quick Quiz</span>
+      <button onclick="closeQuiz()" class="modal-close">✕</button>
+    </div>
+    <div id="quiz-body" class="modal-body">
+      <div class="quiz-topic-select">
+        <p>Choose a topic to test yourself:</p>
+        <div class="quiz-topics">
+          <button onclick="startQuiz('Electrostatics')" class="quiz-topic-btn">⚡ Electrostatics</button>
+          <button onclick="startQuiz('Current Electricity')" class="quiz-topic-btn">🔋 Current Electricity</button>
+          <button onclick="startQuiz('Magnetism')" class="quiz-topic-btn">🧲 Magnetism</button>
+          <button onclick="startQuiz('Electromagnetic Induction')" class="quiz-topic-btn">💡 EM Induction</button>
+          <button onclick="startQuiz('Wave Optics')" class="quiz-topic-btn">🌊 Wave Optics</button>
+          <button onclick="startQuiz('Modern Physics')" class="quiz-topic-btn">⚛️ Modern Physics</button>
+          <button onclick="startQuiz('Semiconductors')" class="quiz-topic-btn">🔬 Semiconductors</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bookmarks Modal -->
+<div id="bookmarks-modal" class="modal-overlay" style="display:none">
+  <div class="modal modal-wide">
+    <div class="modal-header">
+      <span>🔖 Saved Bookmarks</span>
+      <button onclick="closeBookmarks()" class="modal-close">✕</button>
+    </div>
+    <div id="bookmarks-body" class="modal-body"></div>
+  </div>
+</div>
+
+<div class="app-container">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-icon">⚛️</div>
+      <div>
+        <div class="logo-title">PhysicsAI</div>
+        <div class="logo-sub">12th Grade Assistant</div>
+      </div>
+    </div>
+
+    <div class="user-badge">
+      <div class="user-avatar">{{ username[0].upper() }}</div>
+      <div>
+        <div class="user-name">{{ username }}</div>
+        <div class="user-role">Student</div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-questions">{{ stats.total_questions }}</div>
+        <div class="stat-label">Questions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-bookmarks">0</div>
+        <div class="stat-label">Bookmarks</div>
+      </div>
+    </div>
+
+    <button onclick="newChat()" class="btn-new-chat">✏️ New Chat</button>
+
+    <div class="sidebar-section">
+      <div class="section-label">Quick Topics</div>
+      <button onclick="askQ('What is electric flux and Gauss\\'s law?')" class="sidebar-btn">⚡ Electrostatics</button>
+      <button onclick="askQ('Explain Ohm\\'s law and Kirchhoff\\'s laws.')" class="sidebar-btn">🔋 Current Electricity</button>
+      <button onclick="askQ('How do magnetic fields affect moving charges?')" class="sidebar-btn">🧲 Magnetism</button>
+      <button onclick="askQ('Explain Faraday\\'s law of induction.')" class="sidebar-btn">💡 EM Induction</button>
+      <button onclick="askQ('What is interference and diffraction of light?')" class="sidebar-btn">🌊 Wave Optics</button>
+      <button onclick="askQ('Explain the photoelectric effect.')" class="sidebar-btn">⚛️ Modern Physics</button>
+      <button onclick="askQ('Difference between p-type and n-type semiconductors?')" class="sidebar-btn">🔬 Semiconductors</button>
+    </div>
+
+    <!-- Tools -->
+    <div class="sidebar-section">
+      <div class="section-label">Tools</div>
+      <button onclick="openQuiz()" class="sidebar-btn tool-btn">⚡ Quick Quiz</button>
+      <button onclick="openBookmarks()" class="sidebar-btn tool-btn">🔖 Bookmarks</button>
+      <button onclick="exportChat()" class="sidebar-btn tool-btn">📥 Export Chat</button>
+    </div>
+
+    <!-- Formula Sheet -->
+    <div class="sidebar-section">
+      <div class="section-label">📐 Formula Sheet</div>
+      {% for chapter, formulas in formula_sheet.items() %}
+      <details class="formula-group">
+        <summary class="formula-chapter">{{ chapter }}</summary>
+        {% for name, formula in formulas %}
+        <div class="formula-item">
+          <div class="formula-name">{{ name }}</div>
+          <div class="formula-expr">{{ formula }}</div>
+          <button onclick="askFormula('{{ name }}','{{ formula }}')" class="formula-ask-btn">Ask AI ↗</button>
+        </div>
+        {% endfor %}
+      </details>
+      {% endfor %}
+    </div>
+
+    <!-- Daily Tip -->
+    <div class="daily-tip">
+      <div class="tip-label">💡 Daily Tip</div>
+      <div class="tip-text">{{ daily_tip }}</div>
+    </div>
+
+    <!-- Recent Chats -->
+    <div class="sidebar-section">
+      <div class="section-label">Recent Chats</div>
+      <div id="history-list"></div>
+    </div>
+
+    <button onclick="window.location.href='/logout'" class="btn-logout">🚪 Logout</button>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="welcome-screen">
+      <div class="welcome-logo">⚛️</div>
+      <h1>Hello, {{ username }}! 👋</h1>
+      <p>What would you like to learn today?</p>
+      <div class="feature-grid">
+        <div class="feature-card" onclick="askQ('Explain Coulomb\\'s law with examples')">
+          <div class="feature-icon">⚡</div>
+          <div class="feature-title">Electrostatics</div>
+          <div class="feature-desc">Charges, fields &amp; potentials</div>
+        </div>
+        <div class="feature-card" onclick="askQ('What is Lenz\\'s law and how does it work?')">
+          <div class="feature-icon">🔁</div>
+          <div class="feature-title">EM Induction</div>
+          <div class="feature-desc">Faraday, Lenz &amp; AC circuits</div>
+        </div>
+        <div class="feature-card" onclick="askQ('Explain the dual nature of light and matter')">
+          <div class="feature-icon">🌊</div>
+          <div class="feature-title">Wave Optics</div>
+          <div class="feature-desc">Interference &amp; diffraction</div>
+        </div>
+        <div class="feature-card" onclick="askQ('How do transistors and logic gates work?')">
+          <div class="feature-icon">🔬</div>
+          <div class="feature-title">Semiconductors</div>
+          <div class="feature-desc">Diodes, transistors &amp; logic</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat -->
+    <div id="chat-container" class="chat-container" style="display:none">
+      <div id="messages" class="messages"></div>
+    </div>
+
+    <!-- Input -->
+    <div class="input-bar">
+      <div class="input-wrap">
+        <textarea id="msg-input" class="msg-input" placeholder="Ask a physics question…" rows="1"></textarea>
+        <button onclick="sendMessage()" class="send-btn" id="send-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+      <div class="input-hint">Press Enter to send · Shift+Enter for new line</div>
+    </div>
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

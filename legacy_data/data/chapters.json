@@ -1,0 +1,1188 @@
+{
+  "Electrostatics": {
+    "notes": [
+      {
+        "type": "heading",
+        "content": "⚡ Introduction to Electrostatics"
+      },
+      {
+        "type": "text",
+        "content": "Electrostatics is the branch of physics that deals with the phenomena and properties of stationary electric charges.",
+        "important": true,
+        "term": "stationary electric charges",
+        "hover_explanation": "Charges that are not moving. If they move, they create current and magnetism!"
+      },
+      {
+        "type": "heading",
+        "content": "🏗️ Fundamental Concepts"
+      },
+      {
+        "type": "text",
+        "content": "Like charges repel each other, while unlike charges attract.",
+        "beginner_explanation": "Think of it like magnets: same poles push away, opposite poles pull together.",
+        "exam_weight": "high"
+      },
+      {
+        "type": "formula",
+        "formula": "F = k \\frac{|q_1 q_2|}{r^2}",
+        "explanation": "Coulomb's Law",
+        "difficulty": "Medium",
+        "derivation_shortcut": "Inverse square law - double the distance, force becomes 1/4th!"
+      },
+      {
+        "type": "text",
+        "content": "Electric charge is quantized, meaning Q = ne.",
+        "important": true,
+        "hover_explanation": "Charge can only exist in discrete amounts (integers of e)."
+      },
+      {
+        "type": "formula",
+        "formula": "E = \\frac{F}{q_0}",
+        "explanation": "Electric Field Strength",
+        "difficulty": "Easy"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "mcq",
+        "difficulty": "easy",
+        "question": "Which of the following is NOT a property of electric charge?",
+        "options": [
+          "A) Quantization of charge",
+          "B) Conservation of charge",
+          "C) Additivity of charge",
+          "D) Variability of charge"
+        ],
+        "answer": "D) Variability of charge",
+        "explanation": "Electric charge is quantized, conserved, and additive, but not variable. Its value is fixed for elementary particles."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "medium",
+        "question": "Two point charges, +4 microC and -2 microC, are placed 30 cm apart in a vacuum. What is the magnitude of the electrostatic force between them? (k = 9 x 10^9 N m^2/C^2)",
+        "options": [
+          "A) 0.8 N",
+          "B) 1.2 N",
+          "C) 2.4 N",
+          "D) 3.6 N"
+        ],
+        "answer": "A) 0.8 N",
+        "explanation": "Using Coulomb's Law, F = k |q1q2|/r^2. Here, q1 = 4 x 10^-6 C, q2 = 2 x 10^-6 C, r = 0.3 m. F = (9 x 10^9) * (4 x 10^-6) * (2 x 10^-6) / (0.3)^2 = (72 x 10^-3) / 0.09 = 0.8 N."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "hard",
+        "question": "A parallel plate capacitor has capacitance C when filled with air. If the gap between the plates is half-filled with a dielectric material of dielectric constant K = 4 and the other half is filled with air, what is the new capacitance?",
+        "options": [
+          "A) (2K/(K+1))C",
+          "B) (K+1)/2 C",
+          "C) (2K/(K+1)) C",
+          "D) (K+1)/2C"
+        ],
+        "answer": "C) (2K/(K+1)) C",
+        "explanation": "This configuration can be considered as two capacitors in series. One with dielectric K and thickness d/2, and another with air (K=1) and thickness d/2. C1 = K Epsilon0 A / (d/2) = 2K Epsilon0 A/d. C2 = Epsilon0 A / (d/2) = 2 Epsilon0 A/d. In series, 1/C_eq = 1/C1 + 1/C2 = 1/(2K Epsilon0 A/d) + 1/(2 Epsilon0 A/d) = (d / (2 Epsilon0 A)) * (1/K + 1) = (d / (2 Epsilon0 A)) * (K+1)/K. So, C_eq = (2 Epsilon0 A/d) * K/(K+1). Since C = Epsilon0 A/d, C_eq = (2K/(K+1))C. With K=4, C_eq = (2*4)/(4+1) C = 8/5 C = 1.6C."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "medium",
+        "question": "An electric dipole is placed in a uniform electric field. What is the net force experienced by the dipole?",
+        "options": [
+          "A) Maximum when the dipole is parallel to the field.",
+          "B) Maximum when the dipole is perpendicular to the field.",
+          "C) Zero.",
+          "D) Depends on the magnitude of the dipole moment."
+        ],
+        "answer": "C) Zero.",
+        "explanation": "In a uniform electric field, the force on the positive charge (+qE) and the force on the negative charge (-qE) are equal in magnitude and opposite in direction. Therefore, the net force on the electric dipole is zero. However, it experiences a torque unless aligned with the field."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "hard",
+        "question": "If an electron moves from point A to point B in an electric field and its kinetic energy decreases, then which of the following statements is true?",
+        "options": [
+          "A) Potential energy of the electron increases.",
+          "B) Potential at A is higher than potential at B (V_A > V_B).",
+          "C) Work done by the electric field is positive.",
+          "D) The electron moves from a region of lower potential energy to higher potential energy if it is moving against the field."
+        ],
+        "answer": "A) Potential energy of the electron increases.",
+        "explanation": "By conservation of energy, if kinetic energy decreases, potential energy must increase (deltaKE + deltaPE = 0). For an electron (negative charge), deltaPE = q * deltaV = (-e) * (V_B - V_A). If deltaPE is positive, then (V_B - V_A) must be negative, meaning V_B < V_A. Work done by the electric field is negative as the field would oppose the electron's motion, causing its KE to decrease. The electron moves from a region of higher potential to a lower potential if it were a positive charge, but for an electron (negative charge), moving from lower potential (V_B) to higher potential (V_A) would increase its potential energy."
+      }
+    ],
+    "pyqs": [
+      {
+        "year": "2023",
+        "exam": "JEE",
+        "question": "Two point charges q1 and q2 are separated by a distance r. The electric field is zero at a point P between the charges on the line joining them. If q1 is positive, what can be inferred about q2 and the position of P?",
+        "answer": "If the electric field is zero at a point P between the charges on the line joining them, then the forces due to q1 and q2 on a test charge at P must be equal in magnitude and opposite in direction. This implies that q2 must also be positive. For the field to be zero between them, the smaller charge must be closer to P. If |q1| > |q2|, then P is closer to q2. If |q1| < |q2|, then P is closer to q1."
+      },
+      {
+        "year": "2022",
+        "exam": "NEET",
+        "question": "A hollow metal sphere of radius R is uniformly charged. The electric potential inside the sphere is:",
+        "answer": "The electric potential inside a hollow charged metal sphere is constant and equal to the potential on its surface. This is because the electric field inside a conductor in electrostatic equilibrium is zero. Since E = -dV/dr, if E=0, then V must be constant."
+      },
+      {
+        "year": "2021",
+        "exam": "Board",
+        "question": "Define electric dipole moment. Is it a scalar or vector quantity?",
+        "answer": "Electric dipole moment (p) is defined as the product of the magnitude of either charge (q) and the distance (2a) between the two charges of an electric dipole. It is a vector quantity, directed from the negative charge to the positive charge. (p = q * 2a)"
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Coulomb's Law",
+        "formula": "F = k \\frac{|q_1 q_2|}{r^2}",
+        "meaning": "Force between two stationary point charges.",
+        "si_unit": "Newton (N)",
+        "dimensions": "[MLT^-2]",
+        "exam_weight": "high",
+        "when_to_use": ["Point charges at rest", "Calculating electrostatic force"],
+        "derivation": ["Force is product of charges", "Inverse square of distance"],
+        "shortcut_tricks": ["Distance doubles -> Force becomes 1/4th"],
+        "common_mistakes": ["Using cm instead of meters", "Ignoring signs in vector calculation"],
+        "vector_form": "\\vec{F} = k \\frac{q_1 q_2}{r^2} \\hat{r}"
+      },
+      {
+        "name": "Electric Field Strength",
+        "formula": "E = \\frac{F}{q_0}",
+        "meaning": "Force experienced per unit positive test charge.",
+        "si_unit": "N/C or V/m",
+        "dimensions": "[MLT^-3 A^-1]",
+        "exam_weight": "medium",
+        "when_to_use": ["Calculating field intensity", "Finding force on charge in field"],
+        "common_mistakes": ["Confusing E with Potential (V)"]
+      }
+    ],
+    "flashcards": [
+      {
+        "front": "What is an equipotential surface?",
+        "back": "A surface over which the electric potential is constant. No work is done in moving a charge on such a surface."
+      },
+      {
+        "front": "State Gauss's Law.",
+        "back": "The total electric flux through any closed surface (Gaussian surface) is equal to 1/Epsilon0 times the net charge enclosed within the surface. Phi = integral(E dot dA) = Q_enclosed/Epsilon0."
+      },
+      {
+        "front": "What is the direction of electric dipole moment?",
+        "back": "From the negative charge to the positive charge."
+      },
+      {
+        "front": "What happens to the electric field inside a conductor in electrostatic equilibrium?",
+        "back": "The electric field inside a conductor in electrostatic equilibrium is always zero."
+      },
+      {
+        "front": "How does capacitance change if a dielectric is introduced between capacitor plates?",
+        "back": "The capacitance increases by a factor equal to the dielectric constant (K) of the material. C_new = K * C_old."
+      }
+    ],
+    "videos": []
+  },
+  "Current Electricity": {
+    "notes": "## Introduction to Current Electricity\nCurrent electricity deals with the study of electric charges in motion. Unlike electrostatics, where charges are stationary, current electricity explores the phenomena associated with the flow of charge, forming an electric current. This flow of charge is responsible for powering countless devices in our daily lives, from simple light bulbs to complex computers.\n\n## Electric Current (I)\nElectric current is defined as the rate of flow of electric charge through any cross-section of a conductor. Mathematically, it is given by I = dq/dt, where dq is the amount of charge flowing in time dt. If the current is steady, I = Q/t. The SI unit of electric current is the Ampere (A), where 1 Ampere is equivalent to 1 Coulomb per second (1 C/s). By convention, the direction of conventional current is taken as the direction of flow of positive charges. In metals, current is due to the flow of electrons, which are negatively charged, so the conventional current direction is opposite to the electron flow. The magnitude of current can also be expressed in terms of drift velocity: I = nAv_d e, where n is the number of charge carriers per unit volume, A is the cross-sectional area, v_d is the drift velocity, and e is the elementary charge.\n\n## Drift Velocity and Mobility\nWhen an electric field E is applied across a conductor, the free electrons accelerate. However, due to frequent collisions with the lattice ions, they acquire a constant average velocity in the direction opposite to the electric field, known as drift velocity (v_d). The average time between two successive collisions is called relaxation time (tau). Drift velocity is given by v_d = -eEtau/m, where m is the mass of an electron. Mobility (mu) is defined as the magnitude of drift velocity per unit electric field: mu = |v_d|/E = e tau/m. Its SI unit is m^2/Vs.\n\n## Ohm's Law and Resistance\nOhm's Law states that for a conductor at a constant temperature, the current (I) flowing through it is directly proportional to the potential difference (V) across its ends. So, V = IR, where R is the constant of proportionality known as electrical resistance. Resistance is a measure of opposition to the flow of current. Its SI unit is the Ohm (Omega). Factors affecting resistance include: length (L), cross-sectional area (A), and material of the conductor. Specifically, R = rho L/A, where rho is the resistivity of the material. Resistivity (rho) is an intrinsic property of the material, and its SI unit is Ohm-meter (Omega m). Conductivity (sigma) is the reciprocal of resistivity (sigma = 1/rho), with SI unit Siemens per meter (S/m) or (Omega m)^-1. For most metals, resistivity increases with temperature.\n\n## Kirchhoff's Laws\nFor complex circuits, Ohm's law alone is insufficient. Kirchhoff's laws provide a more general method for analyzing circuits:\n1.  **Kirchhoff's Current Law (KCL) or Junction Rule:** The algebraic sum of currents entering any junction (node) in an electrical circuit is equal to the algebraic sum of currents leaving that junction. This is a statement of conservation of charge. Sum I_in = Sum I_out.\n2.  **Kirchhoff's Voltage Law (KVL) or Loop Rule:** The algebraic sum of potential differences (voltages) around any closed loop in an electrical circuit is zero. This is a statement of conservation of energy. Sum V = 0 around any closed loop.\n\n## Series and Parallel Combination of Resistors\n*   **Series Combination:** Resistors connected end-to-end such that the same current flows through each. The equivalent resistance is R_eq = R_1 + R_2 + R_3 + ...\n*   **Parallel Combination:** Resistors connected across the same two points such that the potential difference across each is the same. The reciprocal of the equivalent resistance is the sum of the reciprocals of individual resistances: 1/R_eq = 1/R_1 + 1/R_2 + 1/R_3 + ...\n\n## Cells, EMF, and Internal Resistance\nAn electric cell is a source of electromotive force (EMF), which provides the energy to drive current in a circuit. EMF (E) is the maximum potential difference across the terminals of a cell when no current is drawn from it (open circuit). Every cell has some internal resistance (r) due to the electrolytes and electrodes. When current (I) is drawn, the potential difference across its terminals (terminal voltage V) is given by V = E - Ir. If the cell is being charged, V = E + Ir.\n\n## Heating Effect of Electric Current (Joule Heating)\nWhen current flows through a resistor, electrical energy is converted into heat. This phenomenon is known as Joule heating. The heat produced (H) in time (t) is given by H = I^2 Rt. The electric power (P) dissipated is the rate at which energy is converted: P = W/t = VQ/t = VI. Using Ohm's law, power can also be expressed as P = I^2 R = V^2/R. The SI unit of power is Watt (W).\n\n## Wheatstone Bridge and Potentiometer\n*   **Wheatstone Bridge:** An arrangement of four resistors used to measure an unknown resistance precisely. It consists of four resistances P, Q, R, S arranged in a bridge. When the bridge is balanced (no current flows through the galvanometer connected across the middle points), P/Q = R/S.\n*   **Potentiometer:** A versatile device used to measure potential differences, compare EMFs of two cells, and determine the internal resistance of a cell. It works on the principle that the potential drop across a segment of a uniform wire carrying a constant current is directly proportional to its length (V proportional to L).",
+    "quizzes": [
+      {
+        "type": "mcq",
+        "difficulty": "easy",
+        "question": "The SI unit of electric current is the Ampere (A). Which of the following correctly defines 1 Ampere?",
+        "options": [
+          "A) 1 Coulomb per second",
+          "B) 1 Joule per Coulomb",
+          "C) 1 Ohm per meter",
+          "D) 1 Volt per meter"
+        ],
+        "answer": "A) 1 Coulomb per second",
+        "explanation": "Electric current is defined as the rate of flow of charge. Therefore, 1 Ampere is equivalent to 1 Coulomb of charge flowing per second (1 C/s)."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "medium",
+        "question": "A cell of EMF E and internal resistance r is connected across an external resistance R. The terminal potential difference across the cell is V. Which of the following relations is correct when current I flows?",
+        "options": [
+          "A) V = E + Ir",
+          "B) V = E - Ir",
+          "C) V = IR - E",
+          "D) V = E/I"
+        ],
+        "answer": "B) V = E - Ir",
+        "explanation": "When a current I is drawn from a cell with EMF E and internal resistance r, there is a voltage drop Ir across the internal resistance. The terminal potential difference V is therefore the EMF minus this internal voltage drop, V = E - Ir."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "hard",
+        "question": "A uniform wire of resistance R is stretched such that its length becomes n times its original length. Assuming the volume of the wire remains constant, what is its new resistance?",
+        "options": [
+          "A) nR",
+          "B) R/n",
+          "C) n^2 R",
+          "D) R/n^2"
+        ],
+        "answer": "C) n^2 R",
+        "explanation": "Original resistance R = rho L/A. When the wire is stretched to nL, its volume V = AL remains constant. So, A'L' = AL => A'(nL) = AL => A' = A/n. The new resistance R' = rho L'/A' = rho (nL) / (A/n) = rho (n^2 L)/A = n^2 (rho L/A) = n^2 R."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "medium",
+        "question": "Three resistors, 2 Ohm, 3 Ohm, and 6 Ohm, are connected in parallel. What is their equivalent resistance?",
+        "options": [
+          "A) 11 Ohm",
+          "B) 1 Ohm",
+          "C) 6 Ohm",
+          "D) 0.5 Ohm"
+        ],
+        "answer": "B) 1 Ohm",
+        "explanation": "For resistors in parallel, 1/R_eq = 1/R_1 + 1/R_2 + 1/R_3. So, 1/R_eq = 1/2 + 1/3 + 1/6 = (3+2+1)/6 = 6/6 = 1. Therefore, R_eq = 1 Ohm."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "hard",
+        "question": "In a Wheatstone bridge, the resistances P, Q, R, S are 10 Ohm, 20 Ohm, 15 Ohm, and an unknown resistance X respectively. If the bridge is balanced, what is the value of X?",
+        "options": [
+          "A) 30 Ohm",
+          "B) 7.5 Ohm",
+          "C) 15 Ohm",
+          "D) 40 Ohm"
+        ],
+        "answer": "A) 30 Ohm",
+        "explanation": "For a balanced Wheatstone bridge, the condition is P/Q = R/S. Substituting the given values: 10/20 = 15/X. This simplifies to 1/2 = 15/X. Cross-multiplying gives X = 2 * 15 = 30 Ohm."
+      }
+    ],
+    "pyqs": [
+      {
+        "year": "2023",
+        "exam": "JEE",
+        "question": "A potentiometer wire of length 10 m and resistance 30 Ohm is connected in series with a battery of EMF 2 V (negligible internal resistance) and an external resistance R. If a source of unknown EMF E is balanced at 3 m length of the wire, then the value of R is (in Ohm): Given that the standard cell of EMF 1.02 V is balanced at 6 m length of the wire.",
+        "answer": "Solution: The potential gradient k = V_wire / L_wire. When the standard cell of EMF 1.02 V is balanced at 6 m, E_std = k * L_std => 1.02 V = k * 6 m => k = 1.02/6 = 0.17 V/m. The unknown EMF E is balanced at 3 m, so E = k * 3 = 0.17 * 3 = 0.51 V. The potential drop across the entire potentiometer wire is V_wire = k * L_wire = 0.17 V/m * 10 m = 1.7 V. The total current flowing through the main circuit is I = V_wire / R_wire = 1.7 V / 30 Ohm. The EMF of the driving battery is E_batt = I * (R_wire + R). So, 2 V = (1.7/30) * (30 + R). 60 = 1.7 * (30 + R). 60 = 51 + 1.7R. 1.7R = 9. R = 9/1.7 approx 5.29 Ohm."
+      },
+      {
+        "year": "2022",
+        "exam": "NEET",
+        "question": "The resistance of a wire is R. If its length is stretched to three times, then its new resistance will be (assuming volume remains constant):",
+        "answer": "Let the original length be L and cross-sectional area be A. Original resistance R = rho L/A. When the length is stretched to 3L, the volume (AL) remains constant. So, A_new * L_new = A * L => A_new * (3L) = A * L => A_new = A/3. The new resistance R_new = rho L_new / A_new = rho (3L) / (A/3) = rho (9L/A) = 9 * (rho L/A) = 9R. The new resistance will be 9R."
+      },
+      {
+        "year": "2021",
+        "exam": "Board",
+        "question": "State Kirchhoff's Junction Rule and Loop Rule. Briefly explain the principle on which each rule is based.",
+        "answer": "Kirchhoff's Junction Rule (KCL): It states that the algebraic sum of currents entering any junction (node) in an electrical circuit is equal to the algebraic sum of currents leaving that junction. Principle: This rule is based on the conservation of electric charge. Charge cannot accumulate at a junction; whatever charge flows in must flow out.\nKirchhoff's Loop Rule (KVL): It states that the algebraic sum of potential differences (voltages) around any closed loop in an electrical circuit is zero. Principle: This rule is based on the conservation of energy. As a charge completes a closed loop, the total work done by the electric field on it is zero, meaning the net change in its potential energy (and thus potential) is zero."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Electric Current (Average)",
+        "formula": "I = Q/t"
+      },
+      {
+        "name": "Drift Velocity",
+        "formula": "v_d = -eEtau/m"
+      },
+      {
+        "name": "Ohm's Law",
+        "formula": "V = IR"
+      },
+      {
+        "name": "Resistance",
+        "formula": "R = rho L/A"
+      },
+      {
+        "name": "Electrical Power",
+        "formula": "P = VI = I^2 R = V^2/R"
+      }
+    ],
+    "flashcards": [
+      {
+        "front": "Define drift velocity.",
+        "back": "The average velocity attained by charged particles (e.g., electrons) in a material due to an electric field."
+      },
+      {
+        "front": "What is the SI unit of resistivity?",
+        "back": "Ohm-meter (Omega m)"
+      },
+      {
+        "front": "State Kirchhoff's Junction Rule.",
+        "back": "The algebraic sum of currents entering any junction in a circuit is equal to the algebraic sum of currents leaving it (conservation of charge)."
+      },
+      {
+        "front": "What is the purpose of a potentiometer?",
+        "back": "To measure potential differences, compare EMFs of cells, and determine internal resistance of a cell, working on the null deflection method."
+      },
+      {
+        "front": "How does the resistance of a metallic conductor change with an increase in temperature?",
+        "back": "The resistance of a metallic conductor generally increases with an increase in temperature due to increased vibrations of lattice ions hindering electron flow."
+      }
+    ],
+    "videos": []
+  },
+  "Magnetic Effects of Current and Magnetism": {
+    "notes": "## Magnetic Effects of Current and Magnetism\n\nThis chapter explores the fundamental relationship between electricity and magnetism, a cornerstone of electromagnetism. It begins with Hans Christian Oersted's accidental discovery in 1820, which demonstrated that electric currents produce magnetic fields, thus linking these two previously distinct phenomena.\n\n## Biot-Savart Law\nThe Biot-Savart Law is a fundamental law in magnetostatics that describes the magnetic field B produced by a steady electric current. It states that the magnetic field dB at a point P due to a current element Idl is directly proportional to the current I, the length dl, the sine of the angle theta between dl and the displacement vector r, and inversely proportional to the square of the distance r. Mathematically, it is given by: dB = (mu_0 / 4pi) * (I dl sin(theta) / r^2). The direction of dB is perpendicular to the plane containing dl and r, given by the right-hand rule. For a long straight current-carrying wire, the magnetic field at a distance r is B = (mu_0 I / 2pi r). For a circular loop of radius R carrying current I, at its center, B = (mu_0 I / 2R).\n\n## Ampere's Circuital Law\nAmpere's Circuital Law provides an alternative and often simpler method for calculating magnetic fields, especially for situations with high symmetry. It states that the line integral of the magnetic field B around any closed loop (called an Amperian loop) is equal to mu_0 times the total current I_enclosed passing through the loop. Mathematically, integral(B . dl) = mu_0 I_enclosed. This law is analogous to Gauss's Law in electrostatics. Applications include finding the magnetic field inside a long straight solenoid (B = mu_0 n I, where n is turns per unit length) and inside a toroid.\n\n## Force on a Moving Charge in a Magnetic Field (Lorentz Force)\nA charge q moving with velocity v in a magnetic field B experiences a magnetic force F given by the vector product: F = q (v x B). The magnitude of this force is F = qvB sin(theta), where theta is the angle between v and B. The force is always perpendicular to both v and B. If a charge also moves in an electric field E, the total force is the Lorentz force: F = qE + q(v x B). This force is responsible for the circular motion of charged particles in uniform magnetic fields, with the centripetal force provided by the magnetic force: mv^2 / r = qvB, leading to radius r = mv / qB and angular frequency omega = qB / m.\n\n## Force on a Current-Carrying Conductor in a Magnetic Field\nA current-carrying wire consists of moving charges, so it experiences a force in a magnetic field. For a straight conductor of length L carrying current I in a uniform magnetic field B, the force is F = I (L x B). The magnitude is F = I L B sin(theta), where theta is the angle between the length vector L (in the direction of current) and B. The direction is given by the right-hand rule (or Fleming's left-hand rule). The force between two parallel current-carrying conductors is B = (mu_0 I_1 I_2 L) / (2pi d), where d is the separation between wires.\n\n## Torque on a Current Loop\nWhen a current loop is placed in a uniform magnetic field, it experiences a torque. The torque tau on a rectangular loop of area A carrying current I, having N turns, is given by tau = N I (A x B). Here, A is the area vector, whose direction is perpendicular to the plane of the loop according to the right-hand rule. This can also be expressed using the magnetic dipole moment M = N I A as tau = M x B. The magnitude of the torque is tau = N I A B sin(theta), where theta is the angle between the magnetic dipole moment vector and the magnetic field.\n\n## Moving Coil Galvanometer\nThis device is used to detect and measure small electric currents. Its working principle is based on the torque experienced by a current-carrying coil in a uniform magnetic field. The torque causes the coil to deflect, and this deflection is proportional to the current flowing through it. It has two key sensitivities: current sensitivity (deflection per unit current) and voltage sensitivity (deflection per unit voltage).\n\n## Earth's Magnetism\nThe Earth itself behaves like a gigantic magnet, producing its own magnetic field. This field is thought to be caused by the convection currents of molten iron and nickel in the Earth's outer core. Key elements used to describe Earth's magnetic field at a location are:\n*   **Magnetic Declination (alpha):** The angle between the geographic meridian and the magnetic meridian.\n*   **Magnetic Dip or Inclination (delta):** The angle that the total magnetic field of the Earth makes with the horizontal line in the magnetic meridian.\n*   **Horizontal Component (H_E):** The component of the Earth's magnetic field along the horizontal direction in the magnetic meridian.\nThe total magnetic field B_E relates to these as H_E = B_E cos(delta) and V_E = B_E sin(delta), where V_E is the vertical component.\n\n## Magnetization and Magnetic Materials\nMaterials respond differently to external magnetic fields. This behavior is characterized by concepts like:\n*   **Magnetic Intensity (H):** Represents the ability of the magnetic field to magnetize a material.\n*   **Magnetization (M):** The net magnetic dipole moment per unit volume induced in a material when placed in an external magnetic field.\n*   **Magnetic Permeability (mu):** A measure of how much a magnetic field can penetrate through a material. It's related to the permeability of free space mu_0 by mu = mu_r mu_0, where mu_r is the relative permeability.\nThe total magnetic field B inside a material is given by B = mu_0 (H + M).\nMaterials are classified into diamagnetic, paramagnetic, and ferromagnetic based on their magnetic susceptibility (chi) and relative permeability. Diamagnetic materials are weakly repelled by magnets, paramagnetic materials are weakly attracted, and ferromagnetic materials are strongly attracted and can retain magnetization. Ferromagnetic materials exhibit hysteresis, a phenomenon where the magnetization lags behind the magnetizing field.\n\nThis chapter lays the foundation for understanding electromagnetic induction and electromagnetic waves, crucial topics in advanced physics.",
+    "quizzes": [
+      {
+        "type": "mcq",
+        "difficulty": "easy",
+        "question": "Which rule gives the direction of the magnetic field produced by a straight current-carrying wire?",
+        "options": [
+          "A) Fleming's Left-Hand Rule",
+          "B) Fleming's Right-Hand Rule",
+          "C) Right-Hand Thumb Rule",
+          "D) Left-Hand Thumb Rule"
+        ],
+        "answer": "C) Right-Hand Thumb Rule",
+        "explanation": "The Right-Hand Thumb Rule states that if you point your thumb in the direction of the current, your curled fingers indicate the direction of the magnetic field lines around the wire."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "medium",
+        "question": "A proton enters a uniform magnetic field B with a velocity v perpendicular to B. What is the path of the proton?",
+        "options": [
+          "A) Straight line",
+          "B) Parabolic path",
+          "C) Circular path",
+          "D) Helical path"
+        ],
+        "answer": "C) Circular path",
+        "explanation": "When a charged particle enters a magnetic field perpendicularly, the magnetic force (F = qvB) acts as a centripetal force, causing the particle to move in a circular path. If the velocity had a component parallel to B, it would be a helical path."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "hard",
+        "question": "A long solenoid has 1000 turns per meter and carries a current of 2 A. What is the magnetic field inside the solenoid? (mu_0 = 4pi x 10^-7 T m/A)",
+        "options": [
+          "A) 2.51 x 10^-3 T",
+          "B) 1.26 x 10^-3 T",
+          "C) 7.85 x 10^-4 T",
+          "D) 5.02 x 10^-3 T"
+        ],
+        "answer": "A) 2.51 x 10^-3 T",
+        "explanation": "The magnetic field inside a long solenoid is given by B = mu_0 n I. Given n = 1000 turns/m and I = 2 A. B = (4pi x 10^-7 T m/A) * (1000 m^-1) * (2 A) = 8pi x 10^-4 T = 2.513 x 10^-3 T. So, approximately 2.51 x 10^-3 T."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "medium",
+        "question": "Two parallel wires carrying currents in the same direction will:",
+        "options": [
+          "A) Repel each other",
+          "B) Attract each other",
+          "C) Exert no force on each other",
+          "D) Rotate around each other"
+        ],
+        "answer": "B) Attract each other",
+        "explanation": "When currents flow in the same direction, the magnetic field produced by one wire at the position of the second wire creates a force that pulls the second wire towards the first. Using the Right-Hand Thumb rule for B and Fleming's Left-Hand rule for F confirms attraction."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "hard",
+        "question": "Which of the following materials would experience a weak repulsion when placed in an external magnetic field?",
+        "options": [
+          "A) Diamagnetic material",
+          "B) Paramagnetic material",
+          "C) Ferromagnetic material",
+          "D) Superconductor"
+        ],
+        "answer": "A) Diamagnetic material",
+        "explanation": "Diamagnetic materials have a negative magnetic susceptibility and are weakly repelled by external magnetic fields. Paramagnetic materials are weakly attracted, and ferromagnetic materials are strongly attracted. Superconductors exhibit perfect diamagnetism (Meissner effect)."
+      }
+    ],
+    "pyqs": [
+      {
+        "year": "2023",
+        "exam": "JEE",
+        "question": "A current loop of area 0.02 m^2 and carrying a current of 2 A is placed in a magnetic field of 0.5 T. If the plane of the loop is perpendicular to the magnetic field, what is the torque acting on the loop?",
+        "answer": "The magnetic dipole moment vector M is perpendicular to the plane of the loop. If the plane of the loop is perpendicular to the magnetic field B, then M is parallel to B. The angle theta between M and B is 0 degrees. Torque tau = M B sin(theta) = (I A) B sin(0) = 0. So, the torque is zero."
+      },
+      {
+        "year": "2022",
+        "exam": "NEET",
+        "question": "An electron moving with velocity v in a uniform magnetic field B experiences a force F. For what relative orientation of v and B will the force F be maximum?",
+        "answer": "The magnetic force on a charge is F = qvB sin(theta), where theta is the angle between v and B. The force is maximum when sin(theta) = 1, which means theta = 90 degrees. Therefore, the force is maximum when velocity v is perpendicular to the magnetic field B."
+      },
+      {
+        "year": "2021",
+        "exam": "Board",
+        "question": "State Ampere's Circuital Law. Use it to find the magnetic field inside a long straight solenoid.",
+        "answer": "Ampere's Circuital Law states that the line integral of the magnetic field B around any closed loop is equal to mu_0 times the total current I_enclosed passing through the loop, i.e., integral(B . dl) = mu_0 I_enclosed. For a long solenoid, consider a rectangular Amperian loop partly inside and partly outside. The magnetic field B inside is uniform and parallel to the axis, and zero outside. For a loop of length L inside, integral(B . dl) = B L. The enclosed current is n L I, where n is turns per unit length. Thus, B L = mu_0 n L I, which gives B = mu_0 n I."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Biot-Savart Law (Magnitude)",
+        "formula": "dB = (mu_0 / 4pi) * (I dl sin(theta) / r^2)"
+      },
+      {
+        "name": "Magnetic field of a straight wire",
+        "formula": "B = (mu_0 I / 2pi r)"
+      },
+      {
+        "name": "Force on a moving charge (Lorentz force)",
+        "formula": "F = q (v x B)"
+      },
+      {
+        "name": "Ampere's Circuital Law",
+        "formula": "integral(B . dl) = mu_0 I_enclosed"
+      },
+      {
+        "name": "Torque on a current loop",
+        "formula": "tau = N I (A x B) = M x B"
+      }
+    ],
+    "flashcards": [
+      {
+        "front": "What is Oersted's discovery?",
+        "back": "Electric currents produce magnetic fields."
+      },
+      {
+        "front": "What is the direction of force on a current-carrying wire in a magnetic field according to Fleming's Left-Hand Rule?",
+        "back": "Thumb: Force (F), Forefinger: Magnetic Field (B), Middle finger: Current (I)."
+      },
+      {
+        "front": "Define magnetic dipole moment.",
+        "back": "M = N I A (Number of turns * Current * Area vector). It represents the strength and orientation of a magnetic source."
+      },
+      {
+        "front": "What is the SI unit of magnetic field (B)?",
+        "back": "Tesla (T)."
+      },
+      {
+        "front": "How do diamagnetic materials behave in an external magnetic field?",
+        "back": "They are weakly repelled by the magnetic field."
+      }
+    ],
+    "videos": []
+  },
+  "Electromagnetic Induction and Alternating Currents": {
+    "notes": "## Electromagnetic Induction\nElectromagnetic induction is the phenomenon where an electromotive force (EMF) is induced across an electrical conductor in a changing magnetic field. This principle forms the basis for many electrical devices, including generators and transformers.\n\n### Magnetic Flux (phi)_B\nMagnetic flux is a measure of the total number of magnetic field lines passing through a given area. It is defined as the product of the magnetic field strength (B) perpendicular to a surface and the area (A) of the surface. Mathematically, it is given by (phi)_B = B * A * cos(theta), where theta is the angle between the magnetic field vector and the normal to the area vector. The SI unit for magnetic flux is the Weber (Wb).\n\n### Faraday's Laws of Electromagnetic Induction\nFaraday's experiments demonstrated two primary laws:\n1.  Whenever the amount of magnetic flux linked with a circuit changes, an EMF is induced in the circuit. This induced EMF lasts only as long as the change in magnetic flux continues.\n2.  The magnitude of the induced EMF is directly proportional to the rate of change of magnetic flux linked with the circuit. Mathematically, epsilon = -N * frac{d(phi)_B}{dt}, where N is the number of turns in the coil and (phi)_B is the magnetic flux. The negative sign is explained by Lenz's Law.\n\n### Lenz's Law and Conservation of Energy\nLenz's Law states that the direction of the induced current (or EMF) is such that it opposes the cause producing it. If the magnetic flux through a coil increases, the induced current will create a magnetic field that opposes this increase. If the flux decreases, the induced current will try to maintain the flux. This law is a direct consequence of the principle of conservation of energy. If the induced current were to aid the change in flux, it would lead to a perpetual increase in energy, violating conservation.\n\n### Motional Electromotive Force (EMF)\nWhen a conductor moves in a magnetic field, an EMF can be induced across its ends. Consider a straight conductor of length L moving with a velocity v perpendicular to a uniform magnetic field B. The motional EMF induced is given by epsilon = B * L * v. This arises because the charges within the conductor experience a magnetic force, F = q(v x B), which drives them to one end of the conductor, creating a potential difference.\n\n### Self-Induction\nSelf-induction is the phenomenon where a changing current in a coil induces an EMF in the same coil. The changing current produces a changing magnetic flux, which, according to Faraday's law, induces an EMF. The induced EMF is proportional to the rate of change of current: epsilon = -L * frac{dI}{dt}, where L is the self-inductance of the coil, measured in Henries (H). Self-inductance depends on the geometry of the coil (number of turns, area, length) and the permeability of the core material.\n\n### Mutual Induction\nMutual induction occurs when a changing current in one coil (the primary coil) induces an EMF in a neighboring coil (the secondary coil). The magnetic field produced by the primary coil links with the secondary coil. As the current in the primary changes, the magnetic flux through the secondary changes, inducing an EMF. The induced EMF in the secondary coil is given by epsilon_s = -M * frac{dI_p}{dt}, where M is the mutual inductance between the two coils, also measured in Henries (H).\n\n## Alternating Currents (AC)\nAlternating current (AC) is an electric current that periodically reverses direction, in contrast to direct current (DC), which flows only in one direction. The voltage in an AC circuit also periodically reverses direction.\n\n### AC Generator (Dynamo)\nAn AC generator converts mechanical energy into electrical energy. It works on the principle of electromagnetic induction. A coil rotates in a uniform magnetic field, causing the magnetic flux linked with the coil to change continuously. This change in flux induces an EMF and hence a current in the coil. The induced EMF is sinusoidal: E = E_0 * sin(omega * t), where E_0 is the peak EMF and omega is the angular frequency.\n\n### RMS and Peak Values\nFor sinusoidal AC, the instantaneous voltage is V = V_0 * sin(omega * t) and current is I = I_0 * sin(omega * t + phi). The Root Mean Square (RMS) value is often used to describe AC quantities because it represents the equivalent DC value that would produce the same heating effect. For sinusoidal waveforms, V_rms = V_0 / sqrt(2) and I_rms = I_0 / sqrt(2).\n\n### AC Circuits with Resistors, Inductors, and Capacitors\n-   **Resistor (R) in AC:** Current and voltage are in phase. V = I * R.\n-   **Inductor (L) in AC:** Voltage leads current by 90 degrees (pi/2 radians). Inductive reactance X_L = omega * L. V_L = I * X_L.\n-   **Capacitor (C) in AC:** Current leads voltage by 90 degrees (pi/2 radians). Capacitive reactance X_C = 1 / (omega * C). V_C = I * X_C.\n\n### LCR Series Circuit\nIn a series LCR circuit, the voltage across R, L, and C are out of phase with each other. The total impedance (Z) of the circuit, which is the effective opposition to AC flow, is given by Z = sqrt(R^2 + (X_L - X_C)^2). The phase difference (phi) between the total voltage and current is given by tan(phi) = (X_L - X_C) / R. The current in the circuit is I = V / Z.\n\n### Resonance in LCR Circuits\nResonance occurs in a series LCR circuit when the inductive reactance (X_L) equals the capacitive reactance (X_C). At resonance, X_L - X_C = 0, so the impedance Z becomes minimal (Z = R). This leads to maximum current for a given voltage. The resonant angular frequency (omega_0) is given by omega_0 = 1 / sqrt(L * C).\n\n### Power in AC Circuits\nInstantaneous power P = V * I. For an AC circuit, the average power dissipated is P_avg = V_rms * I_rms * cos(phi), where cos(phi) is the power factor. Power is only dissipated in the resistor; ideal inductors and capacitors do not dissipate average power.\n\n### Transformers\nTransformers are devices that change AC voltages. They work on the principle of mutual induction. An ideal transformer consists of a primary coil and a secondary coil wound on a soft iron core. The ratio of the voltages is proportional to the ratio of the number of turns: V_s / V_p = N_s / N_p. For an ideal transformer, input power equals output power: V_p * I_p = V_s * I_s. Therefore, I_s / I_p = N_p / N_s.\n\n## Eddy Currents\nEddy currents are circulating currents induced in bulk conductors when they are subjected to changing magnetic fields. While useful in some applications (e.g., induction furnaces, electromagnetic damping), they can also cause energy loss in transformers and generators due to heating. To reduce eddy currents, laminated cores (thin insulated sheets) are used.",
+    "quizzes": [
+      {
+        "type": "mcq",
+        "difficulty": "easy",
+        "question": "Which of the following phenomena is correctly described by Lenz's Law?",
+        "options": [
+          "A) The direction of induced EMF aids the change in magnetic flux.",
+          "B) The direction of induced current opposes the cause producing it.",
+          "C) The magnitude of induced EMF is inversely proportional to the rate of change of magnetic flux.",
+          "D) Magnetic flux is always constant through a closed loop."
+        ],
+        "answer": "B) The direction of induced current opposes the cause producing it.",
+        "explanation": "Lenz's Law states that the direction of the induced current (or EMF) is such that it opposes the change in magnetic flux that caused it. This is a consequence of the conservation of energy."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "medium",
+        "question": "A coil of 100 turns and area 0.05 m^2 is placed in a magnetic field which changes from 0.1 T to 0.5 T in 0.2 seconds. The magnetic field is perpendicular to the plane of the coil. What is the magnitude of the induced EMF?",
+        "options": [
+          "A) 5 V",
+          "B) 10 V",
+          "C) 20 V",
+          "D) 40 V"
+        ],
+        "answer": "B) 10 V",
+        "explanation": "Given N = 100 turns, A = 0.05 m^2. Initial magnetic field B_1 = 0.1 T, final magnetic field B_2 = 0.5 T. Time interval dt = 0.2 s. The change in magnetic flux d(phi)_B = d(B * A) = A * (B_2 - B_1) = 0.05 * (0.5 - 0.1) = 0.05 * 0.4 = 0.02 Wb. Using Faraday's Law, epsilon = N * abs(frac{d(phi)_B}{dt}) = 100 * frac{0.02}{0.2} = 100 * 0.1 = 10 V."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "hard",
+        "question": "An LCR series circuit consists of an inductor with L = 20 mH, a capacitor with C = 5 muF, and a resistor with R = 10 Ohm. It is connected to an AC source of 220 V and variable frequency. What is the resonant angular frequency?",
+        "options": [
+          "A) 1000 rad/s",
+          "B) 2000 rad/s",
+          "C) 3162 rad/s",
+          "D) 4472 rad/s"
+        ],
+        "answer": "C) 3162 rad/s",
+        "explanation": "The resonant angular frequency (omega_0) for an LCR series circuit is given by omega_0 = 1 / sqrt(L * C). Given L = 20 mH = 20 * 10^-3 H and C = 5 muF = 5 * 10^-6 F. So, omega_0 = 1 / sqrt((20 * 10^-3) * (5 * 10^-6)) = 1 / sqrt(100 * 10^-9) = 1 / sqrt(10^-7) = 1 / (10^-3.5) = 10^3.5. Calculating 10^3.5 = 1000 * sqrt(10) approx 1000 * 3.162 = 3162 rad/s."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "medium",
+        "question": "In an AC circuit, the instantaneous voltage is V = 100 sin(314t) V and the instantaneous current is I = 5 sin(314t - pi/3) A. What is the power factor of the circuit?",
+        "options": [
+          "A) 0.5",
+          "B) 0.866",
+          "C) 0.707",
+          "D) 1.0"
+        ],
+        "answer": "A) 0.5",
+        "explanation": "The phase difference (phi) between voltage and current is pi/3 radians. The power factor is given by cos(phi). So, power factor = cos(pi/3) = 0.5."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "hard",
+        "question": "A step-down transformer has 1000 turns in the primary coil and 100 turns in the secondary coil. If the input voltage is 220 V AC and the primary current is 0.5 A, what is the current in the secondary coil assuming an ideal transformer?",
+        "options": [
+          "A) 5 A",
+          "B) 0.05 A",
+          "C) 2.5 A",
+          "D) 1.0 A"
+        ],
+        "answer": "A) 5 A",
+        "explanation": "For an ideal transformer, the ratio of currents is inversely proportional to the ratio of turns: I_s / I_p = N_p / N_s. Given N_p = 1000, N_s = 100, I_p = 0.5 A. So, I_s = I_p * (N_p / N_s) = 0.5 * (1000 / 100) = 0.5 * 10 = 5 A."
+      }
+    ],
+    "pyqs": [
+      {
+        "year": "2023",
+        "exam": "JEE",
+        "question": "A bar magnet is moved towards a coil (A) with a certain velocity and away from another identical coil (B) with the same velocity. In which coil will the induced EMF be larger, and why?",
+        "answer": "The magnitude of the induced EMF will be the same in both coils. According to Faraday's law, the induced EMF depends on the rate of change of magnetic flux. When the magnet moves towards the coil or away from it with the same velocity, the rate of change of magnetic flux will have the same magnitude, leading to the same magnitude of induced EMF. The direction of induced current, however, will be opposite in the two cases as per Lenz's Law."
+      },
+      {
+        "year": "2022",
+        "exam": "NEET",
+        "question": "What is the phase relationship between voltage and current in an AC circuit containing only a pure inductor?",
+        "answer": "In an AC circuit containing only a pure inductor, the voltage leads the current by a phase angle of pi/2 radians (90 degrees). This means the voltage reaches its peak value a quarter cycle before the current reaches its peak value."
+      },
+      {
+        "year": "2021",
+        "exam": "Board",
+        "question": "Distinguish between self-induction and mutual induction. Write the SI unit for self-inductance and mutual inductance.",
+        "answer": "Self-induction is the phenomenon where a changing current in a coil induces an EMF in the same coil. Mutual induction is the phenomenon where a changing current in one coil induces an EMF in a neighboring coil. Both self-inductance and mutual inductance have the same SI unit, which is Henry (H)."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Faraday's Law of Induction",
+        "formula": "epsilon = -N * frac{d(phi)_B}{dt}"
+      },
+      {
+        "name": "Motional EMF",
+        "formula": "epsilon = B * L * v"
+      },
+      {
+        "name": "Self-Induced EMF",
+        "formula": "epsilon = -L * frac{dI}{dt}"
+      },
+      {
+        "name": "Impedance of LCR Series Circuit",
+        "formula": "Z = sqrt(R^2 + (omega * L - frac{1}{omega * C})^2)"
+      },
+      {
+        "name": "Resonant Angular Frequency",
+        "formula": "omega_0 = frac{1}{sqrt(L * C)}"
+      }
+    ],
+    "flashcards": [
+      {
+        "front": "What is magnetic flux?",
+        "back": "Magnetic flux is the measure of the total number of magnetic field lines passing through a given area, (phi)_B = B * A * cos(theta)."
+      },
+      {
+        "front": "State Lenz's Law.",
+        "back": "Lenz's Law states that the direction of the induced current (or EMF) is such that it opposes the cause producing it."
+      },
+      {
+        "front": "What is the RMS value of AC current?",
+        "back": "The RMS (Root Mean Square) value of an AC current is the effective value that would produce the same heating effect as a DC current of that magnitude. For sinusoidal AC, I_rms = I_0 / sqrt(2)."
+      },
+      {
+        "front": "Define inductive reactance (X_L) and capacitive reactance (X_C).",
+        "back": "Inductive reactance (X_L = omega * L) is the opposition offered by an inductor to the flow of AC. Capacitive reactance (X_C = 1 / (omega * C)) is the opposition offered by a capacitor to the flow of AC."
+      },
+      {
+        "front": "What is the purpose of a transformer?",
+        "back": "A transformer is a device used to change (step up or step down) AC voltages based on the principle of mutual induction."
+      }
+    ],
+    "videos": []
+  },
+  "Electromagnetic Waves": {
+    "notes": "## Electromagnetic Waves\n\nElectromagnetic waves (EM waves) are fascinating phenomena that permeate our universe, responsible for everything from the light we see to the radio signals that power our communications. Unlike mechanical waves, EM waves do not require a material medium for their propagation and can travel through the vacuum of space. They are fundamentally oscillations of electric and magnetic fields, coupled together and propagating at the speed of light.\n\n### Genesis and Nature of EM Waves\n\nThe theoretical foundation for electromagnetic waves was laid by James Clerk Maxwell in the 19th century. He unified electricity and magnetism into a single coherent theory through a set of four fundamental equations, now known as Maxwell's Equations. These equations predicted the existence of EM waves and their speed, which remarkably matched the experimentally determined speed of light, thus establishing light itself as an electromagnetic wave.\n\nAn EM wave consists of oscillating electric ($\\vec{E}$) and magnetic ($\\vec{B}$) fields that are mutually perpendicular to each other and also perpendicular to the direction of wave propagation. This characteristic defines EM waves as **transverse waves**. For an EM wave propagating along the x-axis, if the electric field oscillates along the y-axis, the magnetic field will oscillate along the z-axis.\n\nThe oscillating electric field creates a changing electric flux, which, according to Maxwell's modification of Ampere's Law (the displacement current term), generates a magnetic field. Similarly, a changing magnetic field, as per Faraday's Law of Induction, generates an electric field. This continuous interplay between the oscillating electric and magnetic fields allows the wave to sustain itself and propagate through space.\n\n### Maxwell's Equations (Qualitative Understanding)\n\n1.  **Gauss's Law for Electricity:** $\\oint \\vec{E} \\cdot d\\vec{A} = \\frac{Q_{enc}}{\\epsilon_0}$\n    This law describes the relationship between an electric field and the electric charges that produce it. It states that the total electric flux out of a closed surface is proportional to the total electric charge enclosed within that surface.\n\n2.  **Gauss's Law for Magnetism:** $\\oint \\vec{B} \\cdot d\\vec{A} = 0$\n    This law states that the net magnetic flux through any closed surface is always zero. This implies that magnetic monopoles (isolated north or south poles) do not exist; magnetic fields always form closed loops.\n\n3.  **Faraday's Law of Induction:** $\\oint \\vec{E} \\cdot d\\vec{l} = -\\frac{d\\Phi_B}{dt}$\n    This law describes how a changing magnetic flux ($\\Phi_B$) through a surface induces an electromotive force (and thus an electric field) around the boundary of that surface. This is the principle behind transformers and generators.\n\n4.  **Ampere-Maxwell Law:** $\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 I_{enc} + \\mu_0 \\epsilon_0 \\frac{d\\Phi_E}{dt}$\n    This law describes how magnetic fields are generated. The first term ($\\mu_0 I_{enc}$) accounts for magnetic fields generated by electric currents ($I_{enc}$). The second term ($\\mu_0 \\epsilon_0 \\frac{d\\Phi_E}{dt}$), introduced by Maxwell, is the \"displacement current\" term. It states that a changing electric flux ($\\Phi_E$) also generates a magnetic field. This term was crucial for explaining the propagation of EM waves.\n\n### Properties of Electromagnetic Waves\n\n*   **Speed in Vacuum:** All electromagnetic waves travel at a constant speed in a vacuum, known as the speed of light, $c$. Its value is approximately $3 \\times 10^8 \\, m/s$. This speed is given by the formula $c = \\frac{1}{\\sqrt{\\mu_0 \\epsilon_0}}$, where $\\mu_0$ is the permeability of free space and $\\epsilon_0$ is the permittivity of free space.\n*   **Transverse Nature:** The electric and magnetic field vectors are perpendicular to each other and to the direction of wave propagation.\n*   **No Medium Required:** They do not need a material medium to propagate and can travel through a vacuum.\n*   **Energy and Momentum:** EM waves carry both energy and momentum. They can exert radiation pressure on surfaces they strike.\n*   **Relation between E and B fields:** The magnitudes of the electric and magnetic fields in an EM wave are related by $E_0 = c B_0$, where $E_0$ and $B_0$ are their respective peak amplitudes.\n*   **Sources:** EM waves are produced by accelerating charged particles.\n*   **Spectrum:** They exhibit a wide range of wavelengths and frequencies, forming the electromagnetic spectrum.\n\n### The Electromagnetic Spectrum\n\nThe electromagnetic spectrum is the entire range of wavelengths or frequencies of electromagnetic radiation. It is generally ordered by increasing frequency (decreasing wavelength) or decreasing frequency (increasing wavelength).\n\n1.  **Radio Waves:** Longest wavelengths, lowest frequencies. Used in radio and television broadcasting, cellular communication, and MRI.\n2.  **Microwaves:** Shorter than radio waves. Used in microwave ovens, radar systems, and satellite communication.\n3.  **Infrared (IR) Radiation:** Shorter than microwaves. Emitted by hot objects, used in remote controls, night vision goggles, and thermal imaging.\n4.  **Visible Light:** A narrow band of the spectrum that the human eye can detect. It ranges from red (longest wavelength, lowest frequency) to violet (shortest wavelength, highest frequency).\n5.  **Ultraviolet (UV) Radiation:** Shorter than visible light. Causes sunburns, used in sterilization, tanning beds, and forensic analysis.\n6.  **X-rays:** Very short wavelengths, high frequencies. Used in medical imaging (bone fractures), airport security scanners, and astronomy.\n7.  **Gamma Rays:** Shortest wavelengths, highest frequencies. Produced by radioactive decay and nuclear reactions. Extremely energetic and dangerous, used in cancer therapy and sterilization of medical equipment.\n\nAll these forms of electromagnetic radiation are fundamentally the same, differing only in their wavelength and frequency, and consequently, their energy per photon. The relation between speed ($c$), frequency ($\\nu$), and wavelength ($\\lambda$) is given by $c = \\nu \\lambda$.",
+    "quizzes": [
+      {
+        "type": "mcq",
+        "difficulty": "easy",
+        "question": "Which of the following parts of the electromagnetic spectrum has the longest wavelength?",
+        "options": [
+          "A) X-rays",
+          "B) Visible light",
+          "C) Radio waves",
+          "D) Ultraviolet light"
+        ],
+        "answer": "C) Radio waves",
+        "explanation": "The electromagnetic spectrum is ordered by wavelength and frequency. Radio waves have the longest wavelengths and lowest frequencies, while gamma rays have the shortest wavelengths and highest frequencies."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "medium",
+        "question": "If the electric field component of an electromagnetic wave oscillates along the y-axis and the wave propagates along the x-axis, then the magnetic field component must oscillate along the:",
+        "options": [
+          "A) x-axis",
+          "B) y-axis",
+          "C) z-axis",
+          "D) In any direction perpendicular to the x-axis"
+        ],
+        "answer": "C) z-axis",
+        "explanation": "Electromagnetic waves are transverse, meaning the electric field, magnetic field, and direction of propagation are mutually perpendicular. If E is along y and propagation is along x, then B must be along z to satisfy this condition, as $\\vec{v} \\propto \\vec{E} \\times \\vec{B}$ (i.e., $\\hat{i} \\propto \\hat{j} \\times \\hat{k}$)."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "hard",
+        "question": "An electromagnetic wave has an electric field amplitude of $150 \\, V/m$. What is the peak value of its magnetic field amplitude in vacuum? (Given: speed of light $c = 3 \\times 10^8 \\, m/s$)",
+        "options": [
+          "A) $5 \\times 10^{-7} \\, T$",
+          "B) $4.5 \\times 10^{10} \\, T$",
+          "C) $5 \\times 10^{-6} \\, T$",
+          "D) $2 \\times 10^{-7} \\, T$"
+        ],
+        "answer": "A) $5 \\times 10^{-7} \\, T$",
+        "explanation": "The relation between the peak electric field ($E_0$) and peak magnetic field ($B_0$) in an electromagnetic wave in vacuum is $E_0 = c B_0$. Therefore, $B_0 = E_0 / c = 150 \\, V/m / (3 \\times 10^8 \\, m/s) = 50 \\times 10^{-8} \\, T = 5 \\times 10^{-7} \\, T$."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "medium",
+        "question": "Which of Maxwell's equations suggests the existence of electromagnetic waves by showing that a changing electric field can produce a magnetic field?",
+        "options": [
+          "A) Gauss's Law for Electricity",
+          "B) Gauss's Law for Magnetism",
+          "C) Faraday's Law of Induction",
+          "D) Ampere-Maxwell Law"
+        ],
+        "answer": "D) Ampere-Maxwell Law",
+        "explanation": "The Ampere-Maxwell Law includes the displacement current term ($\\mu_0 \\epsilon_0 \\frac{d\\Phi_E}{dt}$), which states that a changing electric flux (and thus a changing electric field) generates a magnetic field. This term, along with Faraday's Law, demonstrates the self-sustaining nature of EM waves."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "hard",
+        "question": "An electromagnetic wave propagating in a medium has its speed given by $v = \\frac{1}{\\sqrt{\\mu \\epsilon}}$. If the medium has relative permeability $\\mu_r = 4$ and relative permittivity $\\epsilon_r = 9$, what is the speed of the wave in this medium? (Given: speed of light in vacuum $c = 3 \\times 10^8 \\, m/s$)",
+        "options": [
+          "A) $0.5 \\times 10^8 \\, m/s$",
+          "B) $1.5 \\times 10^8 \\, m/s$",
+          "C) $1 \\times 10^8 \\, m/s$",
+          "D) $2 \\times 10^8 \\, m/s$"
+        ],
+        "answer": "A) $0.5 \\times 10^8 \\, m/s$",
+        "explanation": "The speed of an EM wave in a medium is $v = \\frac{1}{\\sqrt{\\mu \\epsilon}}$. We know that $\\mu = \\mu_r \\mu_0$ and $\\epsilon = \\epsilon_r \\epsilon_0$. So, $v = \\frac{1}{\\sqrt{\\mu_r \\mu_0 \\epsilon_r \\epsilon_0}} = \\frac{1}{\\sqrt{\\mu_r \\epsilon_r} \\sqrt{\\mu_0 \\epsilon_0}}$. Since $c = \\frac{1}{\\sqrt{\\mu_0 \\epsilon_0}}$, we have $v = \\frac{c}{\\sqrt{\\mu_r \\epsilon_r}}$.\nSubstituting the values: $v = \\frac{3 \\times 10^8 \\, m/s}{\\sqrt{4 \\times 9}} = \\frac{3 \\times 10^8 \\, m/s}{\\sqrt{36}} = \\frac{3 \\times 10^8 \\, m/s}{6} = 0.5 \\times 10^8 \\, m/s$."
+      }
+    ],
+    "pyqs": [
+      {
+        "year": "2021",
+        "exam": "Board",
+        "question": "State two important properties of electromagnetic waves. Mention one application for each of these properties.",
+        "answer": "Two important properties of electromagnetic waves are:\n1.  **Transverse Nature**: The electric field (E) and magnetic field (B) vectors are perpendicular to each other and also perpendicular to the direction of wave propagation. Application: Polarization of light (a property unique to transverse waves) is used in sunglasses and LCD screens.\n2.  **Constant Speed in Vacuum**: All electromagnetic waves travel at the speed of light ($c = 3 \\times 10^8 \\, m/s$) in vacuum, irrespective of their frequency or wavelength. Application: This constant speed allows for precise timing in GPS systems and deep-space communication."
+      },
+      {
+        "year": "2022",
+        "exam": "NEET",
+        "question": "An electromagnetic wave of frequency $5 \\times 10^{14} \\, Hz$ is propagating in vacuum. What is its wavelength? (Speed of light in vacuum $c = 3 \\times 10^8 \\, m/s$)",
+        "answer": "The relationship between speed, frequency, and wavelength for an electromagnetic wave is given by $c = \\nu \\lambda$, where $c$ is the speed of light, $\\nu$ is the frequency, and $\\lambda$ is the wavelength.\nGiven: $\\nu = 5 \\times 10^{14} \\, Hz$\n$c = 3 \\times 10^8 \\, m/s$\nWe need to find $\\lambda$.\n$\\lambda = \\frac{c}{\\nu} = \\frac{3 \\times 10^8 \\, m/s}{5 \\times 10^{14} \\, Hz} = 0.6 \\times 10^{-6} \\, m = 600 \\times 10^{-9} \\, m = 600 \\, nm$.\nSo, the wavelength of the electromagnetic wave is $600 \\, nm$ (which falls in the visible light spectrum, typically yellow-orange)."
+      },
+      {
+        "year": "2023",
+        "exam": "JEE",
+        "question": "The electric field of a plane electromagnetic wave is given by $E_y = E_0 \\sin(kz - \\omega t)$. Find the expression for the magnetic field component of this wave.",
+        "answer": "For a plane electromagnetic wave, the electric field ($\\vec{E}$), magnetic field ($\\vec{B}$), and direction of propagation ($\\vec{v}$) are mutually perpendicular, following the right-hand rule where $\\vec{v}$ is in the direction of $\\vec{E} \\times \\vec{B}$.\nGiven $E_y = E_0 \\sin(kz - \\omega t)$, this implies:\n1.  The electric field oscillates along the y-axis ($\\vec{E} = E_y \\hat{j}$). \n2.  The wave propagates along the positive z-axis (from the $(kz - \\omega t)$ term, indicating propagation in the $+z$ direction). \nFor $\\vec{v}$ (along $+z$) to be in the direction of $\\vec{E} \\times \\vec{B}$, and $\\vec{E}$ being along $+y$, then $\\vec{B}$ must be along the negative x-axis, because $\\hat{j} \\times (-\\hat{i}) = +\\hat{k}$.\n\nThe magnitudes of the electric and magnetic fields are related by $B_0 = E_0/c$, and they are in phase.\nTherefore, the magnetic field component is $B_x = -\\frac{E_0}{c} \\sin(kz - \\omega t)$."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Speed of Light in Vacuum",
+        "formula": "c = \\frac{1}{\\sqrt{\\mu_0 \\epsilon_0}}"
+      },
+      {
+        "name": "Relation between E and B Field Amplitudes",
+        "formula": "E_0 = c B_0"
+      },
+      {
+        "name": "Wave Speed in a Medium",
+        "formula": "v = \\frac{1}{\\sqrt{\\mu \\epsilon}} = \\frac{c}{\\sqrt{\\mu_r \\epsilon_r}}"
+      },
+      {
+        "name": "Displacement Current",
+        "formula": "I_d = \\epsilon_0 \\frac{d\\Phi_E}{dt}"
+      },
+      {
+        "name": "General Plane Wave Electric Field",
+        "formula": "E(x,t) = E_0 \\sin(kx - \\omega t)"
+      }
+    ],
+    "flashcards": [
+      {
+        "front": "What is the fundamental nature of electromagnetic waves?",
+        "back": "They are transverse waves consisting of oscillating electric and magnetic fields that are mutually perpendicular to each other and to the direction of propagation."
+      },
+      {
+        "front": "What is the speed of all electromagnetic waves in vacuum?",
+        "back": "$c = 3 \\times 10^8 \\, m/s$."
+      },
+      {
+        "front": "What is the role of displacement current in Maxwell's equations?",
+        "back": "It shows that a changing electric flux can produce a magnetic field, completing Ampere's law and predicting the existence of self-sustaining electromagnetic waves."
+      },
+      {
+        "front": "Which part of the electromagnetic spectrum has the highest frequency?",
+        "back": "Gamma rays."
+      },
+      {
+        "front": "What is the source of electromagnetic waves?",
+        "back": "Accelerating charged particles."
+      }
+    ],
+    "videos": []
+  },
+  "Optics": {
+    "notes": "## Optics: The Science of Light\n\nOptics is a fundamental branch of physics that studies the behavior and properties of light, including its interactions with matter and the design of instruments that utilize or detect light. It is broadly categorized into **Ray Optics** (or Geometrical Optics) and **Wave Optics** (or Physical Optics).\n\n### Ray Optics\n\nRay optics treats light as rays traveling in straight lines, focusing primarily on phenomena such as reflection and refraction. This approximation is valid when the wavelength of light is significantly smaller than the dimensions of the optical components involved.\n\n#### Reflection of Light\n\nReflection is the phenomenon where light bounces back into the same medium after striking a surface.\n*   **Laws of Reflection**:\n    1.  The angle of incidence ($\\angle i$) is always equal to the angle of reflection ($\\angle r$). That is, $\\angle i = \\angle r$.\n    2.  The incident ray, the reflected ray, and the normal to the surface at the point of incidence all lie in the same plane.\n*   **Spherical Mirrors**: Concave and Convex mirrors are curved surfaces that can form images.\n    *   **Mirror Formula**:\n        $$ \\frac{1}{f} = \\frac{1}{v} + \\frac{1}{u} $$\n        Here, $f$ is the focal length, $v$ is the image distance, and $u$ is the object distance. Proper application of sign conventions (e.g., New Cartesian Sign Convention) is crucial.\n    *   **Magnification (m)**:\n        $$ m = \\frac{h_i}{h_o} = -\\frac{v}{u} $$\n        where $h_i$ is the height of the image and $h_o$ is the height of the object.\n\n#### Refraction of Light\n\nRefraction is the bending of light as it passes from one transparent medium to another, caused by a change in its speed.\n*   **Laws of Refraction (Snell's Law)**:\n    1.  The incident ray, the refracted ray, and the normal to the interface at the point of incidence all lie in the same plane.\n    2.  The ratio of the sine of the angle of incidence ($\\angle i$) to the sine of the angle of refraction ($\\angle r$) is constant for a given pair of media:\n        $$ \\frac{\\sin i}{\\sin r} = n_{21} = \\frac{n_2}{n_1} $$\n        where $n_1$ and $n_2$ are the absolute refractive indices of the first and second media, respectively. The absolute refractive index is defined as $n = \\frac{c}{v}$, where $c$ is the speed of light in vacuum and $v$ is its speed in the medium.\n*   **Total Internal Reflection (TIR)**: When light travels from a denser medium to a rarer medium, if the angle of incidence exceeds a certain **critical angle** ($\\theta_c$), the light is completely reflected back into the denser medium.\n    $$ \\sin \\theta_c = \\frac{n_2}{n_1} \\quad (n_1 > n_2) $$\n    Here, $n_1$ is the refractive index of the denser medium and $n_2$ is that of the rarer medium.\n\n#### Lenses\n\nSpherical lenses are transparent materials bounded by two spherical surfaces or one spherical and one plane surface.\n*   **Lens Formula**:\n    $$ \\frac{1}{f} = \\frac{1}{v} - \\frac{1}{u} $$\n*   **Lens Maker's Formula**:\n    $$ \\frac{1}{f} = (n-1) \\left( \\frac{1}{R_1} - \\frac{1}{R_2} \\right) $$\n    where $n$ is the refractive index of the lens material relative to the surrounding medium, and $R_1, R_2$ are the radii of curvature of the lens surfaces.\n*   **Power of a Lens (P)**: The reciprocal of its focal length measured in meters.\n    $$ P = \\frac{1}{f \\text{ (in meters)}} $$\n    The unit of power is dioptre (D).\n*   **Combination of Thin Lenses**: For lenses in contact, the equivalent focal length $F$ is given by:\n    $$ \\frac{1}{F} = \\frac{1}{f_1} + \\frac{1}{f_2} + \\dots $$\n    And the equivalent power $P = P_1 + P_2 + \\dots$.\n\n#### Optical Instruments\n\n*   **Human Eye**: Works on the principle of a convex lens, forming a real, inverted image on the retina.\n*   **Microscope**: Used to view very small objects. Simple microscopes use a single convex lens, while compound microscopes use an objective lens and an eyepiece lens.\n*   **Telescope**: Used to view distant objects. Astronomical telescopes typically form inverted images, whereas terrestrial telescopes form erect images.\n\n### Wave Optics\n\nWave optics treats light as an electromagnetic wave, explaining phenomena like interference, diffraction, and polarization that cannot be fully explained by ray optics.\n\n#### Huygens' Principle\n\nEvery point on a wavefront acts as a source of secondary wavelets that spread out in all directions with the speed of light in that medium. The new wavefront at any later instant is the tangential envelope of these secondary wavelets.\n\n#### Interference of Light\n\nInterference is the phenomenon resulting from the superposition of two or more waves, forming a resultant wave of greater, smaller, or the same amplitude.\n*   **Conditions for Sustained Interference**: Requires coherent sources (sources with a constant phase difference), monochromatic light, and sources placed close to each other.\n*   **Young's Double Slit Experiment (YDSE)**: A classic experiment demonstrating light interference.\n    *   **Fringe Width ($\\beta$)**: The distance between two consecutive bright or dark fringes.\n        $$ \\beta = \\frac{\\lambda D}{d} $$\n        where $\\lambda$ is the wavelength of light, $D$ is the distance from slits to screen, and $d$ is the distance between the slits.\n    *   **Path Difference ($\\Delta x$)**: For bright fringes (constructive interference), $\\Delta x = n\\lambda$. For dark fringes (destructive interference), $\\Delta x = (n + \\frac{1}{2})\\lambda$, where $n = 0, 1, 2, \\dots$.\n\n#### Diffraction of Light\n\nDiffraction is the bending of light waves around obstacles or through apertures. It's a general wave phenomenon.\n*   **Single Slit Diffraction**: Light passing through a narrow slit forms a central bright maximum, flanked by weaker, narrower bright fringes.\n    *   Condition for minima: $a \\sin \\theta = n\\lambda$, where $a$ is the slit width and $n = \\pm 1, \\pm 2, \\dots$.\n    *   Angular width of central maximum: $2\\theta_0 \\approx \\frac{2\\lambda}{a}$ for small angles.\n\n#### Polarization of Light\n\nPolarization is the phenomenon of restricting the vibrations of light waves to a single plane.\n*   **Unpolarized Light**: Light waves whose electric field vectors vibrate in all possible planes perpendicular to the direction of propagation.\n*   **Polarized Light**: Light waves whose electric field vectors vibrate in a single plane.\n*   **Polarizers**: Optical filters that produce polarized light from unpolarized light.\n*   **Malus's Law**: If plane-polarized light of intensity $I_0$ passes through an analyzer, the intensity of the transmitted light $I$ is given by:\n    $$ I = I_0 \\cos^2 \\theta $$\n    where $\\theta$ is the angle between the transmission axes of the polarizer and the analyzer.\n*   **Brewster's Law**: When unpolarized light is incident on an interface at the polarizing angle ($i_p$), the reflected light is completely plane-polarized, and the reflected and refracted rays are perpendicular to each other.\n    $$ \\tan i_p = n $$\n    where $n$ is the refractive index of the second medium relative to the first.",
+    "quizzes": [
+      {
+        "type": "mcq",
+        "difficulty": "easy",
+        "question": "A concave mirror forms a real, inverted image of an object placed at its focus. What is the position of the image?",
+        "options": [
+          "A) At infinity",
+          "B) At the center of curvature",
+          "C) Between F and C",
+          "D) At F itself"
+        ],
+        "answer": "A) At infinity",
+        "explanation": "When an object is placed at the focus of a concave mirror, the reflected rays become parallel to the principal axis and meet at infinity, forming a real, inverted, and highly magnified image."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "medium",
+        "question": "A ray of light passes from glass ($n=1.5$) to water ($n=1.33$). What is the critical angle for total internal reflection?",
+        "options": [
+          "A) $ \\sin^{-1}(1.5/1.33) $",
+          "B) $ \\sin^{-1}(1.33/1.5) $",
+          "C) $ \\sin^{-1}(1.0/1.5) $",
+          "D) $ \\sin^{-1}(1.0/1.33) $"
+        ],
+        "answer": "B) $ \\sin^{-1}(1.33/1.5) $",
+        "explanation": "Total Internal Reflection occurs when light travels from a denser medium to a rarer medium. The critical angle $\\theta_c$ is given by $\\sin \\theta_c = n_2/n_1$, where $n_1$ is the refractive index of the denser medium (glass = 1.5) and $n_2$ is that of the rarer medium (water = 1.33)."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "hard",
+        "question": "In Young's double-slit experiment, the fringe width is $\\beta$. If the entire apparatus is immersed in water (refractive index $4/3$), the new fringe width will be:",
+        "options": [
+          "A) $\\beta$",
+          "B) $4\\beta/3$",
+          "C) $3\\beta/4$",
+          "D) $16\\beta/9$"
+        ],
+        "answer": "C) $3\\beta/4$",
+        "explanation": "The fringe width is given by $\\beta = \\lambda D/d$. When the apparatus is immersed in water, the wavelength of light changes to $\\lambda' = \\lambda/n$, where $n$ is the refractive index of water. So, $\\beta' = (\\lambda/n) D/d = \\beta/n = \\beta/(4/3) = 3\\beta/4$."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "medium",
+        "question": "A convex lens of focal length 20 cm forms a real image at a distance of 40 cm from the lens. What is the object distance?",
+        "options": [
+          "A) -20 cm",
+          "B) -40 cm",
+          "C) -60 cm",
+          "D) -80 cm"
+        ],
+        "answer": "B) -40 cm",
+        "explanation": "Using the lens formula $\\frac{1}{f} = \\frac{1}{v} - \\frac{1}{u}$. Given $f = +20$ cm (convex lens), $v = +40$ cm (real image on the opposite side). $\\frac{1}{20} = \\frac{1}{40} - \\frac{1}{u} \\implies \\frac{1}{u} = \\frac{1}{40} - \\frac{1}{20} = \\frac{1-2}{40} = -\\frac{1}{40} \\implies u = -40$ cm."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "hard",
+        "question": "Unpolarized light of intensity $I_0$ is incident on a pair of ideal polarizers. The first polarizer's transmission axis is vertical, and the second polarizer's axis is at $60^\\circ$ to the vertical. What is the intensity of the light transmitted by the second polarizer?",
+        "options": [
+          "A) $I_0/8$",
+          "B) $I_0/2$",
+          "C) $3I_0/8$",
+          "D) $3I_0/4$"
+        ],
+        "answer": "A) $I_0/8$",
+        "explanation": "When unpolarized light of intensity $I_0$ passes through the first ideal polarizer, its intensity becomes $I_1 = I_0/2$. This light is now plane-polarized vertically. The second polarizer is at $60^\\circ$ to the vertical. According to Malus's Law, $I_2 = I_1 \\cos^2 \\theta = (I_0/2) \\cos^2(60^\\circ) = (I_0/2) (1/2)^2 = (I_0/2) (1/4) = I_0/8$."
+      }
+    ],
+    "pyqs": [
+      {
+        "year": "2023",
+        "exam": "JEE",
+        "question": "Two thin lenses of focal lengths $f_1$ and $f_2$ are in contact. The combination behaves as a single lens. What is the equivalent power of the combination?",
+        "answer": "The equivalent power of the combination is $P = P_1 + P_2$, where $P_1 = 1/f_1$ and $P_2 = 1/f_2$ are the individual powers. So, $P = \\frac{1}{f_1} + \\frac{1}{f_2}$. The equivalent focal length $F$ is given by $\\frac{1}{F} = \\frac{1}{f_1} + \\frac{1}{f_2}$."
+      },
+      {
+        "year": "2022",
+        "exam": "NEET",
+        "question": "In Young's double-slit experiment, if the separation between the slits is doubled and the distance between the slits and the screen is halved, the fringe width will become:",
+        "answer": "C) quartered\nExplanation: The fringe width is given by $\\beta = \\frac{\\lambda D}{d}$. Given $d' = 2d$ and $D' = D/2$. The new fringe width $\\beta' = \\frac{\\lambda D'}{d'} = \\frac{\\lambda (D/2)}{(2d)} = \\frac{1}{4} \\frac{\\lambda D}{d} = \\frac{1}{4}\\beta$. So, the fringe width will be quartered."
+      },
+      {
+        "year": "2021",
+        "exam": "Board",
+        "question": "Define the term \"critical angle\" and state the conditions necessary for total internal reflection to occur.",
+        "answer": "The **critical angle** ($\\theta_c$) is the angle of incidence in a denser medium for which the angle of refraction in the rarer medium is $90^\\circ$.\nConditions necessary for total internal reflection (TIR) to occur are:\n1.  Light must travel from a denser medium to a rarer medium.\n2.  The angle of incidence in the denser medium must be greater than the critical angle for that pair of media."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Mirror Formula",
+        "formula": "$$\\frac{1}{f} = \\frac{1}{v} + \\frac{1}{u}$$"
+      },
+      {
+        "name": "Lens Formula",
+        "formula": "$$\\frac{1}{f} = \\frac{1}{v} - \\frac{1}{u}$$"
+      },
+      {
+        "name": "Snell's Law",
+        "formula": "$$n_1 \\sin i = n_2 \\sin r$$"
+      },
+      {
+        "name": "Fringe Width (YDSE)",
+        "formula": "$$\\beta = \\frac{\\lambda D}{d}$$"
+      },
+      {
+        "name": "Malus's Law",
+        "formula": "$$I = I_0 \\cos^2 \\theta$$"
+      }
+    ],
+    "flashcards": [
+      {
+        "front": "What is the law of reflection regarding angles?",
+        "back": "The angle of incidence is equal to the angle of reflection ($\\angle i = \\angle r$)."
+      },
+      {
+        "front": "What is total internal reflection?",
+        "back": "The phenomenon where light traveling from a denser to a rarer medium is completely reflected back into the denser medium if the angle of incidence exceeds the critical angle."
+      },
+      {
+        "front": "State Huygens' Principle.",
+        "back": "Every point on a wavefront acts as a source of secondary wavelets that spread out in all directions with the speed of light in that medium. The new wavefront is the tangential envelope of these secondary wavelets."
+      },
+      {
+        "front": "What are \"coherent sources\" in the context of interference?",
+        "back": "Sources of light waves that have a constant phase difference and the same frequency, leading to sustained interference patterns."
+      },
+      {
+        "front": "What is a dioptre?",
+        "back": "The SI unit of power of a lens, defined as the reciprocal of the focal length in meters ($1 \\text{ D} = 1 \\text{ m}^{-1}$)."
+      }
+    ],
+    "videos": []
+  },
+  "Dual Nature of Radiation and Matter": {
+    "notes": "# Dual Nature\n\nLight and matter exhibit both particle and wave properties.\n\n## 1. Photoelectric Effect\n$E = h\\\\nu = \\\\phi + KE_{max}$\n\n## 2. de Broglie Wavelength\n$\\\\lambda = \\\\frac{h}{p} = \\\\frac{h}{mv}$",
+    "quizzes": [
+      {
+        "type": "mcq",
+        "difficulty": "easy",
+        "question": "What does the slope of a V vs ν graph represent in photoelectric effect?",
+        "options": [
+          "h",
+          "e",
+          "h/e",
+          "e/h"
+        ],
+        "answer": "h/e",
+        "explanation": "Since eV0 = hν - φ, the stopping potential V0 = (h/e)ν - (φ/e). Thus, slope is h/e."
+      }
+    ],
+    "pyqs": [],
+    "formulas": [
+      {
+        "name": "Einstein's Equation",
+        "formula": "h\\\\nu = \\\\phi + \\\\frac{1}{2}mv^2"
+      },
+      {
+        "name": "de Broglie Wavelength",
+        "formula": "\\\\lambda = \\\\frac{h}{\\\\sqrt{2mE}}"
+      }
+    ],
+    "flashcards": [],
+    "videos": []
+  },
+  "Atoms and Nuclei": {
+    "notes": "## Atoms and Nuclei\n\n### 1. Introduction to Atomic Models\n\nThe journey to understanding the atom began with various models.\n*   **Thomson's Model (Plum Pudding Model)**: Proposed that an atom is a sphere of uniformly positive charge with electrons embedded in it, like seeds in a watermelon. This model failed to explain later experimental observations.\n\n*   **Rutherford's Alpha-Particle Scattering Experiment**: This landmark experiment led to the discovery of the atomic nucleus. Alpha particles ($\\alpha$-particles), which are positively charged Helium nuclei, were directed at a thin gold foil.\n    *   **Observations**: \n        *   Most $\\alpha$-particles passed undeflected.\n        *   Some were deflected through small angles.\n        *   A very small fraction (about 1 in 8000) deflected through large angles (greater than $90^\\circ$), with some even bouncing back.\n    *   **Conclusions**: \n        *   Most of the atom is empty space.\n        *   The positive charge and almost all the mass of the atom are concentrated in a tiny central region called the **nucleus**.\n        *   Electrons revolve around the nucleus.\n    *   **Limitations of Rutherford's Model**: \n        *   **Instability of atom**: According to classical electromagnetism, an electron revolving around the nucleus should continuously radiate energy and spiral into the nucleus, making the atom unstable.\n        *   **Atomic spectra**: It could not explain the characteristic line spectra emitted by atoms.\n\n### 2. Bohr's Model of the Hydrogen Atom\n\nNiels Bohr modified Rutherford's model by incorporating quantum ideas. His postulates for the hydrogen atom are:\n1.  **Quantized Orbits**: Electrons revolve around the nucleus in certain specific, non-radiating, stable orbits, called stationary orbits.\n2.  **Quantization of Angular Momentum**: Only those orbits are allowed for which the angular momentum of the electron is an integral multiple of $h/(2\\pi)$, where $h$ is Planck's constant.\n    $$L = mvr = n \\frac{h}{2\\pi}, \\quad \\text{where } n = 1, 2, 3, \\ldots$$\n    Here, $n$ is the principal quantum number.\n3.  **Energy Transitions**: An atom radiates or absorbs energy only when an electron jumps from one stationary orbit to another.\n    $$h\\nu = E_f - E_i$$\n    where $E_f$ and $E_i$ are the energies of the final and initial states, respectively, and $\\nu$ is the frequency of the emitted/absorbed radiation.\n\n*   **Radii of Bohr Orbits**: The radius of the $n$-th orbit is given by:\n    $$r_n = \\frac{n^2 h^2 \\epsilon_0}{\\pi m e^2} = n^2 a_0$$\n    where $a_0 = 0.529 \\times 10^{-10} \\text{ m}$ is the Bohr radius for $n=1$.\n\n*   **Energy of Bohr Orbits**: The energy of an electron in the $n$-th orbit is:\n    $$E_n = -\\frac{m e^4}{8 \\epsilon_0^2 h^2 n^2} = -\\frac{13.6}{n^2} \\text{ eV}$$\n    The negative sign indicates that the electron is bound to the nucleus. $n=1$ is the ground state, $n=2$ is the first excited state, and so on.\n\n*   **Hydrogen Spectrum**: When an electron makes a transition from a higher energy level ($n_i$) to a lower energy level ($n_f$), a photon is emitted. The wavelength of this photon is given by Rydberg's formula:\n    $$\\frac{1}{\\lambda} = R \\left(\\frac{1}{n_f^2} - \\frac{1}{n_i^2}\\right)$$\n    where $R$ is the Rydberg constant ($1.097 \\times 10^7 \\text{ m}^{-1}$).\n    *   **Lyman series**: $n_f = 1$, $n_i = 2, 3, \\ldots$ (Ultraviolet region)\n    *   **Balmer series**: $n_f = 2$, $n_i = 3, 4, \\ldots$ (Visible region)\n    *   **Paschen series**: $n_f = 3$, $n_i = 4, 5, \\ldots$ (Infrared region)\n    *   **Brackett series**: $n_f = 4$, $n_i = 5, 6, \\ldots$ (Infrared region)\n    *   **Pfund series**: $n_f = 5$, $n_i = 6, 7, \\ldots$ (Infrared region)\n\n### 3. De Broglie's Explanation of Bohr's Second Postulate\n\nDe Broglie proposed that electrons, like photons, have a wave-particle duality. The wavelength associated with a particle of momentum $p$ is given by:\n$$\\lambda = \\frac{h}{p} = \\frac{h}{mv}$$\nFor an electron in a stable Bohr orbit, the circumference of the orbit must be an integral multiple of the de Broglie wavelength:\n$$2\\pi r_n = n\\lambda = n\\frac{h}{mv_n}$$\n$$mvr_n = n\\frac{h}{2\\pi}$$\nThis is precisely Bohr's second postulate (quantization of angular momentum), providing a physical explanation for stable orbits.\n\n### 4. The Atomic Nucleus\n\nThe nucleus is the central core of an atom, containing protons and neutrons, collectively called **nucleons**.\n*   **Atomic Number (Z)**: Number of protons in the nucleus. It determines the element.\n*   **Mass Number (A)**: Total number of protons and neutrons ($A = Z + N$).\n*   **Isotopes**: Atoms of the same element (same Z) but different mass numbers (different N). E.g., $^1_1\\text{H}$, $^2_1\\text{H}$, $^3_1\\text{H}$.\n*   **Isobars**: Atoms with the same mass number (A) but different atomic numbers (Z). E.g., $^{40}_{18}\\text{Ar}$, $^{40}_{19}\\text{K}$, $^{40}_{20}\\text{Ca}$.\n*   **Isotones**: Atoms with the same number of neutrons (N) but different atomic and mass numbers. E.g., $^3_{1}\\text{H}$ and $^4_{2}\\text{He}$ (both have 2 neutrons).\n\n*   **Size of the Nucleus**: Experiments show that the volume of a nucleus is proportional to its mass number (A). Thus, the radius $R$ is related to A by:\n    $$R = R_0 A^{1/3}$$\n    where $R_0 \\approx 1.2 \\times 10^{-15} \\text{ m}$ is an empirical constant.\n\n*   **Nuclear Force**: This is the strongest fundamental force in nature, responsible for holding protons and neutrons together in the nucleus, overcoming the electrostatic repulsion between protons.\n    *   **Properties**:\n        *   **Strongest force**: Much stronger than electrostatic or gravitational forces.\n        *   **Short-range**: Acts only over very short distances (a few femtometers, $10^{-15}$ m).\n        *   **Charge-independent**: Acts equally between proton-proton, proton-neutron, and neutron-neutron.\n        *   **Saturation property**: Each nucleon interacts only with its immediate neighbors.\n        *   **Spin-dependent**: Depends on the relative orientation of the spins of the interacting nucleons.\n\n### 5. Mass-Energy Equivalence and Nuclear Binding Energy\n\n*   **Einstein's Mass-Energy Equivalence**: Mass and energy are interconvertible, related by the famous equation:\n    $$E = mc^2$$\n    where $c$ is the speed of light in vacuum ($3 \\times 10^8 \\text{ m/s}$). \n\n*   **Mass Defect ($\\Delta m$)**: The mass of a stable nucleus is always less than the sum of the masses of its constituent protons and neutrons in their free state. This difference in mass is called the mass defect.\n    $$\\Delta m = (Z m_p + N m_n) - M_{\\text{nucleus}}$$\n    where $m_p$ is proton mass, $m_n$ is neutron mass, and $M_{\\text{nucleus}}$ is the mass of the nucleus.\n\n*   **Binding Energy ($E_b$)**: The energy equivalent of the mass defect is called the binding energy. It represents the energy required to break a nucleus into its constituent nucleons, or the energy released when nucleons combine to form a nucleus.\n    $$E_b = \\Delta m \\cdot c^2$$\n    A larger binding energy indicates a more stable nucleus.\n    The binding energy is often expressed in MeV (Mega-electron Volts). $1 \\text{ u} \\cdot c^2 = 931.5 \\text{ MeV}$.\n\n*   **Binding Energy per Nucleon ($E_{bn}$)**: This is the binding energy divided by the total number of nucleons (A):\n    $$E_{bn} = \\frac{E_b}{A}$$\n    The curve of binding energy per nucleon versus mass number (A) shows that nuclei with A between 50 and 80 (like Iron, Fe) have the highest binding energy per nucleon, indicating maximum stability. This explains why nuclear fission of heavy nuclei and nuclear fusion of light nuclei both release energy.\n\n### 6. Radioactivity\n\nRadioactivity is the spontaneous disintegration of unstable atomic nuclei, emitting radiation (alpha, beta, or gamma particles/waves) to become more stable.\n*   **Alpha ($\\alpha$) decay**: Emission of an alpha particle ($^4_2\\text{He}$ nucleus). The atomic number (Z) decreases by 2, and mass number (A) decreases by 4.\n    $$^{A}_{Z}\\text{X} \\rightarrow ^{A-4}_{Z-2}\\text{Y} + ^4_2\\text{He}$$\n*   **Beta ($\\beta$) decay**: Emission of a beta particle (electron or positron).\n    *   **$\\beta^-$ decay**: A neutron converts into a proton, an electron (beta particle), and an antineutrino ($\\bar{\\nu}$). Z increases by 1, A remains unchanged.\n        $$^{A}_{Z}\\text{X} \\rightarrow ^{A}_{Z+1}\\text{Y} + e^- + \\bar{\\nu}$$\n    *   **$\\beta^+$ decay**: A proton converts into a neutron, a positron (beta particle), and a neutrino ($\\nu$). Z decreases by 1, A remains unchanged.\n        $$^{A}_{Z}\\text{X} \\rightarrow ^{A}_{Z-1}\\text{Y} + e^+ + \\nu$$\n*   **Gamma ($\\gamma$) decay**: Emission of high-energy photons (gamma rays) from an excited nucleus to a lower energy state. No change in Z or A. Occurs after alpha or beta decay.\n    $$^{A}_{Z}\\text{X}^* \\rightarrow ^{A}_{Z}\\text{X} + \\gamma$$\n\n*   **Laws of Radioactive Decay**: The rate of disintegration is proportional to the number of undecayed nuclei present at that instant.\n    $$-\\frac{dN}{dt} = \\lambda N$$\n    where $\\lambda$ is the decay constant.\n    Integrating this gives:\n    $$N(t) = N_0 e^{-\\lambda t}$$\n    where $N_0$ is the initial number of nuclei.\n\n*   **Half-life ($T_{1/2}$)**: The time required for half of the radioactive nuclei in a sample to decay.\n    $$T_{1/2} = \\frac{\\ln 2}{\\lambda} = \\frac{0.693}{\\lambda}$$\n\n*   **Mean life ($\\tau$)**: The average lifetime of a radioactive nucleus.\n    $$\\tau = \\frac{1}{\\lambda}$$\n    Hence, $\\tau = T_{1/2} / \\ln 2 \\approx 1.44 T_{1/2}$.\n\n### 7. Nuclear Fission and Fusion\n\n*   **Nuclear Fission**: The process in which a heavy nucleus (like Uranium-235) splits into two or more smaller nuclei, releasing a tremendous amount of energy, along with neutrons. This process can be self-sustaining, leading to a **chain reaction**, as released neutrons can induce further fission.\n    *   Example: $^{235}_{92}\\text{U} + ^1_0\\text{n} \\rightarrow ^{141}_{56}\\text{Ba} + ^{92}_{36}\\text{Kr} + 3^1_0\\text{n} + \\text{Energy}$\n    *   Applications: Nuclear power plants (controlled chain reactions), atomic bombs (uncontrolled chain reactions).\n\n*   **Nuclear Fusion**: The process in which two or more light nuclei combine to form a heavier nucleus, releasing an even greater amount of energy than fission. This requires extremely high temperatures and pressures (thermonuclear reactions) to overcome electrostatic repulsion between nuclei.\n    *   Example: $^2_1\\text{H} + ^3_1\\text{H} \\rightarrow ^4_2\\text{He} + ^1_0\\text{n} + \\text{Energy}$\n    *   Applications: Energy source of the sun and stars, hydrogen bombs (uncontrolled fusion). Research is ongoing for controlled nuclear fusion for clean energy.\n",
+    "quizzes": [
+      {
+        "type": "mcq",
+        "difficulty": "easy",
+        "question": "According to Bohr's model, the radius of an electron's orbit in a hydrogen atom is proportional to:",
+        "options": [
+          "A) $n$",
+          "B) $1/n$",
+          "C) $n^2$",
+          "D) $1/n^2$"
+        ],
+        "answer": "C) $n^2$",
+        "explanation": "Bohr's model states that the radius of the $n$-th orbit, $r_n$, is given by $r_n = n^2 a_0$, where $a_0$ is the Bohr radius. Thus, $r_n \\propto n^2$."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "medium",
+        "question": "The energy of an electron in the ground state of the hydrogen atom is -13.6 eV. What is the energy required to excite the electron from the ground state ($n=1$) to the second excited state ($n=3$)?",
+        "options": [
+          "A) 10.2 eV",
+          "B) 12.09 eV",
+          "C) 3.4 eV",
+          "D) 1.51 eV"
+        ],
+        "answer": "B) 12.09 eV",
+        "explanation": "The ground state is $n=1$. The second excited state is $n=3$. The energy of the $n$-th state is $E_n = -13.6/n^2 \\text{ eV}$.\n$E_1 = -13.6/1^2 = -13.6 \\text{ eV}$.\n$E_3 = -13.6/3^2 = -13.6/9 \\approx -1.51 \\text{ eV}$.\nEnergy required = $E_3 - E_1 = -1.51 - (-13.6) = 12.09 \\text{ eV}$."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "hard",
+        "question": "A radioactive sample has a half-life of 20 minutes. If 80% of the sample has decayed, how much time has elapsed?",
+        "options": [
+          "A) 20 minutes",
+          "B) 40 minutes",
+          "C) 46.4 minutes",
+          "D) 60 minutes"
+        ],
+        "answer": "C) 46.4 minutes",
+        "explanation": "If 80% has decayed, 20% remains. So, $N(t) = 0.2 N_0$. \nWe know $N(t) = N_0 e^{-\\lambda t}$. So, $0.2 = e^{-\\lambda t}$.\nAlso, $T_{1/2} = \\frac{\\ln 2}{\\lambda} \\Rightarrow \\lambda = \\frac{\\ln 2}{T_{1/2}} = \\frac{0.693}{20} = 0.03465 \\text{ min}^{-1}$.\nTaking natural logarithm: $\\ln(0.2) = -\\lambda t$.\n$-1.6094 = -0.03465 t$.\n$t = \\frac{1.6094}{0.03465} \\approx 46.44 \\text{ minutes}$."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "medium",
+        "question": "Which of the following statements about the nuclear force is INCORRECT?",
+        "options": [
+          "A) It is the strongest fundamental force.",
+          "B) It is short-range.",
+          "C) It is charge-dependent, being stronger between like charges.",
+          "D) It exhibits saturation property."
+        ],
+        "answer": "C) It is charge-dependent, being stronger between like charges.",
+        "explanation": "The nuclear force is charge-independent, meaning it acts equally between proton-proton, proton-neutron, and neutron-neutron pairs. It is not stronger between like charges; electrostatic repulsion between protons is overcome by the nuclear force."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "hard",
+        "question": "Consider two nuclei: Nucleus X has a binding energy of 400 MeV and mass number 50. Nucleus Y has a binding energy of 420 MeV and mass number 60. Which nucleus is more stable?",
+        "options": [
+          "A) Nucleus X",
+          "B) Nucleus Y",
+          "C) Both are equally stable",
+          "D) Cannot be determined without more information"
+        ],
+        "answer": "A) Nucleus X",
+        "explanation": "To determine stability, we compare the binding energy per nucleon ($E_{bn}$). A higher $E_{bn}$ indicates greater stability.\nFor Nucleus X: $E_{bnX} = \\frac{400 \\text{ MeV}}{50} = 8 \\text{ MeV/nucleon}$.\nFor Nucleus Y: $E_{bnY} = \\frac{420 \\text{ MeV}}{60} = 7 \\text{ MeV/nucleon}$.\nSince Nucleus X has a higher binding energy per nucleon (8 MeV/nucleon) compared to Nucleus Y (7 MeV/nucleon), Nucleus X is more stable."
+      }
+    ],
+    "pyqs": [
+      {
+        "year": "2023",
+        "exam": "JEE",
+        "question": "The mass of a neutron is 1.00866 u and that of a proton is 1.00727 u. An alpha particle ($^4_2\\text{He}$) has a mass of 4.00150 u. Calculate the binding energy per nucleon for an alpha particle in MeV. (Given 1 u = 931.5 MeV/c$^2$)",
+        "answer": "An alpha particle has 2 protons and 2 neutrons. \nMass of 2 protons = $2 \\times 1.00727 \\text{ u} = 2.01454 \\text{ u}$.\nMass of 2 neutrons = $2 \\times 1.00866 \\text{ u} = 2.01732 \\text{ u}$.\nTotal mass of constituent nucleons = $2.01454 + 2.01732 = 4.03186 \\text{ u}$.\nMass defect ($\\Delta m$) = (Mass of nucleons) - (Mass of alpha particle)\n$\\Delta m = 4.03186 \\text{ u} - 4.00150 \\text{ u} = 0.03036 \\text{ u}$.\nBinding Energy ($E_b$) = $\\Delta m \\times 931.5 \\text{ MeV/u}$\n$E_b = 0.03036 \\times 931.5 \\text{ MeV} \\approx 28.28 \\text{ MeV}$.\nNumber of nucleons (A) in alpha particle = 4.\nBinding Energy per Nucleon ($E_{bn}$) = $E_b / A = 28.28 \\text{ MeV} / 4 \\approx 7.07 \\text{ MeV/nucleon}$."
+      },
+      {
+        "year": "2022",
+        "exam": "NEET",
+        "question": "A radioactive nucleus undergoes a series of decays according to the scheme: $A \\xrightarrow{\\alpha} A_1 \\xrightarrow{\\beta^-} A_2 \\xrightarrow{\\alpha} A_3 \\xrightarrow{\\gamma} A_4$. If the mass number and atomic number of A are 180 and 72 respectively, what are the mass number and atomic number of $A_4$?",
+        "answer": "Let the initial nucleus be $^A_Z X$.\nInitial: $A=180, Z=72$.\n1.  $\\alpha$-decay ($A \\rightarrow A_1$): \n    Mass number decreases by 4, atomic number decreases by 2.\n    $A_1$: $A = 180-4 = 176$, $Z = 72-2 = 70$.\n2.  $\\beta^-$-decay ($A_1 \\rightarrow A_2$): \n    Mass number remains same, atomic number increases by 1.\n    $A_2$: $A = 176$, $Z = 70+1 = 71$.\n3.  $\\alpha$-decay ($A_2 \\rightarrow A_3$): \n    Mass number decreases by 4, atomic number decreases by 2.\n    $A_3$: $A = 176-4 = 172$, $Z = 71-2 = 69$.\n4.  $\\gamma$-decay ($A_3 \\rightarrow A_4$): \n    Mass number and atomic number remain unchanged.\n    $A_4$: $A = 172$, $Z = 69$.\nTherefore, for $A_4$, the mass number is 172 and the atomic number is 69."
+      },
+      {
+        "year": "2021",
+        "exam": "Board",
+        "question": "State any two postulates of Bohr's model of the hydrogen atom. Why did Rutherford's model fail to explain the stability of an atom?",
+        "answer": "Two postulates of Bohr's model:\n1.  **Quantized Orbits**: Electrons revolve around the nucleus in certain specific, non-radiating, stable orbits, called stationary orbits.\n2.  **Quantization of Angular Momentum**: Only those orbits are allowed for which the angular momentum of the electron is an integral multiple of $h/(2\\pi)$, where $h$ is Planck's constant ($L = n \\frac{h}{2\\pi}$).\n\nRutherford's model failed to explain the stability of an atom because, according to classical electromagnetic theory, an electron accelerating (as it orbits the nucleus) should continuously radiate energy. This energy loss would cause the electron to spiral inwards and eventually collapse into the nucleus, making the atom unstable. However, atoms are observed to be stable."
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Bohr's Radius",
+        "formula": "r_n = \\frac{n^2 h^2 \\epsilon_0}{\\pi m e^2} = n^2 a_0"
+      },
+      {
+        "name": "Energy of n-th Bohr Orbit",
+        "formula": "E_n = -\\frac{m e^4}{8 \\epsilon_0^2 h^2 n^2} = -\\frac{13.6}{n^2} \\text{ eV}"
+      },
+      {
+        "name": "Radioactive Decay Law",
+        "formula": "N(t) = N_0 e^{-\\lambda t}"
+      },
+      {
+        "name": "Half-life of Radioactive Sample",
+        "formula": "T_{1/2} = \\frac{\\ln 2}{\\lambda} = \\frac{0.693}{\\lambda}"
+      },
+      {
+        "name": "Einstein's Mass-Energy Equivalence",
+        "formula": "E = mc^2"
+      }
+    ],
+    "flashcards": [
+      {
+        "front": "What was the main limitation of Rutherford's atomic model?",
+        "back": "It could not explain the stability of the atom nor the discrete line spectra emitted by atoms."
+      },
+      {
+        "front": "State Bohr's second postulate.",
+        "back": "The angular momentum of an electron in a stationary orbit is an integral multiple of $h/(2\\pi)$ ($L = n h/(2\\pi)$)."
+      },
+      {
+        "front": "Define mass defect in a nucleus.",
+        "back": "The difference between the sum of the masses of individual nucleons (protons and neutrons) and the actual measured mass of the nucleus."
+      },
+      {
+        "front": "What is a key property of nuclear force regarding charge?",
+        "back": "It is charge-independent, meaning it acts equally strong between proton-proton, proton-neutron, and neutron-neutron pairs."
+      },
+      {
+        "front": "What happens to the atomic number (Z) and mass number (A) during an alpha decay?",
+        "back": "The atomic number (Z) decreases by 2, and the mass number (A) decreases by 4."
+      }
+    ],
+    "videos": []
+  },
+  "Electronic Devices": {
+    "notes": "## Electronic Devices: The Foundation of Modern Electronics\n\nElectronic devices are at the heart of nearly every modern technology, from smartphones to supercomputers. This chapter delves into the fundamental principles and applications of these devices, primarily focusing on semiconductors, diodes, transistors, and logic gates.\n\n### 1. Classification of Materials: Conductors, Insulators, and Semiconductors\n\nMaterials are broadly classified based on their electrical conductivity:\n*   **Conductors:** Materials with very high conductivity (e.g., metals). They have many free electrons in their conduction band, leading to very low resistance.\n*   **Insulators:** Materials with very low conductivity (e.g., wood, glass). Their electrons are tightly bound, and the forbidden energy gap is very large, preventing current flow.\n*   **Semiconductors:** Materials with conductivity between conductors and insulators (e.g., Silicon (Si), Germanium (Ge)). At absolute zero temperature, they behave as insulators, but their conductivity increases significantly with temperature or doping.\n\n#### Energy Bands\nIn solids, atomic orbitals combine to form energy bands:\n*   **Valence Band (VB):** The highest energy band completely filled with electrons at absolute zero temperature.\n*   **Conduction Band (CB):** The lowest energy band that is empty or partially filled with electrons. Electrons in this band are free to move and conduct electricity.\n*   **Forbidden Energy Gap ($E_g$):** The energy separation between the valence band and the conduction band. It represents the minimum energy required for an electron to jump from the VB to the CB.\n    *   For conductors, $E_g \\approx 0 \\text{ eV}$ (bands overlap).\n    *   For insulators, $E_g > 3 \\text{ eV}$.\n    *   For semiconductors, $E_g \\approx 0.7 \\text{ eV (Ge)}$ to $1.1 \\text{ eV (Si)}$.\n\n### 2. Semiconductors: Intrinsic and Extrinsic\n\n#### Intrinsic Semiconductors\nPure semiconductors are called intrinsic semiconductors. At room temperature, some electrons gain enough thermal energy to jump from the valence band to the conduction band, leaving behind a vacancy called a **hole** in the valence band. Both electrons (negative charge carriers) and holes (positive charge carriers) contribute to current. In an intrinsic semiconductor, the number of electrons ($n_e$) equals the number of holes ($n_h$).\n$n_e = n_h = n_i$ (intrinsic carrier concentration). The conductivity is low.\n\n#### Extrinsic Semiconductors (Doped Semiconductors)\nTo increase the conductivity and control the type of charge carriers, impurities are added to intrinsic semiconductors, a process called **doping**. This increases conductivity significantly.\n*   **n-type semiconductor:** Formed by doping an intrinsic semiconductor (e.g., Si) with pentavalent impurities (e.g., Phosphorus (P), Arsenic (As)). These impurities are called donor impurities as they 'donate' extra electrons to the conduction band. Electrons become the majority carriers and holes the minority carriers.\n*   **p-type semiconductor:** Formed by doping an intrinsic semiconductor (e.g., Si) with trivalent impurities (e.g., Boron (B), Aluminum (Al)). These impurities are called acceptor impurities as they 'accept' electrons, effectively creating holes in the valence band. Holes become the majority carriers and electrons the minority carriers.\n\n### 3. p-n Junction Diode\n\nWhen a p-type semiconductor is brought into intimate contact with an n-type semiconductor, a **p-n junction** is formed.\n*   **Depletion Region:** At the junction, free electrons from the n-side diffuse to the p-side and combine with holes. Similarly, holes from the p-side diffuse to the n-side and combine with electrons. This diffusion leaves behind immobile positive donor ions on the n-side and immobile negative acceptor ions on the p-side, forming a region devoid of mobile charge carriers called the depletion region.\n*   **Barrier Potential ($V_B$):** The electric field created by the immobile ions opposes further diffusion, establishing a potential difference across the depletion region. For Si, $V_B \\approx 0.7 \\text{ V}$; for Ge, $V_B \\approx 0.3 \\text{ V}$.\n\n#### Biasing of p-n Junction Diode\nApplying an external voltage across the p-n junction is called biasing.\n*   **Forward Bias:** The p-side is connected to the positive terminal and the n-side to the negative terminal of the battery. This reduces the barrier potential and the width of the depletion region, allowing current to flow easily once the barrier potential is overcome.\n*   **Reverse Bias:** The p-side is connected to the negative terminal and the n-side to the positive terminal. This increases the barrier potential and the width of the depletion region, leading to a very small leakage current (due to minority carriers). If the reverse voltage is too high, breakdown occurs, leading to a sharp increase in current.\n\n#### I-V Characteristics\nThe current-voltage graph for a p-n junction diode shows:\n*   Low resistance in forward bias after overcoming $V_B$ (knee voltage).\n*   High resistance in reverse bias until breakdown voltage is reached.\n\n#### Rectification\nA p-n junction diode acts as a **rectifier**, converting alternating current (AC) into pulsating direct current (DC).\n*   **Half-wave rectifier:** Uses one diode, rectifies only one half-cycle of AC input. The output DC is discontinuous.\n*   **Full-wave rectifier:** Uses two (center-tapped transformer) or four diodes (bridge rectifier), rectifies both half-cycles of AC input, resulting in a smoother, continuous DC output.\n    *   Efficiency of Half-wave Rectifier ($\\eta_{HW}$) = $40.6\\%$\n    *   Efficiency of Full-wave Rectifier ($\\eta_{FW}$) = $81.2\\%$\n\n### 4. Special Purpose Diodes: Zener Diode\n\nThe **Zener diode** is a specially designed p-n junction diode, heavily doped, optimized to operate in the reverse breakdown region. It exhibits a sharp breakdown voltage (Zener voltage, $V_Z$) at which the reverse current increases rapidly, but the voltage across the diode remains nearly constant.\n*   **Zener Breakdown:** Occurs due to the strong electric field across the reverse-biased junction, which causes electrons to be pulled out of covalent bonds.\n*   **Avalanche Breakdown:** Occurs when minority carriers gain enough energy to collide with other atoms, generating more electron-hole pairs.\n*   **Application:** Zener diodes are primarily used as **voltage regulators** because they maintain a constant voltage across their terminals even when the input voltage or load current changes, as long as they are operating in the Zener breakdown region.\n\n### 5. Transistors: The Bipolar Junction Transistor (BJT)\n\nA **transistor** is a three-terminal semiconductor device used for amplification and switching. The most common type is the Bipolar Junction Transistor (BJT).\n*   **Structure:** Consists of three doped regions: Emitter (E), Base (B), and Collector (C). The base is very thin and lightly doped, while the emitter is heavily doped and the collector is moderately doped and larger in size.\n    *   **n-p-n transistor:** n-type emitter, p-type base, n-type collector.\n    *   **p-n-p transistor:** p-type emitter, n-type base, p-type collector.\n\n#### Transistor Action (n-p-n example)\nFor a transistor to operate as an amplifier, it needs to be biased correctly:\n*   **Emitter-Base (EB) Junction:** Forward biased (e.g., Emitter-n, Base-p for n-p-n).\n*   **Collector-Base (CB) Junction:** Reverse biased (e.g., Collector-n, Base-p for n-p-n).\n\nElectrons from the heavily doped emitter flow into the lightly doped base. Since the base is thin and lightly doped, most of these electrons (typically >95%) diffuse through the base into the collector region, which is reverse biased and hence attracts these electrons. A small fraction of electrons recombine with holes in the base, constituting the base current ($I_B$). The large flow of electrons from emitter to collector constitutes the collector current ($I_C$).\n\n#### Current Relationships\nThe total emitter current ($I_E$) is the sum of collector current ($I_C$) and base current ($I_B$):\n$I_E = I_C + I_B$\n\nTwo important current gain parameters:\n*   **Common Base Current Gain ($\\alpha$):** $\\alpha = \\frac{I_C}{I_E}$. Typically $0.95 < \\alpha < 0.99$.\n*   **Common Emitter Current Gain ($\\beta$):** $\\beta = \\frac{I_C}{I_B}$. Typically $50 < \\beta < 500$. This is often the primary gain parameter for transistor amplifiers.\n\nThe relationship between $\\alpha$ and $\\beta$ is:\n$\\beta = \\frac{\\alpha}{1-\\alpha}$ and $\\alpha = \\frac{\\beta}{1+\\beta}$\n\n### 6. Logic Gates\n\nLogic gates are the basic building blocks of digital electronic circuits. They perform logical operations on one or more binary inputs (0 or 1, representing low or high voltage) and produce a single binary output.\n\n#### Basic Gates:\n*   **AND Gate:** Output is 1 only if ALL inputs are 1. $Y = A \\cdot B$\n*   **OR Gate:** Output is 1 if ANY input is 1. $Y = A + B$\n*   **NOT Gate (Inverter):** Output is the inverse of the input. $Y = \\bar{A}$\n\n#### Universal Gates:\nThese gates can be used to construct any other logic gate (AND, OR, NOT).\n*   **NAND Gate:** NOT AND gate. Output is 0 only if ALL inputs are 1. $Y = \\overline{A \\cdot B}$\n*   **NOR Gate:** NOT OR gate. Output is 1 only if ALL inputs are 0. $Y = \\overline{A + B}$\n\nEach gate has a specific symbol and a **truth table** which lists all possible input combinations and the corresponding output.",
+    "quizzes": [
+      {
+        "type": "mcq",
+        "difficulty": "easy",
+        "question": "Which type of impurity is added to an intrinsic semiconductor to create an n-type semiconductor?",
+        "options": [
+          "A) Trivalent impurity",
+          "B) Pentavalent impurity",
+          "C) Divalent impurity",
+          "D) Hexavalent impurity"
+        ],
+        "answer": "B) Pentavalent impurity",
+        "explanation": "To create an n-type semiconductor, an intrinsic semiconductor is doped with pentavalent impurities (e.g., Phosphorus, Arsenic). These atoms have 5 valence electrons, providing an extra electron that becomes a majority carrier."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "medium",
+        "question": "A p-n junction diode is said to be in forward bias when:",
+        "options": [
+          "A) The p-side is connected to the negative terminal and the n-side to the positive terminal.",
+          "B) The p-side is connected to the positive terminal and the n-side to the negative terminal.",
+          "C) Both p-side and n-side are connected to the positive terminal.",
+          "D) No external voltage is applied across the junction."
+        ],
+        "answer": "B) The p-side is connected to the positive terminal and the n-side to the negative terminal.",
+        "explanation": "In forward bias, the positive terminal of the external voltage pushes holes in the p-region towards the junction, and the negative terminal pushes electrons in the n-region towards the junction, reducing the depletion width and barrier potential."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "hard",
+        "question": "Which of the following statements about a Zener diode is INCORRECT?",
+        "options": [
+          "A) It is heavily doped compared to a normal p-n junction diode.",
+          "B) It is designed to operate in the forward breakdown region.",
+          "C) It is primarily used for voltage regulation.",
+          "D) It maintains a constant voltage across its terminals in the breakdown region."
+        ],
+        "answer": "B) It is designed to operate in the forward breakdown region.",
+        "explanation": "The Zener diode is specifically designed to operate in the *reverse* breakdown region, where it exhibits a constant voltage across its terminals despite changes in current, making it ideal for voltage regulation. It is heavily doped to achieve a sharp breakdown characteristic."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "medium",
+        "question": "For an n-p-n transistor, if the emitter current ($I_E$) is 10 mA and the base current ($I_B$) is 0.2 mA, what is the collector current ($I_C$)?",
+        "options": [
+          "A) 10.2 mA",
+          "B) 9.8 mA",
+          "C) 0.2 mA",
+          "D) 10 mA"
+        ],
+        "answer": "B) 9.8 mA",
+        "explanation": "The fundamental current relationship in a transistor is $I_E = I_C + I_B$. Therefore, $I_C = I_E - I_B = 10 \\text{ mA} - 0.2 \\text{ mA} = 9.8 \\text{ mA}$."
+      },
+      {
+        "type": "mcq",
+        "difficulty": "hard",
+        "question": "Which combination of basic gates (AND, OR, NOT) is equivalent to a NOR gate?",
+        "options": [
+          "A) NOT followed by an OR gate",
+          "B) NOT followed by an AND gate",
+          "C) An OR gate followed by a NOT gate",
+          "D) An AND gate followed by a NOT gate"
+        ],
+        "answer": "C) An OR gate followed by a NOT gate",
+        "explanation": "A NOR gate is defined as NOT OR. This means its output is the inverse of the output of an OR gate. So, connecting the output of an OR gate to the input of a NOT gate will produce a NOR gate."
+      }
+    ],
+    "pyqs": [
+      {
+        "year": "2023",
+        "exam": "JEE",
+        "question": "In a common emitter configuration of a transistor, the collector current is 10 mA and the base current is 50 \\mu A. If the input resistance is 1 k\\Omega and load resistance is 5 k\\Omega, calculate the voltage gain of the amplifier.",
+        "answer": "Given $I_C = 10 \\text{ mA} = 10 \\times 10^{-3} \\text{ A}$, $I_B = 50 \\mu A = 50 \\times 10^{-6} \\text{ A}$.\nCurrent gain $\\beta = \\frac{I_C}{I_B} = \\frac{10 \\times 10^{-3}}{50 \\times 10^{-6}} = \\frac{10000}{50} = 200$.\nInput resistance $R_{in} = 1 \\text{ k}\\Omega = 1000 \\Omega$.\nLoad resistance $R_L = 5 \\text{ k}\\Omega = 5000 \\Omega$.\nVoltage gain $A_v = \\beta \\frac{R_L}{R_{in}} = 200 \\times \\frac{5000}{1000} = 200 \\times 5 = 1000$.\nThus, the voltage gain of the amplifier is 1000."
+      },
+      {
+        "year": "2022",
+        "exam": "NEET",
+        "question": "Which of the following statements is true for a p-type semiconductor?",
+        "answer": "In a p-type semiconductor, holes are the majority charge carriers and electrons are the minority charge carriers. It is formed by doping an intrinsic semiconductor with trivalent impurities, which create vacancies (holes) in the crystal lattice."
+      },
+      {
+        "year": "2021",
+        "exam": "Board",
+        "question": "Draw the circuit diagram of a half-wave rectifier and explain its working principle.",
+        "answer": "A half-wave rectifier circuit consists of a step-down transformer, a p-n junction diode, and a load resistor ($R_L$). The primary coil of the transformer is connected to an AC source, and the secondary coil is connected to the diode in series with $R_L$.\n\n**Working Principle:**\n1.  **During the positive half-cycle of the AC input:** The anode of the diode is positive with respect to the cathode. This forward-biases the diode, causing it to conduct current. The current flows through the load resistor $R_L$, producing an output voltage across it.\n2.  **During the negative half-cycle of the AC input:** The anode of the diode is negative with respect to the cathode. This reverse-biases the diode, causing it to act as an open circuit (ideally, no current flows). Thus, no output voltage is produced across $R_L$.\n\n**Output:** The output across $R_L$ is a pulsating DC voltage, containing only the positive half-cycles of the input AC voltage. The negative half-cycles are blocked. This makes the output discontinuous.\n\n[Diagram showing AC source, transformer, diode, and load resistor with output waveform would typically accompany this explanation.]"
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Transistor Common Emitter Current Gain",
+        "formula": "\\beta = \\frac{I_C}{I_B}"
+      },
+      {
+        "name": "Transistor Common Base Current Gain",
+        "formula": "\\alpha = \\frac{I_C}{I_E}"
+      },
+      {
+        "name": "Relationship between Alpha and Beta",
+        "formula": "\\beta = \\frac{\\alpha}{1-\\alpha}"
+      },
+      {
+        "name": "Half-wave Rectifier Efficiency",
+        "formula": "\\eta_{HW} = 40.6\\%"
+      },
+      {
+        "name": "Full-wave Rectifier Efficiency",
+        "formula": "\\eta_{FW} = 81.2\\%"
+      }
+    ],
+    "flashcards": [
+      {
+        "front": "What is doping in semiconductors?",
+        "back": "The process of intentionally adding impurities to an intrinsic semiconductor to modify its electrical properties (increase conductivity and control carrier type)."
+      },
+      {
+        "front": "What is the primary application of a Zener diode?",
+        "back": "Voltage regulation, due to its ability to maintain a constant voltage across its terminals when operating in the reverse breakdown region."
+      },
+      {
+        "front": "What is the difference in majority charge carriers between an n-type and a p-type semiconductor?",
+        "back": "In n-type semiconductors, electrons are the majority carriers. In p-type semiconductors, holes are the majority carriers."
+      },
+      {
+        "front": "What is the depletion region in a p-n junction?",
+        "back": "A region near the p-n junction that is devoid of mobile charge carriers (electrons and holes), consisting of immobile positive donor ions on the n-side and negative acceptor ions on the p-side."
+      },
+      {
+        "front": "What are 'universal gates' in logic circuits?",
+        "back": "NAND and NOR gates. They are called universal because any other logic gate (AND, OR, NOT) can be constructed using only NAND gates or only NOR gates."
+      }
+    ],
+    "videos": []
+  },
+  "Communication Systems": {
+    "notes": "# Communication Systems\n\n## 1. Components\nTransmitter → Channel → Receiver\n\n## 2. Modulation\nNeed for modulation: Antenna size, power, interference avoidance.\nTypes: AM, FM, PM",
+    "quizzes": [
+      {
+        "type": "mcq",
+        "difficulty": "easy",
+        "question": "Which of these is used for line-of-sight communication?",
+        "options": [
+          "Ground waves",
+          "Sky waves",
+          "Space waves",
+          "None"
+        ],
+        "answer": "Space waves",
+        "explanation": "Space wave propagation is used for line-of-sight and satellite communication."
+      }
+    ],
+    "pyqs": [],
+    "formulas": [
+      {
+        "name": "Modulation Index",
+        "formula": "\\\\mu = \\\\frac{A_m}{A_c}"
+      },
+      {
+        "name": "Range of Antenna",
+        "formula": "d = \\\\sqrt{2Rh}"
+      }
+    ],
+    "flashcards": [],
+    "videos": []
+  }
+}

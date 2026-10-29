@@ -1,0 +1,127 @@
+[
+  {
+    "chapter_number": 1,
+    "chapter_name": "Measurement",
+    "term": 1,
+    "learning_objectives": [
+      "Understand base and derived SI units",
+      "Measure plane angle (radian) and solid angle (steradian)",
+      "Explain luminous intensity (candela) and amount of substance (mole)",
+      "Use Vernier Caliper and Screw Gauge to measure small dimensions accurately"
+    ],
+    "topics": [
+      { "title": "Base Units of SI System", "desc": "Length (m), Mass (kg), Time (s), Temperature (K), Current (A), Luminous Intensity (cd), Amount (mol)." },
+      { "title": "Precision Measuring Tools", "desc": "Least count calculation for Vernier caliper (0.01 cm) and Screw gauge (0.01 mm); zero errors." },
+      { "title": "Measurement of Plane and Solid Angles", "desc": "Radian = arc / radius; Steradian for 3D cone geometry." },
+      { "title": "Rules for Significant Figures and Rounding", "desc": "Standard scientific conventions in measurement reporting." }
+    ],
+    "key_formulas": [
+      { "name": "Least Count of Vernier", "formula": "LC = 1 MSD - 1 VSD = 0.1 mm", "units": "mm" },
+      { "name": "Least Count of Screw Gauge", "formula": "LC = Pitch / Total Head Scale Divisions", "units": "mm" }
+    ]
+  },
+  {
+    "chapter_number": 2,
+    "chapter_name": "Forces and Pressure",
+    "term": 1,
+    "learning_objectives": [
+      "Define pressure as thrust per unit surface area",
+      "Explore liquid pressure and atmospheric pressure with Torricelli barometer",
+      "Apply Pascal's Law to hydraulic lifts and brakes",
+      "Understand surface tension, viscosity, and friction types"
+    ],
+    "topics": [
+      { "title": "Pressure and Thrust", "desc": "High pressure under sharp knife vs blunt knife; SI unit Pascal (N/m²)." },
+      { "title": "Pressure in Fluids & Pascal's Principle", "desc": "Pressure transmits equally in all directions; hydraulic press formula F₁/A₁ = F₂/A₂." },
+      { "title": "Atmospheric Pressure and Barometers", "desc": "Torricelli mercury barometer; standard atmosphere = 760 mm of Hg." },
+      { "title": "Friction & Streamlining", "desc": "Static, kinetic, and rolling friction; ball bearings and lubricant applications." }
+    ],
+    "key_formulas": [
+      { "name": "Pressure", "formula": "P = F / A", "units": "Pascal (Pa) or N/m²" },
+      { "name": "Hydrostatic Pressure", "formula": "P = h × ρ × g", "units": "Pascal (Pa)" },
+      { "name": "Pascal's Law", "formula": "F₁ / A₁ = F₂ / A₂", "units": "Force ratio" }
+    ]
+  },
+  {
+    "chapter_number": 3,
+    "chapter_name": "Light",
+    "term": 2,
+    "learning_objectives": [
+      "Formulate laws of reflection with plane and curved surfaces",
+      "Construct ray diagrams for spherical concave and convex mirrors",
+      "Calculate magnification and focal lengths using mirror formula",
+      "Understand applications of periscopes, kaleidoscopes, and optical fibers"
+    ],
+    "topics": [
+      { "title": "Reflection on Curved Surfaces", "desc": "Principal axis, pole, center of curvature, real vs virtual inverted images." },
+      { "title": "Mirror Equation & Magnification", "desc": "1/f = 1/v + 1/u; m = -v/u = h₂/h₁ with Cartesian sign conventions." },
+      { "title": "Refraction & Total Internal Reflection", "desc": "Critical angle, optical fiber communication, sparkling of diamonds." }
+    ],
+    "key_formulas": [
+      { "name": "Mirror Formula", "formula": "1/f = 1/v + 1/u", "units": "cm⁻¹ or m⁻¹" },
+      { "name": "Linear Magnification", "formula": "m = -v / u = h₂ / h₁", "units": "Dimensionless ratio" }
+    ]
+  },
+  {
+    "chapter_number": 4,
+    "chapter_name": "Heat",
+    "term": 2,
+    "learning_objectives": [
+      "Understand specific heat capacity of substances",
+      "Explore thermal capacity and principle of calorimetry",
+      "Analyze changes of state and latent heat of fusion and vaporization",
+      "Explain anomalous expansion of water and aquatic life survival"
+    ],
+    "topics": [
+      { "title": "Specific Heat Capacity", "desc": "Amount of heat required to raise 1 kg substance by 1°C; water's high heat capacity." },
+      { "title": "Calorimetry Principle", "desc": "Heat lost by hot body = Heat gained by cold body in isolated systems." },
+      { "title": "Change of State & Latent Heat", "desc": "Melting, boiling, latent heat without temperature change." },
+      { "title": "Anomalous Expansion of Water", "desc": "Water expands between 4°C to 0°C; maximum density at 4°C." }
+    ],
+    "key_formulas": [
+      { "name": "Heat Equation", "formula": "Q = m × c × ΔT", "units": "Joules (J)" },
+      { "name": "Latent Heat", "formula": "Q = m × L", "units": "Joules (J)" }
+    ]
+  },
+  {
+    "chapter_number": 5,
+    "chapter_name": "Electricity",
+    "term": 3,
+    "learning_objectives": [
+      "Understand electric charges and methods of charging (friction, conduction, induction)",
+      "Operate gold-leaf electroscope to detect electric charges",
+      "Explain lightning discharge and lightning arrestors",
+      "Differentiate chemical, heating, and magnetic effects of current"
+    ],
+    "topics": [
+      { "title": "Electrostatics and Charging", "desc": "Transfer of electrons; gold-leaf electroscope detection." },
+      { "title": "Electric Field and Potential", "desc": "Lines of force, potential difference (Volts) = Work done / charge." },
+      { "title": "Chemical Effects & Electroplating", "desc": "Electrolysis of copper sulfate; cathode/anode deposition." },
+      { "title": "Electric Safety and Fuses", "desc": "Short circuit, overloading, earthing, miniature circuit breakers (MCBs)." }
+    ],
+    "key_formulas": [
+      { "name": "Electric Potential", "formula": "V = W / Q", "units": "Volt (V)" }
+    ]
+  },
+  {
+    "chapter_number": 6,
+    "chapter_name": "Sound",
+    "term": 3,
+    "learning_objectives": [
+      "Demonstrate sound propagation through solids, liquids, and gases",
+      "Identify properties: amplitude (loudness), frequency (pitch), and quality (timbre)",
+      "Distinguish audible sound, infrasonic, and ultrasonic waves",
+      "Calculate distance using echo reflection and explain SONAR"
+    ],
+    "topics": [
+      { "title": "Sound Wave Characteristics", "desc": "Longitudinal compression and rarefaction; need for material medium (bell jar experiment)." },
+      { "title": "Loudness, Pitch, and Timbre", "desc": "Loudness ∝ Amplitude²; Pitch ∝ Frequency; Decibel (dB) scale." },
+      { "title": "Infrasonic vs Ultrasonic", "desc": "Audible range: 20 Hz to 20,000 Hz; bat echolocation, medical ultrasound." },
+      { "title": "Echo and SONAR", "desc": "Echo persistence of hearing (0.1s); reflection distance d = v × t / 2." }
+    ],
+    "key_formulas": [
+      { "name": "Wave Velocity", "formula": "v = f × λ", "units": "m/s" },
+      { "name": "Echo Distance", "formula": "d = (v × t) / 2", "units": "meters (m)" }
+    ]
+  }
+]

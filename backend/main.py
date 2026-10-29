@@ -1,0 +1,131 @@
+import asyncio
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.base import BaseHTTPMiddleware
+from fastapi import Request
+
+from backend.api import router as api_router
+from backend.websocket.manager import manager, redis_listener
+from backend.middleware.auth import verify_token
+from backend.core.logging import setup_logging
+
+setup_logging()
+
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Application lifespan handler — replaces deprecated on_event."""
+    # Startup
+    logger.info("Starting up PhysicsAI API...")
+    task = asyncio.create_task(redis_listener())
+    yield
+    # Shutdown
+    logger.info("Shutting down PhysicsAI API...")
+    task.cancel()
+
+
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from backend.core.limiter import limiter
+
+app = FastAPI(
+    title="PhysicsAI SaaS API",
+    description="Enterprise-grade AI learning platform API",
+    version="1.0.0",
+    lifespan=lifespan,
+    docs_url="/api/docs",
+    redoc_url="/api/redoc",
+    openapi_url="/api/openapi.json",
+)
+
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
+import os
+
+# Configure CORS for Next.js frontend (ports 3000 and 3001 supported)
+origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001,http://127.0.0.1:3001").split(",")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["*"],
+)
+
+app.include_router(api_router.router, prefix="/api")
+
+
+# ──────────────────────────────────────────────
+# Security Headers Middleware
+# ──────────────────────────────────────────────
+
+class SecurityHeadersMiddleware(BaseHTTPMiddleware):
+    """Attach common security headers to every response."""
+    async def dispatch(self, request: Request, call_next):
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["X-XSS-Protection"] = "1; mode=block"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        return response
+
+
+app.add_middleware(SecurityHeadersMiddleware)
+
+# ──────────────────────────────────────────────
+# Audit Logging Middleware
+# ──────────────────────────────────────────────
+
+from backend.middleware.audit import AuditLogMiddleware
+app.add_middleware(AuditLogMiddleware)
+
+
+
+@app.websocket("/ws/{token}")
+async def websocket_endpoint(websocket: WebSocket, token: str):
+    """WebSocket endpoint — authenticated via token in path."""
+    user_id = None
+    try:
+        from fastapi import Request
+        from starlette.datastructures import Headers
+        # Build a mock request to reuse verify_token
+        class _FakeRequest:
+            headers = Headers({"authorization": f"Bearer {token}"})
+
+        payload = verify_token(_FakeRequest())
+        user_id = payload.get("sub")
+        await manager.connect(websocket, user_id)
+        while True:
+            await websocket.receive_text()
+    except WebSocketDisconnect:
+        if user_id:
+            manager.disconnect(websocket, user_id)
+    except Exception as e:
+        logger.warning(f"WebSocket error: {e}")
+        await websocket.close(code=1008)
+
+
+@app.get("/health", tags=["Health"])
+async def health_check():
+    """Basic health check endpoint."""
+    return {"status": "ok", "service": "PhysicsAI API", "version": "1.0.0"}
+
+
+@app.get("/readiness", tags=["Health"])
+async def readiness_check():
+    """Readiness check — verifies database connectivity."""
+    from backend.database import engine
+    try:
+        with engine.connect():
+            pass
+        return {"status": "ready", "database": "connected"}
+    except Exception as e:
+        from fastapi import HTTPException
+        raise HTTPException(status_code=503, detail=f"Database not ready: {str(e)}")
