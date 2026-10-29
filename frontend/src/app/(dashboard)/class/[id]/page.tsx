@@ -83,7 +83,7 @@ export default function ClassDetailsPage({ params }: { params: Promise<{ id: str
 
         <div className="flex items-center gap-3">
           <a
-            href={`http://localhost:8000/api/physics/revision-pdf/${classId}`}
+            href={`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/physics/revision-pdf/${classId}`}
             target="_blank"
             rel="noopener noreferrer"
             className="liquid-glass px-4 py-2.5 rounded-xl text-xs font-bold text-cyan-300 hover:text-white border border-cyan-500/30 hover:border-cyan-400 flex items-center gap-2 shadow-lg shadow-cyan-950/40 transition-all"

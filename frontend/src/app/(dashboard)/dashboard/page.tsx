@@ -113,6 +113,38 @@ export default function LandingDashboardPage() {
     }
   };
 
+  const [streamingToken, setStreamingToken] = useState<string>('');
+  const abortControllerRef = useRef<AbortController | null>(null);
+
+  // Local storage persistence: restore session on initial load
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('physicsai_chat_history');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setMessages(parsed);
+        }
+      }
+    } catch {}
+  }, []);
+
+  // Sync messages to localStorage
+  useEffect(() => {
+    if (messages.length > 0) {
+      try {
+        localStorage.setItem('physicsai_chat_history', JSON.stringify(messages.slice(-30)));
+      } catch {}
+    }
+  }, [messages]);
+
+  const handleClearHistory = () => {
+    setMessages([]);
+    try {
+      localStorage.removeItem('physicsai_chat_history');
+    } catch {}
+  };
+
   const handleSend = async (textToSend?: string) => {
     const text = textToSend || input;
     if ((!text.trim() && !attachedImage) || loading) return;
@@ -127,33 +159,101 @@ export default function LandingDashboardPage() {
     setAttachedImage(null);
     setLoading(true);
 
-    try {
-      const data = await chatApi.sendMessage({
-        message: text || 'Examine this attached physics diagram or handwritten formula.',
-        mode: mode,
-        student_class: null, // Unified universal knowledge engine
-        language: speechLanguage === 'ta-IN' ? 'tamil' : 'english',
-        image_base64: currentImg,
-      });
+    const abortController = new AbortController();
+    abortControllerRef.current = abortController;
 
-      setMessages((prev) => [
-        ...prev,
+    // Placeholder message for streaming response
+    let accumulatedText = '';
+    const assistantIndex = messages.length + 1;
+
+    try {
+      // First attempt: Real-time SSE streaming (ChatGPT / Gemini style)
+      let streamSuccess = false;
+      const stream = chatApi.streamChat(
         {
-          role: 'assistant',
-          content: data.answer,
-          sources: data.sources,
+          message: text || 'Examine this attached physics diagram or handwritten formula.',
+          mode: mode,
+          student_class: null,
+          language: speechLanguage === 'ta-IN' ? 'tamil' : 'english',
+          image_base64: currentImg,
         },
-      ]);
-    } catch (err) {
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: 'assistant',
-          content: '⚠️ Could not connect to the PhysicsAI intelligence engine. Please check the backend connection.',
-        },
-      ]);
+        abortController.signal
+      );
+
+      for await (const token of stream) {
+        if (!streamSuccess) {
+          streamSuccess = true;
+          // Add initial empty assistant bubble once first token arrives
+          setMessages((prev) => [
+            ...prev,
+            { role: 'assistant', content: token }
+          ]);
+          accumulatedText = token;
+        } else {
+          accumulatedText += token;
+          setMessages((prev) => {
+            const copy = [...prev];
+            const last = copy[copy.length - 1];
+            if (last && last.role === 'assistant') {
+              copy[copy.length - 1] = { ...last, content: accumulatedText };
+            }
+            return copy;
+          });
+        }
+      }
+
+      // If stream didn't yield anything or wasn't supported, fallback to batch POST
+      if (!streamSuccess) {
+        const data = await chatApi.sendMessage({
+          message: text || 'Examine this attached physics diagram or handwritten formula.',
+          mode: mode,
+          student_class: null,
+          language: speechLanguage === 'ta-IN' ? 'tamil' : 'english',
+          image_base64: currentImg,
+        });
+
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: 'assistant',
+            content: data.answer,
+            sources: data.sources,
+          },
+        ]);
+      }
+    } catch (err: any) {
+      if (err?.name === 'AbortError') return;
+
+      // Fallback to batch post on streaming failure
+      try {
+        const data = await chatApi.sendMessage({
+          message: text || 'Examine this attached physics diagram or handwritten formula.',
+          mode: mode,
+          student_class: null,
+          language: speechLanguage === 'ta-IN' ? 'tamil' : 'english',
+          image_base64: currentImg,
+        });
+
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: 'assistant',
+            content: data.answer,
+            sources: data.sources,
+          },
+        ]);
+      } catch (fallbackErr) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: 'assistant',
+            content: '⚠️ Could not connect to the PhysicsAI intelligence engine. Please check the backend connection.',
+          },
+        ]);
+      }
     } finally {
       setLoading(false);
+      abortControllerRef.current = null;
     }
   };
 
@@ -215,7 +315,7 @@ export default function LandingDashboardPage() {
             Labs 🔬
           </Link>
           <button
-            onClick={() => setMessages([])}
+            onClick={handleClearHistory}
             className="px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-semibold text-slate-300 transition-all"
           >
             Clear
