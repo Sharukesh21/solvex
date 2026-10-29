@@ -13,90 +13,108 @@
 }
 
 :root {
-  --background: #090d16;
-  --foreground: #f8fafc;
+  --background: #0B3037;
+  --foreground: #F0FDFA;
 }
 
-/* Base Body Styles */
+/* Base Body Styles — Deep Teal Silk Gradient Palette (#134E5E -> #0B3037) */
 body {
-  background-color: #0b071a;
+  background-color: #0B3037;
   background-image: 
-    radial-gradient(at 0% 0%, rgba(120, 50, 220, 0.18) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(90, 40, 200, 0.15) 0px, transparent 50%),
-    radial-gradient(at 50% 50%, rgba(60, 20, 140, 0.12) 0px, transparent 65%),
-    radial-gradient(at 100% 100%, rgba(140, 30, 220, 0.14) 0px, transparent 50%);
+    radial-gradient(at 0% 0%, rgba(19, 78, 94, 0.45) 0px, transparent 60%),
+    radial-gradient(at 100% 0%, rgba(15, 60, 70, 0.35) 0px, transparent 55%),
+    radial-gradient(at 50% 50%, rgba(11, 48, 55, 0.40) 0px, transparent 70%),
+    radial-gradient(at 100% 100%, rgba(19, 78, 94, 0.50) 0px, transparent 60%),
+    linear-gradient(180deg, #134E5E 0%, #0B3037 100%);
   background-attachment: fixed;
-  color: #f1f5f9;
+  color: #E6F4F1;
   min-height: 100vh;
   overflow-x: hidden;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-/* Glassmorphism & Liquid Glass Utility Layer (Astra Web + Liquid Glass) */
+/* Modern Minimalist Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(45, 212, 191, 0.15);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 212, 191, 0.35);
+}
+
+/* Glassmorphism & Liquid Glass Utility Layer (SOLVEX Deep Teal Silk) */
 @layer utilities {
   .astra-glass {
-    background: rgba(22, 14, 42, 0.55);
-    backdrop-filter: blur(32px) saturate(190%);
-    -webkit-backdrop-filter: blur(32px) saturate(190%);
-    border: 1px solid rgba(180, 140, 255, 0.16);
-    box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.6), inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+    background: rgba(11, 48, 55, 0.65);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 20px 50px -15px rgba(3, 18, 22, 0.6), inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
   }
 
   .astra-card {
-    background: rgba(26, 17, 54, 0.45);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(160, 120, 255, 0.12);
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    background: rgba(14, 56, 66, 0.55);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 25px -10px rgba(3, 18, 22, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .astra-card:hover {
-    background: rgba(38, 24, 78, 0.65);
-    border-color: rgba(180, 130, 255, 0.35);
-    box-shadow: 0 15px 40px -5px rgba(120, 50, 220, 0.3), inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
-    transform: translateY(-2px);
+    background: rgba(19, 78, 94, 0.75);
+    border-color: rgba(45, 212, 191, 0.35);
+    box-shadow: 0 15px 35px -5px rgba(19, 78, 94, 0.4);
+    transform: translateY(-1px);
   }
 
   .liquid-glass {
-    background: radial-gradient(130% 130% at 50% 0%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
-    backdrop-filter: blur(28px) saturate(180%);
-    -webkit-backdrop-filter: blur(28px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), inset 0 1px 1px 0 rgba(255, 255, 255, 0.2);
+    background: rgba(11, 48, 55, 0.6);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 8px 32px 0 rgba(3, 18, 22, 0.45), inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
   }
 
   .liquid-glass-card {
-    background: rgba(15, 23, 42, 0.65);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    background: rgba(11, 48, 55, 0.55);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 30px -10px rgba(3, 18, 22, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
   }
 
   .liquid-glass-card:hover {
-    background: rgba(30, 41, 59, 0.75);
-    border-color: rgba(99, 102, 241, 0.35);
-    box-shadow: 0 20px 50px -10px rgba(99, 102, 241, 0.25), inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
-    transform: translateY(-2px);
+    background: rgba(19, 78, 94, 0.7);
+    border-color: rgba(45, 212, 191, 0.3);
+    box-shadow: 0 15px 35px -10px rgba(19, 78, 94, 0.35);
+    transform: translateY(-1px);
   }
 
   .liquid-glass-button {
-    background: linear-gradient(135deg, rgba(130, 70, 240, 0.9) 0%, rgba(180, 60, 250, 0.9) 100%);
+    background: linear-gradient(135deg, #134E5E 0%, #0B3037 100%);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 4px 20px 0 rgba(140, 70, 250, 0.4), inset 0 1px 1px 0 rgba(255, 255, 255, 0.4);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(45, 212, 191, 0.25);
+    box-shadow: 0 4px 15px 0 rgba(11, 48, 55, 0.5), inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .liquid-glass-button:hover {
-    background: linear-gradient(135deg, rgba(145, 80, 255, 1) 0%, rgba(195, 75, 255, 1) 100%);
-    box-shadow: 0 6px 30px 0 rgba(160, 80, 255, 0.6), inset 0 1px 1px 0 rgba(255, 255, 255, 0.6);
-    transform: translateY(-1px) scale(1.02);
+    background: linear-gradient(135deg, #186074 0%, #0F3E48 100%);
+    border-color: rgba(45, 212, 191, 0.45);
+    box-shadow: 0 6px 20px 0 rgba(45, 212, 191, 0.25), inset 0 1px 1px 0 rgba(255, 255, 255, 0.35);
+    transform: translateY(-1px);
   }
 
   .text-glow {
-    text-shadow: 0 0 25px rgba(168, 85, 247, 0.75);
+    text-shadow: 0 0 25px rgba(45, 212, 191, 0.65);
   }
 }
 

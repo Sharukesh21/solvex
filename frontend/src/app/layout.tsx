@@ -3,7 +3,7 @@ import "./globals.css";
 import { QueryProvider } from "@/providers/QueryProvider";
 
 export const metadata: Metadata = {
-  title: "PhysicsAI | Learning Platform",
+  title: "SOLVEX | Learning Platform",
   description: "AI-powered learning platform for Tamil Nadu State Board Physics.",
 };
 

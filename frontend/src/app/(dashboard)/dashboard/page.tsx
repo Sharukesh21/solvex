@@ -4,41 +4,13 @@ import { useState, useRef, useEffect } from 'react';
 import { chatApi } from '@/api/chat';
 import { Message } from '@/types';
 import { ChatMessage } from '@/components/chat/ChatMessage';
-import Link from 'next/link';
 import 'katex/dist/katex.min.css';
 
 const QUICK_ACTIONS = [
-  { label: 'Create Image', icon: '🖼️', prompt: 'Visualize the 3D electric dipole field vectors and equipotential lines.' },
-  { label: 'Summarize Text', icon: '📄', prompt: "Give a crisp board exam summary of Faraday's Law and Lenz's Law." },
-  { label: 'Brainstorm', icon: '💡', prompt: 'Brainstorm real-world applications of resonance in RLC circuits and acoustics.' },
-  { label: 'More', icon: '◫', prompt: 'Show high-yield 5-mark numerical problems for Tamil Nadu State Board Class 12.' },
-];
-
-const PROMPT_CARDS = [
-  {
-    title: 'Solve problem',
-    subtitle: 'With step-by-step math',
-    icon: '🔢',
-    prompt: 'Two resistors of 6 ohm and 3 ohm are connected in parallel across 12V. Calculate current and power dissipated.',
-  },
-  {
-    title: 'Derive formula',
-    subtitle: 'Board exam theorem',
-    icon: '📐',
-    prompt: 'Derive the expression for the fringe width in Young’s double-slit experiment β = λD/d.',
-  },
-  {
-    title: 'Explain concept',
-    subtitle: 'In simple physical terms',
-    icon: '💡',
-    prompt: 'Explain Total Internal Reflection and its application in optical fibers simply.',
-  },
-  {
-    title: 'Code / Simulate',
-    subtitle: 'Three.js / Python numerical',
-    icon: '⚛️',
-    prompt: 'Show Python code to simulate projectile motion trajectory s = ut + 0.5gt² with plot.',
-  },
+  { label: 'Step-by-Step Derivation', icon: '📐', prompt: 'Derive the expression for the fringe width in Young’s double-slit experiment β = λD/d.' },
+  { label: 'Numerical Solver', icon: '🔢', prompt: 'Two resistors of 6 ohm and 3 ohm are connected in parallel across 12V. Calculate current and power dissipated.' },
+  { label: 'Conceptual Clarifier', icon: '💡', prompt: 'Explain Total Internal Reflection and its application in optical fibers simply.' },
+  { label: 'Board Exam PYQ', icon: '📜', prompt: 'Show the most frequent 5-mark physics questions for Tamil Nadu State Board Class 12.' },
 ];
 
 export default function LandingDashboardPage() {
@@ -46,64 +18,42 @@ export default function LandingDashboardPage() {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [mode, setMode] = useState<'learn' | 'socratic' | 'solver' | 'numerical' | 'formula'>('learn');
-  const [selectedModel, setSelectedModel] = useState('GPT-4o (Physics AI)');
   const [attachedImage, setAttachedImage] = useState<string | null>(null);
-  const [isListening, setIsListening] = useState(false);
   const [speechLanguage, setSpeechLanguage] = useState<'en-IN' | 'ta-IN'>('en-IN');
-  const [speechSupported, setSpeechSupported] = useState(true);
+  const [isListening, setIsListening] = useState(false);
 
-  const bottomRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const bottomRef = useRef<HTMLDivElement>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
+  }, [messages, loading]);
 
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const hasSpeech = 'SpeechRecognition' in window || 'webkitSpeechRecognition' in window;
-      setSpeechSupported(hasSpeech);
-      try {
-        const saved = localStorage.getItem('physicsai_chat_history');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            setMessages(parsed);
-          }
-        }
-      } catch {}
-    }
-  }, []);
-
-  useEffect(() => {
-    if (messages.length > 0) {
-      try {
-        localStorage.setItem('physicsai_chat_history', JSON.stringify(messages.slice(-30)));
-      } catch {}
-    }
-  }, [messages]);
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      setAttachedImage(event.target?.result as string);
+    };
+    reader.readAsDataURL(file);
+  };
 
   const toggleListening = () => {
-    if (typeof window === 'undefined') return;
+    if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+      alert('Speech recognition is not supported in this browser. Please use Chrome or Edge.');
+      return;
+    }
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      alert('Speech recognition is optimal in Google Chrome or Microsoft Edge. Your text input is always available below.');
-      return;
-    }
+    const recognition = new SpeechRecognition();
+    recognition.lang = speechLanguage;
+    recognition.continuous = false;
+    recognition.interimResults = false;
 
-    if (isListening) {
-      setIsListening(false);
-      return;
-    }
-
-    try {
-      const recognition = new SpeechRecognition();
-      recognition.lang = speechLanguage;
-      recognition.continuous = false;
-      recognition.interimResults = false;
-
-      recognition.onstart = () => setIsListening(true);
+    if (!isListening) {
+      setIsListening(true);
+      recognition.start();
       recognition.onresult = (event: any) => {
         const transcript = event.results[0][0].transcript;
         setInput((prev) => (prev ? `${prev} ${transcript}` : transcript));
@@ -111,51 +61,38 @@ export default function LandingDashboardPage() {
       };
       recognition.onerror = () => setIsListening(false);
       recognition.onend = () => setIsListening(false);
-
-      recognition.start();
-    } catch (e) {
+    } else {
       setIsListening(false);
+      recognition.stop();
     }
   };
 
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        setAttachedImage(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const handleClearHistory = () => {
-    setMessages([]);
-    try {
-      localStorage.removeItem('physicsai_chat_history');
-    } catch {}
-  };
-
-  const handleSend = async (textToSend?: string) => {
-    const text = textToSend || input;
-    if ((!text.trim() && !attachedImage) || loading) return;
+  const handleSend = async (overridePrompt?: string) => {
+    const text = overridePrompt || input.trim();
+    if (!text && !attachedImage) return;
 
     const currentImg = attachedImage;
-    const userMsg: Message = { 
-      role: 'user', 
-      content: text || 'Analyze this physics problem/diagram' 
-    };
-    setMessages((prev) => [...prev, userMsg]);
     setInput('');
     setAttachedImage(null);
+
+    const userMsg: Message = {
+      role: 'user',
+      content: text,
+      image: currentImg || undefined,
+    };
+
+    setMessages((prev) => [...prev, userMsg]);
     setLoading(true);
 
-    const abortController = new AbortController();
-    abortControllerRef.current = abortController;
-
-    let accumulatedText = '';
     try {
-      let streamSuccess = false;
+      abortControllerRef.current = new AbortController();
+      let streamedResponse = '';
+
+      setMessages((prev) => [
+        ...prev,
+        { role: 'assistant', content: '' }
+      ]);
+
       const stream = chatApi.streamChat(
         {
           message: text || 'Examine this attached physics diagram or handwritten formula.',
@@ -164,31 +101,22 @@ export default function LandingDashboardPage() {
           language: speechLanguage === 'ta-IN' ? 'tamil' : 'english',
           image_base64: currentImg,
         },
-        abortController.signal
+        abortControllerRef.current.signal
       );
 
       for await (const token of stream) {
-        if (!streamSuccess) {
-          streamSuccess = true;
-          setMessages((prev) => [
-            ...prev,
-            { role: 'assistant', content: token }
-          ]);
-          accumulatedText = token;
-        } else {
-          accumulatedText += token;
-          setMessages((prev) => {
-            const copy = [...prev];
-            const last = copy[copy.length - 1];
-            if (last && last.role === 'assistant') {
-              copy[copy.length - 1] = { ...last, content: accumulatedText };
-            }
-            return copy;
-          });
-        }
+        streamedResponse += token;
+        setMessages((prev) => {
+          const updated = [...prev];
+          const last = updated[updated.length - 1];
+          if (last && last.role === 'assistant') {
+            last.content = streamedResponse;
+          }
+          return updated;
+        });
       }
 
-      if (!streamSuccess) {
+      if (!streamedResponse) {
         const data = await chatApi.sendMessage({
           message: text || 'Examine this attached physics diagram or handwritten formula.',
           mode: mode,
@@ -197,10 +125,15 @@ export default function LandingDashboardPage() {
           image_base64: currentImg,
         });
 
-        setMessages((prev) => [
-          ...prev,
-          { role: 'assistant', content: data.answer, sources: data.sources }
-        ]);
+        setMessages((prev) => {
+          const updated = [...prev];
+          const last = updated[updated.length - 1];
+          if (last && last.role === 'assistant') {
+            last.content = data.answer;
+            last.sources = data.sources;
+          }
+          return updated;
+        });
       }
     } catch (err: any) {
       if (err?.name === 'AbortError') return;
@@ -212,15 +145,24 @@ export default function LandingDashboardPage() {
           language: speechLanguage === 'ta-IN' ? 'tamil' : 'english',
           image_base64: currentImg,
         });
-        setMessages((prev) => [
-          ...prev,
-          { role: 'assistant', content: data.answer, sources: data.sources }
-        ]);
+        setMessages((prev) => {
+          const updated = [...prev];
+          const last = updated[updated.length - 1];
+          if (last && last.role === 'assistant') {
+            last.content = data.answer;
+            last.sources = data.sources;
+          }
+          return updated;
+        });
       } catch (fallbackErr) {
-        setMessages((prev) => [
-          ...prev,
-          { role: 'assistant', content: '⚠️ Could not connect to the PhysicsAI intelligence engine.' }
-        ]);
+        setMessages((prev) => {
+          const updated = [...prev];
+          const last = updated[updated.length - 1];
+          if (last && last.role === 'assistant') {
+            last.content = '⚠️ Connection to the SOLVEX AI Engine is currently offline. Please ensure the backend server is running on port 8000.';
+          }
+          return updated;
+        });
       }
     } finally {
       setLoading(false);
@@ -239,67 +181,55 @@ export default function LandingDashboardPage() {
         className="hidden"
       />
 
-      {/* Top Search Bar & Header Area (Matching the uploaded image) */}
-      <header className="px-6 py-3.5 flex items-center justify-between border-b border-purple-500/10 bg-[#0d0724]/60 backdrop-blur-xl z-20">
-        {/* Search Bar Pill */}
-        <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full astra-card w-80 text-xs text-slate-400">
-          <span>🔍</span>
-          <input
-            type="text"
-            placeholder="Search ChatGPT..."
-            className="bg-transparent border-none outline-none text-xs text-white placeholder-slate-400 w-full"
-          />
-          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-400">⌘K</span>
+      {/* Top Header */}
+      <header className="px-6 py-3.5 flex items-center justify-between border-b border-teal-500/10 bg-[#0B3037]/80 backdrop-blur-xl z-20 shadow-md">
+        <div className="flex items-center gap-3">
+          <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30 font-semibold shadow-sm">
+            SOLVEX 2.5
+          </span>
+          <span className="text-xs text-teal-100/70">Physics Tutor & Research Engine</span>
         </div>
 
-        {/* Right Top Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <button
-            onClick={() => handleSend('Start a fresh physics session')}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full astra-card text-xs font-semibold text-slate-200 hover:text-white hover:border-purple-400/40 transition-all"
+            onClick={() => setMessages([])}
+            className="px-3.5 py-1.5 rounded-lg text-xs font-medium text-teal-100 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-teal-400/20 transition"
           >
-            <span>＋</span>
-            <span>New Chat</span>
+            ＋ New Session
           </button>
 
           <button
             onClick={() => setSpeechLanguage(speechLanguage === 'en-IN' ? 'ta-IN' : 'en-IN')}
-            className="px-2.5 py-1.5 rounded-full astra-card text-[11px] font-mono text-purple-300 hover:text-white transition-all"
+            className="px-3.5 py-1.5 rounded-lg text-xs font-medium text-teal-300 bg-teal-900/40 hover:bg-teal-900/60 border border-teal-400/30 transition shadow-sm"
           >
             {speechLanguage === 'ta-IN' ? '🌐 தமிழ்' : '🌐 English'}
           </button>
-
-          <button
-            onClick={handleClearHistory}
-            className="p-1.5 rounded-full astra-card text-xs text-slate-400 hover:text-white"
-            title="Clear Chat History"
-          >
-            🔔
-          </button>
-
-          {/* User Avatar */}
-          <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-purple-500 to-indigo-500 p-[1px]">
-            <div className="w-full h-full rounded-full bg-[#120a2e] flex items-center justify-center text-xs font-bold text-white">
-              👤
-            </div>
-          </div>
         </div>
       </header>
 
-      {/* Main 3-Column Work Area */}
+      {/* Main Workspace Area */}
       <div className="flex-1 flex overflow-hidden">
-        {/* Center Canvas (Conversational View / Landing Hero) */}
-        <div className="flex-1 flex flex-col overflow-y-auto px-6 py-6 items-center">
+        {/* Center Chat View */}
+        <div className="flex-1 flex flex-col justify-between items-center p-4 md:p-6 overflow-y-auto">
           {messages.length === 0 ? (
-            /* EXACT HERO LANDING MATCHING THE REFERENCE IMAGE */
-            <div className="w-full max-w-2xl flex-1 flex flex-col justify-center items-center text-center my-auto space-y-6 animate-in fade-in zoom-in-95 duration-500">
-              {/* Big Centered Headline */}
-              <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
-                What can I help with today?
-              </h1>
+            /* Pristine Clean Hero Section */
+            <div className="flex-1 flex flex-col items-center justify-center max-w-2xl w-full space-y-8 my-auto">
+              <div className="text-center space-y-2.5">
+                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#134E5E] to-[#2DD4BF] p-[1.5px] shadow-xl shadow-teal-950/60 mb-2">
+                  <div className="w-full h-full bg-[#0B3037] rounded-[14px] flex items-center justify-center text-2xl font-bold text-teal-300">
+                    S
+                  </div>
+                </div>
+                <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white font-sans">
+                  What physics problem are we solving today?
+                </h1>
+                <p className="text-xs md:text-sm text-teal-100/75 max-w-md mx-auto">
+                  Ask any numerical question, derive state board laws, or upload textbook diagrams for step-by-step reasoning.
+                </p>
+              </div>
 
-              {/* Main Glowing Chat Prompt Capsule */}
-              <div className="w-full astra-glass rounded-3xl p-4 shadow-2xl space-y-3 border border-purple-500/25">
+              {/* Main Input Box */}
+              <div className="w-full astra-glass rounded-2xl p-3 border border-teal-400/20 shadow-2xl focus-within:border-teal-400/50 transition-colors">
                 <textarea
                   rows={3}
                   value={input}
@@ -310,18 +240,12 @@ export default function LandingDashboardPage() {
                       handleSend();
                     }
                   }}
-                  placeholder={
-                    speechLanguage === 'ta-IN'
-                      ? 'Message ChatGPT in தமிழ்...'
-                      : attachedImage
-                      ? 'Describe what to solve in this attached diagram...'
-                      : 'Message ChatGPT...'
-                  }
-                  className="w-full bg-transparent text-white placeholder-slate-400 text-sm focus:outline-none resize-none px-2 font-sans"
+                  placeholder="Ask SOLVEX a physics question, type a formula, or paste a problem..."
+                  className="w-full bg-transparent text-white placeholder-teal-200/40 text-sm focus:outline-none resize-none px-2 font-sans"
                 />
 
                 {attachedImage && (
-                  <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-purple-400/50">
+                  <div className="relative w-16 h-16 rounded-lg overflow-hidden border border-teal-400/50 mb-2 ml-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={attachedImage} alt="Attachment" className="w-full h-full object-cover" />
                     <button
@@ -333,93 +257,91 @@ export default function LandingDashboardPage() {
                   </div>
                 )}
 
-                {/* Capsule Bottom Row: Attachment on Left, Voice Wave on Right */}
-                <div className="flex items-center justify-between pt-2 border-t border-purple-500/10 px-1">
+                <div className="flex items-center justify-between pt-2 border-t border-teal-500/10 px-1">
                   <button
                     onClick={() => fileInputRef.current?.click()}
-                    title="Attach image / document"
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-white transition-colors"
+                    className="p-1.5 rounded-lg text-teal-200/70 hover:text-white hover:bg-white/[0.06] transition text-xs flex items-center gap-1.5"
+                    title="Attach Diagram or Image"
                   >
-                    📎
+                    <span>📎</span>
+                    <span className="text-[11px]">Image</span>
                   </button>
 
                   <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => {
-                        const cycle = ['learn', 'socratic', 'solver', 'formula'];
-                        const idx = cycle.indexOf(mode);
-                        setMode(cycle[(idx + 1) % cycle.length] as any);
-                      }}
-                      className="px-2 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/30 text-[10px] font-mono text-purple-300 capitalize"
+                    {/* Mode Selector */}
+                    <select
+                      value={mode}
+                      onChange={(e) => setMode(e.target.value as any)}
+                      className="bg-[#0B3037] text-teal-300 text-[11px] font-mono rounded-lg px-2.5 py-1 border border-teal-500/30 outline-none cursor-pointer"
                     >
-                      {mode}
-                    </button>
+                      <option value="learn">Mode: Concept Tutor</option>
+                      <option value="solver">Mode: Direct Solver</option>
+                      <option value="socratic">Mode: Socratic Coach</option>
+                      <option value="formula">Mode: Formula Matrix</option>
+                    </select>
 
+                    {/* Voice Mic */}
                     <button
                       onClick={toggleListening}
-                      title="Voice Speech Input"
-                      className={`w-9 h-9 rounded-2xl flex items-center justify-center transition-all ${
+                      className={`p-1.5 rounded-lg text-xs transition ${
                         isListening
-                          ? 'bg-rose-500 text-white shadow-lg shadow-rose-500/50 animate-pulse'
-                          : 'bg-purple-600/80 hover:bg-purple-500 text-white shadow-md shadow-purple-600/40'
+                          ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 animate-pulse'
+                          : 'text-teal-200/70 hover:text-white hover:bg-white/[0.06]'
                       }`}
+                      title="Voice Input"
                     >
-                      <span className="text-sm">ılı</span>
+                      🎙
+                    </button>
+
+                    {/* Send Button */}
+                    <button
+                      onClick={() => handleSend()}
+                      disabled={!input.trim() && !attachedImage}
+                      className="px-4 py-1.5 rounded-lg liquid-glass-button text-white text-xs font-semibold disabled:opacity-30 transition flex items-center gap-1"
+                    >
+                      <span>Send</span>
+                      <span>↑</span>
                     </button>
                   </div>
                 </div>
               </div>
 
-              {/* 4 Quick Pills: Create Image, Summarize Text, Brainstorm, More */}
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                {QUICK_ACTIONS.map((a) => (
+              {/* Quick Preset Cards */}
+              <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {QUICK_ACTIONS.map((action) => (
                   <button
-                    key={a.label}
-                    onClick={() => handleSend(a.prompt)}
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full astra-card text-xs text-slate-300 hover:text-white hover:border-purple-400/40 shadow-sm"
+                    key={action.label}
+                    onClick={() => handleSend(action.prompt)}
+                    className="p-3.5 rounded-xl astra-card border border-teal-500/10 hover:border-teal-400/40 text-left transition flex items-center gap-3 group"
                   >
-                    <span>{a.icon}</span>
-                    <span>{a.label}</span>
-                  </button>
-                ))}
-              </div>
-
-              {/* 4 Bottom Cards matching reference image */}
-              <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-3 pt-2">
-                {PROMPT_CARDS.map((card) => (
-                  <button
-                    key={card.title}
-                    onClick={() => handleSend(card.prompt)}
-                    className="astra-card rounded-2xl p-4 text-left flex flex-col justify-between h-28 hover:border-purple-400/40 group"
-                  >
-                    <div>
-                      <h4 className="text-xs font-bold text-white group-hover:text-purple-300 transition-colors">
-                        {card.title}
-                      </h4>
-                      <p className="text-[10px] text-slate-400 mt-0.5">
-                        {card.subtitle}
+                    <span className="text-base text-teal-400 group-hover:scale-110 transition-transform">
+                      {action.icon}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-teal-50 group-hover:text-white truncate">
+                        {action.label}
+                      </p>
+                      <p className="text-[10px] text-teal-200/60 truncate">
+                        {action.prompt}
                       </p>
                     </div>
-                    <span className="text-sm text-slate-400 group-hover:text-purple-300">
-                      {card.icon}
-                    </span>
                   </button>
                 ))}
               </div>
             </div>
           ) : (
             /* Active Conversational Feed */
-            <div className="w-full max-w-2xl flex-1 flex flex-col space-y-4">
+            <div className="w-full max-w-3xl flex-1 flex flex-col space-y-4">
               {messages.map((msg, i) => (
                 <ChatMessage key={i} message={msg} />
               ))}
               {loading && (
                 <div className="flex justify-start">
-                  <div className="astra-card rounded-2xl px-4 py-3 flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-purple-400 animate-bounce" style={{ animationDelay: '0ms' }} />
-                    <span className="w-2 h-2 rounded-full bg-purple-400 animate-bounce" style={{ animationDelay: '150ms' }} />
-                    <span className="w-2 h-2 rounded-full bg-purple-400 animate-bounce" style={{ animationDelay: '300ms' }} />
-                    <span className="text-xs font-mono text-purple-300 ml-2">Synthesizing response...</span>
+                  <div className="astra-card rounded-xl px-4 py-3 flex items-center gap-2 border border-teal-500/15">
+                    <span className="w-2 h-2 rounded-full bg-teal-400 animate-bounce" style={{ animationDelay: '0ms' }} />
+                    <span className="w-2 h-2 rounded-full bg-teal-400 animate-bounce" style={{ animationDelay: '150ms' }} />
+                    <span className="w-2 h-2 rounded-full bg-teal-400 animate-bounce" style={{ animationDelay: '300ms' }} />
+                    <span className="text-xs font-mono text-teal-300 ml-2">SOLVEX reasoning...</span>
                   </div>
                 </div>
               )}
@@ -429,11 +351,11 @@ export default function LandingDashboardPage() {
 
           {/* Active Chat Bottom Input */}
           {messages.length > 0 && (
-            <div className="w-full max-w-2xl pt-3">
-              <div className="astra-glass rounded-2xl p-2.5 flex items-center gap-2 border border-purple-500/20">
+            <div className="w-full max-w-3xl pt-3">
+              <div className="astra-glass rounded-xl p-2.5 flex items-center gap-2 border border-teal-400/20 shadow-xl">
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="p-1.5 text-slate-400 hover:text-white text-xs"
+                  className="p-1.5 text-teal-200/70 hover:text-white text-xs"
                 >
                   📎
                 </button>
@@ -443,12 +365,12 @@ export default function LandingDashboardPage() {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSend()}
                   placeholder="Ask follow-up question..."
-                  className="flex-1 bg-transparent text-white text-sm focus:outline-none px-2"
+                  className="flex-1 bg-transparent text-white placeholder-teal-200/40 text-sm focus:outline-none px-2 font-sans"
                 />
                 <button
                   onClick={() => handleSend()}
                   disabled={!input.trim() || loading}
-                  className="w-8 h-8 rounded-xl bg-purple-600 hover:bg-purple-500 text-white flex items-center justify-center font-bold text-xs"
+                  className="w-8 h-8 rounded-lg liquid-glass-button text-white flex items-center justify-center font-bold text-xs disabled:opacity-40 transition"
                 >
                   ↑
                 </button>
@@ -456,89 +378,6 @@ export default function LandingDashboardPage() {
             </div>
           )}
         </div>
-
-        {/* Right Info Rail (Matching the reference image) */}
-        <aside className="w-72 border-l border-purple-500/10 bg-[#0c0721]/50 backdrop-blur-2xl p-4 hidden lg:flex flex-col space-y-4 overflow-y-auto">
-          {/* GPT-4o Hero Box with 3D layers illustration */}
-          <div className="astra-card rounded-2xl p-4 space-y-3 border border-purple-500/20">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-white flex items-center gap-1">
-                GPT-4o <span className="text-purple-400 text-[10px]">✦</span>
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
-              Our most advanced model for complex physics derivations and multimodal reasoning.
-            </p>
-            {/* 3D Glass Layer Art */}
-            <div className="w-full h-24 rounded-xl bg-gradient-to-tr from-purple-900/40 via-indigo-800/30 to-purple-600/30 flex items-center justify-center relative overflow-hidden border border-purple-400/20">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-400 to-cyan-300 shadow-xl shadow-purple-500/50 flex items-center justify-center text-xs animate-pulse">
-                🔮
-              </div>
-            </div>
-          </div>
-
-          {/* Capabilities Checklist */}
-          <div className="astra-card rounded-2xl p-4 space-y-2.5">
-            <h4 className="text-xs font-bold text-white font-mono uppercase tracking-wider">
-              Capabilities
-            </h4>
-            <div className="space-y-1.5 text-xs text-slate-300">
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2">🌐 <span>Web Browsing</span></span>
-                <span className="text-emerald-400 text-xs">✓</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2">📊 <span>Data Analysis</span></span>
-                <span className="text-emerald-400 text-xs">✓</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2">🖼️ <span>Image Generation</span></span>
-                <span className="text-emerald-400 text-xs">✓</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2">⚡ <span>Code Interpreter</span></span>
-                <span className="text-emerald-400 text-xs">✓</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Your Activity Analytics */}
-          <div className="astra-card rounded-2xl p-4 space-y-2.5">
-            <h4 className="text-xs font-bold text-white font-mono uppercase tracking-wider">
-              Your Activity
-            </h4>
-            <div className="space-y-1.5 text-xs text-slate-400">
-              <div className="flex items-center justify-between">
-                <span>Messages sent</span>
-                <span className="font-mono font-bold text-white">1,231</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span>Responses received</span>
-                <span className="font-mono font-bold text-white">1,876</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span>Time saved</span>
-                <span className="font-mono font-bold text-purple-300">45h+</span>
-              </div>
-            </div>
-            {/* Sparkline curve */}
-            <div className="w-full h-8 pt-2">
-              <div className="w-full h-full rounded-lg bg-gradient-to-r from-purple-600/30 via-indigo-500/20 to-purple-400/30 border-b-2 border-purple-400" />
-            </div>
-          </div>
-
-          {/* ChatGPT Plus Upgrade Pill */}
-          <div className="astra-card rounded-2xl p-3 flex items-center justify-between group cursor-pointer hover:border-purple-400/50">
-            <div className="flex items-center gap-2.5">
-              <span className="text-purple-400 text-base">★</span>
-              <div>
-                <p className="text-xs font-bold text-white">ChatGPT Plus</p>
-                <p className="text-[10px] text-slate-400">Upgrade for more access</p>
-              </div>
-            </div>
-            <span className="text-slate-400 group-hover:text-white text-xs">→</span>
-          </div>
-        </aside>
       </div>
     </div>
   );

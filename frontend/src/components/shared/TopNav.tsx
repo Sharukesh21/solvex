@@ -35,7 +35,7 @@ export function TopNav() {
           <div>
             <div className="flex items-center gap-1.5">
               <span className="font-extrabold text-base tracking-tight bg-gradient-to-r from-white via-indigo-100 to-cyan-300 bg-clip-text text-transparent">
-                PhysicsAI
+                SOLVEX
               </span>
               <span className="px-1.5 py-0.5 text-[10px] font-mono tracking-wider font-semibold rounded-full bg-indigo-500/10 border border-indigo-400/30 text-indigo-300 uppercase">
                 Astra v2.5

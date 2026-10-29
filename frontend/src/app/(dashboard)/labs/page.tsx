@@ -102,7 +102,7 @@ export default function LabsHub() {
             <span>🔬 WebGL Hardware-Accelerated Simulation Engine</span>
           </div>
           <h1 className="text-3xl md:text-5xl font-black tracking-tight text-white">
-            PhysicsAI Virtual Laboratories (Classes 6–12)
+            SOLVEX Virtual Laboratories (Classes 6–12)
           </h1>
           <p className="text-slate-300 text-sm md:text-base leading-relaxed">
             Real-time interactive experiments for every standard. Inspect harmonic motion, electric circuits, 

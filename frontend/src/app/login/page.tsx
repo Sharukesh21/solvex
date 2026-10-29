@@ -40,31 +40,31 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#060911] text-slate-100 flex flex-col justify-center items-center px-4 relative overflow-hidden select-none">
-      {/* Astra Dynamic Aurora Lights */}
-      <div className="absolute top-1/4 -left-48 w-96 h-96 bg-indigo-600/20 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-purple-600/20 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-600/10 rounded-full blur-[160px] pointer-events-none" />
+    <div className="min-h-screen bg-[#0B3037] text-teal-50 flex flex-col justify-center items-center px-4 relative overflow-hidden select-none">
+      {/* Deep Teal Silk Aurora Accents */}
+      <div className="absolute top-1/4 -left-48 w-96 h-96 bg-[#134E5E]/40 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-[#0B3037]/60 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-teal-500/10 rounded-full blur-[160px] pointer-events-none" />
 
-      {/* Grid Pattern */}
+      {/* Subtle Grid Pattern */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
 
       {/* Main Liquid Glass Portal */}
       <div className="relative z-10 w-full max-w-md">
-        <div className="liquid-glass rounded-3xl p-8 sm:p-10 shadow-2xl relative">
+        <div className="liquid-glass rounded-3xl p-8 sm:p-10 shadow-2xl relative border border-teal-400/20">
           {/* Header */}
           <div className="text-center space-y-3 mb-8">
-            <div className="inline-flex w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-cyan-400 p-[1.5px] shadow-xl shadow-indigo-500/25">
-              <div className="w-full h-full bg-slate-950/85 backdrop-blur-md rounded-[14px] flex items-center justify-center text-2xl">
-                ⚛️
+            <div className="inline-flex w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#134E5E] to-[#2DD4BF] p-[1.5px] shadow-xl shadow-teal-950/60">
+              <div className="w-full h-full bg-[#0B3037] backdrop-blur-md rounded-[14px] flex items-center justify-center text-2xl font-black text-teal-300">
+                S
               </div>
             </div>
             <div>
-              <h1 className="text-2xl font-black tracking-tight bg-gradient-to-r from-white via-slate-100 to-indigo-200 bg-clip-text text-transparent">
-                PhysicsAI Astra
+              <h1 className="text-2xl font-black tracking-tight text-white font-sans">
+                SOLVEX
               </h1>
-              <p className="text-xs text-slate-400 font-mono mt-1 tracking-wide">
-                Tamil Nadu State Board Physics Gateway
+              <p className="text-xs text-teal-200/70 font-mono mt-1 tracking-wide">
+                Physics Intelligence & Learning Platform
               </p>
             </div>
           </div>
@@ -79,7 +79,7 @@ export default function LoginPage() {
             )}
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-slate-300 tracking-wide">
+              <label className="block text-xs font-semibold text-teal-100 tracking-wide">
                 Account ID / Email
               </label>
               <input
@@ -87,13 +87,13 @@ export default function LoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="kesh58172@gmail.com"
-                className="w-full px-4 py-3 rounded-xl bg-slate-950/60 border border-white/10 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400 transition-all font-mono"
+                placeholder="your@email.com"
+                className="w-full px-4 py-3 rounded-xl bg-[#082329]/80 border border-teal-500/20 text-white placeholder-teal-300/30 text-sm focus:outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 transition-all font-mono"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-slate-300 tracking-wide">
+              <label className="block text-xs font-semibold text-teal-100 tracking-wide">
                 Security Password
               </label>
               <input
@@ -102,14 +102,14 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-4 py-3 rounded-xl bg-slate-950/60 border border-white/10 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400 transition-all font-mono"
+                className="w-full px-4 py-3 rounded-xl bg-[#082329]/80 border border-teal-500/20 text-white placeholder-teal-300/30 text-sm focus:outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 transition-all font-mono"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 px-4 rounded-xl liquid-glass-button text-sm font-bold text-white tracking-wide uppercase shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 disabled:opacity-50 mt-2"
+              className="w-full py-3.5 px-4 rounded-xl liquid-glass-button text-sm font-bold text-white tracking-wide uppercase shadow-lg shadow-teal-950/60 flex items-center justify-center gap-2 disabled:opacity-50 mt-2"
             >
               {loading ? (
                 <>
@@ -125,10 +125,10 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {/* Quick Credential Hints */}
-          <div className="mt-8 pt-5 border-t border-white/5 text-center">
-            <p className="text-[11px] font-mono text-slate-400">
-              Admin Access: <span className="text-cyan-400 font-semibold">kesh58172@gmail.com</span> / <span className="text-purple-400 font-semibold">sha@123</span>
+          {/* Clean Footer */}
+          <div className="mt-8 pt-5 border-t border-teal-500/10 text-center">
+            <p className="text-[11px] font-mono text-teal-200/50">
+              SOLVEX · Secure Academic Portal · v2.5
             </p>
           </div>
         </div>

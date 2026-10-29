@@ -12,7 +12,7 @@ export default function ChatPage() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'assistant',
-      content: `வணக்கம்! I'm **PhysicsAI** — your Tamil Nadu State Board Physics tutor 🔬\n\nI can help you with Class 9–12 Physics:\n- 📖 **Learn** concepts from your textbook\n- 🧮 **Formulas** for any chapter\n- 🔢 **Numerical** problem solving\n- 📝 **Revision** summaries\n- ❓ **Quiz** practice\n- 🔬 **Lab** experiments\n\nSelect your class and mode below, then ask your question!`,
+      content: `வணக்கம்! I'm **SOLVEX** — your Tamil Nadu State Board Physics tutor 🔬\n\nI can help you with Class 9–12 Physics:\n- 📖 **Learn** concepts from your textbook\n- 🧮 **Formulas** for any chapter\n- 🔢 **Numerical** problem solving\n- 📝 **Revision** summaries\n- ❓ **Quiz** practice\n- 🔬 **Lab** experiments\n\nSelect your class and mode below, then ask your question!`,
     }
   ]);
   const [input, setInput] = useState('');
@@ -55,7 +55,7 @@ export default function ChatPage() {
     <div className="flex flex-col h-[calc(100vh-80px)] max-w-4xl mx-auto">
       {/* Header */}
       <div className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-t-xl p-4 text-white">
-        <h1 className="text-xl font-bold">⚡ PhysicsAI Tutor</h1>
+        <h1 className="text-xl font-bold">⚡ SOLVEX Tutor</h1>
         <p className="text-indigo-200 text-sm">Tamil Nadu State Board Physics — Class 9 to 12</p>
       </div>
 

@@ -38,7 +38,7 @@ export default function MentorPage() {
         <CardHeader className="border-b border-zinc-800 bg-zinc-950/50">
           <CardTitle className="flex items-center gap-2">
             <Bot className="h-5 w-5 text-indigo-400" />
-            PhysicsAI Tutor
+            SOLVEX Tutor
           </CardTitle>
         </CardHeader>
         
