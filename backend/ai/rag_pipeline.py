@@ -75,9 +75,30 @@ def retrieve_context(
     4. Return structured context dict
     Falls back gracefully if pgvector or DB is unavailable.
     """
+    # Primary: Deterministic Syllabus Knowledge Engine (Classes 6-12)
     try:
-        _configure()
-        close_db = db is None
+        from backend.ai.knowledge_engine import knowledge_engine
+        ke_results = knowledge_engine.search(query, student_class=student_class, top_k=top_k)
+        if ke_results:
+            context_chunks = [r["content"] for r in ke_results]
+            sources = [{
+                "Board": "Tamil Nadu State Board",
+                "Class": r["class"],
+                "Chapter": r["chapter_number"],
+                "Chapter Name": r["chapter_name"],
+                "Topic": r["topic"],
+                "Type": "Textbook Section"
+            } for r in ke_results]
+            return {
+                "context": "\n\n---\n\n".join(context_chunks),
+                "sources": sources,
+                "retrieved": len(ke_results),
+            }
+    except Exception as ke_err:
+        log.warning(f"Knowledge engine search encountered issue: {ke_err}")
+
+    # Secondary: DB / PgVector (if configured)
+    try:
         if db is None:
             db = SessionLocal()
 
@@ -184,6 +205,16 @@ async def generate_answer(
         context_data = retrieve_context(query, student_class=student_class, db=db)
     except Exception as e:
         log.warning(f"RAG retrieval skipped or failed: {e}")
+
+    # Step 1b: Strict Grounding Check (Closed-Book Guardrail)
+    if not context_data["context"] or context_data["retrieved"] == 0:
+        return {
+            "answer": "⚠️ **Out of Syllabus Notice**:\n\nThis concept is not found in your provided Tamil Nadu State Board Physics curriculum. SOLVEX operates under strict syllabus grounding and cannot answer questions outside your textbook chapters. Please ask a question related to Classes 6 through 12 physics.",
+            "sources": [],
+            "mode": mode,
+            "student_class": student_class,
+            "retrieved_chunks": 0,
+        }
 
     # Step 2: Build prompts
     system_prompt = build_system_prompt(mode=mode, language=language)
