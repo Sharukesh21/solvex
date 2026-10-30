@@ -165,10 +165,11 @@ async def stream_chat(request: Request, payload: ChatRequest):
 
     async def generate():
         try:
-            import google.generativeai as genai
+            from google import genai
             import os
-            genai.configure(api_key=os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY"))
-            model = genai.GenerativeModel("gemini-2.0-flash")
+            api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
+            client = genai.Client(api_key=api_key)
+            stream_model = os.getenv("GEMINI_STREAM_MODEL", "gemini-3.5-flash")
 
             mode_label = {
                 "socratic": "You are a Socratic physics coach. Guide the student step-by-step with questions. DO NOT give the answer directly.",
@@ -180,7 +181,10 @@ async def stream_chat(request: Request, payload: ChatRequest):
                 f"Answer in {payload.language or 'english'}. "
                 f"Question: {payload.message}"
             )
-            response = model.generate_content(prompt, stream=True)
+            response = client.models.generate_content_stream(
+                model=stream_model,
+                contents=prompt
+            )
 
             for chunk in response:
                 if chunk.text:

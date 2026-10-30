@@ -52,7 +52,7 @@ class AIManager:
                     config.system_instruction = system_instruction
                 
                 self._chat_sessions[user_id] = self._client.chats.create(
-                    model="gemini-2.5-flash",
+                    model=os.getenv("GEMINI_CHAT_MODEL", "gemini-3.5-flash"),
                     config=config
                 )
             if len(self._chat_sessions) > 1000:
