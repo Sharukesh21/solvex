@@ -216,6 +216,10 @@ async def generate_answer(
             "retrieved_chunks": 0,
         }
 
+    # Step 1c: Deterministic Numerical Pre-computation (SymPy)
+    from backend.ai.physics_calc import physics_calc
+    computed_numerical = physics_calc.extract_and_compute(query)
+
     # Step 2: Build prompts
     system_prompt = build_system_prompt(mode=mode, language=language)
     user_prompt = build_user_prompt(
@@ -224,6 +228,7 @@ async def generate_answer(
         sources=context_data["sources"],
         mode=mode,
         student_class=student_class,
+        computed_numerical=computed_numerical,
     )
 
     # Step 3: Prepare contents (with optional image)

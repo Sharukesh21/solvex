@@ -122,6 +122,7 @@ def build_user_prompt(
     sources: list,
     mode: str = "learn",
     student_class: Optional[int] = None,
+    computed_numerical: Optional[dict] = None,
 ) -> str:
     """Build the user message with retrieved context injected."""
 
@@ -134,7 +135,17 @@ def build_user_prompt(
             f"Topic: {s.get('Topic','')}"
         )
 
-    class_info = f"Student Class: {student_class}" if student_class else "Class: Unknown (try to detect from question)"
+    class_info = f"Student Class: {student_class}" if student_class else "Class: Detected from syllabus"
+
+    calc_section = ""
+    if computed_numerical:
+        calc_section = f"""
+## 🧮 SYMBOLIC COMPUTATION ENGINE VERIFICATION (SymPy Exact)
+- Concept Detected: {computed_numerical.get('concept')}
+- Formula Applied: {computed_numerical.get('formula')}
+- Verified Mathematical Solution: {computed_numerical.get('computed_result')}
+NOTE: You MUST use this exact verified numerical result in your final step. Do not alter the arithmetic.
+"""
 
     prompt = f"""## STUDENT QUESTION
 {query}
@@ -143,18 +154,19 @@ def build_user_prompt(
 ## MODE: {mode.upper()}
 
 ## RETRIEVED TEXTBOOK CONTENT
-The following content has been retrieved from the Tamil Nadu State Board Physics textbook.
-USE THIS CONTENT AS THE PRIMARY SOURCE for your answer.
+The following verified content has been extracted from the Tamil Nadu State Board Physics curriculum dataset.
+USE THIS EXCLUSIVELY to formulate your response:
 
 ---
-{context if context else "No specific textbook content found for this query. Answer using your TN Physics knowledge, but clearly label it as general knowledge."}
+{context if context else "No curriculum content found."}
 ---
 
 {source_info}
+{calc_section}
 
 ## YOUR TASK
-Answer the student's question using the retrieved textbook content above.
-Follow the answer format from your system instructions.
-Always mention the Class, Chapter, and Topic.
+1. Answer the student's question strictly grounded in the textbook content above.
+2. If relevant diagrams or figures are referenced in the topic, explicitly cite them (e.g. 'Refer to textbook circuit/ray diagram in this unit').
+3. Follow the answer format from your system instructions.
 """
     return prompt

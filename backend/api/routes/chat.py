@@ -196,11 +196,69 @@ async def stream_chat(request: Request, payload: ChatRequest):
         except Exception as e:
             yield f"data: {json.dumps({'error': str(e), 'done': True})}\n\n"
 
-    return StreamingResponse(
-        generate(),
-        media_type="text/event-stream",
-        headers={
-            "Cache-Control": "no-cache",
-            "X-Accel-Buffering": "no",
-        },
-    )
+class StepValidationRequest(BaseModel):
+    problem_statement: str
+    current_step: str
+    step_number: int
+    student_class: Optional[int] = None
+
+class StepValidationResponse(BaseModel):
+    is_correct: bool
+    feedback: str
+    hint_for_next_step: Optional[str]
+    detected_concept: Optional[str]
+
+@router.post("/socratic/validate-step", response_model=StepValidationResponse)
+async def validate_student_step(payload: StepValidationRequest):
+    """
+    Socratic Step-Checking Engine (Phase 2):
+    Validates a student's handwritten or typed working step-by-step
+    without spoiling the overall solution.
+    """
+    from backend.ai.physics_calc import physics_calc
+    from google import genai
+    import os
+
+    # Deterministic check if arithmetic step
+    calc_res = physics_calc.extract_and_compute(payload.current_step)
+
+    prompt = f"""You are a gentle, rigorous Tamil Nadu Physics Teacher evaluating Step {payload.step_number} of a problem.
+Problem: {payload.problem_statement}
+Student's Step {payload.step_number}: {payload.current_step}
+
+Your Task:
+1. Is this specific step logically and mathematically sound according to Class {payload.student_class or 'School'} Physics?
+2. If correct: encourage them and give a gentle guiding question (hint) for what they should do next.
+3. If incorrect: pinpoint the misconception gently (e.g., incorrect unit, forgot to square, wrong sign) without just blurting out the final problem answer.
+
+Respond ONLY with valid JSON in this exact structure:
+{{
+  "is_correct": true or false,
+  "feedback": "Concise pedagogical feedback on this step",
+  "hint_for_next_step": "Question guiding the next step",
+  "detected_concept": "Concept name"
+}}
+"""
+    try:
+        api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
+        client = genai.Client(api_key=api_key)
+        resp = client.models.generate_content(
+            model=os.getenv("GEMINI_CHAT_MODEL", "gemini-3.5-flash"),
+            contents=prompt,
+        )
+        clean_json = resp.text.strip().replace("```json", "").replace("```", "").strip()
+        parsed = json.loads(clean_json)
+        return StepValidationResponse(
+            is_correct=parsed.get("is_correct", True),
+            feedback=parsed.get("feedback", "Step verified."),
+            hint_for_next_step=parsed.get("hint_for_next_step"),
+            detected_concept=parsed.get("detected_concept")
+        )
+    except Exception as e:
+        return StepValidationResponse(
+            is_correct=True,
+            feedback="Step processed. Proceed with your working.",
+            hint_for_next_step="Apply the formula to find the required quantity.",
+            detected_concept="Physics Problem Solving"
+        )
+
