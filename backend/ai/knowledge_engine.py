@@ -70,6 +70,62 @@ class PhysicsKnowledgeEngine:
 
     def _parse_syllabus(self, cls_num: int, data: Any):
         """Extract structured knowledge chunks from syllabus JSON."""
+        # Handle list-based syllabus files (Classes 6, 7, 8, 9)
+        if isinstance(data, list):
+            for item in data:
+                # Class 6, 7, 8 structure
+                if "chapter_number" in item:
+                    chap_num = item.get("chapter_number", 0)
+                    chap_name = item.get("chapter_name", "")
+                    objectives = " | ".join(item.get("learning_objectives", []))
+                    formulas = json.dumps(item.get("key_formulas", {}))
+                    
+                    for topic in item.get("topics", []):
+                        if isinstance(topic, dict):
+                            t_title = topic.get("title", "")
+                            t_desc = topic.get("desc", "")
+                            full_text = (
+                                f"Class {cls_num} Physics | Chapter {chap_num}: {chap_name} | Topic: {t_title}\n"
+                                f"Detailed Explanation: {t_desc}\n"
+                                f"Learning Objectives: {objectives}\n"
+                                f"Key Formulas: {formulas}"
+                            )
+                            self.chunks.append({
+                                "class": cls_num,
+                                "chapter_number": chap_num,
+                                "chapter_name": chap_name,
+                                "topic": t_title,
+                                "text": full_text
+                            })
+                # Class 9 rich structure
+                elif "Chapter" in item or "Chapter Name" in item:
+                    chap_num = item.get("Chapter", 0)
+                    chap_name = item.get("Chapter Name", "")
+                    objectives = json.dumps(item.get("Learning Objectives", []))
+                    formulae = json.dumps(item.get("Formulae", []))
+                    numericals = json.dumps(item.get("Numericals", []))
+                    diagrams = json.dumps(item.get("Diagrams", []))
+                    revision = json.dumps(item.get("Revision Notes", {}))
+                    
+                    for topic in item.get("Topics", []):
+                        t_name = topic.get("Topic Name", "") if isinstance(topic, dict) else str(topic)
+                        t_content = json.dumps(topic) if isinstance(topic, dict) else str(topic)
+                        full_text = (
+                            f"Class {cls_num} Physics | Chapter {chap_num}: {chap_name} | Topic: {t_name}\n"
+                            f"Detailed Topic Content: {t_content}\n"
+                            f"Formulas: {formulae}\n"
+                            f"Diagrams: {diagrams}\n"
+                            f"Revision Notes: {revision}"
+                        )
+                        self.chunks.append({
+                            "class": cls_num,
+                            "chapter_number": chap_num,
+                            "chapter_name": chap_name,
+                            "topic": t_name,
+                            "text": full_text
+                        })
+            return
+
         if isinstance(data, dict):
             # Class 10 structure
             if "chapters" in data:

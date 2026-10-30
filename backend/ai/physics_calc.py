@@ -3,15 +3,19 @@ Deterministic Symbolic Physics Calculator Engine
 =================================================
 Validates equations, carries out verified multi-step arithmetic,
 and handles unit conversions deterministically via SymPy.
-Includes automatic numerical extraction from queries.
+Includes fast Regex extraction + LLM variable extraction fallback.
 """
 
+import os
 import re
+import json
+import logging
 import sympy as sp
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, Optional
+
+logger = logging.getLogger(__name__)
 
 class PhysicsCalculator:
-    # Common physics constants in SI units
     CONSTANTS = {
         "g": (9.8, "m/s²"),
         "c": (3e8, "m/s"),
@@ -22,14 +26,10 @@ class PhysicsCalculator:
         "mu_0": (1.256e-6, "T·m/A"),
     }
 
-    @staticmethod
-    def extract_and_compute(query: str) -> Optional[Dict[str, Any]]:
-        """
-        Scans a user physics prompt for simple numerical expressions
-        such as '12 * 5', '6 ohm and 3 ohm parallel -> (6*3)/(6+3)',
-        or formulas like 'v = u + a*t'.
-        """
-        # Parallel resistance pattern: "6 ohm and 3 ohm resistors connected in parallel"
+    @classmethod
+    def extract_and_compute(cls, query: str) -> Optional[Dict[str, Any]]:
+        """Fast regex matcher for high-frequency physics problems."""
+        # Parallel resistance: "6 ohm and 3 ohm resistors connected in parallel"
         par_match = re.search(r'(\d+(?:\.\d+)?)\s*(?:ohm|Ω)\s*(?:and|,)\s*(\d+(?:\.\d+)?)\s*(?:ohm|Ω).*?parallel', query, re.I)
         if par_match:
             r1, r2 = float(par_match.group(1)), float(par_match.group(2))
@@ -42,7 +42,18 @@ class PhysicsCalculator:
                 "exact_fraction": str(sp.Rational(int(r1 * r2), int(r1 + r2))) if (r1*r2).is_integer() and (r1+r2).is_integer() else f"{r_eq:.2f}"
             }
 
-        # Kinetic Energy pattern: mass m kg and velocity v m/s
+        # Series resistance: "4 ohm and 8 ohm in series"
+        ser_match = re.search(r'(\d+(?:\.\d+)?)\s*(?:ohm|Ω)\s*(?:and|,)\s*(\d+(?:\.\d+)?)\s*(?:ohm|Ω).*?series', query, re.I)
+        if ser_match:
+            r1, r2 = float(ser_match.group(1)), float(ser_match.group(2))
+            return {
+                "concept": "Series Resistors",
+                "formula": "R_eq = R1 + R2",
+                "values": f"R1 = {r1} ohms, R2 = {r2} ohms",
+                "computed_result": f"{(r1 + r2):.2f} ohms"
+            }
+
+        # Kinetic Energy: mass m kg and velocity v m/s
         ke_match = re.search(r'mass\s*=?\s*(\d+(?:\.\d+)?)\s*kg.*velocity\s*=?\s*(\d+(?:\.\d+)?)\s*m/s', query, re.I)
         if ke_match:
             m, v = float(ke_match.group(1)), float(ke_match.group(2))
@@ -54,7 +65,19 @@ class PhysicsCalculator:
                 "computed_result": f"{ke:.2f} Joules"
             }
 
-        # Generic arithmetic expression matcher (e.g. 12V / 2 ohm)
+        # Ohm's Law: Voltage V and Resistance R -> I = V / R
+        ohm_match = re.search(r'(\d+(?:\.\d+)?)\s*V(?:olts?)?.*across\s*(\d+(?:\.\d+)?)\s*(?:ohm|Ω)', query, re.I)
+        if ohm_match:
+            v, r = float(ohm_match.group(1)), float(ohm_match.group(2))
+            i = v / r if r != 0 else 0
+            return {
+                "concept": "Ohm's Law Current",
+                "formula": "I = V / R",
+                "values": f"V = {v} V, R = {r} ohms",
+                "computed_result": f"{i:.2f} Amperes"
+            }
+
+        # Direct arithmetic expression: e.g. "12 / 2"
         math_match = re.search(r'(\d+(?:\.\d+)?)\s*([\+\-\*\/])\s*(\d+(?:\.\d+)?)', query)
         if math_match:
             try:
@@ -69,35 +92,60 @@ class PhysicsCalculator:
             except Exception:
                 pass
 
-        return None
+        # Fallback: Intelligent LLM symbolic variable extraction for non-standard phrasings
+        return cls._llm_extract_and_compute(query)
 
-    @staticmethod
-    def solve_linear_equation(eq_str: str, target_var: str = 'x') -> Dict[str, Any]:
-        """Solve an algebraic equation symbolically: e.g. 'F - m*a = 0'"""
+    @classmethod
+    def _llm_extract_and_compute(cls, query: str) -> Optional[Dict[str, Any]]:
+        """
+        Uses a lightweight Gemini parse to extract variables and formula,
+        then evaluates deterministically using SymPy.
+        """
+        # Only invoke if numbers and physics keywords appear in query
+        if not re.search(r'\d', query) or not re.search(r'calculate|find|compute|what is the value|resistance|velocity|force|energy|work', query, re.I):
+            return None
+
+        prompt = f"""Extract the mathematical equation and numerical parameters from this physics problem.
+Problem: "{query}"
+
+Output ONLY valid JSON with this exact schema:
+{{
+  "is_numerical": true or false,
+  "concept": "Concept Name (e.g. Newton Second Law)",
+  "formula_latex": "Formula (e.g. F = m*a)",
+  "sympy_expression": "Expression to evaluate (e.g. 5.0 * 9.8)",
+  "target_units": "Units (e.g. Newtons, Joules, Ohms)"
+}}
+If not a numerical problem, return {{"is_numerical": false}}
+"""
         try:
-            var = sp.Symbol(target_var)
-            parsed_eq = sp.sympify(eq_str)
-            solution = sp.solve(parsed_eq, var)
+            from dotenv import load_dotenv
+            load_dotenv()
+            from google import genai
+            api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
+            client = genai.Client(api_key=api_key)
+            resp = client.models.generate_content(
+                model=os.getenv("GEMINI_CHAT_MODEL", "gemini-3.5-flash"),
+                contents=prompt
+            )
+            raw = resp.text.strip().replace("```json", "").replace("```", "").strip()
+            data = json.loads(raw)
+            if not data.get("is_numerical") or not data.get("sympy_expression"):
+                return None
+
+            # Deterministic SymPy evaluation
+            clean_expr = data["sympy_expression"].replace("^", "**").replace("×", "*").replace("÷", "/")
+            val = float(sp.sympify(clean_expr).evalf())
+            units = data.get("target_units", "")
+
             return {
-                "success": True,
-                "target": target_var,
-                "solution": [str(s) for s in solution]
+                "concept": data.get("concept", "Physics Numerical"),
+                "formula": data.get("formula_latex", data["sympy_expression"]),
+                "values": clean_expr,
+                "computed_result": f"{val:.4g} {units}".strip()
             }
         except Exception as e:
-            return {"success": False, "error": str(e)}
-
-    @staticmethod
-    def evaluate_numerical(expr_str: str) -> Dict[str, Any]:
-        """Safely compute mathematical operations deterministically."""
-        try:
-            clean_expr = expr_str.replace("^", "**").replace("×", "*").replace("÷", "/")
-            val = sp.sympify(clean_expr).evalf()
-            return {
-                "success": True,
-                "expression": expr_str,
-                "result": float(val) if val.is_real else str(val)
-            }
-        except Exception as e:
-            return {"success": False, "error": str(e)}
+            logger.debug(f"LLM extraction skipped: {e}")
+            return None
 
 physics_calc = PhysicsCalculator()
