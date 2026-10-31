@@ -1,0 +1,49 @@
+## Render.com Blueprint — SOLVEX Backend
+## Deploy by connecting your GitHub repo on render.com → New → Blueprint
+
+services:
+  - type: web
+    name: solvex-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile.backend
+    dockerContext: .
+    plan: starter          # or "standard" for more RAM/CPU
+    region: singapore      # closest to India
+    healthCheckPath: /health
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false        # set manually in Render dashboard
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true   # Render auto-generates a secure random value
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: solvex-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: solvex-redis
+          type: redis
+          property: connectionString
+      - key: ALLOWED_ORIGINS
+        value: "https://solvex.vercel.app,https://your-frontend-domain.com"
+
+  - type: redis
+    name: solvex-redis
+    plan: starter
+    region: singapore
+    ipAllowList: []          # only allow internal connections
+
+databases:
+  - name: solvex-db
+    databaseName: physicsai
+    user: solvex
+    plan: starter
+    region: singapore
