@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
 import { authApi } from '@/api/auth';
@@ -14,7 +14,7 @@ import { authApi } from '@/api/auth';
  * If needs_onboarding is true, routes to /onboarding for one-time role/name setup.
  * Otherwise, routes straight to the corresponding dashboard.
  */
-export default function AuthCallback() {
+function AuthCallbackInner() {
   const router = useRouter();
   const params = useSearchParams();
   const login  = useAuthStore((s) => s.login);
@@ -69,5 +69,19 @@ export default function AuthCallback() {
         Signing you in…
       </p>
     </div>
+  );
+}
+
+export default function AuthCallback() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center">
+          <p className="text-sm font-semibold">Signing you in…</p>
+        </div>
+      }
+    >
+      <AuthCallbackInner />
+    </Suspense>
   );
 }
