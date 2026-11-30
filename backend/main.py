@@ -66,10 +66,16 @@ app.add_middleware(
 )
 
 # Configure CORS for Next.js frontend (ports 3000, 3001, 3002 supported)
-origins = os.getenv(
+_raw_origins = os.getenv(
     "ALLOWED_ORIGINS",
-    "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001,http://127.0.0.1:3001,http://localhost:3002,http://127.0.0.1:3002"
-).split(",")
+    "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001,http://127.0.0.1:3001,http://localhost:3002,http://127.0.0.1:3002,https://solvex-ecru.vercel.app"
+)
+origins = [o.strip().rstrip("/") for o in _raw_origins.split(",") if o.strip()]
+_frontend_url = os.getenv("FRONTEND_URL", "").strip().rstrip("/")
+if _frontend_url and _frontend_url not in origins:
+    origins.append(_frontend_url)
+if "https://solvex-ecru.vercel.app" not in origins:
+    origins.append("https://solvex-ecru.vercel.app")
 
 app.add_middleware(
     CORSMiddleware,
