@@ -76,6 +76,8 @@ if _frontend_url and _frontend_url not in origins:
     origins.append(_frontend_url)
 if "https://solvex-ecru.vercel.app" not in origins:
     origins.append("https://solvex-ecru.vercel.app")
+if "https://ev-platform-ecru.vercel.app" not in origins:
+    origins.append("https://ev-platform-ecru.vercel.app")
 
 app.add_middleware(
     CORSMiddleware,
