@@ -1,4 +1,3 @@
-import { render } from '@testing-library/react'
 import Page from '../src/app/page'
 
 // Mock next/navigation
@@ -9,7 +8,11 @@ jest.mock('next/navigation', () => ({
 describe('Page', () => {
   it('redirects to dashboard', () => {
     const { redirect } = require('next/navigation')
-    render(<Page />)
+    try {
+      Page()
+    } catch {
+      // next redirect throws in real environment
+    }
     expect(redirect).toHaveBeenCalledWith('/dashboard')
   })
 })

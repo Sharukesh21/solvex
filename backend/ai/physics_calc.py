@@ -124,8 +124,9 @@ If not a numerical problem, return {{"is_numerical": false}}
             from google import genai
             api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
             client = genai.Client(api_key=api_key)
+            model_name = os.getenv("GEMINI_CHAT_MODEL", os.getenv("GEMINI_PRIMARY_MODEL", "gemini-3.5-flash"))
             resp = client.models.generate_content(
-                model=os.getenv("GEMINI_CHAT_MODEL", "gemini-3.5-flash"),
+                model=model_name,
                 contents=prompt
             )
             raw = resp.text.strip().replace("```json", "").replace("```", "").strip()

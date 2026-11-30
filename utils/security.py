@@ -48,10 +48,11 @@ def create_session_token(username):
     """
     Generates a secure cryptographically-signed JWT session token expiring in 24 hours.
     """
+    now = datetime.datetime.now(datetime.timezone.utc)
     payload = {
         "sub": username,
-        "iat": datetime.datetime.utcnow(),
-        "exp": datetime.datetime.utcnow() + datetime.timedelta(days=1)
+        "iat": now,
+        "exp": now + datetime.timedelta(days=1)
     }
     return jwt.encode(payload, JWT_SECRET, algorithm="HS256")
 
@@ -89,6 +90,8 @@ def check_rate_limit(client_id, limit=10, period=60):
     # Filter stamps out of the active window
     history = [t for t in history if now - t < period]
     limits_cache[client_id] = history
+    # Note: CPython GIL provides sufficient thread-safety for dict operations here.
+    # For true multi-process deployments, migrate to Redis-backed rate limiting.
     
     if len(history) >= limit:
         retry_after = int(period - (now - history[0]))

@@ -46,7 +46,7 @@ $backend = Start-Process -NoNewWindow -PassThru -FilePath "python" `
     -WorkingDirectory $ProjectRoot
 
 # ─── Start Next.js Frontend ──────────────────────────────────────
-Write-Host "3. Booting Next.js React Frontend on Port 3001..." -ForegroundColor Yellow
+Write-Host "3. Booting Next.js React Frontend on Port 3002..." -ForegroundColor Yellow
 $frontend = Start-Process -NoNewWindow -PassThru -FilePath "npm.cmd" `
     -ArgumentList "run", "dev" `
     -WorkingDirectory "$ProjectRoot\frontend"
@@ -56,7 +56,7 @@ Write-Host "============================================" -ForegroundColor Cyan
 Write-Host "  All services dispatched!" -ForegroundColor Green
 Write-Host "  Backend API  → http://localhost:8000" -ForegroundColor White
 Write-Host "  API Docs     → http://localhost:8000/api/docs" -ForegroundColor White
-Write-Host "  Platform     → http://localhost:3001" -ForegroundColor White
+Write-Host "  Platform     → http://localhost:3002" -ForegroundColor White
 Write-Host "============================================" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "Press Ctrl+C or close this window to stop all services." -ForegroundColor Gray

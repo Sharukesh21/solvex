@@ -1,10 +1,10 @@
 export const MODES = [
-  { id: 'learn',     label: 'Learn',     icon: '📖', color: 'bg-blue-500' },
-  { id: 'revision',  label: 'Revision',  icon: '📝', color: 'bg-green-500' },
-  { id: 'formula',   label: 'Formula',   icon: '🧮', color: 'bg-purple-500' },
-  { id: 'numerical', label: 'Numerical', icon: '🔢', color: 'bg-orange-500' },
-  { id: 'quiz',      label: 'Quiz',      icon: '❓', color: 'bg-red-500' },
-  { id: 'lab',       label: 'Lab',       icon: '🔬', color: 'bg-teal-500' },
+  { id: 'learn',     label: 'Learn',     icon: '📖' },
+  { id: 'revision',  label: 'Revision',  icon: '📝' },
+  { id: 'formula',   label: 'Formula',   icon: '🧮' },
+  { id: 'numerical', label: 'Numerical', icon: '🔢' },
+  { id: 'quiz',      label: 'Quiz',      icon: '❓' },
+  { id: 'lab',       label: 'Lab',       icon: '🔬' },
 ];
 
 interface ChatControlsProps {
@@ -17,20 +17,27 @@ interface ChatControlsProps {
 }
 
 export function ChatControls({
-  studentClass,
-  setStudentClass,
-  language,
-  setLanguage,
-  mode,
-  setMode
+  studentClass, setStudentClass,
+  language, setLanguage,
+  mode, setMode,
 }: ChatControlsProps) {
   return (
-    <div className="bg-white border-b border-gray-200 px-4 py-3 flex flex-wrap gap-3 items-center">
+    <div
+      className="px-4 py-3 flex flex-wrap gap-3 items-center"
+      style={{
+        background: 'var(--dp-color-surface)',
+        borderBottom: '1px solid rgba(56,49,57,0.09)',
+        boxShadow: '0 2px 10px -4px rgba(56,49,57,0.09)',
+        fontFamily: 'var(--dp-typography-face)',
+      }}
+    >
       {/* Class selector */}
+      <label className="sr-only" htmlFor="chat-class-select">Class</label>
       <select
+        id="chat-class-select"
         value={studentClass ?? ''}
         onChange={e => setStudentClass(e.target.value ? Number(e.target.value) : null)}
-        className="text-sm border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+        className="clay-select"
       >
         <option value="">All Classes</option>
         {[9, 10, 11, 12].map(c => (
@@ -39,10 +46,12 @@ export function ChatControls({
       </select>
 
       {/* Language */}
+      <label className="sr-only" htmlFor="chat-lang-select">Language</label>
       <select
+        id="chat-lang-select"
         value={language}
         onChange={e => setLanguage(e.target.value)}
-        className="text-sm border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-indigo-500"
+        className="clay-select"
       >
         <option value="english">English</option>
         <option value="tamil">Tamil</option>
@@ -50,16 +59,26 @@ export function ChatControls({
       </select>
 
       {/* Mode selector */}
-      <div className="flex gap-1.5 flex-wrap">
+      <div className="flex gap-1.5 flex-wrap" role="group" aria-label="AI mode">
         {MODES.map(m => (
           <button
             key={m.id}
             onClick={() => setMode(m.id)}
-            className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
-              mode === m.id
-                ? `${m.color} text-white shadow-md scale-105`
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-            }`}
+            aria-pressed={mode === m.id}
+            className="text-xs font-semibold transition-all focus-visible:outline focus-visible:outline-3 focus-visible:outline-[var(--dp-color-ink)]"
+            style={{
+              borderRadius: 'var(--dp-radius-control)',
+              padding: '0.35em 0.9em',
+              border: 'none',
+              cursor: 'pointer',
+              fontFamily: 'var(--dp-typography-face)',
+              background: mode === m.id ? 'var(--dp-color-accent)' : 'var(--dp-color-ground)',
+              color: 'var(--dp-color-ink)',
+              boxShadow: mode === m.id
+                ? '0 4px 12px -3px rgba(56,49,57,0.18), inset 2px 2px 4px rgba(255,255,255,0.65), inset -1px -1px 3px rgba(56,49,57,0.10)'
+                : 'inset 1px 1px 3px rgba(255,255,255,0.55), inset -1px -1px 2px rgba(56,49,57,0.07)',
+              transition: 'all 180ms ease',
+            }}
           >
             {m.icon} {m.label}
           </button>

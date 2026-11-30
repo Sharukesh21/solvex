@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import func
-from backend.models.study import StudySession, QuizAttempt
+from backend.models.study import StudySession
+from backend.models.tracking import QuizAttempt
 import uuid
 
 class AnalyticsService:

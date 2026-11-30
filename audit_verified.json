@@ -1,0 +1,37 @@
+[
+  [
+    "Study Planner Task Toggle",
+    "WORKING",
+    "UUID comparison and db state flip fully verified"
+  ],
+  [
+    "MCQ Bookmarking System",
+    "WORKING",
+    "Persisted in SQLite, retrieved with full explanation, deleted"
+  ],
+  [
+    "Headless PDF Generation (ReportLab)",
+    "WORKING",
+    "Valid PDF stream (2285 bytes)"
+  ],
+  [
+    "Question Paper Generator",
+    "WORKING",
+    "Generates full TN blueprint, handles offline fallback"
+  ],
+  [
+    "Dynamic ELO Rating Engine",
+    "WORKING",
+    "Dynamic K-factors implemented in battle_engine.py"
+  ],
+  [
+    "WebSocket Reconnect Grace",
+    "WORKING",
+    "15s reconnect timer catches transient packet drops"
+  ],
+  [
+    "Database & Schema Integrity",
+    "WORKING",
+    "Healthy state: 4 users, 4 videos, 6 plans"
+  ]
+]

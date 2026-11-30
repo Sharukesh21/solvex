@@ -3,8 +3,8 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 from backend.database import get_db
-from backend.models.user import User
-from backend.schemas.user import UserCreate, UserResponse, Token
+from backend.models.user import User, UserRole
+from backend.schemas.user import UserCreate, UserResponse, Token, OnboardingRequest
 from backend.auth.security import verify_password, create_access_token, ACCESS_TOKEN_EXPIRE_MINUTES
 from backend.api.deps import get_current_user
 from backend.services.user_service import UserService
@@ -12,30 +12,142 @@ from backend.core.limiter import limiter
 
 router = APIRouter()
 
-@router.post("/register", response_model=UserResponse)
-def register(user_in: UserCreate, db: Session = Depends(get_db)):
-    return UserService.create_user(db, user_in)
-
-@router.post("/login", response_model=Token)
+@router.post("/register")
 @limiter.limit("5/minute")
-def login(request: Request, db: Session = Depends(get_db), form_data: OAuth2PasswordRequestForm = Depends()):
-    """Login endpoint — rate limited to 5 attempts per minute per IP (brute-force protection)."""
-    user = UserService.get_user_by_email(db, form_data.username)  # OAuth2 form sends email as username
-    if not user or not verify_password(form_data.password, user.hashed_password):
+def register(request: Request, user_in: UserCreate, db: Session = Depends(get_db)):
+    user = UserService.create_user(db, user_in)
+    access_token_expires = timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    access_token = create_access_token(
+        subject=str(user.id), expires_delta=access_token_expires
+    )
+    return {
+        "access_token": access_token,
+        "token_type": "bearer",
+        "user": {
+            "id": str(user.id),
+            "email": user.email,
+            "username": user.username,
+            "full_name": user.full_name,
+            "role": user.role.value if hasattr(user.role, 'value') else str(user.role),
+            "student_class": user.student_class,
+            "is_onboarded": user.is_onboarded,
+        }
+    }
+
+@router.post("/login-json")
+@limiter.limit("15/minute")
+def login_json(request: Request, body: dict, db: Session = Depends(get_db)):
+    """JSON credentials login supporting email or username."""
+    identifier = body.get("identifier") or body.get("username_or_email") or body.get("email") or ""
+    password = body.get("password") or ""
+
+    if not identifier or not password:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Username/Email and password are required",
+        )
+
+    user = UserService.get_user_by_identifier(db, identifier)
+    if not user or not verify_password(password, user.hashed_password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Incorrect email or password",
-            headers={"WWW-Authenticate": "Bearer"},
+            detail="Incorrect username/email or password",
         )
-    elif not user.is_active:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Inactive user account")
+    if not user.is_active:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Inactive user account",
+        )
 
     access_token_expires = timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
     access_token = create_access_token(
         subject=str(user.id), expires_delta=access_token_expires
     )
-    return {"access_token": access_token, "token_type": "bearer"}
+    return {
+        "access_token": access_token,
+        "token_type": "bearer",
+        "user": {
+            "id": str(user.id),
+            "email": user.email,
+            "username": user.username,
+            "full_name": user.full_name,
+            "role": user.role.value if hasattr(user.role, 'value') else str(user.role),
+            "student_class": user.student_class,
+            "is_onboarded": user.is_onboarded,
+        }
+    }
+
+@router.post("/login", response_model=Token)
+@limiter.limit("5/minute")
+def login(request: Request, db: Session = Depends(get_db), form_data: OAuth2PasswordRequestForm = Depends()):
+    """Login endpoint — rate limited to 5 attempts per minute per IP (brute-force protection)."""
+    try:
+        user = UserService.get_user_by_email(db, form_data.username)  # OAuth2 form sends email as username
+        if not user or not verify_password(form_data.password, user.hashed_password):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Incorrect email or password",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        elif not user.is_active:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Inactive user account")
+
+        access_token_expires = timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+        access_token = create_access_token(
+            subject=str(user.id), expires_delta=access_token_expires
+        )
+        return {"access_token": access_token, "token_type": "bearer"}
+    except HTTPException:
+        raise
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"DEBUG_LOGIN_ERROR: {type(e).__name__}: {str(e)}")
 
 @router.get("/me", response_model=UserResponse)
 def read_users_me(current_user: User = Depends(get_current_user)):
+    return current_user
+
+@router.post("/onboarding", response_model=UserResponse)
+def complete_onboarding(
+    data: OnboardingRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """
+    One-time onboarding and role lock.
+    Allows user to set their name and choose student/teacher role once.
+    Once completed, is_onboarded becomes True and role changes are permanently locked.
+    """
+    if current_user.is_onboarded:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Your profile and role have already been locked. Role changes are prohibited.",
+        )
+
+    # Disallow selecting admin role via onboarding
+    if data.role not in [UserRole.STUDENT, UserRole.TEACHER]:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid role selected. Must be 'student' or 'teacher'.",
+        )
+
+    cleaned_name = data.full_name.strip()
+    if not cleaned_name:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Full name cannot be empty.",
+        )
+
+    current_user.full_name = cleaned_name
+    current_user.role = data.role
+    if data.role == UserRole.STUDENT:
+        current_user.student_class = data.student_class or 10
+        current_user.board = "Tamil Nadu State Board"
+    else:
+        current_user.student_class = None
+
+    current_user.is_onboarded = True
+    db.commit()
+    db.refresh(current_user)
     return current_user

@@ -1,360 +1,312 @@
 'use client';
 
-import { useState, useRef, useMemo } from 'react';
-import Link from 'next/link';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text, Float } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState, useMemo } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { ExperimentWorkspace } from '@/components/labs/ExperimentWorkspace';
+import { Electricity3DViewport } from '@/components/labs/Electricity3DViewport';
+import { RealtimeTelemetryChart, DataPoint } from '@/components/labs/RealtimeTelemetryChart';
+import {
+  ohmsDerivedValues,
+  wireResistance,
+  metreBridgeBalance,
+  WIRE_MATERIALS,
+} from '@/lib/physics';
+import { Zap, Gauge, Sliders, Activity, Plus } from 'lucide-react';
 
-// Electron particles traveling inside the wire loop
-function ElectronStream({ current, wirePath }: { current: number; wirePath: THREE.Vector3[] }) {
-  const count = 35;
-  const meshRef = useRef<THREE.InstancedMesh>(null);
-  const dummy = useMemo(() => new THREE.Object3D(), []);
+export default function ElectricityLabPage() {
+  // Parameters
+  const [voltage, setVoltage] = useState<number>(6.0); // Volts
+  const [rKnown, setRKnown] = useState<number>(100.0); // Ohms
+  const [jockeyPosCm, setJockeyPosCm] = useState<number>(45.0); // cm
+  const [selectedMaterial, setSelectedMaterial] = useState<keyof typeof WIRE_MATERIALS>('nichrome');
+  const [wireRadiusMm, setWireRadiusMm] = useState<number>(0.5); // mm
+  const [wireLengthM, setWireLengthM] = useState<number>(1.0); // meters
+  const [tempC, setTempC] = useState<number>(25.0); // Celsius
+  const [internalR, setInternalR] = useState<number>(0.5); // Ohms
 
-  // Compute total curve length
-  const curve = useMemo(() => new THREE.CatmullRomCurve3(wirePath, true, 'catmullrom', 0.1), [wirePath]);
+  // Playback & workspace controls
+  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [timeScale, setTimeScale] = useState<number>(1.0);
+  const [showVectors, setShowVectors] = useState<boolean>(true);
+  const [cameraPreset, setCameraPreset] = useState<'orbit' | 'front' | 'top' | 'instrument'>('orbit');
 
-  useFrame((state, delta) => {
-    if (!meshRef.current || current <= 0) return;
-    const speed = (current / 2) * 0.15;
-    const time = state.clock.getElapsedTime();
+  // Compute physical wire resistance
+  const materialProps = WIRE_MATERIALS[selectedMaterial];
+  const rWirePhysical = useMemo(() => {
+    return wireResistance(
+      materialProps.resistivity,
+      wireLengthM,
+      wireRadiusMm,
+      tempC,
+      materialProps.tempCoeff
+    );
+  }, [materialProps, wireLengthM, wireRadiusMm, tempC]);
 
-    for (let i = 0; i < count; i++) {
-      const offset = i / count;
-      const t = (offset + time * speed) % 1;
-      const pos = curve.getPointAt(t);
-      dummy.position.copy(pos);
-      dummy.scale.setScalar(0.08 + Math.sin(time * 3 + i) * 0.015);
-      dummy.updateMatrix();
-      meshRef.current.setMatrixAt(i, dummy.matrix);
+  // Metre Bridge unknown resistance from jockey balance point
+  // R_unknown = R_known * (100 - l1) / l1
+  const rUnknownMeasured = useMemo(() => {
+    const l1 = Math.max(1, Math.min(99, jockeyPosCm));
+    return (rKnown * (100 - l1)) / l1;
+  }, [rKnown, jockeyPosCm]);
+
+  // Theoretical balance point on metre bridge for this wire:
+  // l_bal = 100 * rKnown / (rKnown + rWirePhysical)
+  const theoreticalBalanceCm = useMemo(() => {
+    return (100 * rKnown) / (rKnown + rWirePhysical);
+  }, [rKnown, rWirePhysical]);
+
+  // Galvanometer needle deflection proportional to bridge imbalance (degrees, max ±45)
+  const galvanoDeflectionDeg = useMemo(() => {
+    const errorCm = jockeyPosCm - theoreticalBalanceCm;
+    return Math.max(-45, Math.min(45, errorCm * 3.5));
+  }, [jockeyPosCm, theoreticalBalanceCm]);
+
+  // Ohm's law circuit telemetry
+  const circuitMetrics = useMemo(() => {
+    return ohmsDerivedValues(voltage, rKnown + rWirePhysical, internalR);
+  }, [voltage, rKnown, rWirePhysical, internalR]);
+
+  // Generate V-I curve chart data
+  const viChartData: DataPoint[] = useMemo(() => {
+    const points: DataPoint[] = [];
+    const totalR = rKnown + rWirePhysical + internalR;
+    for (let v = 0; v <= 12; v += 1) {
+      points.push({
+        t: v, // X-axis: Voltage (V)
+        current: Number((v / totalR).toFixed(4)),
+        power: Number(((v * v) / totalR).toFixed(2)),
+      });
     }
-    meshRef.current.instanceMatrix.needsUpdate = true;
-  });
+    return points;
+  }, [rKnown, rWirePhysical, internalR]);
 
   return (
-    <instancedMesh ref={meshRef} args={[undefined, undefined, count]}>
-      <sphereGeometry args={[1, 16, 16]} />
-      <meshStandardMaterial
-        color="#38bdf8"
-        emissive="#0284c7"
-        emissiveIntensity={1.2}
-        roughness={0.2}
-      />
-    </instancedMesh>
-  );
-}
-
-// Complete 3D Circuit Setup
-function CircuitScene({
-  voltage,
-  resistance,
-  current,
-}: {
-  voltage: number;
-  resistance: number;
-  current: number;
-}) {
-  // Wire path forming a rounded rectangle loop
-  const wirePoints = useMemo(
-    () => [
-      new THREE.Vector3(-3, 1.5, 0),
-      new THREE.Vector3(0, 1.5, 0),
-      new THREE.Vector3(3, 1.5, 0),
-      new THREE.Vector3(3, -1.5, 0),
-      new THREE.Vector3(0, -1.5, 0),
-      new THREE.Vector3(-3, -1.5, 0),
-    ],
-    []
-  );
-
-  const tubeCurve = useMemo(
-    () => new THREE.CatmullRomCurve3(wirePoints, true, 'catmullrom', 0.1),
-    [wirePoints]
-  );
-
-  const glowIntensity = Math.min(2.5, current * 0.4);
-
-  return (
-    <>
-      <ambientLight intensity={0.5} />
-      <directionalLight position={[5, 8, 5]} intensity={1.2} />
-      <pointLight position={[0, 0, 3]} intensity={0.8} />
-
-      {/* Primary Copper Wire Conduit */}
-      <mesh>
-        <tubeGeometry args={[tubeCurve, 128, 0.08, 16, true]} />
-        <meshStandardMaterial
-          color="#94a3b8"
-          metalness={0.8}
-          roughness={0.2}
-          emissive="#38bdf8"
-          emissiveIntensity={glowIntensity * 0.15}
-        />
-      </mesh>
-
-      {/* Electron Particle Flow */}
-      <ElectronStream current={current} wirePath={wirePoints} />
-
-      {/* Battery Assembly on Left Side */}
-      <group position={[-3, 0, 0]}>
-        {/* Main Battery Casing */}
-        <mesh position={[0, 0, 0]}>
-          <cylinderGeometry args={[0.5, 0.5, 1.6, 32]} />
-          <meshStandardMaterial color="#1e293b" metalness={0.6} roughness={0.3} />
-        </mesh>
-        {/* Positive Terminal (Red top) */}
-        <mesh position={[0, 0.88, 0]}>
-          <cylinderGeometry args={[0.18, 0.18, 0.2, 24]} />
-          <meshStandardMaterial color="#ef4444" metalness={0.4} roughness={0.3} />
-        </mesh>
-        {/* Negative Base */}
-        <mesh position={[0, -0.85, 0]}>
-          <cylinderGeometry args={[0.48, 0.48, 0.1, 24]} />
-          <meshStandardMaterial color="#64748b" metalness={0.9} roughness={0.1} />
-        </mesh>
-        <Text position={[0, 0, 0.55]} color="#f8fafc" fontSize={0.24} anchorX="center" anchorY="middle">
-          {`${voltage}V DC`}
-        </Text>
-        <Text position={[0, 0.5, 0.55]} color="#ef4444" fontSize={0.28} fontWeight="bold">
-          +
-        </Text>
-        <Text position={[0, -0.5, 0.55]} color="#94a3b8" fontSize={0.28} fontWeight="bold">
-          -
-        </Text>
-      </group>
-
-      {/* Resistor Assembly on Right Side with Thermal Glow */}
-      <group position={[3, 0, 0]}>
-        {/* Ceramic body */}
-        <mesh position={[0, 0, 0]}>
-          <cylinderGeometry args={[0.42, 0.42, 1.4, 32]} />
-          <meshStandardMaterial
-            color="#d97706"
-            roughness={0.6}
-            emissive="#ea580c"
-            emissiveIntensity={Math.min(2.0, (current * current * resistance) / 150)}
+    <ExperimentWorkspace
+      title="Metre Bridge & Ohm’s Law Resistance Console"
+      category="Electricity & Magnetism Laboratory"
+      isPlaying={isPlaying}
+      onTogglePlay={() => setIsPlaying(!isPlaying)}
+      onReset={() => {
+        setVoltage(6.0);
+        setRKnown(100.0);
+        setJockeyPosCm(50.0);
+        setTempC(25.0);
+      }}
+      timeScale={timeScale}
+      onChangeTimeScale={setTimeScale}
+      showVectors={showVectors}
+      onToggleVectors={() => setShowVectors(!showVectors)}
+      cameraPreset={cameraPreset}
+      onChangeCameraPreset={setCameraPreset}
+      theoryContent={{
+        objective:
+          'Measure the unknown specific resistance (resistivity ρ) of a specimen alloy wire using the Wheatstone principle via a metre bridge null-deflection balance, and verify Ohm’s Law V = I·R.',
+        governingEquations: [
+          'Wheatstone balance condition: P / Q = R / S',
+          'Metre bridge balance formula: R_unknown = R_known · (100 - l₁) / l₁',
+          'Specific resistance (resistivity): ρ = (R · π · r²) / L',
+          'Ohm’s law: I = V / (R_total + r_int)',
+          'Joule heating power: P = I² · R',
+          'Temperature dependence: R(T) = R₀ [1 + α · (T - T₀)]',
+        ],
+        procedureSteps: [
+          'Select the alloy specimen material (Nichrome, Copper, Constantan) and adjust known resistance box R_known.',
+          'Slide the knife-edge jockey along the 100 cm wire scale to find the galvanometer zero-center null deflection.',
+          'Record the balancing length l₁ and calculate unknown resistance R_unknown using the bridge formula.',
+          'Vary the DC power supply voltage from 1V to 12V and observe the linear V-I ohmic characteristic curve.',
+        ],
+        apparatusList: [
+          '1-meter calibrated uniform alloy resistance wire bridge',
+          'Moving-coil zero-center ballistic galvanometer',
+          'Regulated low-ripple DC laboratory power supply',
+          'Precision decimal resistance box (0.1Ω – 1000Ω)',
+          'Brass knife-edge sliding jockey with vernier indicator',
+        ],
+        realWorldApplication:
+          'Precision strain gauges in structural health monitoring, thermistor temperature transducers, Wheatstone bridge gas sensors, and high-voltage transmission fault locating.',
+      }}
+      viewport3D={
+        <Canvas
+          shadows
+          camera={{
+            position:
+              cameraPreset === 'top'
+                ? [0, 10, 0.1]
+                : cameraPreset === 'front'
+                ? [0, 2, 8]
+                : [0, 4, 6],
+            fov: 50,
+            near: 0.1,
+            far: 100,
+          }}
+          className="w-full h-full"
+        >
+          <Electricity3DViewport
+            voltage={voltage}
+            rKnown={rKnown}
+            rUnknown={rUnknownMeasured}
+            jockeyPosCm={jockeyPosCm}
+            current={circuitMetrics.current}
+            galvanoDeflectionDeg={galvanoDeflectionDeg}
+            cameraPreset={cameraPreset}
           />
-        </mesh>
-        {/* Color Bands */}
-        <mesh position={[0, 0.4, 0]}>
-          <cylinderGeometry args={[0.43, 0.43, 0.08, 32]} />
-          <meshBasicMaterial color="#b91c1c" />
-        </mesh>
-        <mesh position={[0, 0.15, 0]}>
-          <cylinderGeometry args={[0.43, 0.43, 0.08, 32]} />
-          <meshBasicMaterial color="#1d4ed8" />
-        </mesh>
-        <mesh position={[0, -0.1, 0]}>
-          <cylinderGeometry args={[0.43, 0.43, 0.08, 32]} />
-          <meshBasicMaterial color="#eab308" />
-        </mesh>
-        <mesh position={[0, -0.35, 0]}>
-          <cylinderGeometry args={[0.43, 0.43, 0.08, 32]} />
-          <meshBasicMaterial color="#d4d4d8" />
-        </mesh>
-        <Text position={[0, 0, 0.5]} color="#ffffff" fontSize={0.22} anchorX="center">
-          {`${resistance} Ω`}
-        </Text>
-      </group>
-
-      {/* Digital Ammeter in Top Leg */}
-      <group position={[0, 1.5, 0]}>
-        <mesh>
-          <boxGeometry args={[1.2, 0.6, 0.5]} />
-          <meshStandardMaterial color="#0f172a" metalness={0.5} roughness={0.2} />
-        </mesh>
-        {/* Screen */}
-        <mesh position={[0, 0, 0.26]}>
-          <planeGeometry args={[1.0, 0.4]} />
-          <meshBasicMaterial color="#022c22" />
-        </mesh>
-        <Text position={[0, 0, 0.28]} color="#34d399" fontSize={0.22} font="/fonts/monospace">
-          {`${current.toFixed(2)} A`}
-        </Text>
-        <Text position={[0, -0.45, 0]} color="#94a3b8" fontSize={0.16}>
-          Ammeter
-        </Text>
-      </group>
-
-      {/* Voltmeter Connected Across Resistor */}
-      <group position={[1.5, -1.5, 0]}>
-        <mesh>
-          <boxGeometry args={[1.2, 0.6, 0.5]} />
-          <meshStandardMaterial color="#0f172a" metalness={0.5} roughness={0.2} />
-        </mesh>
-        <mesh position={[0, 0, 0.26]}>
-          <planeGeometry args={[1.0, 0.4]} />
-          <meshBasicMaterial color="#1e1b4b" />
-        </mesh>
-        <Text position={[0, 0, 0.28]} color="#818cf8" fontSize={0.22}>
-          {`${voltage.toFixed(1)} V`}
-        </Text>
-        <Text position={[0, -0.45, 0]} color="#94a3b8" fontSize={0.16}>
-          Voltmeter
-        </Text>
-      </group>
-
-      {/* Grid Floor */}
-      <gridHelper args={[16, 16, '#334155', '#1e293b']} position={[0, -2.6, 0]} />
-      <OrbitControls enablePan={true} enableZoom={true} maxPolarAngle={Math.PI / 2 + 0.1} />
-    </>
-  );
-}
-
-export default function ElectricityLab() {
-  const [voltage, setVoltage] = useState(12);
-  const [resistance, setResistance] = useState(6);
-
-  const current = useMemo(() => {
-    return resistance > 0 ? voltage / resistance : 0;
-  }, [voltage, resistance]);
-
-  const power = useMemo(() => voltage * current, [voltage, current]);
-
-  return (
-    <div className="space-y-4 max-w-7xl mx-auto">
-      {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-4 rounded-2xl">
-        <div className="flex items-center gap-3">
-          <Link
-            href="/labs"
-            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition"
-          >
-            ← Labs Hub
-          </Link>
-          <h1 className="text-xl font-bold text-white flex items-center gap-2">
-            ⚡ Circuit & Ohm&apos;s Law 3D Simulation
-          </h1>
-        </div>
-        <div className="flex gap-4 font-mono text-sm">
-          <span className="px-3 py-1 rounded-lg bg-slate-800 text-indigo-300 border border-indigo-900/50">
-            V = {voltage} V
-          </span>
-          <span className="px-3 py-1 rounded-lg bg-slate-800 text-amber-300 border border-amber-900/50">
-            R = {resistance} Ω
-          </span>
-          <span className="px-3 py-1 rounded-lg bg-slate-800 text-emerald-300 border border-emerald-900/50">
-            I = {current.toFixed(2)} A
-          </span>
-          <span className="px-3 py-1 rounded-lg bg-slate-800 text-rose-300 border border-rose-900/50">
-            P = {power.toFixed(1)} W
-          </span>
-        </div>
-      </div>
-
-      {/* Main Workspace */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 h-[calc(100vh-210px)]">
-        {/* 3D Canvas */}
-        <div className="lg:col-span-3 bg-slate-950 border border-slate-800 rounded-2xl relative overflow-hidden">
-          <Canvas camera={{ position: [0, 2.5, 6.5], fov: 50 }}>
-            <CircuitScene voltage={voltage} resistance={resistance} current={current} />
-          </Canvas>
-
-          {/* Overlaid Live Guidance */}
-          <div className="absolute bottom-4 left-4 right-4 pointer-events-none flex justify-between items-end">
-            <div className="bg-slate-900/85 backdrop-blur-md border border-slate-800 p-3 rounded-xl max-w-md pointer-events-auto">
-              <p className="text-xs text-slate-400 font-mono">
-                🧪 <strong>Simulation Live:</strong> Glowing blue orbs represent drifting valence electrons.
-                Current flow speed scales dynamically according to <em>I = V / R</em>.
-              </p>
-            </div>
-            <div className="bg-slate-900/85 backdrop-blur-md border border-slate-800 px-3 py-1.5 rounded-lg text-xs font-mono text-slate-400">
-              Drag to Rotate | Scroll to Zoom
+        </Canvas>
+      }
+      controlsPanel={
+        <div className="space-y-4 text-xs font-mono">
+          {/* Specimen Wire Material Dropdown */}
+          <div className="bg-[rgba(248,250,252,0.9)] border border-blue-200 p-3 rounded-lg space-y-1.5">
+            <span className="text-[10px] text-blue-600 font-semibold tracking-wider uppercase block">
+              SPECIMEN ALLOY MATERIAL
+            </span>
+            <div className="grid grid-cols-2 gap-1.5 text-[10px]">
+              {(['nichrome', 'copper', 'constantan', 'aluminium'] as const).map((mat) => (
+                <button
+                  key={mat}
+                  onClick={() => setSelectedMaterial(mat)}
+                  className={`p-1.5 rounded border uppercase transition-colors ${
+                    selectedMaterial === mat
+                      ? 'bg-cyan-950 text-blue-700 border-cyan-500/60 font-bold'
+                      : 'bg-slate-900/40 text-slate-500 border-slate-800 hover:text-slate-200'
+                  }`}
+                >
+                  {mat}
+                </button>
+              ))}
             </div>
           </div>
-        </div>
 
-        {/* Right Controls Panel */}
-        <div className="space-y-4 flex flex-col justify-between overflow-y-auto bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-          <div className="space-y-6">
-            <h2 className="text-lg font-bold text-white border-b border-slate-800 pb-2">
-              Parameters
-            </h2>
-
-            {/* Voltage Slider */}
-            <div className="space-y-2">
-              <div className="flex justify-between text-sm">
-                <span className="text-slate-300 font-medium">Voltage Source</span>
-                <span className="font-mono text-cyan-400 font-bold">{voltage} V</span>
+          {/* Sliders */}
+          <div className="bg-[rgba(248,250,252,0.9)] border border-blue-200 p-3 rounded-lg space-y-3">
+            <div>
+              <div className="flex justify-between text-slate-700 mb-1">
+                <span className="text-[11px]">DC Supply Voltage (V)</span>
+                <span className="text-blue-600 font-bold">{voltage.toFixed(1)} V</span>
               </div>
               <input
                 type="range"
                 min="1"
-                max="48"
-                step="1"
+                max="15"
+                step="0.5"
                 value={voltage}
-                onChange={(e) => setVoltage(Number(e.target.value))}
-                className="w-full accent-cyan-500 cursor-pointer"
+                onChange={(e) => setVoltage(parseFloat(e.target.value))}
+                className="w-full accent-blue-500 bg-slate-200 h-1.5 rounded-lg appearance-none cursor-pointer"
               />
-              <div className="flex justify-between text-xs text-slate-500">
-                <span>1V (Dry Cell)</span>
-                <span>48V (Pack)</span>
-              </div>
             </div>
 
-            {/* Resistance Slider */}
-            <div className="space-y-2">
-              <div className="flex justify-between text-sm">
-                <span className="text-slate-300 font-medium">Load Resistance</span>
-                <span className="font-mono text-amber-400 font-bold">{resistance} Ω</span>
+            <div>
+              <div className="flex justify-between text-slate-700 mb-1">
+                <span className="text-[11px]">Known Resistance (R_K)</span>
+                <span className="text-blue-600 font-bold">{rKnown} Ω</span>
               </div>
               <input
                 type="range"
-                min="1"
-                max="50"
-                step="1"
-                value={resistance}
-                onChange={(e) => setResistance(Number(e.target.value))}
-                className="w-full accent-amber-500 cursor-pointer"
+                min="10"
+                max="500"
+                step="10"
+                value={rKnown}
+                onChange={(e) => setRKnown(parseInt(e.target.value))}
+                className="w-full accent-blue-500 bg-slate-200 h-1.5 rounded-lg appearance-none cursor-pointer"
               />
-              <div className="flex justify-between text-xs text-slate-500">
-                <span>1Ω (High Load)</span>
-                <span>50Ω (High Resist)</span>
-              </div>
             </div>
 
-            {/* Formula Explainer */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-              <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                Ohm&apos;s Law Relation
-              </h3>
-              <p className="font-mono text-sm text-indigo-300 font-bold">
-                I = V / R = {voltage} / {resistance} = {current.toFixed(2)} A
-              </p>
-              <p className="text-xs text-slate-400">
-                Joule heating dissipation: <strong>P = I²R = {power.toFixed(1)} W</strong>.
-                Notice the thermal emissive core of the resistor intensifies under high load.
-              </p>
+            <div>
+              <div className="flex justify-between text-slate-700 mb-1">
+                <span className="text-[11px]">Jockey Position (l₁)</span>
+                <span className="text-amber-600 font-bold">{jockeyPosCm.toFixed(1)} cm</span>
+              </div>
+              <input
+                type="range"
+                min="5"
+                max="95"
+                step="0.5"
+                value={jockeyPosCm}
+                onChange={(e) => setJockeyPosCm(parseFloat(e.target.value))}
+                className="w-full accent-amber-500 bg-slate-200 h-1.5 rounded-lg appearance-none cursor-pointer"
+              />
+              <span className="text-[9px] text-slate-500 block mt-0.5">
+                Target Null Balance: {theoreticalBalanceCm.toFixed(1)} cm
+              </span>
+            </div>
+
+            <div>
+              <div className="flex justify-between text-slate-700 mb-1">
+                <span className="text-[11px]">Wire Temperature</span>
+                <span className="text-rose-400 font-bold">{tempC.toFixed(0)} °C</span>
+              </div>
+              <input
+                type="range"
+                min="20"
+                max="150"
+                step="5"
+                value={tempC}
+                onChange={(e) => setTempC(parseInt(e.target.value))}
+                className="w-full accent-rose-400 bg-slate-200 h-1.5 rounded-lg appearance-none cursor-pointer"
+              />
             </div>
           </div>
 
-          {/* Quick Presets */}
-          <div className="pt-4 border-t border-slate-800 space-y-2">
-            <span className="text-xs text-slate-500 block uppercase font-semibold">Test Presets</span>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                onClick={() => {
-                  setVoltage(12);
-                  setResistance(12);
-                }}
-                className="p-2 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
-              >
-                12V Car Bulb (1A)
-              </button>
-              <button
-                onClick={() => {
-                  setVoltage(24);
-                  setResistance(4);
-                }}
-                className="p-2 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
-              >
-                High Heat (6A)
-              </button>
+          {/* Sensor Readouts */}
+          <div className="bg-[rgba(248,250,252,0.9)] border border-blue-200 p-3 rounded-lg space-y-2">
+            <span className="text-[10px] text-blue-600 font-semibold tracking-wider uppercase flex items-center gap-1.5">
+              <Gauge className="w-3.5 h-3.5" />
+              DIGITAL MULTIMETER READOUTS
+            </span>
+            <div className="grid grid-cols-2 gap-2 text-[11px]">
+              <div className="bg-[rgba(240,244,255,0.9)] p-2 rounded border border-slate-200">
+                <span className="text-slate-500 text-[9px] block">LOOP CURRENT (I)</span>
+                <span className="text-blue-700 font-bold text-sm">
+                  {(circuitMetrics.current * 1000).toFixed(1)} mA
+                </span>
+              </div>
+              <div className="bg-[rgba(240,244,255,0.9)] p-2 rounded border border-slate-200">
+                <span className="text-slate-500 text-[9px] block">MEASURED R_X</span>
+                <span className="text-blue-700 font-bold text-sm">
+                  {rUnknownMeasured.toFixed(2)} Ω
+                </span>
+              </div>
+              <div className="bg-[rgba(240,244,255,0.9)] p-2 rounded border border-slate-200">
+                <span className="text-slate-500 text-[9px] block">GALVANOMETER</span>
+                <span
+                  className={`font-bold text-sm ${
+                    Math.abs(galvanoDeflectionDeg) < 1.0
+                      ? 'text-emerald-400'
+                      : 'text-rose-400'
+                  }`}
+                >
+                  {Math.abs(galvanoDeflectionDeg) < 1.0
+                    ? 'NULL BALANCED'
+                    : `${galvanoDeflectionDeg > 0 ? '+' : ''}${galvanoDeflectionDeg.toFixed(1)}°`}
+                </span>
+              </div>
+              <div className="bg-[rgba(240,244,255,0.9)] p-2 rounded border border-slate-200">
+                <span className="text-slate-500 text-[9px] block">JOULE POWER (P)</span>
+                <span className="text-amber-600 font-bold text-sm">
+                  {(circuitMetrics.power * 1000).toFixed(1)} mW
+                </span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      }
+      telemetryPanel={
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 h-full">
+          <RealtimeTelemetryChart
+            title="OHMIC V-I CHARACTERISTIC CURVE"
+            data={viChartData}
+            height={130}
+            series={[{ key: 'current', label: 'Current I (A)', color: '#00f5d4' }]}
+            xLabel="Voltage V (V)"
+          />
+          <RealtimeTelemetryChart
+            title="JOULE POWER DISSIPATION vs VOLTAGE"
+            data={viChartData}
+            height={130}
+            series={[{ key: 'power', label: 'Power P (W)', color: '#f59e0b' }]}
+            xLabel="Voltage V (V)"
+          />
+        </div>
+      }
+    />
   );
 }

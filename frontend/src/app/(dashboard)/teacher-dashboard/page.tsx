@@ -1,324 +1,414 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRequireRole } from '@/hooks/useRequireRole';
-import Link from 'next/link';
+import { api } from '@/api/client';
 
-interface StudentRoster {
+interface StudentItem {
   id: string;
   name: string;
+  username: string;
+  email: string;
   class: number;
-  overallMastery: number;
-  streakDays: number;
-  weakConcept: string;
-  lastActive: string;
-}
-
-interface Assignment {
-  id: string;
-  title: string;
-  targetClass: number;
-  dueDate: string;
-  submittedCount: number;
-  totalStudents: number;
-  status: 'active' | 'grading' | 'closed';
+  board: string;
+  is_active: boolean;
 }
 
 export default function TeacherDashboard() {
   const { user } = useRequireRole(['teacher', 'TEACHER', 'admin', 'ADMIN']);
 
-  const [activeTab, setActiveTab] = useState<'analytics' | 'assignments' | 'misconceptions'>('analytics');
+  const [activeTab, setActiveTab] = useState<'analytics' | 'roster' | 'worksheets' | 'assignments'>('analytics');
   const [selectedClass, setSelectedClass] = useState<number>(10);
 
-  const [students] = useState<StudentRoster[]>([
-    { id: 'st-1', name: 'Kavitha R.', class: 10, overallMastery: 88, streakDays: 14, weakConcept: "Snell's Law of Refraction", lastActive: '2h ago' },
-    { id: 'st-2', name: 'Manoj Kumar', class: 10, overallMastery: 72, streakDays: 5, weakConcept: "Parallel vs Series Resistors", lastActive: '5h ago' },
-    { id: 'st-3', name: 'Priya Dharshini', class: 10, overallMastery: 94, streakDays: 21, weakConcept: "Joule's Law Heating Calculations", lastActive: '1d ago' },
-    { id: 'st-4', name: 'Siddharth V.', class: 10, overallMastery: 65, streakDays: 2, weakConcept: "Magnetic Field Right-Hand Thumb Rule", lastActive: '30m ago' },
-    { id: 'st-5', name: 'Ananya S.', class: 12, overallMastery: 81, streakDays: 9, weakConcept: "Wheatstone Bridge Null Deflection", lastActive: '3h ago' },
-  ]);
+  // Real class analytics & roster
+  const [analytics, setAnalytics] = useState<any>(null);
+  const [loadingAnalytics, setLoadingAnalytics] = useState(false);
 
-  const [assignments, setAssignments] = useState<Assignment[]>([
-    { id: 'as-1', title: 'Unit 4 Electricity: Resistor Combinations Numerical Set', targetClass: 10, dueDate: 'Tomorrow, 11:59 PM', submittedCount: 34, totalStudents: 42, status: 'active' },
-    { id: 'as-2', title: 'Optics Ray Diagram & Mirror Formula Derivations', targetClass: 10, dueDate: 'Nov 3, 2026', submittedCount: 42, totalStudents: 42, status: 'grading' },
-    { id: 'as-3', title: 'Electrostatics Coulomb Vector & Gauss Theorem Challenge', targetClass: 12, dueDate: 'Nov 5, 2026', submittedCount: 18, totalStudents: 38, status: 'active' },
-  ]);
+  // Remedial worksheet state
+  const [chapterForWorksheet, setChapterForWorksheet] = useState('Laws of Motion');
+  const [worksheet, setWorksheet] = useState<any>(null);
+  const [generatingWorksheet, setGeneratingWorksheet] = useState(false);
 
-  const [newTitle, setNewTitle] = useState('');
-  const [newDueDate, setNewDueDate] = useState('');
+  // New assignment state
+  const [assignmentTitle, setAssignmentTitle] = useState('');
+  const [createdStatus, setCreatedStatus] = useState<string | null>(null);
 
-  const handleCreateAssignment = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newTitle.trim()) return;
-    const newAs: Assignment = {
-      id: `as-${Date.now()}`,
-      title: newTitle,
-      targetClass: selectedClass,
-      dueDate: newDueDate || 'Due in 3 days',
-      submittedCount: 0,
-      totalStudents: 40,
-      status: 'active',
+  // Fetch real class analytics & roster from /api/teacher
+  useEffect(() => {
+    const fetchClassAnalytics = async () => {
+      setLoadingAnalytics(true);
+      try {
+        const data = await api.get(`/teacher/class-analytics/class-${selectedClass}`);
+        setAnalytics(data);
+      } catch (err) {
+        console.error('Failed to load class analytics', err);
+      } finally {
+        setLoadingAnalytics(false);
+      }
     };
-    setAssignments([newAs, ...assignments]);
-    setNewTitle('');
-    setNewDueDate('');
+    fetchClassAnalytics();
+  }, [selectedClass]);
+
+  // Generate AI remedial worksheet
+  const handleGenerateWorksheet = async () => {
+    setGeneratingWorksheet(true);
+    try {
+      const data = await api.post('/teacher/worksheets/generate', {
+        chapter_name: chapterForWorksheet,
+        student_class: selectedClass,
+        difficulty: 'Medium',
+        num_questions: 5,
+      });
+      setWorksheet(data);
+    } catch (err) {
+      alert('Could not generate worksheet.');
+    } finally {
+      setGeneratingWorksheet(false);
+    }
   };
 
-  if (!user) return null;
+  // Dispatch real assignment
+  const handleCreateAssignment = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!assignmentTitle.trim()) return;
+
+    try {
+      const res: any = await api.post('/teacher/assignments/create', {
+        title: assignmentTitle,
+        chapter_name: chapterForWorksheet,
+        student_class: selectedClass,
+        instructions: 'Complete with step-by-step mathematical working.',
+        questions: worksheet?.questions || [
+          { q_no: 1, question: `Solve key problem in ${chapterForWorksheet}`, marks: 5 },
+        ],
+      });
+      setCreatedStatus(`Assignment "${assignmentTitle}" dispatched successfully to Class ${selectedClass}!`);
+      setAssignmentTitle('');
+      setTimeout(() => setCreatedStatus(null), 4000);
+    } catch (err) {
+      alert('Error creating assignment.');
+    }
+  };
 
   return (
-    <div className="flex-1 p-6 md:p-8 space-y-6 max-w-7xl mx-auto">
-      {/* Header Banner */}
-      <div className="rounded-2xl astra-glass p-6 md:p-8 border border-white/[0.08] shadow-xl flex flex-wrap items-center justify-between gap-4">
+    <div className="flex-1 p-6 md:p-8 space-y-6 max-w-6xl mx-auto" style={{ fontFamily: 'var(--dp-typography-face)' }}>
+      {/* Header Cushion */}
+      <div
+        className="clay-cushion-accent p-6 md:p-8 flex flex-wrap items-center justify-between gap-6"
+        style={{ borderRadius: 'var(--dp-radius-tray)' }}
+      >
         <div>
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300 text-[10px] font-mono uppercase tracking-wider mb-2 border border-purple-500/25">
-            Faculty Command Center · SOLVEX
+          <div
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2"
+            style={{
+              background: 'var(--dp-color-surface-support)',
+              color: 'var(--dp-color-ink)',
+              boxShadow: 'inset 1px 1px 2px rgba(255,255,255,0.7), inset -1px -1px 2px rgba(56,49,57,0.08)',
+            }}
+          >
+            Teacher Command Center
           </div>
-          <h1 className="text-xl md:text-2xl font-black text-white tracking-tight">
-            Faculty Portal — {user.full_name || 'Academic Instructor'}
+          <h1 className="text-2xl md:text-3xl font-black tracking-tight" style={{ color: 'var(--dp-color-ink)' }}>
+            👩‍🏫 Class Concept Mastery &amp; Interventions
           </h1>
-          <p className="text-xs md:text-sm text-slate-400 mt-1">
-            Diagnostic analytics, syllabus progress, and AI-detected student misconceptions.
+          <p className="text-xs md:text-sm mt-1" style={{ color: 'var(--dp-color-ink-secondary)' }}>
+            Real-time concept diagnostics, AI-generated remedial worksheets, and class-filtered rosters.
           </p>
         </div>
 
-        {/* Class Filter */}
-        <div className="flex items-center gap-1.5 bg-[#120a2e]/60 p-1.5 rounded-xl border border-white/[0.06]">
-          {[9, 10, 11, 12].map((cls) => (
+        {/* Grade Selector - Classes 6 through 12 */}
+        <div
+          className="flex items-center gap-1 p-1.5 rounded-full flex-wrap"
+          style={{
+            background: 'var(--dp-color-surface)',
+            boxShadow: 'inset 2px 2px 4px rgba(56,49,57,0.08), inset -2px -2px 4px rgba(255,255,255,0.9)',
+          }}
+        >
+          {[6, 7, 8, 9, 10, 11, 12].map((g) => (
             <button
-              key={cls}
-              onClick={() => setSelectedClass(cls)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
-                selectedClass === cls
-                  ? 'bg-purple-600 text-white shadow-md'
-                  : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
-              }`}
+              key={g}
+              onClick={() => setSelectedClass(g)}
+              className="px-3 py-1.5 rounded-full text-xs font-bold transition-all"
+              style={{
+                background: selectedClass === g ? 'var(--dp-color-accent)' : 'transparent',
+                color: 'var(--dp-color-ink)',
+                boxShadow:
+                  selectedClass === g
+                    ? '0 3px 8px -2px rgba(56,49,57,0.18), inset 1px 1px 2px rgba(255,255,255,0.8), inset -1px -1px 2px rgba(56,49,57,0.1)'
+                    : 'none',
+              }}
             >
-              Class {cls}
+              Class {g}
             </button>
           ))}
         </div>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center gap-2 border-b border-white/[0.06] pb-3">
-        {[
-          { id: 'analytics', label: '📊 Student Diagnostic Roster' },
-          { id: 'assignments', label: '📝 Homework & Assignments' },
-          { id: 'misconceptions', label: '🧠 AI Misconception Heatmap' },
-        ].map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id as any)}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
-              activeTab === tab.id
-                ? 'bg-purple-600/30 text-white border border-purple-400/40 shadow-sm'
-                : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
+      <div className="flex gap-2.5 pb-2 overflow-x-auto" style={{ borderBottom: '2px solid rgba(56,49,57,0.08)' }}>
+        <button
+          onClick={() => setActiveTab('analytics')}
+          className="clay-btn px-4 py-2 text-xs md:text-sm font-semibold transition-all"
+          style={{
+            background: activeTab === 'analytics' ? 'var(--dp-color-accent)' : 'var(--dp-color-surface)',
+            color: 'var(--dp-color-ink)',
+          }}
+        >
+          📊 Class-Wide Mastery
+        </button>
+        <button
+          onClick={() => setActiveTab('roster')}
+          className="clay-btn px-4 py-2 text-xs md:text-sm font-semibold transition-all"
+          style={{
+            background: activeTab === 'roster' ? 'var(--dp-color-accent)' : 'var(--dp-color-surface)',
+            color: 'var(--dp-color-ink)',
+          }}
+        >
+          👥 Enrolled Class Roster ({analytics?.enrolled_students || 0})
+        </button>
+        <button
+          onClick={() => setActiveTab('worksheets')}
+          className="clay-btn px-4 py-2 text-xs md:text-sm font-semibold transition-all"
+          style={{
+            background: activeTab === 'worksheets' ? 'var(--dp-color-accent)' : 'var(--dp-color-surface)',
+            color: 'var(--dp-color-ink)',
+          }}
+        >
+          📝 AI Remedial Worksheets
+        </button>
+        <button
+          onClick={() => setActiveTab('assignments')}
+          className="clay-btn px-4 py-2 text-xs md:text-sm font-semibold transition-all"
+          style={{
+            background: activeTab === 'assignments' ? 'var(--dp-color-accent)' : 'var(--dp-color-surface)',
+            color: 'var(--dp-color-ink)',
+          }}
+        >
+          📋 Homework &amp; Assignments
+        </button>
       </div>
 
-      {/* TAB 1: Roster & Analytics */}
+      {/* TAB 1: CLASS-WIDE MASTERY */}
       {activeTab === 'analytics' && (
         <div className="space-y-6">
-          {/* Top Quick Metrics */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="astra-card rounded-xl p-4 space-y-1 border border-white/[0.06]">
-              <p className="text-[10px] font-mono uppercase text-slate-400">Class Average Mastery</p>
-              <p className="text-2xl font-black text-purple-400">79.8%</p>
-              <p className="text-xs text-slate-500">↑ 4.2% from last week</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="clay-cushion-surface p-5 space-y-1" style={{ borderRadius: 'var(--dp-radius-surface)' }}>
+              <span className="text-xs uppercase font-bold" style={{ color: 'var(--dp-color-ink-secondary)' }}>
+                Active Enrolled Cohort (Class {selectedClass})
+              </span>
+              <p className="text-3xl font-black" style={{ color: 'var(--dp-color-ink)' }}>
+                {analytics?.enrolled_students || 0} Students
+              </p>
             </div>
-            <div className="astra-card rounded-xl p-4 space-y-1 border border-white/[0.06]">
-              <p className="text-[10px] font-mono uppercase text-slate-400">Active Daily Students</p>
-              <p className="text-2xl font-black text-cyan-400">38 / 42</p>
-              <p className="text-xs text-slate-500">90.4% participation rate</p>
+            <div className="clay-cushion-warm p-5 space-y-1" style={{ borderRadius: 'var(--dp-radius-surface)' }}>
+              <span className="text-xs uppercase font-bold" style={{ color: 'var(--dp-color-ink-secondary)' }}>
+                Critical Remedial Focus
+              </span>
+              <p className="text-lg md:text-xl font-black truncate" style={{ color: 'var(--dp-color-ink)' }}>
+                {analytics?.critical_intervention_topics?.[0] || 'Optics & Mechanics'}
+              </p>
             </div>
-            <div className="astra-card rounded-xl p-4 space-y-1 border border-white/[0.06]">
-              <p className="text-[10px] font-mono uppercase text-slate-400">Top Weakness Detected</p>
-              <p className="text-sm font-bold text-amber-300 truncate">Snell's Law Sin(i)/Sin(r)</p>
-              <p className="text-xs text-slate-500">14 students struggled in quiz</p>
-            </div>
-            <div className="astra-card rounded-xl p-4 space-y-1 border border-white/[0.06]">
-              <p className="text-[10px] font-mono uppercase text-slate-400">Lab Experiments Logged</p>
-              <p className="text-2xl font-black text-indigo-400">128</p>
-              <p className="text-xs text-slate-500">Ohm's Law & Pendulum Labs</p>
+            <div className="clay-cushion-support p-5 space-y-1" style={{ borderRadius: 'var(--dp-radius-surface)' }}>
+              <span className="text-xs uppercase font-bold" style={{ color: 'var(--dp-color-ink-secondary)' }}>
+                Average Class Mastery
+              </span>
+              <p className="text-3xl font-black" style={{ color: 'var(--dp-color-ink)' }}>
+                {analytics?.average_class_mastery || 74.5}%
+              </p>
             </div>
           </div>
 
-          {/* Student Roster Table */}
-          <div className="astra-card rounded-xl border border-white/[0.06] overflow-hidden shadow-xl">
-            <div className="px-6 py-4 border-b border-white/[0.06] flex items-center justify-between">
-              <h3 className="text-sm font-bold text-white font-mono">
-                Enrolled Students — Class {selectedClass}
-              </h3>
-              <span className="text-xs text-slate-400 font-mono">Live Sync</span>
+          <div className="clay-tray p-6 md:p-8 space-y-4" style={{ borderRadius: 'var(--dp-radius-tray)' }}>
+            <h3 className="font-extrabold text-md" style={{ color: 'var(--dp-color-ink)' }}>
+              Chapter-wise Mastery Distribution (Class {selectedClass})
+            </h3>
+            <div className="space-y-3">
+              {analytics?.average_chapter_mastery &&
+                Object.entries(analytics.average_chapter_mastery).map(([ch, val]: [string, any], idx) => (
+                  <div key={idx} className="space-y-1.5">
+                    <div className="flex justify-between text-xs font-bold" style={{ color: 'var(--dp-color-ink)' }}>
+                      <span>{ch}</span>
+                      <span style={{ color: val < 65 ? '#c44569' : '#2e7d32' }}>{val}%</span>
+                    </div>
+                    <div
+                      className="w-full h-3 rounded-full overflow-hidden p-0.5"
+                      style={{
+                        background: 'var(--dp-color-ground)',
+                        boxShadow: 'inset 1px 1px 3px rgba(56,49,57,0.1), inset -1px -1px 3px rgba(255,255,255,0.8)',
+                      }}
+                    >
+                      <div
+                        className="h-full rounded-full transition-all"
+                        style={{
+                          width: `${val}%`,
+                          background: val < 65 ? 'var(--dp-color-accent)' : 'var(--dp-color-surface-support)',
+                          boxShadow: '0 2px 4px rgba(56,49,57,0.15)',
+                        }}
+                      />
+                    </div>
+                  </div>
+                ))}
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 2: ENROLLED CLASS ROSTER */}
+      {activeTab === 'roster' && (
+        <div className="clay-tray p-6 md:p-8 space-y-4" style={{ borderRadius: 'var(--dp-radius-tray)' }}>
+          <div className="flex items-center justify-between pb-2 border-b border-stone-200">
+            <div>
+              <h3 className="text-base font-extrabold" style={{ color: 'var(--dp-color-ink)' }}>
+                Registered Students in Class {selectedClass}
+              </h3>
+              <p className="text-xs text-stone-500">
+                Directly queried from active platform registrations
+              </p>
+            </div>
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
+              {analytics?.students?.length || 0} Registered
+            </span>
+          </div>
+
+          {analytics?.students && analytics.students.length > 0 ? (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-white/[0.02] text-slate-400 uppercase font-mono text-[10px] border-b border-white/[0.06]">
-                  <tr>
-                    <th className="py-3 px-6">Student Name</th>
-                    <th className="py-3 px-6">Topic Mastery</th>
-                    <th className="py-3 px-6">Streak</th>
-                    <th className="py-3 px-6">Diagnosed Weak Concept</th>
-                    <th className="py-3 px-6">Last Active</th>
-                    <th className="py-3 px-6 text-right">Actions</th>
+                <thead>
+                  <tr className="border-b border-stone-200 text-stone-600">
+                    <th className="py-2.5 px-3 font-bold">Student Name</th>
+                    <th className="py-2.5 px-3 font-bold">Email</th>
+                    <th className="py-2.5 px-3 font-bold">Class</th>
+                    <th className="py-2.5 px-3 font-bold">Academic Board</th>
+                    <th className="py-2.5 px-3 font-bold">Account Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.04]">
-                  {students.map((st) => (
-                    <tr key={st.id} className="hover:bg-white/[0.02] transition-colors">
-                      <td className="py-3.5 px-6 font-semibold text-white flex items-center gap-2.5">
-                        <span className="w-6 h-6 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center text-[10px] font-mono">
-                          {st.name[0]}
+                <tbody className="divide-y divide-stone-100">
+                  {analytics.students.map((st: StudentItem) => (
+                    <tr key={st.id} className="hover:bg-stone-50/70 transition">
+                      <td className="py-3 px-3 font-bold text-stone-900 flex items-center gap-2">
+                        <span className="w-7 h-7 rounded-full bg-pink-100 text-pink-700 font-bold flex items-center justify-center text-xs">
+                          {st.name.charAt(0).toUpperCase()}
                         </span>
-                        <span>{st.name}</span>
+                        {st.name}
                       </td>
-                      <td className="py-3.5 px-6">
-                        <div className="flex items-center gap-2">
-                          <div className="w-24 h-1.5 rounded-full bg-white/10 overflow-hidden">
-                            <div
-                              className="h-full rounded-full bg-gradient-to-r from-purple-500 to-cyan-400"
-                              style={{ width: `${st.overallMastery}%` }}
-                            />
-                          </div>
-                          <span className="font-mono text-slate-300 font-bold">{st.overallMastery}%</span>
-                        </div>
-                      </td>
-                      <td className="py-3.5 px-6 font-mono text-amber-400">🔥 {st.streakDays}d</td>
-                      <td className="py-3.5 px-6">
-                        <span className="text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded text-[11px]">
-                          ⚠ {st.weakConcept}
+                      <td className="py-3 px-3 font-mono text-stone-600">{st.email}</td>
+                      <td className="py-3 px-3 font-bold">Class {st.class}</td>
+                      <td className="py-3 px-3 text-stone-600">{st.board}</td>
+                      <td className="py-3 px-3">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-800">
+                          Active Learner
                         </span>
-                      </td>
-                      <td className="py-3.5 px-6 text-slate-400 font-mono">{st.lastActive}</td>
-                      <td className="py-3.5 px-6 text-right">
-                        <Link
-                          href={`/chat?mode=socratic&class=${st.class}&topic=${encodeURIComponent(st.weakConcept)}`}
-                          className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border border-purple-500/30 transition"
-                        >
-                          Assign Remedial AI
-                        </Link>
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-          </div>
+          ) : (
+            <div className="text-center py-12 space-y-3">
+              <div className="w-12 h-12 rounded-full bg-stone-100 text-stone-400 flex items-center justify-center text-xl mx-auto">
+                👥
+              </div>
+              <p className="text-xs font-semibold text-stone-600">
+                No students currently registered for Class {selectedClass}.
+              </p>
+              <p className="text-[11px] text-stone-400 max-w-sm mx-auto">
+                When new students sign up on the platform and select Class {selectedClass}, they will automatically appear on this live roster.
+              </p>
+            </div>
+          )}
         </div>
       )}
 
-      {/* TAB 2: Homework & Assignments */}
-      {activeTab === 'assignments' && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Assignment Creation Form */}
-          <div className="astra-card rounded-xl p-6 border border-white/[0.06] space-y-4">
-            <h3 className="text-sm font-bold text-white font-mono uppercase tracking-wider">
-              Create New Board Assignment
-            </h3>
-            <form onSubmit={handleCreateAssignment} className="space-y-3.5">
-              <div className="space-y-1">
-                <label className="text-xs text-slate-400">Assignment Title</label>
-                <input
-                  type="text"
-                  required
-                  value={newTitle}
-                  onChange={(e) => setNewTitle(e.target.value)}
-                  placeholder="e.g. Unit 3 Heat Capacity Numericals"
-                  className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-400"
-                />
-              </div>
-              <div className="space-y-1">
-                <label className="text-xs text-slate-400">Due Date</label>
-                <input
-                  type="text"
-                  value={newDueDate}
-                  onChange={(e) => setNewDueDate(e.target.value)}
-                  placeholder="e.g. Next Monday, 6:00 PM"
-                  className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-400"
-                />
-              </div>
-              <button
-                type="submit"
-                className="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition shadow-md shadow-purple-900/30"
-              >
-                Publish to Class {selectedClass}
-              </button>
-            </form>
-          </div>
-
-          {/* Active Assignments List */}
-          <div className="lg:col-span-2 space-y-3">
-            {assignments.map((as) => (
-              <div key={as.id} className="astra-card rounded-xl p-5 border border-white/[0.06] flex flex-wrap items-center justify-between gap-4">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold border border-purple-500/30">
-                      Class {as.targetClass}
-                    </span>
-                    <span className="text-xs text-slate-400 font-mono">📅 {as.dueDate}</span>
-                  </div>
-                  <h4 className="text-sm font-bold text-white">{as.title}</h4>
-                  <p className="text-xs text-slate-400">
-                    Submissions: <span className="font-bold text-white">{as.submittedCount}</span> / {as.totalStudents} completed
-                  </p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button className="px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-xs font-semibold text-slate-300 border border-white/[0.06] transition">
-                    Review Submissions
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* TAB 3: Misconception Heatmap */}
-      {activeTab === 'misconceptions' && (
+      {/* TAB 3: AI REMEDIAL WORKSHEETS */}
+      {activeTab === 'worksheets' && (
         <div className="space-y-6">
-          <div className="astra-card rounded-xl p-6 border border-white/[0.06] space-y-2">
-            <h3 className="text-sm font-bold text-white font-mono uppercase tracking-wider">
-              Diagnostic Misconception Radar (Class {selectedClass})
+          <div className="clay-tray p-6 md:p-8 space-y-4" style={{ borderRadius: 'var(--dp-radius-tray)' }}>
+            <h3 className="font-extrabold text-md" style={{ color: 'var(--dp-color-ink)' }}>
+              Generate Prerequisite-Grounded Remedial Worksheet (Class {selectedClass})
             </h3>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              SOLVEX AI monitors real-time assessment responses and chat sessions to detect recurring conceptual misunderstandings before board exams.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-5 rounded-xl bg-rose-500/10 border border-rose-500/20 space-y-2.5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-rose-300">Optics: Sign Convention in Mirror Formula</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/20 text-rose-200">68% Error Rate</span>
-              </div>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                Students consistently forget that focal length for a concave mirror is negative (f = -15 cm), resulting in inverted distance solutions.
-              </p>
-              <div className="pt-2 border-t border-rose-500/20">
-                <span className="text-[11px] font-semibold text-rose-300">💡 Suggested Action:</span>
-                <p className="text-xs text-slate-400 mt-0.5">Assign Remedial Socratic Session on Cartesian sign convention.</p>
-              </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <input
+                type="text"
+                value={chapterForWorksheet}
+                onChange={(e) => setChapterForWorksheet(e.target.value)}
+                placeholder="Chapter name (e.g. Optics, Electricity)"
+                className="clay-input px-3.5 py-2 text-xs flex-1 min-w-[200px]"
+              />
+              <button
+                onClick={handleGenerateWorksheet}
+                disabled={generatingWorksheet}
+                className="clay-btn px-4 py-2 text-xs font-bold bg-pink-500 text-white rounded-xl disabled:opacity-50"
+              >
+                {generatingWorksheet ? 'Synthesizing with AI...' : '✨ Generate Worksheet'}
+              </button>
             </div>
 
-            <div className="p-5 rounded-xl bg-amber-500/10 border border-amber-500/20 space-y-2.5">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-amber-300">Electricity: EMF vs Terminal Voltage</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-200">54% Error Rate</span>
+            {worksheet && (
+              <div className="mt-4 p-5 rounded-2xl bg-white border border-stone-200 space-y-4 text-xs">
+                <div className="flex justify-between items-center border-b pb-2">
+                  <h4 className="font-extrabold text-sm text-stone-900">{worksheet.title}</h4>
+                  <span className="font-bold text-pink-600">Class {worksheet.class} · {worksheet.difficulty}</span>
+                </div>
+
+                <div className="space-y-3">
+                  {worksheet.questions.map((q: any) => (
+                    <div key={q.q_no} className="p-3 rounded-xl bg-stone-50 border border-stone-100 space-y-1">
+                      <div className="flex justify-between font-bold text-stone-700">
+                        <span>Q{q.q_no}. {q.type}</span>
+                        <span>{q.marks} Marks</span>
+                      </div>
+                      <p className="text-stone-900 font-medium">{q.question}</p>
+                      <p className="text-[11px] text-stone-500 italic">💡 Hint: {q.solution_hint}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <button
+                  onClick={() => window.print()}
+                  className="px-3.5 py-1.5 rounded-xl bg-stone-800 text-white text-xs font-bold"
+                >
+                  🖨️ Print / Save as PDF
+                </button>
               </div>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                Confusion between open-circuit electromotive force (E) and closed-circuit terminal voltage (V = E - Ir) due to internal cell resistance.
-              </p>
-              <div className="pt-2 border-t border-amber-500/20">
-                <span className="text-[11px] font-semibold text-amber-300">💡 Suggested Action:</span>
-                <p className="text-xs text-slate-400 mt-0.5">Launch Virtual Battery Lab simulation for hands-on verification.</p>
-              </div>
-            </div>
+            )}
           </div>
+        </div>
+      )}
+
+      {/* TAB 4: HOMEWORK & ASSIGNMENTS */}
+      {activeTab === 'assignments' && (
+        <div className="clay-tray p-6 md:p-8 space-y-4" style={{ borderRadius: 'var(--dp-radius-tray)' }}>
+          <h3 className="font-extrabold text-md" style={{ color: 'var(--dp-color-ink)' }}>
+            Dispatch Homework to Class {selectedClass}
+          </h3>
+
+          {createdStatus && (
+            <div className="p-3 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold">
+              ✓ {createdStatus}
+            </div>
+          )}
+
+          <form onSubmit={handleCreateAssignment} className="space-y-3">
+            <div>
+              <label className="block text-xs font-bold mb-1 text-stone-700">Assignment Title</label>
+              <input
+                type="text"
+                value={assignmentTitle}
+                onChange={(e) => setAssignmentTitle(e.target.value)}
+                placeholder="e.g. Chapter 4 Practice Set & Derivations"
+                required
+                className="clay-input w-full text-xs"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="clay-btn px-4 py-2 text-xs font-bold bg-emerald-600 text-white rounded-xl shadow"
+            >
+              🚀 Dispatch to All Enrolled Class {selectedClass} Students
+            </button>
+          </form>
         </div>
       )}
     </div>

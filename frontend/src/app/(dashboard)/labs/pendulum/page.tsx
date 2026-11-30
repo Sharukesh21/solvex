@@ -1,299 +1,491 @@
 'use client';
 
-import { useState, useRef, useMemo } from 'react';
-import Link from 'next/link';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { ExperimentWorkspace } from '@/components/labs/ExperimentWorkspace';
+import { Pendulum3DViewport } from '@/components/labs/Pendulum3DViewport';
+import { RealtimeTelemetryChart, DataPoint } from '@/components/labs/RealtimeTelemetryChart';
+import {
+  stepPendulumRK4,
+  theoreticalPeriod,
+  PendulumParams,
+} from '@/lib/physics/pendulumEngine';
+import { Activity, Gauge, Zap, Plus, Trash2, Download } from 'lucide-react';
 
-function PendulumScene({
-  length,
-  gravity,
-  initialAngleDeg,
-  isPlaying,
-  onUpdateMetrics,
-}: {
+interface ObservationRecord {
+  id: string;
   length: number;
+  mass: number;
   gravity: number;
-  initialAngleDeg: number;
-  isPlaying: boolean;
-  onUpdateMetrics: (time: number, angle: number, velocity: number) => void;
-}) {
-  const bobGroupRef = useRef<THREE.Group>(null);
-  const timeRef = useRef(0);
-
-  const theta0 = (initialAngleDeg * Math.PI) / 180;
-  const omega = Math.sqrt(gravity / Math.max(0.2, length));
-
-  useFrame((_, delta) => {
-    if (!bobGroupRef.current) return;
-
-    if (isPlaying) {
-      timeRef.current += delta;
-      const t = timeRef.current;
-      // Damped harmonic pendulum angle
-      const damping = Math.exp(-0.02 * t);
-      const theta = theta0 * Math.cos(omega * t) * damping;
-      const omegaVal = -theta0 * omega * Math.sin(omega * t) * damping;
-
-      bobGroupRef.current.rotation.z = theta;
-      onUpdateMetrics(t, (theta * 180) / Math.PI, omegaVal);
-    } else {
-      timeRef.current = 0;
-      bobGroupRef.current.rotation.z = theta0;
-      onUpdateMetrics(0, initialAngleDeg, 0);
-    }
-  });
-
-  return (
-    <>
-      <ambientLight intensity={0.6} />
-      <directionalLight position={[8, 12, 6]} intensity={1.5} />
-      <pointLight position={[0, 4, 3]} intensity={0.8} />
-
-      {/* Stand Base & Vertical Pillar */}
-      <mesh position={[0, -2.8, 0]}>
-        <cylinderGeometry args={[1.5, 1.8, 0.25, 32]} />
-        <meshStandardMaterial color="#1e293b" metalness={0.8} roughness={0.2} />
-      </mesh>
-      <mesh position={[-1.2, 0.4, 0]}>
-        <cylinderGeometry args={[0.08, 0.08, 6.2, 24]} />
-        <meshStandardMaterial color="#475569" metalness={0.9} roughness={0.1} />
-      </mesh>
-      <mesh position={[-0.6, 3.4, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.07, 0.07, 1.4, 24]} />
-        <meshStandardMaterial color="#475569" metalness={0.9} roughness={0.1} />
-      </mesh>
-
-      {/* Pivot Clamp */}
-      <mesh position={[0, 3.4, 0]}>
-        <boxGeometry args={[0.22, 0.22, 0.22]} />
-        <meshStandardMaterial color="#0f172a" />
-      </mesh>
-
-      {/* Swinging Pendulum Group pivoted at (0, 3.4, 0) */}
-      <group ref={bobGroupRef} position={[0, 3.4, 0]}>
-        {/* Fine Inextensible Thread */}
-        <mesh position={[0, -length / 2, 0]}>
-          <cylinderGeometry args={[0.015, 0.015, length, 16]} />
-          <meshStandardMaterial color="#38bdf8" emissive="#0284c7" emissiveIntensity={0.4} />
-        </mesh>
-
-        {/* Brass Metallic Bob */}
-        <mesh position={[0, -length, 0]}>
-          <sphereGeometry args={[0.32, 32, 32]} />
-          <meshStandardMaterial
-            color="#eab308"
-            emissive="#ca8a04"
-            emissiveIntensity={0.5}
-            metalness={0.95}
-            roughness={0.15}
-          />
-        </mesh>
-
-        {/* Small hook on bob */}
-        <mesh position={[0, -length + 0.35, 0]}>
-          <torusGeometry args={[0.06, 0.018, 16, 24]} />
-          <meshStandardMaterial color="#713f12" metalness={0.9} />
-        </mesh>
-      </group>
-
-      {/* Floor & Protractor Grid */}
-      <gridHelper args={[16, 16, '#334155', '#1e293b']} position={[0, -2.9, 0]} />
-      <OrbitControls maxPolarAngle={Math.PI / 2 + 0.1} />
-    </>
-  );
+  measuredPeriod: number;
+  theoreticalPeriod: number;
+  errorPercent: number;
+  maxVelocity: number;
 }
 
-export default function PendulumLab() {
-  const [length, setLength] = useState(3.0);
-  const [gravity, setGravity] = useState(9.8);
-  const [initialAngle, setInitialAngle] = useState(25);
-  const [isPlaying, setIsPlaying] = useState(false);
+export default function CalibratedPendulumLabPage() {
+  // Physical parameters
+  const [length, setLength] = useState<number>(2.0); // meters
+  const [mass, setMass] = useState<number>(1.0); // kg
+  const [gravity, setGravity] = useState<number>(9.81); // m/s^2
+  const [initialAngleDeg, setInitialAngleDeg] = useState<number>(35); // degrees
+  const [damping, setDamping] = useState<number>(0.03); // viscous damping
 
-  const [metrics, setMetrics] = useState({ time: 0, angle: 25, velocity: 0 });
+  // Engine playback state
+  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [timeScale, setTimeScale] = useState<number>(1.0);
+  const [showVectors, setShowVectors] = useState<boolean>(true);
+  const [cameraPreset, setCameraPreset] = useState<'orbit' | 'front' | 'top' | 'instrument'>('orbit');
 
-  const theoreticalPeriod = useMemo(() => {
-    return 2 * Math.PI * Math.sqrt(length / gravity);
-  }, [length, gravity]);
+  // Dynamic simulation telemetry
+  const [currentTheta, setCurrentTheta] = useState<number>((35 * Math.PI) / 180);
+  const [tangentialV, setTangentialV] = useState<number>(0);
+  const [currentTension, setCurrentTension] = useState<number>(mass * gravity);
+  const [kineticE, setKineticE] = useState<number>(0);
+  const [potentialE, setPotentialE] = useState<number>(0);
+  const [simTime, setSimTime] = useState<number>(0);
 
-  const frequency = useMemo(() => 1 / theoreticalPeriod, [theoreticalPeriod]);
+  // High-frequency telemetry history buffer for charts
+  const [telemetryHistory, setTelemetryHistory] = useState<DataPoint[]>([]);
+  const [observations, setObservations] = useState<ObservationRecord[]>([]);
+
+  // Simulation physics ref state
+  const stateRef = useRef({
+    theta: (35 * Math.PI) / 180,
+    omega: 0,
+    t: 0,
+  });
+
+  // Track zero-crossings for measured period calculation
+  const periodTrackerRef = useRef<{
+    lastCrossTime: number | null;
+    measuredPeriods: number[];
+  }>({
+    lastCrossTime: null,
+    measuredPeriods: [],
+  });
+
+  // Reset simulation function
+  const handleReset = useCallback(() => {
+    setIsPlaying(false);
+    const rad = (initialAngleDeg * Math.PI) / 180;
+    stateRef.current = { theta: rad, omega: 0, t: 0 };
+    periodTrackerRef.current = { lastCrossTime: null, measuredPeriods: [] };
+
+    setCurrentTheta(rad);
+    setTangentialV(0);
+    setSimTime(0);
+    setKineticE(0);
+    const h = length * (1 - Math.cos(rad));
+    setPotentialE(mass * gravity * h);
+    setCurrentTension(mass * gravity * Math.cos(rad));
+    setTelemetryHistory([]);
+  }, [initialAngleDeg, length, mass, gravity]);
+
+  // Handle parameter changes that require reset
+  useEffect(() => {
+    handleReset();
+  }, [initialAngleDeg, length, mass, gravity, handleReset]);
+
+  // Numerical RK4 Solver Animation Loop (60 FPS)
+  useEffect(() => {
+    if (!isPlaying) return;
+
+    let animId: number;
+    let lastTimestamp = performance.now();
+
+    const loop = (timestamp: number) => {
+      const deltaSec = Math.min(0.05, (timestamp - lastTimestamp) / 1000) * timeScale;
+      lastTimestamp = timestamp;
+
+      // Sub-stepping for higher numerical accuracy
+      const subSteps = 4;
+      const subDt = deltaSec / subSteps;
+      let currentState = stateRef.current;
+      let latestOutput = null;
+
+      const params: PendulumParams = { length, mass, gravity, damping };
+
+      for (let s = 0; s < subSteps; s++) {
+        latestOutput = stepPendulumRK4(currentState, params, subDt);
+        currentState = {
+          theta: latestOutput.theta,
+          omega: latestOutput.omega,
+          t: latestOutput.t,
+        };
+      }
+
+      stateRef.current = currentState;
+
+      if (latestOutput) {
+        setCurrentTheta(latestOutput.theta);
+        setTangentialV(latestOutput.tangentialVelocity);
+        setCurrentTension(latestOutput.tension);
+        setKineticE(latestOutput.kineticEnergy);
+        setPotentialE(latestOutput.potentialEnergy);
+        setSimTime(latestOutput.t);
+
+        // Period measurement through zero-crossing detection
+        const prevTheta = currentState.theta - latestOutput.omega * subDt * subSteps;
+        if (
+          (prevTheta < 0 && latestOutput.theta >= 0) ||
+          (prevTheta > 0 && latestOutput.theta <= 0)
+        ) {
+          const tracker = periodTrackerRef.current;
+          if (tracker.lastCrossTime !== null) {
+            const halfPeriod = latestOutput.t - tracker.lastCrossTime;
+            if (halfPeriod > 0.1) {
+              tracker.measuredPeriods.push(halfPeriod * 2);
+              if (tracker.measuredPeriods.length > 5) tracker.measuredPeriods.shift();
+            }
+          }
+          tracker.lastCrossTime = latestOutput.t;
+        }
+
+        // Add to telemetry chart buffer (sample every ~50ms to keep 60fps buttery smooth)
+        setTelemetryHistory((prev) => {
+          const newPt: DataPoint = {
+            t: Number(latestOutput.t.toFixed(2)),
+            angleDeg: Number(((latestOutput.theta * 180) / Math.PI).toFixed(1)),
+            velocity: Number(latestOutput.tangentialVelocity.toFixed(2)),
+            ke: Number(latestOutput.kineticEnergy.toFixed(2)),
+            pe: Number(latestOutput.potentialEnergy.toFixed(2)),
+            te: Number(latestOutput.totalEnergy.toFixed(2)),
+          };
+          const next = [...prev, newPt];
+          return next.length > 120 ? next.slice(-120) : next;
+        });
+      }
+
+      animId = requestAnimationFrame(loop);
+    };
+
+    animId = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(animId);
+  }, [isPlaying, length, mass, gravity, damping, timeScale]);
+
+  // Theoretical Period calculation
+  const tTheoretical = theoreticalPeriod(length, gravity);
+
+  // Average measured period
+  const tMeasured =
+    periodTrackerRef.current.measuredPeriods.length > 0
+      ? periodTrackerRef.current.measuredPeriods.reduce((a, b) => a + b, 0) /
+        periodTrackerRef.current.measuredPeriods.length
+      : tTheoretical;
+
+  const currentPercentError =
+    tTheoretical > 0 ? Math.abs((tMeasured - tTheoretical) / tTheoretical) * 100 : 0;
+
+  // Log current reading to observations table
+  const handleLogObservation = () => {
+    const record: ObservationRecord = {
+      id: Math.random().toString(36).substring(2, 9),
+      length,
+      mass,
+      gravity,
+      measuredPeriod: Number(tMeasured.toFixed(3)),
+      theoreticalPeriod: Number(tTheoretical.toFixed(3)),
+      errorPercent: Number(currentPercentError.toFixed(2)),
+      maxVelocity: Number(Math.abs(tangentialV).toFixed(2)),
+    };
+    setObservations((prev) => [record, ...prev]);
+  };
+
+  // Export observations to PDF Report
+  const handleExportPDF = () => {
+    import('@/lib/reports/pdfReportGenerator').then(({ generateScientificLabReportPDF }) => {
+      generateScientificLabReportPDF({
+        title: 'Simple & Nonlinear Pendulum Mechanics',
+        category: 'Mechanics & Oscillations Laboratory',
+        objective:
+          'Investigate simple harmonic and large-amplitude nonlinear oscillations of a simple pendulum. Quantify period dependence on string length, mass, and initial displacement angle, comparing theoretical approximations with Runge-Kutta (RK4) numerical integration.',
+        governingEquations: [
+          'd²θ/dt² + (b/mL)·dθ/dt + (g/L)·sin(θ) = 0',
+          'T₀ = 2π √(L / g)',
+          'T ≈ T₀ [1 + (1/16)θ₀² + (11/3072)θ₀⁴]',
+          'E_total = ½ m (L dθ/dt)² + m g L (1 - cos θ)',
+        ],
+        apparatusList: [
+          'High-precision rotary optical encoder gantry',
+          'Tungsten-alloy calibrated spherical bob',
+          'Inextensible low-inertia suspension wire',
+          'Real-time optical velocity photogate',
+        ],
+        parameters: [
+          { label: 'String Length (L)', value: length.toFixed(2), unit: 'm' },
+          { label: 'Bob Mass (m)', value: mass.toFixed(2), unit: 'kg' },
+          { label: 'Initial Angle (θ₀)', value: initialAngleDeg, unit: '°' },
+          { label: 'Local Gravity (g)', value: gravity, unit: 'm/s²' },
+          { label: 'Air Damping (b)', value: damping.toFixed(3), unit: 'N·s/m' },
+        ],
+        measurements: [
+          { label: 'Measured Period (T)', value: tMeasured.toFixed(3), unit: 's' },
+          { label: 'Theoretical Period (T₀)', value: tTheoretical.toFixed(3), unit: 's' },
+          { label: 'Max Tangential Speed', value: Math.abs(tangentialV).toFixed(2), unit: 'm/s' },
+          { label: 'String Tension (T)', value: currentTension.toFixed(2), unit: 'N' },
+        ],
+        observations: observations.map((o, idx) => ({
+          Trial: idx + 1,
+          'Length (m)': o.length,
+          'Mass (kg)': o.mass,
+          'T_meas (s)': o.measuredPeriod,
+          'T_theo (s)': o.theoreticalPeriod,
+          'Error (%)': o.errorPercent,
+        })),
+        percentError: currentPercentError,
+      });
+    });
+  };
 
   return (
-    <div className="space-y-4 max-w-7xl mx-auto p-4 md:p-6">
-      {/* Top Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 liquid-glass p-5 rounded-2xl border border-white/10 shadow-2xl">
-        <div className="flex items-center gap-3">
-          <Link
-            href="/labs"
-            className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs font-semibold transition"
-          >
-            ← Labs Hub
-          </Link>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xl">⏱️</span>
-              <h1 className="text-lg md:text-xl font-bold text-white">
-                Simple Pendulum & Acceleration Due to Gravity (Class 9)
-              </h1>
-              <span className="px-2 py-0.5 rounded-full bg-blue-500/10 border border-blue-400/30 text-blue-300 text-[10px] font-mono">
-                TN Class 9 Practical #1
-              </span>
+    <ExperimentWorkspace
+      title="Simple & Nonlinear Pendulum Mechanics"
+      category="Mechanics Research Laboratory"
+      isPlaying={isPlaying}
+      onTogglePlay={() => setIsPlaying(!isPlaying)}
+      onReset={handleReset}
+      timeScale={timeScale}
+      onChangeTimeScale={setTimeScale}
+      showVectors={showVectors}
+      onToggleVectors={() => setShowVectors(!showVectors)}
+      cameraPreset={cameraPreset}
+      onChangeCameraPreset={setCameraPreset}
+      onExportReport={handleExportPDF}
+      theoryContent={{
+        objective:
+          'Investigate simple harmonic and large-amplitude nonlinear oscillations of a simple pendulum. Quantify period dependence on string length, mass, and initial displacement angle, comparing theoretical approximations with Runge-Kutta (RK4) numerical integration.',
+        governingEquations: [
+          'Nonlinear equation of motion: d²θ/dt² + (b/mL)·dθ/dt + (g/L)·sin(θ) = 0',
+          'Small-angle approximation: T₀ = 2π √(L / g)',
+          'Borda large-angle series: T ≈ T₀ [1 + (1/16)θ₀² + (11/3072)θ₀⁴ + ...]',
+          'Energy conservation: E_total = ½ m (L dθ/dt)² + m g L (1 - cos θ)',
+        ],
+        procedureSteps: [
+          'Configure initial parameters (Length L, Bob Mass m, Angle θ₀) via the Controls panel.',
+          'Start simulation (SIMULATE) and observe the 3D apparatus, tension, and velocity vectors.',
+          'Examine the real-time telemetry stream and compare kinetic vs potential energy oscillations.',
+          'Note the zero-crossing period detector and verify whether period changes with mass vs length.',
+          'Click "Log Observation" to capture tabular data and export findings for laboratory report analysis.',
+        ],
+        apparatusList: [
+          'High-precision rotary optical encoder gantry',
+          'Tungsten-alloy calibrated spherical bob',
+          'Inextensible low-inertia suspension wire',
+          'Real-time optical velocity gate',
+        ],
+        realWorldApplication:
+          'Seismic isolators in skyscrapers, gravimeters for planetary oil exploration, and pendulum clocks (Foucault pendulum demonstrating Earth rotation).',
+      }}
+      viewport3D={
+        <Canvas
+          shadows
+          camera={{
+            position:
+              cameraPreset === 'front'
+                ? [0, 1.5, 6]
+                : cameraPreset === 'top'
+                ? [0, 7, 0.1]
+                : cameraPreset === 'instrument'
+                ? [0, 2.8, 1.5]
+                : [3.5, 2.5, 5],
+            fov: 48,
+            near: 0.1,
+            far: 100,
+          }}
+          className="w-full h-full"
+        >
+          <Pendulum3DViewport
+            length={length}
+            mass={mass}
+            theta={currentTheta}
+            tangentialVelocity={tangentialV}
+            tension={currentTension}
+            showVectors={showVectors}
+            cameraPreset={cameraPreset}
+            onAngleChange={(newRad) => {
+              const deg = Math.round((newRad * 180) / Math.PI);
+              setInitialAngleDeg(deg);
+            }}
+          />
+        </Canvas>
+      }
+      controlsPanel={
+        <div className="space-y-4 text-xs font-mono">
+          {/* Preset Planetary Gravities */}
+          <div className="bg-[rgba(248,250,252,0.9)] border border-blue-200 p-3 rounded-lg">
+            <span className="text-[10px] text-blue-600 font-semibold tracking-wider uppercase block mb-2">
+              GRAVITATIONAL FIELD (g)
+            </span>
+            <div className="grid grid-cols-3 gap-1.5 text-[10px]">
+              {[
+                { name: 'Earth', val: 9.81 },
+                { name: 'Moon', val: 1.62 },
+                { name: 'Mars', val: 3.72 },
+                { name: 'Jupiter', val: 24.79 },
+                { name: 'Micro-g', val: 0.5 },
+                { name: 'Vacuum 0g', val: 0.01 },
+              ].map((env) => (
+                <button
+                  key={env.name}
+                  onClick={() => setGravity(env.val)}
+                  className={`p-1.5 rounded border transition-colors ${
+                    gravity === env.val
+                      ? 'bg-cyan-950 text-blue-700 border-cyan-500/60 font-bold'
+                      : 'bg-slate-900/40 text-slate-500 border-slate-800 hover:text-slate-200'
+                  }`}
+                >
+                  {env.name}
+                </button>
+              ))}
             </div>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Harmonic oscillation period T = 2π√(L/g). Verify local gravitational field.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex gap-3 font-mono text-xs">
-          <span className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-cyan-300">
-            T = {theoreticalPeriod.toFixed(2)} s
-          </span>
-          <span className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-amber-300">
-            f = {frequency.toFixed(2)} Hz
-          </span>
-          <span className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-emerald-300">
-            g = {gravity} m/s²
-          </span>
-        </div>
-      </div>
-
-      {/* Main Workspace */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 h-[calc(100vh-210px)]">
-        {/* 3D Simulation Canvas */}
-        <div className="lg:col-span-3 liquid-glass rounded-3xl relative overflow-hidden border border-white/10 shadow-2xl bg-[#060911]">
-          <Canvas camera={{ position: [0, 1.5, 7.5], fov: 45 }}>
-            <PendulumScene
-              length={length}
-              gravity={gravity}
-              initialAngleDeg={initialAngle}
-              isPlaying={isPlaying}
-              onUpdateMetrics={(t, ang, vel) => setMetrics({ time: t, angle: ang, velocity: vel })}
-            />
-          </Canvas>
-
-          {/* Action Overlay */}
-          <div className="absolute top-4 left-4 flex gap-2.5">
-            <button
-              onClick={() => setIsPlaying(!isPlaying)}
-              className={`px-5 py-2.5 rounded-xl text-xs font-bold shadow-xl transition flex items-center gap-2 ${
-                isPlaying
-                  ? 'bg-amber-600 hover:bg-amber-500 text-white'
-                  : 'liquid-glass-button text-white'
-              }`}
-            >
-              {isPlaying ? '⏸ Pause Oscillations' : '▶ Release Bob'}
-            </button>
-            <button
-              onClick={() => {
-                setIsPlaying(false);
-                setMetrics({ time: 0, angle: initialAngle, velocity: 0 });
-              }}
-              className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs font-semibold transition"
-            >
-              ↺ Reset
-            </button>
           </div>
 
-          <div className="absolute bottom-4 left-4 liquid-glass px-4 py-2 rounded-xl text-xs font-mono text-slate-300 border border-white/10 flex items-center gap-4">
-            <span>Elapsed: <strong>{metrics.time.toFixed(2)}s</strong></span>
-            <span>Angle: <strong className="text-cyan-300">{metrics.angle.toFixed(1)}°</strong></span>
-            <span>Angular Speed: <strong className="text-indigo-300">{metrics.velocity.toFixed(2)} rad/s</strong></span>
-          </div>
-        </div>
-
-        {/* Controls Panel */}
-        <div className="space-y-4 flex flex-col justify-between overflow-y-auto liquid-glass p-6 rounded-3xl border border-white/10">
-          <div className="space-y-6">
-            <h2 className="text-sm font-bold text-white uppercase tracking-wider font-mono border-b border-white/10 pb-2">
-              Experimental Variables
-            </h2>
-
-            {/* String Length Slider */}
-            <div className="space-y-2">
-              <div className="flex justify-between text-xs">
-                <span className="text-slate-300 font-medium">String Length (L)</span>
-                <span className="font-mono text-cyan-400 font-bold">{length.toFixed(2)} m</span>
+          {/* Parameters Sliders */}
+          <div className="bg-[rgba(248,250,252,0.9)] border border-blue-200 p-3 rounded-lg space-y-3">
+            <div>
+              <div className="flex justify-between text-slate-700 mb-1">
+                <span className="text-[11px]">String Length (L)</span>
+                <span className="text-blue-600 font-bold">{length.toFixed(2)} m</span>
               </div>
               <input
                 type="range"
-                min="1.0"
-                max="4.5"
-                step="0.1"
+                min="0.4"
+                max="4.0"
+                step="0.05"
                 value={length}
-                disabled={isPlaying}
-                onChange={(e) => setLength(Number(e.target.value))}
-                className="w-full accent-cyan-500 cursor-pointer disabled:opacity-50"
+                onChange={(e) => setLength(parseFloat(e.target.value))}
+                className="w-full accent-blue-500 bg-slate-200 h-1.5 rounded-lg appearance-none cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] font-mono text-slate-500">
-                <span>1.0m (Short)</span>
-                <span>4.5m (Long)</span>
-              </div>
             </div>
 
-            {/* Initial Amplitude Angle */}
-            <div className="space-y-2">
-              <div className="flex justify-between text-xs">
-                <span className="text-slate-300 font-medium">Initial Displacement (θ)</span>
-                <span className="font-mono text-amber-400 font-bold">{initialAngle}°</span>
+            <div>
+              <div className="flex justify-between text-slate-700 mb-1">
+                <span className="text-[11px]">Bob Mass (m)</span>
+                <span className="text-blue-600 font-bold">{mass.toFixed(2)} kg</span>
+              </div>
+              <input
+                type="range"
+                min="0.1"
+                max="5.0"
+                step="0.1"
+                value={mass}
+                onChange={(e) => setMass(parseFloat(e.target.value))}
+                className="w-full accent-blue-500 bg-slate-200 h-1.5 rounded-lg appearance-none cursor-pointer"
+              />
+            </div>
+
+            <div>
+              <div className="flex justify-between text-slate-700 mb-1">
+                <span className="text-[11px]">Initial Angle (θ₀)</span>
+                <span className="text-blue-600 font-bold">{initialAngleDeg}°</span>
               </div>
               <input
                 type="range"
                 min="5"
-                max="45"
+                max="85"
                 step="1"
-                value={initialAngle}
-                disabled={isPlaying}
-                onChange={(e) => setInitialAngle(Number(e.target.value))}
-                className="w-full accent-amber-500 cursor-pointer disabled:opacity-50"
+                value={initialAngleDeg}
+                onChange={(e) => setInitialAngleDeg(parseInt(e.target.value))}
+                className="w-full accent-blue-500 bg-slate-200 h-1.5 rounded-lg appearance-none cursor-pointer"
               />
+              <span className="text-[9px] text-slate-500 block mt-0.5">
+                {initialAngleDeg > 20 ? '⚠️ Non-linear regime (θ > 20°)' : '✓ Small-angle linear regime'}
+              </span>
             </div>
 
-            {/* Planetary Gravity Buttons */}
-            <div className="space-y-2">
-              <span className="text-xs text-slate-300 font-medium block">Gravitational Field</span>
-              <div className="grid grid-cols-3 gap-1.5">
-                {[
-                  { label: 'Moon (1.6)', val: 1.62 },
-                  { label: 'Earth (9.8)', val: 9.8 },
-                  { label: 'Jupiter (24)', val: 24.8 },
-                ].map((g) => (
-                  <button
-                    key={g.label}
-                    onClick={() => setGravity(g.val)}
-                    disabled={isPlaying}
-                    className={`py-1.5 px-2 text-[10px] font-mono font-bold rounded-xl border transition ${
-                      gravity === g.val
-                        ? 'bg-indigo-600/30 border-indigo-500 text-indigo-300'
-                        : 'bg-white/5 border-white/5 text-slate-400 hover:bg-white/10'
-                    }`}
-                  >
-                    {g.label}
-                  </button>
-                ))}
+            <div>
+              <div className="flex justify-between text-slate-700 mb-1">
+                <span className="text-[11px]">Air Damping Coeff (b)</span>
+                <span className="text-blue-600 font-bold">{damping.toFixed(3)} N·s/m</span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="0.15"
+                step="0.005"
+                value={damping}
+                onChange={(e) => setDamping(parseFloat(e.target.value))}
+                className="w-full accent-blue-500 bg-slate-200 h-1.5 rounded-lg appearance-none cursor-pointer"
+              />
+            </div>
+          </div>
+
+          {/* Live Sensor Readouts */}
+          <div className="bg-[rgba(248,250,252,0.9)] border border-blue-200 p-3 rounded-lg space-y-2">
+            <span className="text-[10px] text-blue-600 font-semibold tracking-wider uppercase flex items-center gap-1.5">
+              <Gauge className="w-3.5 h-3.5" />
+              DIGITAL SENSOR INSTRUMENTS
+            </span>
+            <div className="grid grid-cols-2 gap-2 text-[11px]">
+              <div className="bg-[rgba(240,244,255,0.9)] p-2 rounded border border-slate-200">
+                <span className="text-slate-500 text-[9px] block">ANGULAR DISPLACEMENT</span>
+                <span className="text-blue-700 font-bold text-sm">
+                  {((currentTheta * 180) / Math.PI).toFixed(1)}°
+                </span>
+              </div>
+              <div className="bg-[rgba(240,244,255,0.9)] p-2 rounded border border-slate-200">
+                <span className="text-slate-500 text-[9px] block">TANGENTIAL VELOCITY</span>
+                <span className="text-blue-700 font-bold text-sm">
+                  {tangentialV.toFixed(2)} m/s
+                </span>
+              </div>
+              <div className="bg-[rgba(240,244,255,0.9)] p-2 rounded border border-slate-200">
+                <span className="text-slate-500 text-[9px] block">STRING TENSION (T)</span>
+                <span className="text-purple-600 font-bold text-sm">
+                  {currentTension.toFixed(2)} N
+                </span>
+              </div>
+              <div className="bg-[rgba(240,244,255,0.9)] p-2 rounded border border-slate-200">
+                <span className="text-slate-500 text-[9px] block">MEASURED PERIOD (T)</span>
+                <span className="text-emerald-600 font-bold text-sm">
+                  {tMeasured.toFixed(3)} s
+                </span>
               </div>
             </div>
 
-            {/* Mathematical Derivation Box */}
-            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 space-y-1.5 font-mono text-xs text-slate-300">
-              <p className="text-indigo-400 font-bold uppercase font-sans tracking-wide">
-                Pendulum Time Period Formula:
-              </p>
-              <p className="text-cyan-300 font-bold">T = 2π √(L / g)</p>
-              <p className="text-[11px] text-slate-400 font-sans mt-1">
-                Notice that mass does not affect time period — only length and gravitational field dictate oscillation rate.
-              </p>
+            {/* Error Analysis Badge */}
+            <div className="bg-cyan-950/30 border border-cyan-900/50 p-2 rounded flex justify-between items-center text-[10px]">
+              <span className="text-slate-500">Theoretical T₀: {tTheoretical.toFixed(3)}s</span>
+              <span className="text-emerald-400 font-bold">Δ: {currentPercentError.toFixed(2)}%</span>
             </div>
-          </div>
 
-          <div className="pt-3 border-t border-white/10">
-            <span className="text-[11px] text-slate-500 font-mono block">
-              Drag in 3D viewport to inspect harmonic restoring forces from any camera angle.
-            </span>
+            <button
+              onClick={handleLogObservation}
+              className="w-full flex items-center justify-center gap-1.5 py-2 bg-cyan-600/20 hover:bg-cyan-600/30 border border-cyan-500/50 text-cyan-200 rounded font-semibold transition-colors mt-2"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              LOG OBSERVATION TRIAL
+            </button>
           </div>
         </div>
-      </div>
-    </div>
+      }
+      telemetryPanel={
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 h-full">
+          {/* Displacement & Velocity Chart */}
+          <RealtimeTelemetryChart
+            title="OSCILLATION KINEMATICS"
+            data={telemetryHistory}
+            height={130}
+            series={[
+              { key: 'angleDeg', label: 'Angle θ (°)', color: '#38bdf8' },
+              { key: 'velocity', label: 'Velocity (m/s)', color: '#00f5d4' },
+            ]}
+          />
+
+          {/* Energy Conservation Chart */}
+          <RealtimeTelemetryChart
+            title="ENERGY CONSERVATION DYNAMICS"
+            data={telemetryHistory}
+            height={130}
+            series={[
+              { key: 'ke', label: 'Kinetic Ek (J)', color: '#38bdf8' },
+              { key: 'pe', label: 'Potential Ep (J)', color: '#a855f7' },
+              { key: 'te', label: 'Total E (J)', color: '#10b981' },
+            ]}
+          />
+        </div>
+      }
+    />
   );
 }

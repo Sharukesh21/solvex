@@ -6,7 +6,7 @@ Endpoints for browsing TN Physics content: chapters, topics, formulas, numerical
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
-from typing import List, Optional
+from typing import List, Optional, Any
 from pydantic import BaseModel, ConfigDict
 
 from backend.database import get_db
@@ -39,8 +39,8 @@ class FormulaOut(BaseModel):
     id: str
     formula_name: str
     formula: str
-    variables: Optional[list] = None
-    units: Optional[list] = None
+    variables: Optional[Any] = None
+    units: Optional[Any] = None
     usage: Optional[str] = None
     chapter_name: str
     student_class: int

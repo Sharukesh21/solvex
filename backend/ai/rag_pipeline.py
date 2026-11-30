@@ -99,6 +99,7 @@ def retrieve_context(
 
     # Secondary: DB / PgVector (if configured)
     try:
+        close_db = db is None  # FIX BUG-1: define close_db before the inner try block
         if db is None:
             db = SessionLocal()
 
@@ -206,14 +207,20 @@ async def generate_answer(
     except Exception as e:
         log.warning(f"RAG retrieval skipped or failed: {e}")
 
-    # Step 1b: Strict Grounding Check (Closed-Book Guardrail)
+    # Step 1b: Soft Grounding — if RAG finds no chunks, let Gemini answer anyway
+    # using an open TN Physics system prompt. This prevents spurious Out-of-Syllabus
+    # errors for valid topics whose embeddings were not indexed yet.
     if not context_data["context"] or context_data["retrieved"] == 0:
-        return {
-            "answer": "⚠️ **Out of Syllabus Notice**:\n\nThis concept is not found in your provided Tamil Nadu State Board Physics curriculum. SOLVEX operates under strict syllabus grounding and cannot answer questions outside your textbook chapters. Please ask a question related to Classes 6 through 12 physics.",
+        log.info(f"No RAG context found — using open-domain Gemini fallback for: {query[:60]}")
+        context_data = {
+            "context": (
+                "You are EV AI, an elite Tamil Nadu State Board Physics tutor (Classes 6-12). "
+                "No pre-indexed context was found for this query. "
+                "Answer comprehensively from your training knowledge, following the system prompt "
+                "structure exactly: thought block, definition, formula, variable breakdown, example, followups."
+            ),
             "sources": [],
-            "mode": mode,
-            "student_class": student_class,
-            "retrieved_chunks": 0,
+            "retrieved": 0,
         }
 
     # Step 1c: Deterministic Numerical Pre-computation (SymPy)
@@ -266,10 +273,19 @@ async def generate_answer(
         )
         answer = response.text
 
+    # Safety guard: Gemini may return None if the response was blocked.
+    # Ensure answer is always a valid string.
+    if not answer or not isinstance(answer, str):
+        answer = (
+            f"⚠️ The AI response was filtered or could not be generated for this query. "
+            f"Please try rephrasing your question about **{query.strip()[:60]}** or switch to a different mode."
+        )
+
     return {
         "answer": answer,
         "sources": context_data["sources"],
         "mode": mode,
         "student_class": student_class,
         "retrieved_chunks": context_data["retrieved"],
+        "confidence_level": "high" if context_data["retrieved"] >= 3 else "medium" if context_data["retrieved"] >= 1 else "low",
     }

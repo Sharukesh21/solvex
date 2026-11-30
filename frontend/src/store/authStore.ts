@@ -1,5 +1,13 @@
+/**
+ * Auth Store — EV
+ * ====================
+ * Persists user session and token in sessionStorage so page refresh (F5)
+ * does not log the student or teacher out. 
+ * sessionStorage is isolated per tab and cleared on tab close (safer than localStorage).
+ */
+
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { persist, createJSONStorage } from 'zustand/middleware';
 
 type UserRole = 'student' | 'teacher' | 'admin';
 
@@ -11,6 +19,7 @@ export interface User {
   role: UserRole;
   board?: string | null;
   student_class?: number | null;
+  is_onboarded?: boolean;
 }
 
 interface AuthState {
@@ -19,9 +28,11 @@ interface AuthState {
   isAuthenticated: boolean;
   login: (user: User, token: string) => void;
   logout: () => void;
+  setToken: (token: string) => void;
+  updateUser: (user: User) => void;
 }
 
-export const useAuthStore = create<AuthState>()(
+const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
       user: null,
@@ -29,9 +40,16 @@ export const useAuthStore = create<AuthState>()(
       isAuthenticated: false,
       login: (user, token) => set({ user, token, isAuthenticated: true }),
       logout: () => set({ user: null, token: null, isAuthenticated: false }),
+      setToken: (token) => set({ token, isAuthenticated: true }),
+      updateUser: (user) => set({ user }),
     }),
     {
-      name: 'auth-storage', // name of the item in the storage (must be unique)
+      name: 'ev-auth-session',
+      storage: createJSONStorage(() => sessionStorage),
+      // Persist user and token so F5 refresh preserves active login
+      partialize: (state) => ({ user: state.user, token: state.token, isAuthenticated: !!state.token }),
     }
   )
 );
+
+export { useAuthStore };

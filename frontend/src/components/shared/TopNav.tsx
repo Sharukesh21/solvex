@@ -24,42 +24,68 @@ export function TopNav() {
 
   return (
     <header className="sticky top-0 z-50 px-4 py-3 sm:px-8">
-      <div className="max-w-7xl mx-auto rounded-2xl liquid-glass px-5 py-3 flex items-center justify-between">
+      <div
+        className="max-w-7xl mx-auto px-5 py-3 flex items-center justify-between"
+        style={{
+          background: 'var(--dp-color-surface)',
+          borderRadius: 'var(--dp-radius-control)',
+          boxShadow: '0 8px 32px -4px rgba(56,49,57,0.12), inset 2px 2px 6px rgba(255,255,255,0.85), inset -2px -2px 6px rgba(56,49,57,0.08)',
+        }}
+      >
         {/* Brand */}
         <Link href="/dashboard" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-400 p-[1px] shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-            <div className="w-full h-full bg-slate-950/80 backdrop-blur-md rounded-[11px] flex items-center justify-center text-lg">
-              ⚛️
-            </div>
-          </div>
+          <img
+            src="/navbar-sidebar-logo.svg"
+            alt="EV Platform Logo"
+            className="w-10 h-10 object-contain rounded-xl flex-shrink-0 drop-shadow-sm"
+          />
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-extrabold text-base tracking-tight bg-gradient-to-r from-white via-indigo-100 to-cyan-300 bg-clip-text text-transparent">
-                SOLVEX
+              <span
+                className="font-extrabold text-base tracking-tight"
+                style={{ color: 'var(--dp-color-ink)' }}
+              >
+                EV
               </span>
-              <span className="px-1.5 py-0.5 text-[10px] font-mono tracking-wider font-semibold rounded-full bg-indigo-500/10 border border-indigo-400/30 text-indigo-300 uppercase">
+              <span
+                className="px-2 py-0.5 text-[10px] font-bold rounded-full uppercase"
+                style={{
+                  background: 'var(--dp-color-surface-warm)',
+                  color: 'var(--dp-color-ink)',
+                  boxShadow: 'inset 1px 1px 2px rgba(255,255,255,0.7)',
+                }}
+              >
                 Astra v2.5
               </span>
             </div>
-            <p className="text-[10px] text-slate-400 font-mono tracking-wide">
+            <p className="text-[10px] font-medium" style={{ color: 'var(--dp-color-ink-secondary)' }}>
               TN Board Physics Neural Hub
             </p>
           </div>
         </Link>
 
         {/* Floating Capsule Nav */}
-        <nav className="hidden md:flex items-center gap-1 bg-slate-900/60 border border-white/5 rounded-xl p-1.5 backdrop-blur-xl">
+        <nav
+          className="hidden md:flex items-center gap-1 p-1.5 rounded-full"
+          style={{
+            background: 'var(--dp-color-ground)',
+            boxShadow: 'inset 2px 2px 4px rgba(56,49,57,0.06), inset -2px -2px 4px rgba(255,255,255,0.8)',
+          }}
+        >
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all duration-200 ${
-                  isActive
-                    ? 'bg-gradient-to-r from-indigo-600/80 to-purple-600/80 text-white shadow-md shadow-indigo-500/20 border border-white/20'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
-                }`}
+                className="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all"
+                style={{
+                  background: isActive ? 'var(--dp-color-accent)' : 'transparent',
+                  color: 'var(--dp-color-ink)',
+                  boxShadow: isActive
+                    ? '0 3px 10px -2px rgba(56,49,57,0.18), inset 1px 1px 2px rgba(255,255,255,0.8), inset -1px -1px 2px rgba(56,49,57,0.1)'
+                    : 'none',
+                }}
               >
                 <span>{link.icon}</span>
                 <span>{link.label}</span>
@@ -70,13 +96,19 @@ export function TopNav() {
 
         {/* Right User Bar */}
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-900/40 border border-white/5">
-            <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <div
+            className="flex items-center gap-2.5 px-3 py-1.5 rounded-full"
+            style={{
+              background: 'var(--dp-color-ground)',
+              boxShadow: 'inset 1px 1px 3px rgba(255,255,255,0.8), inset -1px -1px 3px rgba(56,49,57,0.05)',
+            }}
+          >
+            <div className="w-2.5 h-2.5 rounded-full" style={{ background: '#2e7d32' }} />
             <div className="text-right">
-              <p className="text-xs font-bold text-slate-200 leading-none">
+              <p className="text-xs font-bold leading-none" style={{ color: 'var(--dp-color-ink)' }}>
                 {user?.full_name || user?.username || 'Student'}
               </p>
-              <p className="text-[10px] font-mono text-cyan-400 uppercase leading-tight mt-0.5">
+              <p className="text-[10px] uppercase font-semibold leading-tight mt-0.5" style={{ color: 'var(--dp-color-ink-secondary)' }}>
                 {user?.role || 'Guest'}
               </p>
             </div>
@@ -85,7 +117,7 @@ export function TopNav() {
           <button
             onClick={handleLogout}
             title="Sign Out"
-            className="px-3 py-1.5 text-xs font-medium rounded-xl text-rose-300 hover:text-white bg-rose-500/10 hover:bg-rose-600 border border-rose-500/20 hover:border-rose-500 transition-all duration-200"
+            className="clay-btn clay-btn-warm px-3.5 py-1.5 text-xs font-bold"
           >
             Sign Out
           </button>

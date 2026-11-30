@@ -38,15 +38,25 @@ def get_current_user(
     return user
 
 def get_current_active_admin(current_user: User = Depends(get_current_user)) -> User:
-    if current_user.role.upper() != "ADMIN":
+    role_str = current_user.role.value if hasattr(current_user.role, "value") else str(current_user.role)
+    if role_str.upper() != "ADMIN":
         raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN, detail="The user doesn't have enough privileges"
+            status_code=status.HTTP_403_FORBIDDEN, detail="Admin superuser privilege required"
         )
     return current_user
 
 def get_current_active_teacher(current_user: User = Depends(get_current_user)) -> User:
-    if current_user.role.upper() not in ["TEACHER", "ADMIN"]:
+    role_str = current_user.role.value if hasattr(current_user.role, "value") else str(current_user.role)
+    if role_str.upper() not in ["TEACHER", "ADMIN"]:
         raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN, detail="The user doesn't have enough privileges"
+            status_code=status.HTTP_403_FORBIDDEN, detail="Faculty or Admin privilege required"
+        )
+    return current_user
+
+def get_current_active_student(current_user: User = Depends(get_current_user)) -> User:
+    role_str = current_user.role.value if hasattr(current_user.role, "value") else str(current_user.role)
+    if role_str.upper() not in ["STUDENT", "TEACHER", "ADMIN"]:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail="Active student privilege required"
         )
     return current_user

@@ -1,49 +1,95 @@
-## Render.com Blueprint — SOLVEX Backend
-## Deploy by connecting your GitHub repo on render.com → New → Blueprint
+## Render.com Blueprint — EV AI Physics Intelligence Platform
+## Deploy: Connect GitHub repo on render.com → New → Blueprint
 
 services:
   - type: web
-    name: solvex-backend
+    name: evai-backend
     runtime: docker
     dockerfilePath: ./Dockerfile.backend
     dockerContext: .
-    plan: starter          # or "standard" for more RAM/CPU
+    plan: starter          # upgrade to "standard" for production traffic
     region: singapore      # closest to India
     healthCheckPath: /health
     envVars:
-      - key: GOOGLE_API_KEY
-        sync: false        # set manually in Render dashboard
-      - key: GEMINI_API_KEY
-        sync: false
+      # ── Database ──────────────────────────────────────────────────────────
+      - key: DATABASE_URL
+        fromDatabase:
+          name: evai-db
+          property: connectionString
+      - key: USE_LOCAL_SQLITE
+        value: "false"
+      - key: DB_POOL_SIZE
+        value: "10"
+      - key: DB_MAX_OVERFLOW
+        value: "20"
+      - key: DB_TRANSACTION_POOLER
+        value: "false"   # Render's internal Postgres does NOT use pgbouncer
+
+      # ── Redis ─────────────────────────────────────────────────────────────
+      - key: REDIS_URL
+        fromService:
+          name: evai-redis
+          type: redis
+          property: connectionString
+
+      # ── Auth & Security ───────────────────────────────────────────────────
       - key: SECRET_KEY
-        generateValue: true   # Render auto-generates a secure random value
+        generateValue: true   # Render auto-generates a cryptographically secure value
+      - key: JWT_SECRET
+        generateValue: true
       - key: ALGORITHM
         value: HS256
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
         value: "1440"
+
+      # ── AI ────────────────────────────────────────────────────────────────
+      - key: GEMINI_API_KEY
+        sync: false          # set manually in Render dashboard → Environment
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+
+      # ── OAuth (Priority 4: production redirect URIs must be registered) ───
+      # Register callback: https://evai-backend.onrender.com/api/auth/callback/google
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      # Register callback: https://evai-backend.onrender.com/api/auth/callback/github
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      # Register callback: https://evai-backend.onrender.com/api/auth/callback/microsoft
+      - key: MICROSOFT_CLIENT_ID
+        sync: false
+      - key: MICROSOFT_CLIENT_SECRET
+        sync: false
+
+      # ── URLs & CORS ───────────────────────────────────────────────────────
+      - key: FRONTEND_URL
+        value: "https://evai-physics.vercel.app"   # update to your Vercel URL
+      - key: BACKEND_URL
+        value: "https://evai-backend.onrender.com"
+      - key: ALLOWED_ORIGINS
+        value: "https://evai-physics.vercel.app,https://your-custom-domain.com"
+
+      # ── Environment ───────────────────────────────────────────────────────
       - key: ENVIRONMENT
         value: production
-      - key: DATABASE_URL
-        fromDatabase:
-          name: solvex-db
-          property: connectionString
-      - key: REDIS_URL
-        fromService:
-          name: solvex-redis
-          type: redis
-          property: connectionString
-      - key: ALLOWED_ORIGINS
-        value: "https://solvex.vercel.app,https://your-frontend-domain.com"
+      - key: TESTING
+        value: "false"
 
   - type: redis
-    name: solvex-redis
+    name: evai-redis
     plan: starter
     region: singapore
-    ipAllowList: []          # only allow internal connections
+    ipAllowList: []          # only allow internal Render service connections
 
 databases:
-  - name: solvex-db
+  - name: evai-db
     databaseName: physicsai
-    user: solvex
+    user: evai_admin
     plan: starter
     region: singapore

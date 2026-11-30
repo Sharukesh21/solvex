@@ -108,3 +108,57 @@ class PhysicsService:
             if ch["id"] == chapter_id or str(ch["chapter_number"]) == chapter_id:
                 return ch
         return None
+
+    @staticmethod
+    def list_formulas(db: Any, student_class: Optional[int] = None, chapter_number: Optional[int] = None, keyword: Optional[str] = None, skip: int = 0, limit: int = 50) -> List[dict]:
+        from backend.models.content import TNFormula, TNChapter
+        query = db.query(TNFormula).join(TNChapter)
+        if student_class:
+            query = query.filter(TNChapter.student_class == student_class)
+        if chapter_number:
+            query = query.filter(TNChapter.chapter_number == chapter_number)
+        if keyword:
+            query = query.filter(TNFormula.formula_name.ilike(f"%{keyword}%"))
+        
+        formulas = query.offset(skip).limit(limit).all()
+        results = []
+        for f in formulas:
+            results.append({
+                "id": str(f.id),
+                "formula_name": f.formula_name,
+                "formula": f.formula,
+                "variables": f.variables or [],
+                "units": f.units or [],
+                "usage": f.usage or "",
+                "chapter_name": f.chapter.chapter_name if f.chapter else "",
+                "student_class": f.chapter.student_class if f.chapter else 10
+            })
+        return results
+
+    @staticmethod
+    def list_numericals(db: Any, student_class: Optional[int] = None, chapter_number: Optional[int] = None, keyword: Optional[str] = None, skip: int = 0, limit: int = 50) -> List[dict]:
+        from backend.models.content import TNNumerical, TNChapter
+        query = db.query(TNNumerical).join(TNChapter)
+        if student_class:
+            query = query.filter(TNChapter.student_class == student_class)
+        if chapter_number:
+            query = query.filter(TNChapter.chapter_number == chapter_number)
+        if keyword:
+            query = query.filter(TNNumerical.question.ilike(f"%{keyword}%"))
+        
+        numericals = query.offset(skip).limit(limit).all()
+        results = []
+        for n in numericals:
+            results.append({
+                "id": str(n.id),
+                "question": n.question,
+                "difficulty": n.difficulty or "medium",
+                "given": n.given or [],
+                "formula": n.formula or "",
+                "solution": n.solution or "",
+                "answer": n.answer or "",
+                "chapter_name": n.chapter.chapter_name if n.chapter else "",
+                "student_class": n.chapter.student_class if n.chapter else 10
+            })
+        return results
+

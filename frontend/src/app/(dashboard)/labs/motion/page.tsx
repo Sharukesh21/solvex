@@ -1,268 +1,344 @@
 'use client';
 
-import { useState, useRef, useMemo } from 'react';
-import Link from 'next/link';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { ExperimentWorkspace } from '@/components/labs/ExperimentWorkspace';
+import { Motion3DViewport } from '@/components/labs/Motion3DViewport';
+import { RealtimeTelemetryChart, DataPoint } from '@/components/labs/RealtimeTelemetryChart';
+import { verletStep } from '@/lib/physics/integrators';
+import { Gauge, Sliders, Activity, Plus } from 'lucide-react';
 
-function MotionSimulation({
-  initialVelocity,
-  acceleration,
-  isPlaying,
-  resetSignal,
-  onUpdateReadout,
-}: {
-  initialVelocity: number;
-  acceleration: number;
-  isPlaying: boolean;
-  resetSignal: number;
-  onUpdateReadout: (pos: number, vel: number, time: number) => void;
-}) {
-  const ballRef = useRef<THREE.Mesh>(null);
-  const timeRef = useRef(0);
-  const trailRef = useRef<THREE.Line>(null);
-  const trailPoints = useRef<THREE.Vector3[]>([]);
+export default function MotionLabPage() {
+  // Parameters
+  const [initialVel, setInitialVel] = useState<number>(2.0); // m/s
+  const [thrustAccel, setThrustAccel] = useState<number>(1.5); // m/s^2
+  const [mass, setMass] = useState<number>(1.0); // kg
+  const [frictionMu, setFrictionMu] = useState<number>(0.05); // friction coefficient
+  const [inclineAngleDeg, setInclineAngleDeg] = useState<number>(0); // degrees
+  const [gravity, setGravity] = useState<number>(9.81);
+  const trackLength = 14.0; // meters
 
-  useFrame((_, delta) => {
-    if (!ballRef.current) return;
+  // Playback state
+  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [timeScale, setTimeScale] = useState<number>(1.0);
+  const [showVectors, setShowVectors] = useState<boolean>(true);
+  const [cameraPreset, setCameraPreset] = useState<'orbit' | 'front' | 'top' | 'instrument'>('orbit');
 
-    if (isPlaying) {
-      // Step simulation forward
-      timeRef.current += delta;
-      const t = timeRef.current;
-      // s = ut + 0.5 * a * t^2
-      const x = initialVelocity * t + 0.5 * acceleration * t * t;
-      const v = initialVelocity + acceleration * t;
+  // Dynamic simulation state
+  const [currentX, setCurrentX] = useState<number>(0);
+  const [currentV, setCurrentV] = useState<number>(2.0);
+  const [currentA, setCurrentA] = useState<number>(1.5);
+  const [simTime, setSimTime] = useState<number>(0);
 
-      ballRef.current.position.x = -6 + Math.min(x, 14);
-      onUpdateReadout(x, v, t);
+  // Telemetry buffer
+  const [telemetryHistory, setTelemetryHistory] = useState<DataPoint[]>([]);
 
-      // Record trail points
-      if (trailPoints.current.length < 150) {
-        trailPoints.current.push(new THREE.Vector3(ballRef.current.position.x, 0.4, 0));
-        if (trailRef.current) {
-          trailRef.current.geometry.setFromPoints(trailPoints.current);
-        }
-      }
-    }
+  // Simulation physics ref
+  const stateRef = useRef({
+    x: 0,
+    v: 2.0,
+    t: 0,
   });
 
-  // Handle reset
-  useMemo(() => {
-    timeRef.current = 0;
-    trailPoints.current = [];
-    if (ballRef.current) {
-      ballRef.current.position.x = -6;
-    }
-    if (trailRef.current) {
-      trailRef.current.geometry.setFromPoints([]);
-    }
-  }, [resetSignal, initialVelocity, acceleration]);
-
-  return (
-    <>
-      <ambientLight intensity={0.6} />
-      <directionalLight position={[10, 10, 5]} intensity={1.5} />
-      <pointLight position={[0, 4, 2]} intensity={0.8} />
-
-      {/* Track / Platform */}
-      <mesh position={[1, -0.1, 0]}>
-        <boxGeometry args={[16, 0.2, 3]} />
-        <meshStandardMaterial color="#0f172a" roughness={0.3} metalness={0.7} />
-      </mesh>
-
-      {/* Meter Marks on the track */}
-      {[-6, -4, -2, 0, 2, 4, 6, 8].map((mark, i) => (
-        <group key={i} position={[mark, 0.05, 1.2]}>
-          <mesh>
-            <boxGeometry args={[0.04, 0.05, 0.3]} />
-            <meshBasicMaterial color="#38bdf8" />
-          </mesh>
-          <Text position={[0, 0.2, 0]} color="#94a3b8" fontSize={0.25}>
-            {`${(mark + 6) * 2}m`}
-          </Text>
-        </group>
-      ))}
-
-      {/* Trajectory Trail */}
-      {/* @ts-ignore */}
-      <line ref={trailRef as any}>
-        <bufferGeometry />
-        <lineBasicMaterial color="#38bdf8" linewidth={3} />
-      </line>
-
-      {/* Moving Kinematic Ball */}
-      <mesh ref={ballRef} position={[-6, 0.4, 0]}>
-        <sphereGeometry args={[0.4, 32, 32]} />
-        <meshStandardMaterial
-          color="#06b6d4"
-          emissive="#0891b2"
-          emissiveIntensity={0.6}
-          roughness={0.2}
-          metalness={0.8}
-        />
-      </mesh>
-
-      {/* Grid Floor */}
-      <gridHelper args={[24, 24, '#334155', '#1e293b']} position={[0, -0.2, 0]} />
-      <OrbitControls maxPolarAngle={Math.PI / 2 + 0.1} />
-    </>
-  );
-}
-
-export default function MotionLab() {
-  const [initialVelocity, setInitialVelocity] = useState(2);
-  const [acceleration, setAcceleration] = useState(1);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [resetSignal, setResetSignal] = useState(0);
-
-  const [metrics, setMetrics] = useState({ distance: 0, velocity: 2, time: 0 });
-
-  const handleUpdate = (pos: number, vel: number, t: number) => {
-    setMetrics({ distance: pos, velocity: vel, time: t });
-  };
-
-  const resetSimulation = () => {
+  const handleReset = useCallback(() => {
     setIsPlaying(false);
-    setResetSignal((prev) => prev + 1);
-    setMetrics({ distance: 0, velocity: initialVelocity, time: 0 });
-  };
+    stateRef.current = { x: 0, v: initialVel, t: 0 };
+    setCurrentX(0);
+    setCurrentV(initialVel);
+    setCurrentA(thrustAccel);
+    setSimTime(0);
+    setTelemetryHistory([]);
+  }, [initialVel, thrustAccel]);
+
+  useEffect(() => {
+    handleReset();
+  }, [initialVel, thrustAccel, inclineAngleDeg, frictionMu, gravity, handleReset]);
+
+  // Verlet simulation loop (60 FPS)
+  useEffect(() => {
+    if (!isPlaying) return;
+
+    let animId: number;
+    let lastTimestamp = performance.now();
+
+    const loop = (timestamp: number) => {
+      const deltaSec = Math.min(0.05, (timestamp - lastTimestamp) / 1000) * timeScale;
+      lastTimestamp = timestamp;
+
+      const inclineRad = (inclineAngleDeg * Math.PI) / 180;
+      // Gravity along incline: g * sin(theta)
+      const gAlong = gravity * Math.sin(inclineRad);
+      // Normal force: g * cos(theta)
+      const fNormal = gravity * Math.cos(inclineRad);
+
+      const accelFn = (_x: number, v: number) => {
+        // Friction opposes motion
+        const frictionAcc = v > 0.001 ? -frictionMu * fNormal : v < -0.001 ? frictionMu * fNormal : 0;
+        return thrustAccel - gAlong + frictionAcc;
+      };
+
+      // 4 sub-steps per frame
+      const subSteps = 4;
+      const subDt = deltaSec / subSteps;
+      let { x, v, t } = stateRef.current;
+      let lastA = 0;
+
+      for (let s = 0; s < subSteps; s++) {
+        const step = verletStep(x, v, subDt, accelFn);
+        x = step.x;
+        v = step.v;
+        lastA = step.a;
+        t += subDt;
+
+        // Stop at track boundaries
+        if (x >= trackLength || x < 0) {
+          x = Math.max(0, Math.min(trackLength, x));
+          v = 0;
+          setIsPlaying(false);
+          break;
+        }
+      }
+
+      stateRef.current = { x, v, t };
+      setCurrentX(x);
+      setCurrentV(v);
+      setCurrentA(lastA);
+      setSimTime(t);
+
+      // Telemetry chart sample
+      setTelemetryHistory((prev) => {
+        const newPt: DataPoint = {
+          t: Number(t.toFixed(2)),
+          position: Number(x.toFixed(2)),
+          velocity: Number(v.toFixed(2)),
+          kineticEnergy: Number((0.5 * mass * v * v).toFixed(2)),
+          momentum: Number((mass * v).toFixed(2)),
+        };
+        const next = [...prev, newPt];
+        return next.length > 120 ? next.slice(-120) : next;
+      });
+
+      if (x < trackLength && x > 0) {
+        animId = requestAnimationFrame(loop);
+      }
+    };
+
+    animId = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(animId);
+  }, [isPlaying, thrustAccel, inclineAngleDeg, frictionMu, gravity, mass, timeScale, trackLength]);
 
   return (
-    <div className="space-y-4 max-w-7xl mx-auto">
-      {/* Top Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-4 rounded-2xl">
-        <div className="flex items-center gap-3">
-          <Link
-            href="/labs"
-            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition"
-          >
-            ← Labs Hub
-          </Link>
-          <h1 className="text-xl font-bold text-white flex items-center gap-2">
-            🚀 1D Kinematics & Acceleration 3D Lab
-          </h1>
-        </div>
-        <div className="flex gap-3 font-mono text-sm">
-          <span className="px-3 py-1 rounded-lg bg-slate-800 text-cyan-300 border border-cyan-900/50">
-            t = {metrics.time.toFixed(2)} s
-          </span>
-          <span className="px-3 py-1 rounded-lg bg-slate-800 text-emerald-300 border border-emerald-900/50">
-            v = {metrics.velocity.toFixed(2)} m/s
-          </span>
-          <span className="px-3 py-1 rounded-lg bg-slate-800 text-indigo-300 border border-indigo-900/50">
-            s = {metrics.distance.toFixed(2)} m
-          </span>
-        </div>
-      </div>
-
-      {/* Simulation Workspace */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 h-[calc(100vh-210px)]">
-        {/* 3D Canvas */}
-        <div className="lg:col-span-3 bg-slate-950 border border-slate-800 rounded-2xl relative overflow-hidden">
-          <Canvas camera={{ position: [0, 4, 11], fov: 45 }}>
-            <MotionSimulation
-              initialVelocity={initialVelocity}
-              acceleration={acceleration}
-              isPlaying={isPlaying}
-              resetSignal={resetSignal}
-              onUpdateReadout={handleUpdate}
-            />
-          </Canvas>
-
-          {/* Action Overlay */}
-          <div className="absolute top-4 left-4 flex gap-2">
-            <button
-              onClick={() => setIsPlaying(!isPlaying)}
-              className={`px-4 py-2 rounded-xl text-sm font-bold shadow-lg transition flex items-center gap-2 ${
-                isPlaying
-                  ? 'bg-amber-600 hover:bg-amber-500 text-white'
-                  : 'bg-emerald-600 hover:bg-emerald-500 text-white'
-              }`}
-            >
-              {isPlaying ? '⏸ Pause' : '▶ Start Run'}
-            </button>
-            <button
-              onClick={resetSimulation}
-              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition"
-            >
-              ↺ Reset
-            </button>
+    <ExperimentWorkspace
+      title="Linear Kinematics & Air Track Dynamics"
+      category="Mechanics & Ballistics"
+      isPlaying={isPlaying}
+      onTogglePlay={() => setIsPlaying(!isPlaying)}
+      onReset={handleReset}
+      timeScale={timeScale}
+      onChangeTimeScale={setTimeScale}
+      showVectors={showVectors}
+      onToggleVectors={() => setShowVectors(!showVectors)}
+      cameraPreset={cameraPreset}
+      onChangeCameraPreset={setCameraPreset}
+      theoryContent={{
+        objective:
+          'Investigate 1D uniformly accelerated motion along an air track. Verify kinematic equations s = ut + ½at² and v² = u² + 2as, while accounting for track incline angles and kinetic friction.',
+        governingEquations: [
+          'First kinematic equation: v = u + a·t',
+          'Second kinematic equation: s = u·t + ½·a·t²',
+          'Third kinematic equation: v² = u² + 2·a·s',
+          'Incline plane acceleration: a = a_applied - g·sin(θ) - μ_k·g·cos(θ)',
+          'Momentum: p = m · v',
+          'Kinetic energy: E_k = ½ · m · v²',
+        ],
+        procedureSteps: [
+          'Set initial velocity u and thrust acceleration a using the sliders.',
+          'Start simulation (SIMULATE) and observe the glider passing through the optical photogates.',
+          'Introduce a track incline (θ > 0) to simulate gravitational deceleration ramps.',
+          'Verify that kinetic energy scales quadratically with velocity (Ek ∝ v²).',
+        ],
+        apparatusList: [
+          'Linear precision extruded aluminum air track (14m)',
+          'Dual infrared photogate timing gates',
+          'Air cushion blower reducing friction to μ < 0.01',
+          'Precision digital millisecond timer',
+        ],
+        realWorldApplication:
+          'Hyperloop vacuum train acceleration, aircraft carrier electromagnetic catapult launch systems, and vehicular braking distance safety standards.',
+      }}
+      viewport3D={
+        <Canvas
+          shadows
+          camera={{
+            position:
+              cameraPreset === 'top'
+                ? [0, 16, 0.1]
+                : cameraPreset === 'front'
+                ? [0, 2, 14]
+                : [6, 6, 10],
+            fov: 50,
+            near: 0.1,
+            far: 100,
+          }}
+          className="w-full h-full"
+        >
+          <Motion3DViewport
+            positionX={currentX}
+            velocity={currentV}
+            acceleration={currentA}
+            trackLength={trackLength}
+            inclineAngleDeg={inclineAngleDeg}
+            showVectors={showVectors}
+            cameraPreset={cameraPreset}
+          />
+        </Canvas>
+      }
+      controlsPanel={
+        <div className="space-y-4 text-xs font-mono">
+          {/* Gravitational Presets */}
+          <div className="bg-[rgba(248,250,252,0.9)] border border-blue-200 p-3 rounded-lg">
+            <span className="text-[10px] text-blue-600 font-semibold tracking-wider uppercase block mb-2">
+              GRAVITATIONAL PRESET
+            </span>
+            <div className="grid grid-cols-3 gap-1.5 text-[10px]">
+              {[
+                { name: 'Earth', val: 9.81 },
+                { name: 'Moon', val: 1.62 },
+                { name: 'Mars', val: 3.72 },
+              ].map((p) => (
+                <button
+                  key={p.name}
+                  onClick={() => setGravity(p.val)}
+                  className={`p-1.5 rounded border transition-colors ${
+                    gravity === p.val
+                      ? 'bg-cyan-950 text-blue-700 border-cyan-500/60 font-bold'
+                      : 'bg-slate-900/40 text-slate-500 border-slate-800 hover:text-slate-200'
+                  }`}
+                >
+                  {p.name}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
 
-        {/* Controls */}
-        <div className="space-y-4 flex flex-col justify-between overflow-y-auto bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-          <div className="space-y-6">
-            <h2 className="text-lg font-bold text-white border-b border-slate-800 pb-2">
-              Motion Variables
-            </h2>
-
-            {/* Initial Velocity */}
-            <div className="space-y-2">
-              <div className="flex justify-between text-sm">
-                <span className="text-slate-300 font-medium">Initial Velocity (u)</span>
-                <span className="font-mono text-cyan-400 font-bold">{initialVelocity} m/s</span>
+          {/* Sliders */}
+          <div className="bg-[rgba(248,250,252,0.9)] border border-blue-200 p-3 rounded-lg space-y-3">
+            <div>
+              <div className="flex justify-between text-slate-700 mb-1">
+                <span className="text-[11px]">Initial Velocity (u)</span>
+                <span className="text-blue-600 font-bold">{initialVel.toFixed(1)} m/s</span>
               </div>
               <input
                 type="range"
                 min="0"
                 max="8"
                 step="0.5"
-                value={initialVelocity}
-                disabled={isPlaying}
-                onChange={(e) => {
-                  setInitialVelocity(Number(e.target.value));
-                  resetSimulation();
-                }}
-                className="w-full accent-cyan-500 cursor-pointer disabled:opacity-50"
+                value={initialVel}
+                onChange={(e) => setInitialVel(parseFloat(e.target.value))}
+                className="w-full accent-blue-500 bg-slate-200 h-1.5 rounded-lg appearance-none cursor-pointer"
               />
             </div>
 
-            {/* Acceleration */}
-            <div className="space-y-2">
-              <div className="flex justify-between text-sm">
-                <span className="text-slate-300 font-medium">Acceleration (a)</span>
-                <span className="font-mono text-indigo-400 font-bold">{acceleration} m/s²</span>
+            <div>
+              <div className="flex justify-between text-slate-700 mb-1">
+                <span className="text-[11px]">Thrust Accel (a)</span>
+                <span className="text-blue-600 font-bold">{thrustAccel.toFixed(1)} m/s²</span>
               </div>
               <input
                 type="range"
-                min="-2"
-                max="4"
+                min="-5"
+                max="5"
                 step="0.5"
-                value={acceleration}
-                disabled={isPlaying}
-                onChange={(e) => {
-                  setAcceleration(Number(e.target.value));
-                  resetSimulation();
-                }}
-                className="w-full accent-indigo-500 cursor-pointer disabled:opacity-50"
+                value={thrustAccel}
+                onChange={(e) => setThrustAccel(parseFloat(e.target.value))}
+                className="w-full accent-blue-500 bg-slate-200 h-1.5 rounded-lg appearance-none cursor-pointer"
               />
             </div>
 
-            {/* Kinematic Equations */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-              <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                Active Equations of Motion
-              </h3>
-              <p className="font-mono text-xs text-slate-300">
-                1. v = u + at
-              </p>
-              <p className="font-mono text-xs text-slate-300">
-                2. s = ut + ½ at²
-              </p>
-              <p className="font-mono text-xs text-slate-300">
-                3. v² = u² + 2as
-              </p>
+            <div>
+              <div className="flex justify-between text-slate-700 mb-1">
+                <span className="text-[11px]">Incline Angle (θ)</span>
+                <span className="text-amber-600 font-bold">{inclineAngleDeg}°</span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="30"
+                step="1"
+                value={inclineAngleDeg}
+                onChange={(e) => setInclineAngleDeg(parseInt(e.target.value))}
+                className="w-full accent-amber-500 bg-slate-200 h-1.5 rounded-lg appearance-none cursor-pointer"
+              />
+            </div>
+
+            <div>
+              <div className="flex justify-between text-slate-700 mb-1">
+                <span className="text-[11px]">Friction Coeff (μ_k)</span>
+                <span className="text-purple-600 font-bold">{frictionMu.toFixed(3)}</span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="0.2"
+                step="0.01"
+                value={frictionMu}
+                onChange={(e) => setFrictionMu(parseFloat(e.target.value))}
+                className="w-full accent-purple-500 bg-slate-200 h-1.5 rounded-lg appearance-none cursor-pointer"
+              />
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400">
-            Set initial variables, then press <strong>Start Run</strong> to view position tracing in real time.
+          {/* Sensor Readouts */}
+          <div className="bg-[rgba(248,250,252,0.9)] border border-blue-200 p-3 rounded-lg space-y-2">
+            <span className="text-[10px] text-blue-600 font-semibold tracking-wider uppercase flex items-center gap-1.5">
+              <Gauge className="w-3.5 h-3.5" />
+              OPTICAL TRACK TELEMETRY
+            </span>
+            <div className="grid grid-cols-2 gap-2 text-[11px]">
+              <div className="bg-[rgba(240,244,255,0.9)] p-2 rounded border border-slate-200">
+                <span className="text-slate-500 text-[9px] block">POSITION (X)</span>
+                <span className="text-blue-700 font-bold text-sm">{currentX.toFixed(2)} m</span>
+              </div>
+              <div className="bg-[rgba(240,244,255,0.9)] p-2 rounded border border-slate-200">
+                <span className="text-slate-500 text-[9px] block">VELOCITY (V)</span>
+                <span className="text-blue-700 font-bold text-sm">{currentV.toFixed(2)} m/s</span>
+              </div>
+              <div className="bg-[rgba(240,244,255,0.9)] p-2 rounded border border-slate-200">
+                <span className="text-slate-500 text-[9px] block">ACCELERATION (A)</span>
+                <span className="text-amber-600 font-bold text-sm">{currentA.toFixed(2)} m/s²</span>
+              </div>
+              <div className="bg-[rgba(240,244,255,0.9)] p-2 rounded border border-slate-200">
+                <span className="text-slate-500 text-[9px] block">KINETIC ENERGY</span>
+                <span className="text-emerald-600 font-bold text-sm">
+                  {(0.5 * mass * currentV * currentV).toFixed(2)} J
+                </span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
+      }
+      telemetryPanel={
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 h-full">
+          <RealtimeTelemetryChart
+            title="POSITION & VELOCITY TRAJECTORY"
+            data={telemetryHistory}
+            height={130}
+            series={[
+              { key: 'position', label: 'Position (m)', color: '#38bdf8' },
+              { key: 'velocity', label: 'Velocity (m/s)', color: '#00f5d4' },
+            ]}
+          />
+          <RealtimeTelemetryChart
+            title="MOMENTUM & KINETIC ENERGY STREAM"
+            data={telemetryHistory}
+            height={130}
+            series={[
+              { key: 'kineticEnergy', label: 'Kinetic Ek (J)', color: '#a855f7' },
+              { key: 'momentum', label: 'Momentum p (kg·m/s)', color: '#f59e0b' },
+            ]}
+          />
+        </div>
+      }
+    />
   );
 }

@@ -64,6 +64,11 @@ data/users.json
 users.json
 clone_database.json
 
+# Large Raw PDFs (GitHub rejects files > 100MB; keep extracted JSONs in data/)
+img/*.pdf
+img/**/*.pdf
+*.pdf
+
 # IDEs and Editors
 .vscode/
 .idea/
@@ -73,3 +78,6 @@ clone_database.json
 # OS files
 .DS_Store
 Thumbs.db
+
+# SQLite database
+antigravity.db*

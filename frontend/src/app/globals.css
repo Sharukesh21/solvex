@@ -7,118 +7,485 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: "Claymorphism Instrument", "Instrument Sans", sans-serif;
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: "Claymorphism Instrument", "Instrument Sans", sans-serif;
 }
 
+/* ── Claymorphism Design Tokens ───────────────────────────────────────── */
 :root {
-  --background: #0B3037;
-  --foreground: #F0FDFA;
+  /* Authoritative color tokens */
+  --dp-color-ground:          #f1f2fa;
+  --dp-color-ink:             #383139;
+  --dp-color-ink-secondary:   #48404b;
+  --dp-color-accent:          #f6a3ca;
+  --dp-color-surface-support: #c0efdc;
+  --dp-color-surface-compare: #ded0f9;
+  --dp-color-surface-warm:    #f9e7a8;
+  --dp-color-surface-cool:    #c5e5fb;
+  --dp-color-surface:         #fffdf7;
+
+  /* Typography */
+  --dp-typography-face:            "Claymorphism Instrument", "Instrument Sans", sans-serif;
+  --dp-typography-body:            16px;
+  --dp-typography-small:           15px;
+  --dp-typography-metadata:        13px;
+  --dp-typography-caption:         12px;
+  --dp-typography-reading-leading: 1.55;
+  --dp-typography-emphasis:        700;
+
+  /* Spacing */
+  --dp-spacing-gap:           24px;
+  --dp-spacing-gap-compact:   20px;
+  --dp-spacing-paragraph-gap: 18px;
+
+  /* Radii */
+  --dp-radius-surface:    38px;
+  --dp-radius-tray:       70px;
+  --dp-radius-control:    999px;
+  --dp-radius-disclosure: 25px;
+
+  /* Focus */
+  --dp-border-focus-width: 3px;
+
+  /* Motion */
+  --dp-motion-interaction: 180ms;
+
+  /* Legacy compatibility vars — keep bento aliases for unchanged pages */
+  --background: var(--dp-color-ground);
+  --foreground: var(--dp-color-ink);
+  --bento-bg:           var(--dp-color-ground);
+  --bento-sidebar:      var(--dp-color-surface);
+  --bento-card-base:    var(--dp-color-surface);
+  --bento-card-elevated:var(--dp-color-surface);
+  --bento-card-subtle:  var(--dp-color-ground);
+  --bento-border:       rgba(56, 49, 57, 0.10);
+  --bento-border-hover: rgba(56, 49, 57, 0.22);
+  --bento-cream:        var(--dp-color-surface);
+  --bento-lavender:     var(--dp-color-surface-compare);
+  --bento-peach:        var(--dp-color-surface-warm);
+  --bento-mint:         var(--dp-color-surface-support);
+  --bento-rose:         var(--dp-color-accent);
+  --bento-sky:          var(--dp-color-surface-cool);
 }
 
-/* Base Body Styles — Deep Teal Silk Gradient Palette (#134E5E -> #0B3037) */
+/* ── Claymorphism Body Base ───────────────────────────────────────────── */
 body {
-  background-color: #0B3037;
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(19, 78, 94, 0.45) 0px, transparent 60%),
-    radial-gradient(at 100% 0%, rgba(15, 60, 70, 0.35) 0px, transparent 55%),
-    radial-gradient(at 50% 50%, rgba(11, 48, 55, 0.40) 0px, transparent 70%),
-    radial-gradient(at 100% 100%, rgba(19, 78, 94, 0.50) 0px, transparent 60%),
-    linear-gradient(180deg, #134E5E 0%, #0B3037 100%);
-  background-attachment: fixed;
-  color: #E6F4F1;
+  background-color: var(--dp-color-ground);
+  color: var(--dp-color-ink);
   min-height: 100vh;
   overflow-x: hidden;
+  font-family: var(--dp-typography-face);
+  font-size: var(--dp-typography-body);
+  line-height: var(--dp-typography-reading-leading);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-/* Modern Minimalist Scrollbar */
+/* ── Claymorphism Scrollbar ───────────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;
 }
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(45, 212, 191, 0.15);
+  background: rgba(246, 163, 202, 0.30);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(45, 212, 191, 0.35);
+  background: rgba(246, 163, 202, 0.55);
 }
 
-/* Glassmorphism & Liquid Glass Utility Layer (SOLVEX Deep Teal Silk) */
+/* ── Claymorphism Core Utilities ──────────────────────────────────────── */
 @layer utilities {
+  /* Clay shadow recipe: outer drop + upper-left inset highlight + lower-right inset shadow */
+  .clay-shadow {
+    box-shadow:
+      0 8px 32px -4px rgba(56, 49, 57, 0.18),
+      0 2px 8px -2px rgba(56, 49, 57, 0.10),
+      inset 2px 2px 6px rgba(255, 255, 255, 0.70),
+      inset -2px -2px 6px rgba(56, 49, 57, 0.12);
+  }
+  .clay-shadow-sm {
+    box-shadow:
+      0 4px 16px -4px rgba(56, 49, 57, 0.14),
+      inset 1px 1px 4px rgba(255, 255, 255, 0.65),
+      inset -1px -1px 4px rgba(56, 49, 57, 0.10);
+  }
+  .clay-shadow-lg {
+    box-shadow:
+      0 16px 56px -8px rgba(56, 49, 57, 0.22),
+      0 4px 16px -4px rgba(56, 49, 57, 0.12),
+      inset 3px 3px 10px rgba(255, 255, 255, 0.72),
+      inset -3px -3px 10px rgba(56, 49, 57, 0.14);
+  }
+  .clay-shadow-pressed {
+    box-shadow:
+      0 2px 8px -2px rgba(56, 49, 57, 0.14),
+      inset 2px 2px 6px rgba(56, 49, 57, 0.14),
+      inset -1px -1px 3px rgba(255, 255, 255, 0.55);
+  }
+
+  /* Tray (large shared container) */
+  .clay-tray {
+    background: var(--dp-color-surface);
+    border-radius: var(--dp-radius-tray);
+    padding: var(--dp-spacing-gap);
+  }
+
+  /* Cushion (medium card / bento cell) */
+  .clay-cushion         { background: var(--dp-color-surface);         border-radius: var(--dp-radius-surface); padding: var(--dp-spacing-gap); }
+  .clay-cushion-accent  { background: var(--dp-color-accent);          border-radius: var(--dp-radius-surface); padding: var(--dp-spacing-gap); }
+  .clay-cushion-support { background: var(--dp-color-surface-support); border-radius: var(--dp-radius-surface); padding: var(--dp-spacing-gap); }
+  .clay-cushion-compare { background: var(--dp-color-surface-compare); border-radius: var(--dp-radius-surface); padding: var(--dp-spacing-gap); }
+  .clay-cushion-warm    { background: var(--dp-color-surface-warm);    border-radius: var(--dp-radius-surface); padding: var(--dp-spacing-gap); }
+  .clay-cushion-cool    { background: var(--dp-color-surface-cool);    border-radius: var(--dp-radius-surface); padding: var(--dp-spacing-gap); }
+
+  /* Clay pill buttons */
+  .clay-btn {
+    font-family: var(--dp-typography-face);
+    font-weight: var(--dp-typography-emphasis);
+    font-size: var(--dp-typography-small);
+    border-radius: var(--dp-radius-control);
+    padding: 0.6em 1.5em;
+    border: none;
+    cursor: pointer;
+    transition: transform var(--dp-motion-interaction) ease, box-shadow var(--dp-motion-interaction) ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    color: var(--dp-color-ink);
+    background: var(--dp-color-accent);
+    box-shadow:
+      0 6px 20px -4px rgba(56, 49, 57, 0.20),
+      inset 2px 2px 5px rgba(255, 255, 255, 0.72),
+      inset -2px -2px 5px rgba(56, 49, 57, 0.14);
+  }
+  .clay-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 10px 28px -4px rgba(56, 49, 57, 0.24),
+      inset 2px 2px 5px rgba(255, 255, 255, 0.72),
+      inset -2px -2px 5px rgba(56, 49, 57, 0.14);
+  }
+  .clay-btn:active {
+    transform: translateY(1px);
+    box-shadow:
+      0 2px 8px -2px rgba(56, 49, 57, 0.14),
+      inset 3px 3px 7px rgba(56, 49, 57, 0.14),
+      inset -1px -1px 3px rgba(255, 255, 255, 0.55);
+  }
+  .clay-btn:focus-visible {
+    outline: var(--dp-border-focus-width) solid var(--dp-color-ink);
+    outline-offset: 3px;
+  }
+  .clay-btn-surface {
+    background: var(--dp-color-surface);
+    color: var(--dp-color-ink);
+    box-shadow:
+      0 6px 20px -4px rgba(56, 49, 57, 0.18),
+      inset 2px 2px 5px rgba(255, 255, 255, 0.72),
+      inset -2px -2px 5px rgba(56, 49, 57, 0.12);
+  }
+  .clay-btn-surface:hover  { transform: translateY(-2px); }
+  .clay-btn-surface:active { transform: translateY(1px); }
+  .clay-btn-surface:focus-visible { outline: var(--dp-border-focus-width) solid var(--dp-color-ink); outline-offset: 3px; }
+  .clay-btn-support { background: var(--dp-color-surface-support); color: var(--dp-color-ink); }
+  .clay-btn-compare { background: var(--dp-color-surface-compare); color: var(--dp-color-ink); }
+  .clay-btn-warm    { background: var(--dp-color-surface-warm);    color: var(--dp-color-ink); }
+  .clay-btn-cool    { background: var(--dp-color-surface-cool);    color: var(--dp-color-ink); }
+
+  /* Ink text helpers */
+  .clay-ink   { color: var(--dp-color-ink); }
+  .clay-ink-2 { color: var(--dp-color-ink-secondary); }
+
+  /* Input fields */
+  .clay-input {
+    background: var(--dp-color-surface);
+    border: none;
+    border-radius: 20px;
+    padding: 0.65em 1.1em;
+    font-family: var(--dp-typography-face);
+    font-size: var(--dp-typography-small);
+    color: var(--dp-color-ink);
+    box-shadow:
+      inset 2px 2px 6px rgba(56, 49, 57, 0.12),
+      inset -1px -1px 4px rgba(255, 255, 255, 0.70);
+    outline: none;
+    transition: box-shadow var(--dp-motion-interaction) ease;
+  }
+  .clay-input::placeholder { color: var(--dp-color-ink-secondary); opacity: 0.55; }
+  .clay-input:focus {
+    box-shadow:
+      inset 2px 2px 8px rgba(56, 49, 57, 0.15),
+      inset -1px -1px 4px rgba(255, 255, 255, 0.70),
+      0 0 0 var(--dp-border-focus-width) var(--dp-color-ink);
+  }
+
+  /* Select dropdowns */
+  .clay-select {
+    background: var(--dp-color-surface);
+    border: none;
+    border-radius: 20px;
+    padding: 0.5em 2em 0.5em 1em;
+    font-family: var(--dp-typography-face);
+    font-size: var(--dp-typography-metadata);
+    color: var(--dp-color-ink);
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23383139' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75em center;
+    box-shadow:
+      inset 2px 2px 5px rgba(56, 49, 57, 0.11),
+      inset -1px -1px 3px rgba(255, 255, 255, 0.65);
+    cursor: pointer;
+    outline: none;
+  }
+  .clay-select:focus {
+    box-shadow:
+      inset 2px 2px 6px rgba(56, 49, 57, 0.14),
+      inset -1px -1px 3px rgba(255, 255, 255, 0.65),
+      0 0 0 var(--dp-border-focus-width) var(--dp-color-ink);
+  }
+
+  /* Bento card aliases → clay */
+  .bento-card {
+    background: var(--dp-color-surface);
+    border: none;
+    border-radius: var(--dp-radius-surface);
+    box-shadow:
+      0 8px 32px -4px rgba(56, 49, 57, 0.14),
+      inset 2px 2px 6px rgba(255, 255, 255, 0.70),
+      inset -2px -2px 6px rgba(56, 49, 57, 0.10);
+    transition: transform var(--dp-motion-interaction) ease, box-shadow var(--dp-motion-interaction) ease;
+    color: var(--dp-color-ink);
+  }
+  .bento-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 14px 40px -6px rgba(56, 49, 57, 0.18),
+      inset 2px 2px 6px rgba(255, 255, 255, 0.70),
+      inset -2px -2px 6px rgba(56, 49, 57, 0.10);
+  }
+  .bento-card-subtle {
+    background: var(--dp-color-ground);
+    border: none;
+    border-radius: var(--dp-radius-surface);
+    box-shadow:
+      inset 2px 2px 5px rgba(255, 255, 255, 0.60),
+      inset -1px -1px 4px rgba(56, 49, 57, 0.08);
+    color: var(--dp-color-ink);
+  }
+  .bento-card-tint-cream    { background: var(--dp-color-surface);         color: var(--dp-color-ink); border: none; }
+  .bento-card-tint-lavender { background: var(--dp-color-surface-compare); color: var(--dp-color-ink); border: none; }
+  .bento-card-tint-peach    { background: var(--dp-color-surface-warm);    color: var(--dp-color-ink); border: none; }
+  .bento-card-tint-mint     { background: var(--dp-color-surface-support); color: var(--dp-color-ink); border: none; }
+  .bento-card-tint-rose     { background: var(--dp-color-accent);          color: var(--dp-color-ink); border: none; }
+  .bento-card-tint-sky      { background: var(--dp-color-surface-cool);    color: var(--dp-color-ink); border: none; }
+
+  /* Glass aliases → clay surface */
   .astra-glass {
-    background: rgba(11, 48, 55, 0.65);
-    backdrop-filter: blur(28px) saturate(180%);
-    -webkit-backdrop-filter: blur(28px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    box-shadow: 0 20px 50px -15px rgba(3, 18, 22, 0.6), inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
+    background: var(--dp-color-surface);
+    border: none;
+    box-shadow:
+      0 8px 32px -4px rgba(56, 49, 57, 0.14),
+      inset 2px 2px 6px rgba(255, 255, 255, 0.70),
+      inset -2px -2px 6px rgba(56, 49, 57, 0.10);
   }
-
   .astra-card {
-    background: rgba(14, 56, 66, 0.55);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 10px 25px -10px rgba(3, 18, 22, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    background: var(--dp-color-surface);
+    border: none;
+    border-radius: var(--dp-radius-surface);
+    box-shadow:
+      0 6px 24px -4px rgba(56, 49, 57, 0.14),
+      inset 2px 2px 5px rgba(255, 255, 255, 0.68),
+      inset -2px -2px 5px rgba(56, 49, 57, 0.10);
+    transition: transform var(--dp-motion-interaction) ease;
+    color: var(--dp-color-ink);
   }
-
-  .astra-card:hover {
-    background: rgba(19, 78, 94, 0.75);
-    border-color: rgba(45, 212, 191, 0.35);
-    box-shadow: 0 15px 35px -5px rgba(19, 78, 94, 0.4);
-    transform: translateY(-1px);
-  }
-
+  .astra-card:hover { transform: translateY(-2px); }
   .liquid-glass {
-    background: rgba(11, 48, 55, 0.6);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    box-shadow: 0 8px 32px 0 rgba(3, 18, 22, 0.45), inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+    background: var(--dp-color-surface);
+    border: none;
+    box-shadow:
+      0 8px 30px -4px rgba(56, 49, 57, 0.14),
+      inset 2px 2px 6px rgba(255, 255, 255, 0.70),
+      inset -2px -2px 6px rgba(56, 49, 57, 0.10);
   }
-
   .liquid-glass-card {
-    background: rgba(11, 48, 55, 0.55);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 10px 30px -10px rgba(3, 18, 22, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    background: var(--dp-color-surface);
+    border: none;
+    border-radius: var(--dp-radius-surface);
+    box-shadow:
+      0 6px 20px -4px rgba(56, 49, 57, 0.14),
+      inset 2px 2px 5px rgba(255, 255, 255, 0.68),
+      inset -2px -2px 5px rgba(56, 49, 57, 0.10);
+    color: var(--dp-color-ink);
   }
-
-  .liquid-glass-card:hover {
-    background: rgba(19, 78, 94, 0.7);
-    border-color: rgba(45, 212, 191, 0.3);
-    box-shadow: 0 15px 35px -10px rgba(19, 78, 94, 0.35);
-    transform: translateY(-1px);
-  }
-
+  .liquid-glass-card:hover { transform: translateY(-2px); }
   .liquid-glass-button {
-    background: linear-gradient(135deg, #134E5E 0%, #0B3037 100%);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(45, 212, 191, 0.25);
-    box-shadow: 0 4px 15px 0 rgba(11, 48, 55, 0.5), inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    background: var(--dp-color-accent);
+    border: none;
+    border-radius: var(--dp-radius-control);
+    box-shadow:
+      0 4px 14px -4px rgba(56, 49, 57, 0.18),
+      inset 2px 2px 4px rgba(255, 255, 255, 0.70),
+      inset -1px -1px 3px rgba(56, 49, 57, 0.12);
+    transition: transform var(--dp-motion-interaction) ease, box-shadow var(--dp-motion-interaction) ease;
+    color: var(--dp-color-ink);
+    font-weight: 700;
   }
-
   .liquid-glass-button:hover {
-    background: linear-gradient(135deg, #186074 0%, #0F3E48 100%);
-    border-color: rgba(45, 212, 191, 0.45);
-    box-shadow: 0 6px 20px 0 rgba(45, 212, 191, 0.25), inset 0 1px 1px 0 rgba(255, 255, 255, 0.35);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow:
+      0 8px 22px -4px rgba(56, 49, 57, 0.22),
+      inset 2px 2px 4px rgba(255, 255, 255, 0.70),
+      inset -1px -1px 3px rgba(56, 49, 57, 0.12);
   }
-
-  .text-glow {
-    text-shadow: 0 0 25px rgba(45, 212, 191, 0.65);
+  .liquid-glass-button:active {
+    transform: translateY(1px);
+    box-shadow:
+      0 1px 4px rgba(56, 49, 57, 0.10),
+      inset 2px 2px 6px rgba(56, 49, 57, 0.12),
+      inset -1px -1px 2px rgba(255, 255, 255, 0.55);
   }
+  .text-glow { text-shadow: none; }
 }
 
-/* Hide Next.js dev tools floating badge (bottom-left N logo) */
+/* ============================================================
+   PHYSIX LAB — Scientific Research Facility Utility Classes
+   (3-D viewports keep their dark sci-fi aesthetic)
+   ============================================================ */
+
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(246, 163, 202, 0.25);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(246, 163, 202, 0.50);
+}
+
+.sensor-glow {
+  background: var(--dp-color-surface);
+  box-shadow: 0 4px 14px -2px rgba(56, 49, 57, 0.1), inset 2px 2px 4px rgba(255, 255, 255, 0.9), inset -2px -2px 4px rgba(56, 49, 57, 0.06);
+  border-radius: var(--dp-radius-surface);
+}
+.instrument-panel {
+  background: var(--dp-color-surface);
+  border-radius: var(--dp-radius-surface);
+  box-shadow: 0 8px 32px -4px rgba(56, 49, 57, 0.12), inset 2px 2px 6px rgba(255, 255, 255, 0.85), inset -2px -2px 6px rgba(56, 49, 57, 0.08);
+}
+.lab-toolbar {
+  background: var(--dp-color-surface);
+  border-bottom: 2px solid rgba(56, 49, 57, 0.08);
+}
+.text-glow-cyan   { text-shadow: none; }
+.text-glow-violet { text-shadow: none; }
+.viewport-clip { clip-path: inset(0 0 0 0); }
+
+/* ── Universal Clay Mapping for Lab Control Panels ───────────────────── */
+.bg-\[\#0b1120\],
+.bg-\[\#090f1d\],
+.bg-\[\#0c1322\],
+.bg-\[\#0a1020\],
+.bg-\[\#070b16\],
+.bg-\[\#080d1a\],
+.bg-\[\#0e172a\] {
+  background: var(--dp-color-surface) !important;
+  color: var(--dp-color-ink) !important;
+  border-color: rgba(56, 49, 57, 0.08) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 4px 14px -2px rgba(56, 49, 57, 0.08), inset 2px 2px 4px rgba(255, 255, 255, 0.9), inset -1px -1px 3px rgba(56, 49, 57, 0.06) !important;
+}
+
+.bg-\[\#040812\],
+.bg-\[\#060a14\],
+.bg-\[\#02050e\],
+.bg-\[\#050814\] {
+  background: var(--dp-color-ground) !important;
+  color: var(--dp-color-ink) !important;
+  border-color: rgba(56, 49, 57, 0.06) !important;
+  border-radius: 16px !important;
+  box-shadow: inset 1px 1px 3px rgba(56, 49, 57, 0.08), inset -1px -1px 3px rgba(255, 255, 255, 0.8) !important;
+}
+
+.border-cyan-950\/80,
+.border-cyan-900\/50,
+.border-cyan-900\/40,
+.border-cyan-800\/60,
+.border-cyan-800\/40,
+.border-cyan-500\/50,
+.border-cyan-500\/30 {
+  border-color: rgba(56, 49, 57, 0.1) !important;
+}
+
+.text-cyan-300, .text-cyan-400 {
+  color: #0b7285 !important;
+}
+.text-slate-400, .text-slate-500 {
+  color: var(--dp-color-ink-secondary) !important;
+}
+.text-slate-200, .text-slate-300, .text-slate-100 {
+  color: var(--dp-color-ink) !important;
+}
+
+@keyframes sonar-ring {
+  0%   { transform: scale(0.9); opacity: 0.6; }
+  70%  { transform: scale(1.4); opacity: 0; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+.animate-sonar { animation: sonar-ring 1.8s ease-out infinite; }
+
+input[type="range"].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--dp-color-surface-compare);
+  border-radius: 9999px;
+  outline: none;
+}
+input[type="range"].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--dp-color-accent);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(246, 163, 202, 0.5);
+}
+
+/* ── Reduced-motion override ──────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .clay-btn, .clay-btn:hover, .clay-btn:active,
+  .bento-card:hover, .astra-card:hover,
+  .liquid-glass-card:hover,
+  .liquid-glass-button:hover, .liquid-glass-button:active {
+    transform: none;
+    transition: none;
+  }
+  .animate-sonar, .animate-pulse, .animate-bounce { animation: none; }
+}
+
+/* ── Responsive radius scaling ───────────────────────────────────────── */
+@media (max-width: 1100px) {
+  :root { --dp-spacing-gap: var(--dp-spacing-gap-compact); --dp-radius-tray: 52px; --dp-radius-surface: 30px; }
+}
+@media (max-width: 760px) {
+  :root { --dp-radius-tray: 38px; --dp-radius-surface: 24px; }
+}
+@media (max-width: 460px) {
+  :root { --dp-radius-tray: 28px; --dp-radius-surface: 18px; }
+}
+
+/* ── Hide scrollbar (but keep scrollability) ─────────────────────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Hide Next.js dev tools floating badge */
 nextjs-portal,
 [data-nextjs-toast],
 #nextjs-dev-tools-indicator,

@@ -140,11 +140,25 @@ export default function MetreBridgeLab() {
   const [knownR, setKnownR] = useState(4.0);
   const [unknownXTarget] = useState(6.0); // Exact hidden value to determine
   const [jockeyCm, setJockeyCm] = useState(35.0);
+  const [endCorrectionLeft, setEndCorrectionLeft] = useState(0.25); // End-correction alpha (cm)
+  const [endCorrectionRight, setEndCorrectionRight] = useState(0.18); // End-correction beta (cm)
+  const [wireDiameterMm, setWireDiameterMm] = useState(0.42); // Wire gauge diameter in mm
+  const [wireLengthM, setWireLengthM] = useState(1.0); // Sample wire length in m
+  const [observationTable, setObservationTable] = useState<Array<{
+    id: number;
+    knownR: number;
+    l1: number;
+    l2: number;
+    calculatedX: number;
+  }>>([]);
 
-  // Wheatstone null condition: X / R = (100 - l) / l  =>  l_null = 100 * R / (R + X)
+  // Wheatstone null condition with parasitic copper end-corrections:
+  // (knownR / unknownXTarget) = (l1 + alpha) / (100 - l1 + beta)
   const trueNullPoint = useMemo(() => {
-    return (100 * knownR) / (knownR + unknownXTarget);
-  }, [knownR, unknownXTarget]);
+    const ratio = knownR / unknownXTarget;
+    const l1 = (ratio * (100 + endCorrectionRight) - endCorrectionLeft) / (1 + ratio);
+    return Math.max(2, Math.min(98, l1));
+  }, [knownR, unknownXTarget, endCorrectionLeft, endCorrectionRight]);
 
   // Galvanometer deflection: 0 when jockey == trueNullPoint
   const galvanometerDeflection = useMemo(() => {
@@ -152,11 +166,20 @@ export default function MetreBridgeLab() {
     return Math.max(-45, Math.min(45, error * 3.5));
   }, [jockeyCm, trueNullPoint]);
 
-  // Calculated X based on student's current jockey reading: X_calc = R * (100 - l) / l
+  // Calculated X with end-corrections applied: X_calc = R * (100 - l1 + beta) / (l1 + alpha)
   const calculatedX = useMemo(() => {
     if (jockeyCm <= 0 || jockeyCm >= 100) return 0;
-    return (knownR * (100 - jockeyCm)) / jockeyCm;
-  }, [knownR, jockeyCm]);
+    const l1Effective = jockeyCm + endCorrectionLeft;
+    const l2Effective = (100 - jockeyCm) + endCorrectionRight;
+    return (knownR * l2Effective) / l1Effective;
+  }, [knownR, jockeyCm, endCorrectionLeft, endCorrectionRight]);
+
+  // Specific Resistance (Resistivity) calculation: rho = (X * pi * r^2) / L
+  const specificResistance = useMemo(() => {
+    const radiusM = (wireDiameterMm / 2) * 1e-3;
+    const areaM2 = Math.PI * radiusM * radiusM;
+    return (calculatedX * areaM2) / wireLengthM;
+  }, [calculatedX, wireDiameterMm, wireLengthM]);
 
   const isBalanced = Math.abs(galvanometerDeflection) < 0.5;
 
@@ -167,7 +190,7 @@ export default function MetreBridgeLab() {
         <div className="flex items-center gap-3">
           <Link
             href="/labs"
-            className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs font-semibold transition"
+            className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-700 text-xs font-semibold transition"
           >
             ← Labs Hub
           </Link>
@@ -181,23 +204,23 @@ export default function MetreBridgeLab() {
                 TN Class 12 Practical #1
               </span>
             </div>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-500 mt-0.5">
               Wheatstone Bridge balance principle. Slide jockey along the 1-meter wire to achieve null deflection (0).
             </p>
           </div>
         </div>
 
         <div className="flex gap-3 font-mono text-xs">
-          <span className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-cyan-300">
+          <span className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-blue-700">
             l₁ = {jockeyCm.toFixed(1)} cm
           </span>
-          <span className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-amber-300">
+          <span className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-amber-600">
             (100 - l₁) = {(100 - jockeyCm).toFixed(1)} cm
           </span>
           <span className={`px-3 py-1.5 rounded-xl border font-bold ${
             isBalanced
-              ? 'bg-emerald-950/60 border-emerald-500 text-emerald-300 animate-pulse'
-              : 'bg-white/5 border-white/10 text-slate-400'
+              ? 'bg-emerald-950/60 border-emerald-500 text-emerald-600 animate-pulse'
+              : 'bg-white/5 border-white/10 text-slate-500'
           }`}>
             {isBalanced ? '✓ NULL BALANCED (I_g = 0)' : `Deflection: ${galvanometerDeflection.toFixed(1)}°`}
           </span>
@@ -208,7 +231,12 @@ export default function MetreBridgeLab() {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 h-[calc(100vh-210px)]">
         {/* 3D Simulation Canvas */}
         <div className="lg:col-span-3 liquid-glass rounded-3xl relative overflow-hidden border border-white/10 shadow-2xl bg-[#060911]">
-          <Canvas camera={{ position: [0, 5, 8], fov: 42 }}>
+          <Canvas camera={{
+            position: [5.5, 4.2, 7.2],
+            fov: 46,
+            near: 0.1,
+            far: 100,
+          }}>
             <MetreBridgeScene
               jockeyCm={jockeyCm}
               knownR={knownR}
@@ -225,7 +253,7 @@ export default function MetreBridgeLab() {
                 <span>Unknown Resistance X = {calculatedX.toFixed(2)} Ω</span>
               </div>
             ) : (
-              <div className="px-4 py-2 rounded-xl bg-slate-900/80 text-slate-300 text-xs font-mono border border-white/10 backdrop-blur-md">
+              <div className="px-4 py-2 rounded-xl bg-slate-900/80 text-slate-700 text-xs font-mono border border-white/10 backdrop-blur-md">
                 Slide the jockey until the red galvanometer needle aligns with 0.
               </div>
             )}
@@ -239,11 +267,62 @@ export default function MetreBridgeLab() {
               Bridge Controls
             </h2>
 
+            {/* Practical Observation Sheet & Resistivity Analytics */}
+            <div className="space-y-3 pt-4 border-t border-white/10">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-white uppercase tracking-wider">Observation Sheet</span>
+                <button
+                  onClick={() => {
+                    setObservationTable(prev => [
+                      ...prev,
+                      {
+                        id: prev.length + 1,
+                        knownR,
+                        l1: Number(jockeyCm.toFixed(1)),
+                        l2: Number((100 - jockeyCm).toFixed(1)),
+                        calculatedX: Number(calculatedX.toFixed(2)),
+                      }
+                    ]);
+                  }}
+                  className="px-2.5 py-1 text-[11px] font-mono bg-cyan-600/80 hover:bg-cyan-500 text-white rounded-lg transition"
+                >
+                  + Record Reading
+                </button>
+              </div>
+
+              {observationTable.length > 0 && (
+                <div className="space-y-1 max-h-36 overflow-y-auto text-[11px] font-mono bg-black/40 p-2 rounded-xl border border-white/5">
+                  <div className="grid grid-cols-4 text-slate-500 font-bold border-b border-white/10 pb-1">
+                    <span>R (Ω)</span>
+                    <span>l₁ (cm)</span>
+                    <span>l₂ (cm)</span>
+                    <span>X (Ω)</span>
+                  </div>
+                  {observationTable.map(row => (
+                    <div key={row.id} className="grid grid-cols-4 text-blue-700">
+                      <span>{row.knownR}</span>
+                      <span>{row.l1}</span>
+                      <span>{row.l2}</span>
+                      <span className="font-bold text-amber-600">{row.calculatedX}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Specific Resistance Result */}
+              <div className="p-3 bg-indigo-950/40 rounded-xl border border-indigo-500/20 text-xs font-mono space-y-1">
+                <div className="text-slate-500">Specific Resistance (ρ):</div>
+                <div className="text-emerald-400 font-bold text-sm">
+                  {specificResistance.toExponential(3)} Ω·m
+                </div>
+              </div>
+            </div>
+
             {/* Jockey Position Slider */}
             <div className="space-y-2">
               <div className="flex justify-between text-xs">
-                <span className="text-slate-300 font-medium">Jockey Position (l₁)</span>
-                <span className="font-mono text-cyan-400 font-bold">{jockeyCm.toFixed(1)} cm</span>
+                <span className="text-slate-700 font-medium">Jockey Position (l₁)</span>
+                <span className="font-mono text-blue-600 font-bold">{jockeyCm.toFixed(1)} cm</span>
               </div>
               <input
                 type="range"
@@ -264,8 +343,8 @@ export default function MetreBridgeLab() {
             {/* Known Resistance Box Slider */}
             <div className="space-y-2">
               <div className="flex justify-between text-xs">
-                <span className="text-slate-300 font-medium">Resistance Box (R)</span>
-                <span className="font-mono text-amber-400 font-bold">{knownR} Ω</span>
+                <span className="text-slate-700 font-medium">Resistance Box (R)</span>
+                <span className="font-mono text-amber-600 font-bold">{knownR} Ω</span>
               </div>
               <input
                 type="range"
@@ -279,12 +358,12 @@ export default function MetreBridgeLab() {
             </div>
 
             {/* Formula Breakdown Card */}
-            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 space-y-1.5 font-mono text-xs text-slate-300">
+            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 space-y-1.5 font-mono text-xs text-slate-700">
               <p className="text-indigo-400 font-bold uppercase font-sans tracking-wide">
                 Wheatstone Bridge Relation:
               </p>
-              <p className="text-cyan-300 font-bold">X = R · [(100 - l₁) / l₁]</p>
-              <p className="text-slate-300 pt-1">
+              <p className="text-blue-700 font-bold">X = R · [(100 - l₁) / l₁]</p>
+              <p className="text-slate-700 pt-1">
                 Current estimate: <strong>{calculatedX.toFixed(2)} Ω</strong>
               </p>
             </div>
@@ -293,7 +372,7 @@ export default function MetreBridgeLab() {
           <div className="pt-3 border-t border-white/10">
             <button
               onClick={() => setJockeyCm(parseFloat(trueNullPoint.toFixed(1)))}
-              className="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300 border border-white/10 transition"
+              className="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-700 border border-white/10 transition"
             >
               Auto-Align to Balance Point 🎯
             </button>

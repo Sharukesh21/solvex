@@ -1,321 +1,298 @@
 'use client';
 
-import { useState, useMemo } from 'react';
-import Link from 'next/link';
+import React, { useState, useMemo } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Text } from '@react-three/drei';
-import * as THREE from 'three';
+import { ExperimentWorkspace } from '@/components/labs/ExperimentWorkspace';
+import { Electrostatics3DViewport } from '@/components/labs/Electrostatics3DViewport';
+import { RealtimeTelemetryChart, DataPoint } from '@/components/labs/RealtimeTelemetryChart';
+import { coulombForce, PHYSICS_CONSTANTS } from '@/lib/physics';
+import { Zap, Gauge, Plus, ArrowRight } from 'lucide-react';
 
-function FieldLine({
-  start,
-  end,
-  curvature,
-  color,
-}: {
-  start: THREE.Vector3;
-  end: THREE.Vector3;
-  curvature: THREE.Vector3;
-  color: string;
-}) {
-  const curve = useMemo(() => {
-    return new THREE.QuadraticBezierCurve3(start, curvature, end);
-  }, [start, curvature, end]);
+export default function ElectrostaticsLabPage() {
+  // Parameters
+  const [q1, setQ1] = useState<number>(5.0); // microCoulombs
+  const [q2, setQ2] = useState<number>(-5.0); // microCoulombs
+  const [distance, setDistance] = useState<number>(3.0); // meters
+  const [dielectricConst, setDielectricConst] = useState<number>(1.0); // vacuum = 1.0
 
-  return (
-    <mesh>
-      <tubeGeometry args={[curve, 32, 0.03, 8, false]} />
-      <meshStandardMaterial
-        color={color}
-        emissive={color}
-        emissiveIntensity={0.6}
-        roughness={0.3}
-      />
-    </mesh>
-  );
-}
+  // Playback & UI state
+  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [timeScale, setTimeScale] = useState<number>(1.0);
+  const [showVectors, setShowVectors] = useState<boolean>(true);
+  const [cameraPreset, setCameraPreset] = useState<'orbit' | 'front' | 'top' | 'instrument'>('orbit');
 
-function ElectrostaticsScene({
-  q1,
-  q2,
-  distance,
-}: {
-  q1: number;
-  q2: number;
-  distance: number;
-}) {
-  const halfDist = distance / 2;
-  const pos1 = useMemo(() => new THREE.Vector3(-halfDist, 0, 0), [halfDist]);
-  const pos2 = useMemo(() => new THREE.Vector3(halfDist, 0, 0), [halfDist]);
+  // Compute Coulomb Force & Field
+  const result = useMemo(() => {
+    return coulombForce(q1, q2, distance, dielectricConst);
+  }, [q1, q2, distance, dielectricConst]);
 
-  // Construct electric field line bridges
-  const fieldCurves = useMemo(() => {
-    const lines = [];
-    const arcCount = 8;
-    const isOpposite = (q1 > 0 && q2 < 0) || (q1 < 0 && q2 > 0);
-
-    for (let i = 0; i < arcCount; i++) {
-      const theta = (i / arcCount) * Math.PI * 2;
-      const height = Math.sin(theta) * (distance * 0.45);
-      const depth = Math.cos(theta) * (distance * 0.45);
-
-      if (isOpposite) {
-        // Flux lines arching directly from Q1 to Q2
-        const midPoint = new THREE.Vector3(0, height, depth);
-        lines.push({
-          start: pos1,
-          end: pos2,
-          mid: midPoint,
-          color: '#a855f7',
-        });
-      } else {
-        // Repelling flared flux curves
-        const flare1 = new THREE.Vector3(
-          -halfDist * 1.6,
-          height * 1.5,
-          depth * 1.5
-        );
-        const flare2 = new THREE.Vector3(
-          halfDist * 1.6,
-          height * 1.5,
-          depth * 1.5
-        );
-        lines.push({
-          start: pos1,
-          end: flare1,
-          mid: new THREE.Vector3(-halfDist, height * 0.8, depth * 0.8),
-          color: '#6366f1',
-        });
-        lines.push({
-          start: pos2,
-          end: flare2,
-          mid: new THREE.Vector3(halfDist, height * 0.8, depth * 0.8),
-          color: '#38bdf8',
-        });
-      }
-    }
-    return lines;
-  }, [pos1, pos2, distance, q1, q2]);
-
-  return (
-    <>
-      <ambientLight intensity={0.5} />
-      <directionalLight position={[5, 10, 5]} intensity={1.2} />
-
-      {/* Charge Q1 */}
-      <group position={pos1.toArray()}>
-        <mesh>
-          <sphereGeometry args={[0.55, 32, 32]} />
-          <meshStandardMaterial
-            color={q1 >= 0 ? '#ef4444' : '#3b82f6'}
-            emissive={q1 >= 0 ? '#dc2626' : '#2563eb'}
-            emissiveIntensity={0.8}
-            roughness={0.2}
-          />
-        </mesh>
-        <pointLight
-          color={q1 >= 0 ? '#ef4444' : '#3b82f6'}
-          intensity={2}
-          distance={4}
-        />
-        <Text position={[0, 0.85, 0]} color="#ffffff" fontSize={0.28}>
-          {`q₁ = ${q1 > 0 ? '+' : ''}${q1} μC`}
-        </Text>
-      </group>
-
-      {/* Charge Q2 */}
-      <group position={pos2.toArray()}>
-        <mesh>
-          <sphereGeometry args={[0.55, 32, 32]} />
-          <meshStandardMaterial
-            color={q2 >= 0 ? '#ef4444' : '#3b82f6'}
-            emissive={q2 >= 0 ? '#dc2626' : '#2563eb'}
-            emissiveIntensity={0.8}
-            roughness={0.2}
-          />
-        </mesh>
-        <pointLight
-          color={q2 >= 0 ? '#ef4444' : '#3b82f6'}
-          intensity={2}
-          distance={4}
-        />
-        <Text position={[0, 0.85, 0]} color="#ffffff" fontSize={0.28}>
-          {`q₂ = ${q2 > 0 ? '+' : ''}${q2} μC`}
-        </Text>
-      </group>
-
-      {/* Electric Field Lines */}
-      {fieldCurves.map((curve, idx) => (
-        <FieldLine
-          key={idx}
-          start={curve.start}
-          end={curve.end}
-          curvature={curve.mid}
-          color={curve.color}
-        />
-      ))}
-
-      {/* Distance Ruler Line between Charges */}
-      <mesh position={[0, -0.9, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.02, 0.02, distance, 16]} />
-        <meshBasicMaterial color="#64748b" />
-      </mesh>
-      <Text position={[0, -1.2, 0]} color="#cbd5e1" fontSize={0.22}>
-        {`r = ${distance.toFixed(1)} m`}
-      </Text>
-
-      {/* Floor */}
-      <gridHelper
-        args={[18, 18, '#334155', '#1e293b']}
-        position={[0, -2.5, 0]}
-      />
-      <OrbitControls />
-    </>
-  );
-}
-
-export default function ElectrostaticsLab() {
-  const [q1, setQ1] = useState(5);
-  const [q2, setQ2] = useState(-5);
-  const [distance, setDistance] = useState(4);
-
-  // Coulomb's Law Calculation: F = k * |q1 * q2| / r^2
-  // k ≈ 8.99e9 N·m²/C²
-  const force = useMemo(() => {
-    const k = 8.99e9;
+  // Generate synthetic distance sweep for telemetry chart (F vs r and V vs r)
+  const chartData: DataPoint[] = useMemo(() => {
+    const points: DataPoint[] = [];
+    const kEff = PHYSICS_CONSTANTS.k_e / dielectricConst;
     const q1C = q1 * 1e-6;
     const q2C = q2 * 1e-6;
-    const fVal = (k * Math.abs(q1C * q2C)) / (distance * distance);
-    return fVal;
-  }, [q1, q2, distance]);
 
-  const isAttractive = (q1 > 0 && q2 < 0) || (q1 < 0 && q2 > 0);
+    for (let r = 0.5; r <= 8.0; r += 0.25) {
+      const f = (kEff * Math.abs(q1C * q2C)) / (r * r);
+      const v = (kEff * (q1C + q2C)) / r;
+      points.push({
+        t: Number(r.toFixed(2)),
+        force: Number(f.toFixed(2)),
+        potential: Number((v / 1000).toFixed(1)), // in kV
+      });
+    }
+    return points;
+  }, [q1, q2, dielectricConst]);
+
+  const isAttractive = q1 * q2 < 0;
 
   return (
-    <div className="space-y-4 max-w-7xl mx-auto">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-4 rounded-2xl">
-        <div className="flex items-center gap-3">
-          <Link
-            href="/labs"
-            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition"
-          >
-            ← Labs Hub
-          </Link>
-          <h1 className="text-xl font-bold text-white flex items-center gap-2">
-            ⚛️ Coulomb&apos;s Law & Electric Field 3D Lab
-          </h1>
-        </div>
-        <div className="flex gap-3 font-mono text-sm">
-          <span className="px-3 py-1 rounded-lg bg-slate-800 text-purple-300 border border-purple-900/50">
-            F = {force.toFixed(3)} N
-          </span>
-          <span
-            className={`px-3 py-1 rounded-lg border font-semibold ${
-              isAttractive
-                ? 'bg-emerald-950/60 border-emerald-800 text-emerald-300'
-                : 'bg-rose-950/60 border-rose-800 text-rose-300'
-            }`}
-          >
-            {isAttractive ? 'Attraction (Opposite)' : 'Repulsion (Like)'}
-          </span>
-        </div>
-      </div>
-
-      {/* Main Simulation Viewport */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 h-[calc(100vh-210px)]">
-        {/* 3D Canvas */}
-        <div className="lg:col-span-3 bg-slate-950 border border-slate-800 rounded-2xl relative overflow-hidden">
-          <Canvas camera={{ position: [0, 3, 8], fov: 45 }}>
-            <ElectrostaticsScene q1={q1} q2={q2} distance={distance} />
-          </Canvas>
-
-          <div className="absolute bottom-4 left-4 bg-slate-900/85 backdrop-blur-md border border-slate-800 p-3 rounded-xl max-w-md">
-            <p className="text-xs text-slate-300 font-mono">
-              💡 <strong>Field Line Dynamics:</strong> Red spheres denote positive point charges; blue denote negative.
-              Field curves warp continuously in real-time as distance or charge density is tuned.
-            </p>
-          </div>
-        </div>
-
-        {/* Right Controls */}
-        <div className="space-y-4 flex flex-col justify-between overflow-y-auto bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-          <div className="space-y-6">
-            <h2 className="text-lg font-bold text-white border-b border-slate-800 pb-2">
-              Charge Configuration
-            </h2>
-
-            {/* Q1 Slider */}
-            <div className="space-y-2">
-              <div className="flex justify-between text-sm">
-                <span className="text-slate-300 font-medium">Charge Q₁</span>
-                <span className="font-mono text-rose-400 font-bold">{q1} μC</span>
-              </div>
-              <input
-                type="range"
-                min="-10"
-                max="10"
-                step="1"
-                value={q1}
-                onChange={(e) => setQ1(Number(e.target.value))}
-                className="w-full accent-rose-500 cursor-pointer"
-              />
-            </div>
-
-            {/* Q2 Slider */}
-            <div className="space-y-2">
-              <div className="flex justify-between text-sm">
-                <span className="text-slate-300 font-medium">Charge Q₂</span>
-                <span className="font-mono text-cyan-400 font-bold">{q2} μC</span>
-              </div>
-              <input
-                type="range"
-                min="-10"
-                max="10"
-                step="1"
-                value={q2}
-                onChange={(e) => setQ2(Number(e.target.value))}
-                className="w-full accent-cyan-500 cursor-pointer"
-              />
-            </div>
-
-            {/* Distance Slider */}
-            <div className="space-y-2">
-              <div className="flex justify-between text-sm">
-                <span className="text-slate-300 font-medium">Separation Distance (r)</span>
-                <span className="font-mono text-indigo-400 font-bold">{distance} m</span>
-              </div>
-              <input
-                type="range"
-                min="2"
-                max="6"
-                step="0.5"
-                value={distance}
-                onChange={(e) => setDistance(Number(e.target.value))}
-                className="w-full accent-indigo-500 cursor-pointer"
-              />
-            </div>
-
-            {/* Theoretical Coulomb Equation */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-              <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                Coulomb&apos;s Law Formula
-              </h3>
-              <p className="font-mono text-xs text-indigo-300 font-bold">
-                F = (1 / 4πε₀) · (|q₁ · q₂| / r²)
-              </p>
-              <p className="text-xs text-slate-400">
-                Notice that doubling the separation distance <em>r</em> diminishes electrostatic force by a factor of 4 (inverse-square law).
-              </p>
-            </div>
-          </div>
-
-          <div className="pt-4 border-t border-slate-800">
-            <span className="text-xs text-slate-500 block">
-              Drag in viewport to inspect 3D radial symmetry of electrostatic flux.
+    <ExperimentWorkspace
+      title="Coulomb Force & 3D Electrostatic Fields"
+      category="Electromagnetism Research Lab"
+      isPlaying={isPlaying}
+      onTogglePlay={() => setIsPlaying(!isPlaying)}
+      onReset={() => {
+        setQ1(5.0);
+        setQ2(-5.0);
+        setDistance(3.0);
+        setDielectricConst(1.0);
+      }}
+      timeScale={timeScale}
+      onChangeTimeScale={setTimeScale}
+      showVectors={showVectors}
+      onToggleVectors={() => setShowVectors(!showVectors)}
+      cameraPreset={cameraPreset}
+      onChangeCameraPreset={setCameraPreset}
+      theoryContent={{
+        objective:
+          'Quantify the electrostatic inverse-square Coulomb force between two point charges in various dielectric media. Visualize 3D volumetric electric field lines and equipotential geometries.',
+        governingEquations: [
+          'Coulomb’s Law: F = (1 / 4πε₀εᵣ) · (|q₁·q₂| / r²)',
+          'Electric field of point charge: E = (1 / 4πε₀εᵣ) · (q / r²)',
+          'Electric potential: V = (1 / 4πε₀εᵣ) · (q / r)',
+          'Electrostatic potential energy: U = (1 / 4πε₀εᵣ) · (q₁·q₂ / r)',
+          'Permittivity of free space: ε₀ = 8.854 × 10⁻¹² C²/(N·m²)',
+        ],
+        procedureSteps: [
+          'Adjust charge magnitudes q₁ and q₂ and note the attraction vs repulsion transition across polarity changes.',
+          'Vary separation distance (r) from 0.5m to 8.0m to verify the strict 1/r² quadratic force fall-off on the live curve.',
+          'Switch the dielectric medium from Vacuum (εᵣ = 1.0) to Water (εᵣ = 80.4) to observe dielectric force attenuation.',
+          'Inspect the volumetric field tubes bending between charges in the interactive 3D viewport.',
+        ],
+        apparatusList: [
+          'High-voltage electrostatic charge generator (Van de Graaff)',
+          'Torsion balance with optical deflection mirror',
+          'Faraday ice pail and electrometer',
+          'Dielectric medium fluid immersion chamber',
+        ],
+        realWorldApplication:
+          'Semiconductor transistor gate insulation, ink-jet printer droplet steering, electrostatic precipitators in power plants, and molecular protein folding bonds.',
+      }}
+      viewport3D={
+        <Canvas
+          shadows
+          camera={{
+            position:
+              cameraPreset === 'top'
+                ? [0, 10, 0.1]
+                : cameraPreset === 'front'
+                ? [0, 0, 10]
+                : [4, 4, 7],
+            fov: 50,
+            near: 0.1,
+            far: 100,
+          }}
+          className="w-full h-full"
+        >
+          <Electrostatics3DViewport
+            q1={q1}
+            q2={q2}
+            distance={distance}
+            showVectors={showVectors}
+            cameraPreset={cameraPreset}
+          />
+        </Canvas>
+      }
+      controlsPanel={
+        <div className="space-y-4 text-xs font-mono">
+          {/* Polarity Quick Presets */}
+          <div className="bg-[rgba(248,250,252,0.9)] border border-blue-200 p-3 rounded-lg">
+            <span className="text-[10px] text-blue-600 font-semibold tracking-wider uppercase block mb-2">
+              POLARITY CONFIGURATION
             </span>
+            <div className="grid grid-cols-2 gap-2 text-[10px]">
+              <button
+                onClick={() => {
+                  setQ1(5.0);
+                  setQ2(-5.0);
+                }}
+                className={`p-2 rounded border transition-colors ${
+                  isAttractive
+                    ? 'bg-cyan-950 text-blue-700 border-cyan-500/60 font-bold'
+                    : 'bg-slate-900/40 text-slate-500 border-slate-800 hover:text-slate-200'
+                }`}
+              >
+                ATTRACTIVE (+ / -)
+              </button>
+              <button
+                onClick={() => {
+                  setQ1(5.0);
+                  setQ2(5.0);
+                }}
+                className={`p-2 rounded border transition-colors ${
+                  !isAttractive
+                    ? 'bg-cyan-950 text-blue-700 border-cyan-500/60 font-bold'
+                    : 'bg-slate-900/40 text-slate-500 border-slate-800 hover:text-slate-200'
+                }`}
+              >
+                REPULSIVE (+ / +)
+              </button>
+            </div>
+          </div>
+
+          {/* Dielectric Medium Selector */}
+          <div className="bg-[rgba(248,250,252,0.9)] border border-blue-200 p-3 rounded-lg space-y-1.5">
+            <span className="text-[10px] text-blue-600 font-semibold tracking-wider uppercase block">
+              DIELECTRIC MEDIUM (εᵣ)
+            </span>
+            <div className="grid grid-cols-2 gap-1.5 text-[10px]">
+              {[
+                { name: 'Vacuum / Air', eps: 1.0 },
+                { name: 'Teflon', eps: 2.1 },
+                { name: 'Pyrex Glass', eps: 4.5 },
+                { name: 'Water', eps: 80.4 },
+              ].map((m) => (
+                <button
+                  key={m.name}
+                  onClick={() => setDielectricConst(m.eps)}
+                  className={`p-1.5 rounded border transition-colors ${
+                    dielectricConst === m.eps
+                      ? 'bg-cyan-950 text-blue-700 border-cyan-500/60 font-bold'
+                      : 'bg-slate-900/40 text-slate-500 border-slate-800 hover:text-slate-200'
+                  }`}
+                >
+                  {m.name} ({m.eps})
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Sliders */}
+          <div className="bg-[rgba(248,250,252,0.9)] border border-blue-200 p-3 rounded-lg space-y-3">
+            <div>
+              <div className="flex justify-between text-slate-700 mb-1">
+                <span className="text-[11px]">Charge 1 (q₁)</span>
+                <span className={q1 >= 0 ? 'text-blue-600 font-bold' : 'text-rose-400 font-bold'}>
+                  {q1 > 0 ? `+${q1.toFixed(1)}` : q1.toFixed(1)} μC
+                </span>
+              </div>
+              <input
+                type="range"
+                min="-10"
+                max="10"
+                step="0.5"
+                value={q1}
+                onChange={(e) => setQ1(parseFloat(e.target.value))}
+                className="w-full accent-blue-500 bg-slate-200 h-1.5 rounded-lg appearance-none cursor-pointer"
+              />
+            </div>
+
+            <div>
+              <div className="flex justify-between text-slate-700 mb-1">
+                <span className="text-[11px]">Charge 2 (q₂)</span>
+                <span className={q2 >= 0 ? 'text-blue-600 font-bold' : 'text-rose-400 font-bold'}>
+                  {q2 > 0 ? `+${q2.toFixed(1)}` : q2.toFixed(1)} μC
+                </span>
+              </div>
+              <input
+                type="range"
+                min="-10"
+                max="10"
+                step="0.5"
+                value={q2}
+                onChange={(e) => setQ2(parseFloat(e.target.value))}
+                className="w-full accent-blue-500 bg-slate-200 h-1.5 rounded-lg appearance-none cursor-pointer"
+              />
+            </div>
+
+            <div>
+              <div className="flex justify-between text-slate-700 mb-1">
+                <span className="text-[11px]">Separation Distance (r)</span>
+                <span className="text-blue-600 font-bold">{distance.toFixed(2)} m</span>
+              </div>
+              <input
+                type="range"
+                min="0.5"
+                max="8.0"
+                step="0.1"
+                value={distance}
+                onChange={(e) => setDistance(parseFloat(e.target.value))}
+                className="w-full accent-blue-500 bg-slate-200 h-1.5 rounded-lg appearance-none cursor-pointer"
+              />
+            </div>
+          </div>
+
+          {/* Sensor Readouts */}
+          <div className="bg-[rgba(248,250,252,0.9)] border border-blue-200 p-3 rounded-lg space-y-2">
+            <span className="text-[10px] text-blue-600 font-semibold tracking-wider uppercase flex items-center gap-1.5">
+              <Gauge className="w-3.5 h-3.5" />
+              ELECTROSTATIC TELEMETRY
+            </span>
+            <div className="grid grid-cols-2 gap-2 text-[11px]">
+              <div className="bg-[rgba(240,244,255,0.9)] p-2 rounded border border-slate-200">
+                <span className="text-slate-500 text-[9px] block">COULOMB FORCE (F)</span>
+                <span className="text-blue-700 font-bold text-sm">
+                  {result.force > 1000
+                    ? `${(result.force / 1000).toFixed(2)} kN`
+                    : `${result.force.toFixed(2)} N`}
+                </span>
+              </div>
+              <div className="bg-[rgba(240,244,255,0.9)] p-2 rounded border border-slate-200">
+                <span className="text-slate-500 text-[9px] block">FORCE NATURE</span>
+                <span
+                  className={`font-bold text-sm ${
+                    result.type === 'attractive' ? 'text-emerald-400' : 'text-rose-400'
+                  }`}
+                >
+                  {result.type.toUpperCase()}
+                </span>
+              </div>
+              <div className="bg-[rgba(240,244,255,0.9)] p-2 rounded border border-slate-200">
+                <span className="text-slate-500 text-[9px] block">MIDPOINT FIELD E</span>
+                <span className="text-purple-600 font-bold text-sm">
+                  {(result.fieldAtMidpoint / 1000).toFixed(1)} kN/C
+                </span>
+              </div>
+              <div className="bg-[rgba(240,244,255,0.9)] p-2 rounded border border-slate-200">
+                <span className="text-slate-500 text-[9px] block">POTENTIAL ENERGY U</span>
+                <span className="text-amber-600 font-bold text-sm">
+                  {result.potential.toFixed(3)} J
+                </span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
+      }
+      telemetryPanel={
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 h-full">
+          <RealtimeTelemetryChart
+            title="INVERSE-SQUARE FORCE PROFILE F(r)"
+            data={chartData}
+            height={130}
+            series={[{ key: 'force', label: 'Coulomb Force (N)', color: '#00f5d4' }]}
+            xLabel="Distance r (m)"
+          />
+          <RealtimeTelemetryChart
+            title="ELECTRIC POTENTIAL PROFILE V(r)"
+            data={chartData}
+            height={130}
+            series={[{ key: 'potential', label: 'Potential (kV)', color: '#a855f7' }]}
+            xLabel="Distance r (m)"
+          />
+        </div>
+      }
+    />
   );
 }

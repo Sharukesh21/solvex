@@ -12,12 +12,20 @@ export const authApi = {
       },
     });
   },
-  
+
   getMe: async () => {
     return api.get('/auth/me');
   },
-  
+
   register: async (userData: any) => {
     return api.post('/auth/register', userData);
+  },
+
+  completeOnboarding: async (data: {
+    full_name: string;
+    role: 'student' | 'teacher';
+    student_class?: number;
+  }) => {
+    return api.post('/auth/onboarding', data);
   },
 };

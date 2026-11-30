@@ -30,14 +30,14 @@ echo       Knowledge base ready.
 
 :: ── Start FastAPI Backend ────────────────────────────────────────────
 echo.
-echo [4/5] Starting FastAPI Backend on http://localhost:8000 ...
-start "PhysicsAI Backend" /min cmd /c "python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload"
+echo [4/5] Starting FastAPI Backend on http://127.0.0.1:8000 ...
+start "PhysicsAI Backend" /min cmd /k "python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload"
 timeout /t 4 /nobreak >nul
 
-:: ── Start Next.js Frontend on port 3001 ────────────────────────────
+:: ── Start Next.js Frontend on port 3002 ────────────────────────────
 echo.
-echo [5/5] Starting Next.js Frontend on http://localhost:3001 ...
-start "PhysicsAI Frontend" /min cmd /c "cd frontend && node node_modules\next\dist\bin\next dev -p 3001"
+echo [5/5] Starting Next.js Frontend on http://localhost:3002 ...
+start "PhysicsAI Frontend" /min cmd /k "cd frontend && npm run dev"
 timeout /t 6 /nobreak >nul
 
 :: ── Open Browser ─────────────────────────────────────────────────────
@@ -45,13 +45,13 @@ echo.
 echo  ================================================================
 echo   Platform is online!
 echo.
-echo   UI (login here):  http://localhost:3001
-echo   Backend API:      http://localhost:8000
-echo   API Docs:         http://localhost:8000/api/docs
+echo   UI (login here):  http://localhost:3002
+echo   Backend API:      http://127.0.0.1:8000
+echo   API Docs:         http://127.0.0.1:8000/api/docs
 echo   Admin Login:      kesh58172@gmail.com  /  sha@123
 echo  ================================================================
 echo.
-start http://localhost:3001
+start http://localhost:3002/login
 
 echo  Press any key to STOP all services and exit...
 pause >nul

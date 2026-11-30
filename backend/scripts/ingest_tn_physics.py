@@ -42,6 +42,8 @@ if _env_path.exists():
 from sqlalchemy.orm import Session
 from google import genai
 
+from google.genai import types
+
 from backend.database import engine, SessionLocal, Base
 from backend.models.content import (
     TNChapter, TNTopic, TNSubtopic, TNFormula, TNNumerical,
@@ -54,6 +56,9 @@ log = logging.getLogger(__name__)
 # JSON files at project root
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 JSON_FILES = {
+    6:  [PROJECT_ROOT / "class-6-physics.json"],
+    7:  [PROJECT_ROOT / "class-7-physics.json"],
+    8:  [PROJECT_ROOT / "class-8-physics.json"],
     9:  [PROJECT_ROOT / "class-9-physics.json"],
     10: [PROJECT_ROOT / "class-10-physics.json"],
     11: [PROJECT_ROOT / "class-11-physics.json"],
@@ -62,7 +67,7 @@ JSON_FILES = {
 
 # Try both env var names
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY", "")
-EMBED_MODEL = "models/text-embedding-004"
+EMBED_MODEL = "models/gemini-embedding-001"
 EMBED_DIMS = 768
 
 client = None
@@ -77,10 +82,14 @@ def configure_gemini():
     return False
 
 def generate_embedding(text: str) -> Optional[list]:
-    """Generate a single embedding via Gemini text-embedding-004."""
+    """Generate a single embedding with 768 dimensions via Gemini."""
     try:
         if not client: return None
-        result = client.models.embed_content(model=EMBED_MODEL, contents=text)
+        result = client.models.embed_content(
+            model=EMBED_MODEL,
+            contents=text,
+            config=types.EmbedContentConfig(output_dimensionality=768)
+        )
         return result.embeddings[0].values
     except Exception as e:
         log.warning(f"Embedding failed: {e}")
@@ -152,7 +161,7 @@ def normalize_chapter(raw: dict, file_student_class: int) -> dict:
             chapter_name = raw.get("chapter_name", "")
             chapter_number = raw.get("chapter_number", 0)
 
-        # Normalize topics - handle both list-of-dicts and list-of-strings
+        # Normalize topics - handle list-of-dicts and list-of-strings
         raw_topics = raw.get("topics", [])
         normalized_topics = []
         for t in raw_topics:
@@ -161,7 +170,17 @@ def normalize_chapter(raw: dict, file_student_class: int) -> dict:
                 continue
             if not isinstance(t, dict):
                 continue
+            topic_name = t.get("topic_name", t.get("name", t.get("unit_name", t.get("title", ""))))
             subtopics = []
+            # Check for Class 6/7/8 'desc' field
+            if "desc" in t and t["desc"]:
+                subtopics.append({
+                    "Subtopic Name": "Overview",
+                    "Definition": "",
+                    "Explanation": t["desc"],
+                    "Key Points": "",
+                    "Examples": [],
+                })
             for st in t.get("subtopics", []):
                 if isinstance(st, str):
                     subtopics.append({
@@ -177,12 +196,12 @@ def normalize_chapter(raw: dict, file_student_class: int) -> dict:
                         "Examples": st.get("examples", []),
                     })
             normalized_topics.append({
-                "Topic Name": t.get("topic_name", t.get("name", t.get("unit_name", ""))),
+                "Topic Name": topic_name,
                 "Subtopics": subtopics,
             })
 
-        # Normalize formulae — Class 12 uses 'formulae' inside topics sometimes
-        raw_formulae = raw.get("formulae", raw.get("formulas", []))
+        # Normalize formulae — also check key_formulas for Class 6, 7, 8
+        raw_formulae = raw.get("formulae", raw.get("formulas", raw.get("key_formulas", [])))
         normalized_formulae = []
         for f in raw_formulae:
             if isinstance(f, dict):
@@ -527,12 +546,18 @@ def main():
 
     log.info("🚀 TN Physics Ingestion Pipeline starting...")
 
-    # Enable pgvector extension first
+    # Enable pgvector extension only if using PostgreSQL
     from sqlalchemy import text
-    with engine.connect() as conn:
-        conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
-        conn.commit()
-    log.info("✅ pgvector extension enabled.")
+    if "postgres" in str(engine.url):
+        try:
+            with engine.connect() as conn:
+                conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
+                conn.commit()
+            log.info("✅ pgvector extension enabled.")
+        except Exception as e:
+            log.warning(f"Could not enable pgvector: {e}")
+    else:
+        log.info("ℹ️ SQLite detected — skipping pgvector extension.")
 
     # Ensure all tables exist
     Base.metadata.create_all(bind=engine)

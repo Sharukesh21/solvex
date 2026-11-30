@@ -15,11 +15,13 @@ export function useRequireRole(requiredRoles: UserRole[]) {
       router.replace('/login');
       return;
     }
-    const role = user.role?.toUpperCase() as UserRole;
-    if (!requiredRoles.map(r => r.toUpperCase()).includes(role)) {
+    const role = (user.role || '').toUpperCase() as UserRole;
+    const allowed = requiredRoles.some(r => r.toUpperCase() === role);
+    if (!allowed) {
       router.replace('/dashboard');
     }
-  }, [isAuthenticated, user, router, requiredRoles]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated, user?.role]);
 
   return { user, isAuthenticated };
 }

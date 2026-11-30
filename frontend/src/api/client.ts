@@ -80,9 +80,9 @@ export async function fetchClient(
 }
 
 export const api = {
-  get: (endpoint: string, config?: RequestInit) => fetchClient(endpoint, { ...config, method: 'GET' }),
-  post: (endpoint: string, body?: any, config?: RequestInit) => fetchClient(endpoint, { ...config, method: 'POST', body }),
-  put: (endpoint: string, body?: any, config?: RequestInit) => fetchClient(endpoint, { ...config, method: 'PUT', body }),
-  patch: (endpoint: string, body?: any, config?: RequestInit) => fetchClient(endpoint, { ...config, method: 'PATCH', body }),
-  delete: (endpoint: string, config?: RequestInit) => fetchClient(endpoint, { ...config, method: 'DELETE' }),
+  get: <T = any>(endpoint: string, config?: RequestInit): Promise<T> => fetchClient(endpoint, { ...config, method: 'GET' }),
+  post: <T = any>(endpoint: string, body?: any, config?: RequestInit): Promise<T> => fetchClient(endpoint, { ...config, method: 'POST', body }),
+  put: <T = any>(endpoint: string, body?: any, config?: RequestInit): Promise<T> => fetchClient(endpoint, { ...config, method: 'PUT', body }),
+  patch: <T = any>(endpoint: string, body?: any, config?: RequestInit): Promise<T> => fetchClient(endpoint, { ...config, method: 'PATCH', body }),
+  delete: <T = any>(endpoint: string, config?: RequestInit): Promise<T> => fetchClient(endpoint, { ...config, method: 'DELETE' }),
 };

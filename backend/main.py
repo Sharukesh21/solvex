@@ -1,10 +1,12 @@
 import asyncio
 import logging
+import os
 from contextlib import asynccontextmanager
 
 from typing import Optional
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.sessions import SessionMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
 from fastapi import Request
 
@@ -23,34 +25,51 @@ async def lifespan(app: FastAPI):
     """Application lifespan handler — replaces deprecated on_event."""
     # Startup
     logger.info("Starting up PhysicsAI API...")
-    task = asyncio.create_task(redis_listener())
+    task = None
+    if os.getenv("TESTING", "").lower() != "true":
+        task = asyncio.create_task(redis_listener())
     yield
     # Shutdown
     logger.info("Shutting down PhysicsAI API...")
-    task.cancel()
+    if task:
+        task.cancel()
 
 
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from backend.core.limiter import limiter
 
+ENVIRONMENT = os.getenv("ENVIRONMENT", "development").lower()
+IS_PRODUCTION = ENVIRONMENT in ("production", "prod", "staging")
+
 app = FastAPI(
     title="PhysicsAI SaaS API",
     description="Enterprise-grade AI learning platform API",
     version="1.0.0",
     lifespan=lifespan,
-    docs_url="/api/docs",
-    redoc_url="/api/redoc",
-    openapi_url="/api/openapi.json",
+    # Disable interactive API docs in production — prevents schema reconnaissance
+    docs_url=None if IS_PRODUCTION else "/api/docs",
+    redoc_url=None if IS_PRODUCTION else "/api/redoc",
+    openapi_url=None if IS_PRODUCTION else "/api/openapi.json",
 )
 
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
-import os
+# Session middleware required by Authlib OAuth (stores state/nonce)
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=os.getenv("SECRET_KEY", "change-me-in-production"),
+    same_site="lax",
+    # In production enforce HTTPS-only cookies — prevents session hijacking over HTTP
+    https_only=IS_PRODUCTION,
+)
 
-# Configure CORS for Next.js frontend (ports 3000 and 3001 supported)
-origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001,http://127.0.0.1:3001").split(",")
+# Configure CORS for Next.js frontend (ports 3000, 3001, 3002 supported)
+origins = os.getenv(
+    "ALLOWED_ORIGINS",
+    "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001,http://127.0.0.1:3001,http://localhost:3002,http://127.0.0.1:3002"
+).split(",")
 
 app.add_middleware(
     CORSMiddleware,
@@ -75,6 +94,9 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["X-XSS-Protection"] = "1; mode=block"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        # HSTS: enforce HTTPS for 1 year in production — prevents SSL-stripping attacks
+        if os.getenv("ENVIRONMENT", "development").lower() in ("production", "prod", "staging"):
+            response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
         return response
 
 
