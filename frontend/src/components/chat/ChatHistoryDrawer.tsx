@@ -115,7 +115,7 @@ export function ChatHistoryDrawer({ isOpen, onClose, onSelectPrompt, onNewChat }
                   {s.title}
                 </p>
                 <p className="text-[10px] text-gray-400 mt-0.5">
-                  {(s.mode || 'learn').toUpperCase()} · {s.created_at ? new Date(s.created_at).toLocaleDateString() : 'Recent'}
+                  {((s as ChatSession & { mode?: string }).mode || 'learn').toUpperCase()} · {s.created_at ? new Date(s.created_at).toLocaleDateString() : 'Recent'}
                 </p>
               </div>
 
