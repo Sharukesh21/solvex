@@ -65,19 +65,15 @@ app.add_middleware(
     https_only=IS_PRODUCTION,
 )
 
-# Configure CORS for Next.js frontend (ports 3000, 3001, 3002 supported)
+# Configure CORS for Next.js frontend
 _raw_origins = os.getenv(
     "ALLOWED_ORIGINS",
-    "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001,http://127.0.0.1:3001,http://localhost:3002,http://127.0.0.1:3002,https://solvex-ecru.vercel.app"
+    "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3002,http://127.0.0.1:3002,https://ev-ai-ecru.vercel.app"
 )
 origins = [o.strip().rstrip("/") for o in _raw_origins.split(",") if o.strip()]
 _frontend_url = os.getenv("FRONTEND_URL", "").strip().rstrip("/")
 if _frontend_url and _frontend_url not in origins:
     origins.append(_frontend_url)
-if "https://solvex-ecru.vercel.app" not in origins:
-    origins.append("https://solvex-ecru.vercel.app")
-if "https://ev-platform-ecru.vercel.app" not in origins:
-    origins.append("https://ev-platform-ecru.vercel.app")
 
 app.add_middleware(
     CORSMiddleware,
@@ -175,6 +171,8 @@ async def readiness_check():
         raise HTTPException(status_code=503, detail="Database dependency not ready")
 
     redis_url = os.getenv("REDIS_URL")
+    if IS_PRODUCTION and not redis_url:
+        raise HTTPException(status_code=503, detail="Redis dependency not configured")
     if redis_url:
         try:
             import redis
