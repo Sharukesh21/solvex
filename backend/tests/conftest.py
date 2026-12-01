@@ -1,3 +1,9 @@
+import os
+
+os.environ["TESTING"] = "true"
+os.environ["USE_LOCAL_SQLITE"] = "true"
+os.environ["DATABASE_URL"] = "sqlite:///:memory:"
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine

@@ -28,7 +28,7 @@ async def lifespan(app: FastAPI):
     try:
         from sqlalchemy import create_engine, text
         _db_url = os.getenv("DATABASE_URL")
-        if _db_url:
+        if _db_url and os.getenv("TESTING", "").lower() != "true":
             _sync_engine = create_engine(_db_url)
             with _sync_engine.begin() as conn:
                 conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS oauth_provider VARCHAR(50)"))
