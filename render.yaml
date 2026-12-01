@@ -69,11 +69,11 @@ services:
 
       # ── URLs & CORS ───────────────────────────────────────────────────────
       - key: FRONTEND_URL
-        value: "https://evai-physics.vercel.app"   # update to your Vercel URL
+        value: "https://ev-ai-ecru.vercel.app"   # update to your Vercel URL
       - key: BACKEND_URL
         value: "https://ev-chatbot-backend.onrender.com"
       - key: ALLOWED_ORIGINS
-        value: "https://evai-physics.vercel.app,https://ev-ai-ecru.vercel.app"
+        value: "https://ev-ai-ecru.vercel.app,https://ev-ai-ecru.vercel.app"
 
       # ── Environment ───────────────────────────────────────────────────────
       - key: ENVIRONMENT
