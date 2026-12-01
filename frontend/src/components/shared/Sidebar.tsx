@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useAuthStore } from '@/store/authStore';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -8,6 +9,7 @@ export function Sidebar() {
   const { user, logout } = useAuthStore();
   const router = useRouter();
   const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLogout = () => {
     logout();
@@ -94,15 +96,37 @@ export function Sidebar() {
       : studentNavItems;
 
   return (
-    <aside
-      className="w-64 h-screen sticky top-0 flex flex-col justify-between z-50 select-none"
-      style={{
-        background: 'var(--dp-color-surface)',
-        boxShadow: '4px 0 24px -4px rgba(56,49,57,0.10), inset -2px 0 6px rgba(255,255,255,0.60)',
-        padding: '20px 16px',
-        fontFamily: 'var(--dp-typography-face)',
-      }}
-    >
+    <>
+      {/* Mobile Hamburger Button (< lg) */}
+      <button
+        type="button"
+        aria-label="Open navigation menu"
+        onClick={() => setMobileOpen(true)}
+        className="lg:hidden fixed top-3 left-3 z-40 w-10 h-10 rounded-xl flex items-center justify-center shadow-md border border-black/10"
+        style={{ background: 'var(--dp-color-surface)', color: 'var(--dp-color-ink)' }}
+      >
+        <span className="text-lg font-bold">☰</span>
+      </button>
+
+      {/* Mobile Slide-Over Backdrop */}
+      {mobileOpen && (
+        <div
+          className="lg:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
+
+      <aside
+        className={`${
+          mobileOpen ? 'fixed inset-y-0 left-0 flex' : 'hidden'
+        } lg:flex w-64 h-[100dvh] lg:sticky top-0 flex-col justify-between z-50 select-none transition-transform`}
+        style={{
+          background: 'var(--dp-color-surface)',
+          boxShadow: '4px 0 24px -4px rgba(56,49,57,0.10), inset -2px 0 6px rgba(255,255,255,0.60)',
+          padding: '20px 16px',
+          fontFamily: 'var(--dp-typography-face)',
+        }}
+      >
       <div className="flex flex-col h-full overflow-y-auto space-y-5 pr-1">
 
         {/* Brand — logo image */}
@@ -278,5 +302,6 @@ export function Sidebar() {
         </button>
       </div>
     </aside>
+    </>
   );
 }
