@@ -24,9 +24,18 @@ def logged_in_client(client, db_session):
     client.headers.update({"Authorization": f"Bearer {token}"})
     return client
 
-def test_chat_unauthorized(client):
+@patch("backend.api.routes.chat.generate_answer")
+def test_chat_public_access(mock_generate_answer, client):
+    mock_generate_answer.return_value = {
+        "answer": "Force is mass times acceleration.",
+        "sources": [],
+        "mode": "learn",
+        "student_class": 11,
+        "retrieved_chunks": 1,
+    }
     response = client.post("/api/chat", json={"message": "What is force?"})
-    assert response.status_code in (200, 401)
+    assert response.status_code == 200
+    assert "answer" in response.json()
 
 @patch("backend.api.routes.chat.generate_answer")
 def test_chat_valid_mode(mock_generate_answer, client):

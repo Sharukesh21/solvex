@@ -26,22 +26,13 @@ router = APIRouter(prefix="/voice", tags=["Voice Tutoring"])
 
 
 @router.websocket("/stream")
-async def voice_tutoring_stream(websocket: WebSocket, ticket: str = None, token: str = None):
+async def voice_tutoring_stream(websocket: WebSocket, ticket: str = None):
     """
     Real-time bi-directional streaming WebSocket for spoken tutoring.
-    Requires short-lived ?ticket= (or ?token= fallback).
+    Requires short-lived ?ticket= from POST /api/auth/ws-ticket.
     """
-    user_id = None
-    if ticket:
-        from backend.auth.ws_tickets import consume_ws_ticket
-        user_id = consume_ws_ticket(ticket)
-    if not user_id and token:
-        try:
-            from jose import jwt
-            from backend.auth.security import SECRET_KEY, ALGORITHM
-            user_id = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM]).get("sub")
-        except Exception:
-            user_id = None
+    from backend.auth.ws_tickets import consume_ws_ticket
+    user_id = consume_ws_ticket(ticket) if ticket else None
     if not user_id:
         await websocket.close(code=1008)
         return

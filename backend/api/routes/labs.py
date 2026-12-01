@@ -151,26 +151,14 @@ def _build_insight(experiment_type: str, param: str, calc_result: dict) -> str:
 async def websocket_endpoint(
     websocket: WebSocket,
     ticket: str = None,
-    token: str = None,
     db: Session = Depends(get_db),
 ):
     """
     Authenticated Virtual Lab WebSocket.
-    Prefers short-lived ?ticket= from POST /api/auth/ws-ticket.
+    Requires short-lived ?ticket= from POST /api/auth/ws-ticket.
     """
-    user_id = None
-    if ticket:
-        from backend.auth.ws_tickets import consume_ws_ticket
-        user_id = consume_ws_ticket(ticket)
-
-    if not user_id and token:
-        try:
-            from jose import jwt
-            from backend.auth.security import SECRET_KEY, ALGORITHM
-            payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-            user_id = payload.get("sub")
-        except Exception:
-            user_id = None
+    from backend.auth.ws_tickets import consume_ws_ticket
+    user_id = consume_ws_ticket(ticket) if ticket else None
 
     if not user_id:
         await websocket.close(code=1008)

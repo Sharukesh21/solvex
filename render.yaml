@@ -3,7 +3,7 @@
 
 services:
   - type: web
-    name: evai-backend
+    name: ev-chatbot-backend
     runtime: docker
     dockerfilePath: ./Dockerfile.backend
     dockerContext: .
@@ -51,17 +51,17 @@ services:
         sync: false
 
       # ── OAuth (Priority 4: production redirect URIs must be registered) ───
-      # Register callback: https://evai-backend.onrender.com/api/auth/callback/google
+      # Register callback: https://ev-chatbot-backend.onrender.com/api/auth/callback/google
       - key: GOOGLE_CLIENT_ID
         sync: false
       - key: GOOGLE_CLIENT_SECRET
         sync: false
-      # Register callback: https://evai-backend.onrender.com/api/auth/callback/github
+      # Register callback: https://ev-chatbot-backend.onrender.com/api/auth/callback/github
       - key: GITHUB_CLIENT_ID
         sync: false
       - key: GITHUB_CLIENT_SECRET
         sync: false
-      # Register callback: https://evai-backend.onrender.com/api/auth/callback/microsoft
+      # Register callback: https://ev-chatbot-backend.onrender.com/api/auth/callback/microsoft
       - key: MICROSOFT_CLIENT_ID
         sync: false
       - key: MICROSOFT_CLIENT_SECRET
@@ -71,7 +71,7 @@ services:
       - key: FRONTEND_URL
         value: "https://evai-physics.vercel.app"   # update to your Vercel URL
       - key: BACKEND_URL
-        value: "https://evai-backend.onrender.com"
+        value: "https://ev-chatbot-backend.onrender.com"
       - key: ALLOWED_ORIGINS
         value: "https://evai-physics.vercel.app,https://your-custom-domain.com"
 

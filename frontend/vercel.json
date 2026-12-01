@@ -4,7 +4,7 @@
   "outputDirectory": ".next",
   "framework": "nextjs",
   "env": {
-    "NEXT_PUBLIC_API_URL": "https://evai-backend.onrender.com"
+    "NEXT_PUBLIC_API_URL": ""
   },
   "headers": [
     {

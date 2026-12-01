@@ -102,7 +102,8 @@ def login(request: Request, db: Session = Depends(get_db), form_data: OAuth2Pass
     except Exception as e:
         import traceback
         traceback.print_exc()
-        raise HTTPException(status_code=500, detail=f"DEBUG_LOGIN_ERROR: {type(e).__name__}: {str(e)}")
+        logger.error(f"Login error: {type(e).__name__}: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail="Authentication service error. Please try again.")
 
 @router.get("/me", response_model=UserResponse)
 def read_users_me(current_user: User = Depends(get_current_user)):

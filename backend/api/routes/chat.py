@@ -757,8 +757,11 @@ Respond ONLY with valid JSON in this exact structure:
         )
         clean_json = resp.text.strip().replace("```json", "").replace("```", "").strip()
         parsed = json.loads(clean_json)
+        raw_is_correct = parsed.get("is_correct")
+        if not isinstance(raw_is_correct, bool):
+            raise ValueError(f"AI returned non-boolean is_correct: {raw_is_correct!r}")
         return StepValidationResponse(
-            is_correct=bool(parsed.get("is_correct", False)),
+            is_correct=raw_is_correct,
             verified=True,
             feedback=parsed.get("feedback", "Step verified."),
             hint_for_next_step=parsed.get("hint_for_next_step"),

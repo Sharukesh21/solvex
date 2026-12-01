@@ -5,9 +5,7 @@ PORT="${PORT:-8000}"
 
 echo "==> Running Alembic migrations..."
 cd /app
-alembic -c backend/alembic.ini upgrade head || {
-    echo "Alembic upgrade completed or tables already up to date."
-}
+alembic -c backend/alembic.ini upgrade head
 
 echo "==> Starting application on port $PORT..."
 exec gunicorn backend.main:app \

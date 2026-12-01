@@ -134,33 +134,31 @@ app.add_middleware(AuditLogMiddleware)
 
 
 @app.websocket("/ws")
-@app.websocket("/ws/{token}")
-async def websocket_endpoint(websocket: WebSocket, token: Optional[str] = None):
+async def websocket_endpoint(websocket: WebSocket, ticket: Optional[str] = None):
     """
-    WebSocket endpoint — secured against URL credential leakage.
-    Accepts token via Authorization header, 'token' query parameter, or legacy path parameter.
+    WebSocket endpoint — secured with short-lived single-use ?ticket=
+    (or Authorization: Bearer header). No URL JWTs.
     """
     user_id = None
     try:
         from starlette.datastructures import Headers
-        # Extract token from query parameter or header if not in path
-        auth_token = token
-        if not auth_token:
-            auth_token = websocket.query_params.get("token")
-        if not auth_token:
+        from backend.auth.ws_tickets import consume_ws_ticket
+
+        if ticket:
+            user_id = consume_ws_ticket(ticket)
+
+        if not user_id:
             auth_header = websocket.headers.get("authorization")
             if auth_header and auth_header.startswith("Bearer "):
-                auth_token = auth_header[7:]
+                class _FakeRequest:
+                    headers = Headers({"authorization": auth_header})
+                payload = verify_token(_FakeRequest())
+                user_id = payload.get("sub")
 
-        if not auth_token:
+        if not user_id:
             await websocket.close(code=1008)
             return
 
-        class _FakeRequest:
-            headers = Headers({"authorization": f"Bearer {auth_token}"})
-
-        payload = verify_token(_FakeRequest())
-        user_id = payload.get("sub")
         await manager.connect(websocket, user_id)
         while True:
             await websocket.receive_text()
