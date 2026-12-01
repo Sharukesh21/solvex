@@ -150,34 +150,31 @@ def _build_insight(experiment_type: str, param: str, calc_result: dict) -> str:
 @router.websocket("/ws")
 async def websocket_endpoint(
     websocket: WebSocket,
+    ticket: str = None,
     token: str = None,
     db: Session = Depends(get_db),
 ):
     """
     Authenticated Virtual Lab WebSocket.
-    Accepts JSON events and responds with physics-validated calculations.
-
-    Expected event format:
-        {
-          "type": "parameter_change",
-          "experiment_type": "ohms_law",   // see EXPERIMENT_CALCULATORS keys
-          "parameter": "resistance",
-          "params": { "voltage": 5.0, "resistance": 10.0 }
-        }
+    Prefers short-lived ?ticket= from POST /api/auth/ws-ticket.
     """
-    if not token:
+    user_id = None
+    if ticket:
+        from backend.auth.ws_tickets import consume_ws_ticket
+        user_id = consume_ws_ticket(ticket)
+
+    if not user_id and token:
+        try:
+            from jose import jwt
+            from backend.auth.security import SECRET_KEY, ALGORITHM
+            payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+            user_id = payload.get("sub")
+        except Exception:
+            user_id = None
+
+    if not user_id:
         await websocket.close(code=1008)
         return
-
-    try:
-        from jose import jwt, JWTError
-        from backend.auth.security import SECRET_KEY, ALGORITHM
-        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-        user_id = payload.get("sub")
-        if user_id is None:
-            await websocket.close(code=1008)
-            return
-    except Exception:
         await websocket.close(code=1008)
         return
 
