@@ -707,6 +707,7 @@ class StepValidationRequest(BaseModel):
 
 class StepValidationResponse(BaseModel):
     is_correct: bool
+    verified: bool = True
     feedback: str
     hint_for_next_step: Optional[str]
     detected_concept: Optional[str]
@@ -757,19 +758,21 @@ Respond ONLY with valid JSON in this exact structure:
         clean_json = resp.text.strip().replace("```json", "").replace("```", "").strip()
         parsed = json.loads(clean_json)
         return StepValidationResponse(
-            is_correct=parsed.get("is_correct", True),
+            is_correct=bool(parsed.get("is_correct", False)),
+            verified=True,
             feedback=parsed.get("feedback", "Step verified."),
             hint_for_next_step=parsed.get("hint_for_next_step"),
             detected_concept=parsed.get("detected_concept")
         )
     except Exception as e:
-        # FIX BUG-5: log error server-side, return safe fallback
+        # Log error server-side, return explicit unverified result (never is_correct=True)
         _log.error(f"Socratic validation error for user {current_user.id}: {e}", exc_info=True)
         return StepValidationResponse(
-            is_correct=True,
-            feedback="Step processed. Proceed with your working.",
-            hint_for_next_step="Apply the formula to find the required quantity.",
-            detected_concept="Physics Problem Solving"
+            is_correct=False,
+            verified=False,
+            feedback="Unable to verify this step right now. Please review your working and try again.",
+            hint_for_next_step=None,
+            detected_concept=None
         )
 
 

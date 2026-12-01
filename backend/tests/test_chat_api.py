@@ -26,9 +26,7 @@ def logged_in_client(client, db_session):
 
 def test_chat_unauthorized(client):
     response = client.post("/api/chat", json={"message": "What is force?"})
-    # Chat should be open to public if we want, or guarded. Wait, chat.py does not have Depends(get_current_user).
-    # Ah, let's check what it expects. It doesn't use the db user in the route.
-    pass
+    assert response.status_code in (200, 401)
 
 @patch("backend.api.routes.chat.generate_answer")
 def test_chat_valid_mode(mock_generate_answer, client):
