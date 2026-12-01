@@ -73,7 +73,7 @@ services:
       - key: BACKEND_URL
         value: "https://ev-chatbot-backend.onrender.com"
       - key: ALLOWED_ORIGINS
-        value: "https://evai-physics.vercel.app,https://your-custom-domain.com"
+        value: "https://evai-physics.vercel.app,https://ev-ai-ecru.vercel.app"
 
       # ── Environment ───────────────────────────────────────────────────────
       - key: ENVIRONMENT

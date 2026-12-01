@@ -25,20 +25,6 @@ async def lifespan(app: FastAPI):
     """Application lifespan handler — replaces deprecated on_event."""
     # Startup
     logger.info("Starting up PhysicsAI API...")
-    try:
-        from sqlalchemy import create_engine, text
-        _db_url = os.getenv("DATABASE_URL")
-        if _db_url and os.getenv("TESTING", "").lower() != "true":
-            _sync_engine = create_engine(_db_url)
-            with _sync_engine.begin() as conn:
-                conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS oauth_provider VARCHAR(50)"))
-                conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS oauth_id VARCHAR(255)"))
-                conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_onboarded BOOLEAN DEFAULT TRUE"))
-            _sync_engine.dispose()
-    except Exception as e:
-        logger.error(f"Startup schema sync failed: {e}")
-        if IS_PRODUCTION:
-            raise
     task = None
     if os.getenv("TESTING", "").lower() != "true":
         task = asyncio.create_task(redis_listener())
@@ -178,12 +164,24 @@ async def health_check():
 
 @app.get("/readiness", tags=["Health"])
 async def readiness_check():
-    """Readiness check — verifies database connectivity."""
+    """Readiness check — verifies database and Redis (when configured) without leaking internals."""
+    from fastapi import HTTPException
     from backend.database import engine
     try:
         with engine.connect():
             pass
-        return {"status": "ready", "database": "connected"}
     except Exception as e:
-        from fastapi import HTTPException
-        raise HTTPException(status_code=503, detail=f"Database not ready: {str(e)}")
+        logger.error(f"Readiness DB check failed: {e}")
+        raise HTTPException(status_code=503, detail="Database dependency not ready")
+
+    redis_url = os.getenv("REDIS_URL")
+    if redis_url:
+        try:
+            import redis
+            r = redis.from_url(redis_url, socket_connect_timeout=1)
+            r.ping()
+        except Exception as e:
+            logger.error(f"Readiness Redis check failed: {e}")
+            raise HTTPException(status_code=503, detail="Redis dependency not ready")
+
+    return {"status": "ready", "database": "connected", "redis": "connected" if redis_url else "not_configured"}

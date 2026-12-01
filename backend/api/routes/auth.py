@@ -1,5 +1,8 @@
+import logging
 from datetime import timedelta
 from fastapi import APIRouter, Depends, HTTPException, Request, status
+
+logger = logging.getLogger(__name__)
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 from backend.database import get_db
@@ -100,8 +103,6 @@ def login(request: Request, db: Session = Depends(get_db), form_data: OAuth2Pass
     except HTTPException:
         raise
     except Exception as e:
-        import traceback
-        traceback.print_exc()
         logger.error(f"Login error: {type(e).__name__}: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Authentication service error. Please try again.")
 
