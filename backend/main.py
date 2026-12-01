@@ -25,6 +25,15 @@ async def lifespan(app: FastAPI):
     """Application lifespan handler — replaces deprecated on_event."""
     # Startup
     logger.info("Starting up PhysicsAI API...")
+    try:
+        from sqlalchemy import text
+        from backend.db.database import engine
+        with engine.begin() as conn:
+            conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS oauth_provider VARCHAR(50)"))
+            conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS oauth_id VARCHAR(255)"))
+            conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_onboarded BOOLEAN DEFAULT TRUE"))
+    except Exception as e:
+        logger.warning(f"Startup schema sync skipped: {e}")
     task = None
     if os.getenv("TESTING", "").lower() != "true":
         task = asyncio.create_task(redis_listener())
