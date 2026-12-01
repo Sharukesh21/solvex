@@ -88,7 +88,7 @@ chatbot/
 
 - JWT-based authentication (stored in Zustand with persistence)
 - Roles: `student`, `teacher`, `admin`
-- Admin credentials: `admin@physicsai.com` / `Admin@123`
+- Admin accounts are provisioned via database seed / environment configuration (no default credentials).
 
 ---
 

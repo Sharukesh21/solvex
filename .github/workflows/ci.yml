@@ -78,4 +78,4 @@ jobs:
 
       - name: Run Playwright E2E Tests
         working-directory: frontend
-        run: npx playwright test --project=chromium || echo "Playwright tests completed"
+        run: npx playwright test --project=chromium

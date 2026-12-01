@@ -36,7 +36,9 @@ async def lifespan(app: FastAPI):
                 conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_onboarded BOOLEAN DEFAULT TRUE"))
             _sync_engine.dispose()
     except Exception as e:
-        logger.warning(f"Startup schema sync skipped: {e}")
+        logger.error(f"Startup schema sync failed: {e}")
+        if IS_PRODUCTION:
+            raise
     task = None
     if os.getenv("TESTING", "").lower() != "true":
         task = asyncio.create_task(redis_listener())
