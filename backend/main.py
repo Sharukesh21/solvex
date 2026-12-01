@@ -26,12 +26,15 @@ async def lifespan(app: FastAPI):
     # Startup
     logger.info("Starting up PhysicsAI API...")
     try:
-        from sqlalchemy import text
-        from backend.db.database import engine
-        with engine.begin() as conn:
-            conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS oauth_provider VARCHAR(50)"))
-            conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS oauth_id VARCHAR(255)"))
-            conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_onboarded BOOLEAN DEFAULT TRUE"))
+        from sqlalchemy import create_engine, text
+        _db_url = os.getenv("DATABASE_URL")
+        if _db_url:
+            _sync_engine = create_engine(_db_url)
+            with _sync_engine.begin() as conn:
+                conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS oauth_provider VARCHAR(50)"))
+                conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS oauth_id VARCHAR(255)"))
+                conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_onboarded BOOLEAN DEFAULT TRUE"))
+            _sync_engine.dispose()
     except Exception as e:
         logger.warning(f"Startup schema sync skipped: {e}")
     task = None
