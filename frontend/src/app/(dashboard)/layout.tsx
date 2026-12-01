@@ -34,14 +34,14 @@ export default function DashboardLayout({
 
   return (
     <div
-      className="min-h-screen flex relative"
+      className="min-h-[100dvh] flex relative"
       style={{ background: 'var(--dp-color-ground)', color: 'var(--dp-color-ink)' }}
     >
       {/* Vertical Navigation Sidebar */}
       <Sidebar />
 
       {/* Main View Area */}
-      <main className="flex-1 min-w-0 overflow-y-auto h-screen flex flex-col">
+      <main className="flex-1 min-w-0 overflow-y-auto h-[100dvh] pb-[env(safe-area-inset-bottom)] flex flex-col">
         <div className="flex-1 flex flex-col">
           {children}
         </div>

@@ -603,7 +603,7 @@ function LoginPageInner() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen" />}>
+    <Suspense fallback={<div className="min-h-[100dvh]" />}>
       <LoginPageInner />
     </Suspense>
   );
