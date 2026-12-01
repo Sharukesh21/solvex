@@ -155,7 +155,12 @@ async def websocket_endpoint(websocket: WebSocket, ticket: Optional[str] = None)
 @app.get("/health", tags=["Health"])
 async def health_check():
     """Basic health check endpoint."""
-    return {"status": "ok", "service": "PhysicsAI API", "version": "1.0.0"}
+    return {
+        "status": "ok",
+        "service": "PhysicsAI API",
+        "version": "1.0.0",
+        "commit": os.getenv("RENDER_GIT_COMMIT", "local"),
+    }
 
 
 @app.get("/readiness", tags=["Health"])

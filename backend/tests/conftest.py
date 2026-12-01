@@ -12,6 +12,9 @@ from sqlalchemy.pool import StaticPool
 
 from backend.main import app
 from backend.database import Base, get_db
+from backend.core.limiter import limiter
+
+limiter.enabled = False
 
 # SQLite database for testing
 SQLALCHEMY_DATABASE_URL = "sqlite:///:memory:"

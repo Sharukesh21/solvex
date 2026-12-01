@@ -54,6 +54,14 @@ jobs:
         working-directory: frontend
         run: npx tsc --noEmit
 
+      - name: ESLint Check
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Production Build Check
+        working-directory: frontend
+        run: npm run build
+
       - name: Run Frontend Unit Tests
         working-directory: frontend
         run: npm test -- --watchAll=false --passWithNoTests --testPathIgnorePatterns=tests/
@@ -81,11 +89,16 @@ jobs:
             exit 1
           fi
           curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL"
-          echo "Waiting for Render deployment to pass /health..."
-          for i in $(seq 1 12); do
-            if curl -fsS https://ev-chatbot-backend.onrender.com/health > /dev/null; then
-              echo "Render /health responded 200 OK."
+          echo "Waiting for Render deployment of commit $GITHUB_SHA..."
+          for i in $(seq 1 18); do
+            DEPLOYED=$(curl -fsS https://ev-chatbot-backend.onrender.com/health | python3 -c "import sys,json; print(json.load(sys.stdin).get('commit',''))" 2>/dev/null || true)
+            if [ "$DEPLOYED" = "$GITHUB_SHA" ]; then
+              echo "Render deployed commit $GITHUB_SHA and is healthy."
               break
+            fi
+            if [ "$i" -eq 18 ]; then
+              echo "ERROR: Timed out waiting for commit $GITHUB_SHA (got $DEPLOYED)."
+              exit 1
             fi
             sleep 10
           done

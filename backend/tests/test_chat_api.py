@@ -25,7 +25,7 @@ def logged_in_client(client, db_session):
     return client
 
 def test_chat_unauthorized(client):
-    response = client.post("/api/chat", json={"message": "What is force?"})
+    response = logged_in_client.post("/api/chat", json={"message": "What is force?"})
     assert response.status_code == 401
 
 @patch("backend.api.routes.chat.generate_answer")
@@ -39,7 +39,7 @@ def test_chat_valid_mode(mock_generate_answer, logged_in_client):
         "retrieved_chunks": 3
     }
     
-    response = client.post(
+    response = logged_in_client.post(
         "/api/chat",
         json={
             "message": "What is force?",
