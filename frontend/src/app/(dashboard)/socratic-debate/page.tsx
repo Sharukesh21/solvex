@@ -19,7 +19,7 @@ export default function SocraticDebatePage() {
     const socraticChallenge = socraticItem ? socraticItem.statement : '';
 
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/socratic/evaluate-defense`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || ''}/api/socratic/evaluate-defense`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -95,7 +95,7 @@ export default function SocraticDebatePage() {
     if (!qToAsk.trim()) return;
     setLoading(true);
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/socratic/debate-summary`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || ''}/api/socratic/debate-summary`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ concept, student_question: qToAsk })

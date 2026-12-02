@@ -70,7 +70,7 @@ export default function ClassroomPage() {
   // Load syllabus questions for teacher bank
   useEffect(() => {
     if (isTeacherRole) {
-      const BACKEND = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000';
+      const BACKEND = process.env.NEXT_PUBLIC_API_URL || '';
       fetch(`${BACKEND}/api/classroom/syllabus-questions?student_class=${selectedClass}&limit=8`)
         .then((res) => res.json())
         .then((data) => {

@@ -76,7 +76,7 @@ export function ChatInput({ input, setInput, sendMessage, loading, mode }: ChatI
         const reader = new FileReader();
         reader.onloadend = () => {
           const base64Audio = reader.result as string;
-          const rawUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+          const rawUrl = process.env.NEXT_PUBLIC_API_URL || (typeof window !== 'undefined' && window.location.hostname !== 'localhost' ? 'https://ev-chatbot-backend.onrender.com' : 'http://localhost:8000');
           const wsUrl = rawUrl.replace(/^http/, 'ws') + '/api/voice/stream';
           try {
             const socket = new WebSocket(wsUrl);

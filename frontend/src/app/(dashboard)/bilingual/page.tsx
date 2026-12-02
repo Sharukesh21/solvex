@@ -48,7 +48,7 @@ export default function BilingualGlossaryPage() {
       if (clsGrade !== 'all') params.append('class_grade', clsGrade.toString());
       if (search) params.append('query', search);
 
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/bilingual/glossary?${params.toString()}`);
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || ''}/api/bilingual/glossary?${params.toString()}`);
       if (res.ok) {
         const data = await res.json();
         setTerms(data);
@@ -80,7 +80,7 @@ export default function BilingualGlossaryPage() {
     setSubmittingTerm(true);
     setAddMessage('');
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/bilingual/glossary`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || ''}/api/bilingual/glossary`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newTerm),
