@@ -40,7 +40,7 @@ def fetch_db_battle_questions(student_class: int = 10, limit: int = 5) -> List[D
                     FROM tn_questions q
                     JOIN tn_chapters c ON q.chapter_id = c.id
                     WHERE c.student_class = :cls AND q.question_type = 'MCQ'
-                      AND length(q.options) > 2
+                      AND q.options IS NOT NULL AND length(CAST(q.options AS TEXT)) > 2
                     ORDER BY RANDOM() LIMIT :lim
                 """),
                 {"cls": student_class, "lim": limit},
@@ -52,7 +52,7 @@ def fetch_db_battle_questions(student_class: int = 10, limit: int = 5) -> List[D
                         SELECT q.id, q.question, q.options, q.answer, c.chapter_name
                         FROM tn_questions q
                         JOIN tn_chapters c ON q.chapter_id = c.id
-                        WHERE q.question_type = 'MCQ' AND length(q.options) > 2
+                        WHERE q.question_type = 'MCQ' AND q.options IS NOT NULL AND length(CAST(q.options AS TEXT)) > 2
                         ORDER BY RANDOM() LIMIT :lim
                     """),
                     {"lim": limit},
