@@ -576,6 +576,27 @@ async def stream_chat(
                 raw_b64 = payload.image_base64.split(",")[-1] if "," in payload.image_base64 else payload.image_base64
                 request_parts.append({"inline_data": {"mime_type": mime_type, "data": raw_b64}})
 
+            # Multi-turn memory: load last 8 messages from session_id
+            gemini_contents: list = []
+            if payload.session_id:
+                try:
+                    from backend.models.chat_history import ChatMessage
+                    prior_msgs = (
+                        db.query(ChatMessage)
+                        .filter(ChatMessage.session_id == payload.session_id)
+                        .order_by(ChatMessage.created_at.desc())
+                        .limit(8)
+                        .all()
+                    )
+                    for m in reversed(prior_msgs):
+                        role = "model" if m.role == "assistant" else "user"
+                        if m.content:
+                            gemini_contents.append({"role": role, "parts": [{"text": m.content}]})
+                except Exception as hist_err:
+                    _log.warning(f"History load skipped: {hist_err}")
+
+            gemini_contents.append({"role": "user", "parts": request_parts})
+
             # Provider 1: Gemini REST Stream for immediate response
             stream_succeeded = False
             full_streamed_answer = ""
@@ -584,7 +605,7 @@ async def stream_chat(
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{stream_model}:streamGenerateContent?alt=sse&key={api_key}"
                 async with httpx.AsyncClient(timeout=45.0) as sse_client:
                     async with sse_client.stream("POST", url, json={
-                        "contents": [{"parts": request_parts}]
+                        "contents": gemini_contents
                     }) as sse_resp:
                         if sse_resp.status_code == 200:
                             async for raw_line in sse_resp.aiter_lines():
