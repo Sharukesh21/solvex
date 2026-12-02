@@ -243,12 +243,15 @@ async def generate_answer(
     if image_base64:
         try:
             # Handle data URL format data:image/...;base64,
+            mime_type = "image/jpeg"
+            if image_base64.startswith("data:") and ";base64," in image_base64:
+                mime_type = image_base64.split(";base64,")[0].replace("data:", "") or "image/jpeg"
             raw_b64 = image_base64.split(",")[-1] if "," in image_base64 else image_base64
             img_bytes = base64.b64decode(raw_b64)
             contents.append(
                 types.Part.from_bytes(
                     data=img_bytes,
-                    mime_type="image/jpeg",
+                    mime_type=mime_type,
                 )
             )
         except Exception as img_err:
