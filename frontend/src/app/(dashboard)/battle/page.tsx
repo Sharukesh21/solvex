@@ -41,7 +41,7 @@ export default function BattlePage() {
   const connectBattle = (roomCode?: string) => {
     if (socketRef.current) socketRef.current.close();
 
-    const rawUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+    const rawUrl = process.env.NEXT_PUBLIC_API_URL || (typeof window !== 'undefined' && window.location.hostname !== 'localhost' ? 'https://ev-chatbot-backend.onrender.com' : 'http://localhost:8000');
     const wsUrl = rawUrl.replace(/^http/, 'ws') + `/api/battle/ws/${user?.id || 'guest_' + Math.random().toString(36).substring(7)}`;
 
     const ws = new WebSocket(wsUrl);
