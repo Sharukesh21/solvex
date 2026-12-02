@@ -553,13 +553,33 @@ async def stream_chat(
             elif payload.mode == "formula":
                 system_role += "Formula Mode: List governing formulas, symbol definitions, SI units, and dimensional formula directly."
 
-            if payload.mode and any(k in payload.mode.lower() for k in ("neet", "jee")):
+            # Phase 1: Intent Router & Split-Model Selection
+            msg_lower = (payload.message or "").lower()
+            if payload.image_base64:
+                intent = "image_solve"
+            elif payload.mode and any(k in payload.mode.lower() for k in ("neet", "jee")):
+                intent = "neet_jee_mcq"
+            elif any(k in msg_lower for k in ("derive", "derivation", "prove", "show that")):
+                intent = "derivation"
+            elif any(k in msg_lower for k in ("calculate", "find", "solve", "value", "=", "m/s", "ohm", "volt")):
+                intent = "numerical"
+            else:
+                intent = "definition"
+
+            if intent in ("derivation", "numerical", "neet_jee_mcq", "image_solve"):
+                stream_model = os.getenv("GEMINI_REASONING_MODEL", stream_model)
+
+            if intent == "neet_jee_mcq":
                 system_role += (
                     "\n\nCRITICAL COMPETITIVE EXAM RULE (NEET/JEE): "
                     "Generate ONLY authentic Multiple-Choice Questions (MCQs) with 4 options (A, B, C, D), "
                     "single correct answer, and +4 / -1 marking. Do NOT generate school-style descriptive papers "
                     "and do NOT repeat previously asked questions."
                 )
+            elif intent == "numerical":
+                system_role += "\n\nNUMERICAL RULE: State Given values, Formula, Substitution with SI units, and Final Answer clearly."
+            elif intent == "derivation":
+                system_role += "\n\nDERIVATION RULE: Present assumptions, diagram/setup description, step-by-step equations, and final boxed result."
 
             prompt_text = (
                 f"{system_role}\n\n"
