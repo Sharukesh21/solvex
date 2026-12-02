@@ -553,12 +553,28 @@ async def stream_chat(
             elif payload.mode == "formula":
                 system_role += "Formula Mode: List governing formulas, symbol definitions, SI units, and dimensional formula directly."
 
+            if payload.mode and any(k in payload.mode.lower() for k in ("neet", "jee")):
+                system_role += (
+                    "\n\nCRITICAL COMPETITIVE EXAM RULE (NEET/JEE): "
+                    "Generate ONLY authentic Multiple-Choice Questions (MCQs) with 4 options (A, B, C, D), "
+                    "single correct answer, and +4 / -1 marking. Do NOT generate school-style descriptive papers "
+                    "and do NOT repeat previously asked questions."
+                )
+
             prompt_text = (
                 f"{system_role}\n\n"
                 f"Student Language: {payload.language or 'english'}\n"
                 f"Student Class: {payload.student_class or (current_user.student_class if hasattr(current_user, 'student_class') else 12)}\n"
                 f"Student Question: {payload.message}"
             )
+
+            request_parts: list = [{"text": prompt_text}]
+            if payload.image_base64:
+                mime_type = "image/jpeg"
+                if payload.image_base64.startswith("data:") and ";base64," in payload.image_base64:
+                    mime_type = payload.image_base64.split(";base64,")[0].replace("data:", "") or "image/jpeg"
+                raw_b64 = payload.image_base64.split(",")[-1] if "," in payload.image_base64 else payload.image_base64
+                request_parts.append({"inline_data": {"mime_type": mime_type, "data": raw_b64}})
 
             # Provider 1: Gemini REST Stream for immediate response
             stream_succeeded = False
@@ -568,7 +584,7 @@ async def stream_chat(
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{stream_model}:streamGenerateContent?alt=sse&key={api_key}"
                 async with httpx.AsyncClient(timeout=45.0) as sse_client:
                     async with sse_client.stream("POST", url, json={
-                        "contents": [{"parts": [{"text": prompt_text}]}]
+                        "contents": [{"parts": request_parts}]
                     }) as sse_resp:
                         if sse_resp.status_code == 200:
                             async for raw_line in sse_resp.aiter_lines():
