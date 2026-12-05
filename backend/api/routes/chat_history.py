@@ -95,10 +95,7 @@ def get_session_messages(
         ChatSession.user_id == u_uuid
     ).first()
     if not session:
-        # Fallback to session matching id without user check if session belongs to user's guest/student context
-        session = db.query(ChatSession).filter(ChatSession.id == s_uuid).first()
-        if not session:
-            raise HTTPException(status_code=404, detail="Session not found")
+        raise HTTPException(status_code=404, detail="Session not found")
 
     messages = db.query(ChatMessage).filter(
         ChatMessage.session_id == session.id
