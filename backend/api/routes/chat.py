@@ -640,6 +640,17 @@ async def stream_chat(
 
             gemini_contents.append({"role": "user", "parts": request_parts})
 
+            # Layer C.2: Fast FAQ/Definition Cache (<50ms for repeated definitions)
+            import time as _time
+            _cache_key = None
+            if intent == "definition" and not payload.image_base64:
+                _cache_key = f"{(payload.language or 'english').lower()}:{payload.student_class or 12}:{msg_lower.strip()}"
+                _cached = _DEF_CACHE.get(_cache_key)
+                if _cached and (_time.time() - _cached[1]) < _DEF_CACHE_TTL:
+                    yield f"data: {json.dumps({'token': _cached[0], 'done': False})}\n\n"
+                    yield f"data: {json.dumps({'token': '', 'done': True, 'cached': True})}\n\n"
+                    return
+
             # Provider 1: Gemini REST Stream for immediate response
             stream_succeeded = False
             full_streamed_answer = ""
@@ -861,6 +872,11 @@ Respond ONLY with valid JSON in this exact structure:
 
 # ─── Feedback & Chatbot Analytics ────────────────────────────────────────────
 _CHAT_FEEDBACK_STORE: list = []
+
+
+# ─── Definition Response Cache (1h TTL) ───────────────────────────────────────
+_DEF_CACHE: dict = {}
+_DEF_CACHE_TTL = 3600
 
 
 class ChatFeedbackRequest(BaseModel):
