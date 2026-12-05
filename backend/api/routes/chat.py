@@ -576,7 +576,7 @@ async def stream_chat(
                 intent = "definition"
 
             if any(cue in msg_lower for cue in ("don't understand", "confused", "not clear", "still wrong", "help me")):
-                system_role += "\n\nEMPATHY & SCAFFOLDING: The student seems stuck. Be encouraging, use a simple everyday analogy first, then break the explanation into small numbered steps."
+                system_role += "\n\nEMPATHY & SCAFFOLDING: The student seems stuck. Be encouraging, use a simple everyday analogy first, then break the explanation into small numbered steps. If they are still stuck, gently remind them they can also ask their teacher in the Live Classroom Hub."
 
             if intent in ("derivation", "numerical", "neet_jee_mcq", "image_solve"):
                 stream_model = os.getenv("GEMINI_REASONING_MODEL", stream_model)
@@ -857,6 +857,46 @@ Respond ONLY with valid JSON in this exact structure:
             hint_for_next_step=None,
             detected_concept=None
         )
+
+
+# ─── Feedback & Chatbot Analytics ────────────────────────────────────────────
+_CHAT_FEEDBACK_STORE: list = []
+
+
+class ChatFeedbackRequest(BaseModel):
+    session_id: Optional[str] = None
+    rating: str  # "up" | "down"
+    comment: Optional[str] = None
+
+
+@router.post("/feedback")
+async def submit_chat_feedback(
+    payload: ChatFeedbackRequest,
+    current_user: User = Depends(get_current_user),
+):
+    """Record student thumbs-up/down feedback for continuous prompt/RAG improvement."""
+    if payload.rating not in ("up", "down"):
+        raise HTTPException(status_code=400, detail="rating must be 'up' or 'down'")
+    _CHAT_FEEDBACK_STORE.append({
+        "user_id": str(current_user.id),
+        "session_id": payload.session_id,
+        "rating": payload.rating,
+        "comment": payload.comment,
+    })
+    return {"status": "recorded", "total_feedback": len(_CHAT_FEEDBACK_STORE)}
+
+
+@router.get("/metrics")
+async def get_chatbot_metrics(current_user: User = Depends(get_current_user)):
+    """Return chatbot CSAT & feedback metrics."""
+    total = len(_CHAT_FEEDBACK_STORE)
+    ups = sum(1 for f in _CHAT_FEEDBACK_STORE if f["rating"] == "up")
+    return {
+        "total_feedback": total,
+        "thumbs_up": ups,
+        "thumbs_down": total - ups,
+        "csat_percent": round((ups / total) * 100, 1) if total else 100.0,
+    }
 
 
 class HandwrittenSolveRequest(BaseModel):
