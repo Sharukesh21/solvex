@@ -248,6 +248,36 @@ export function ChatMessage({ message, onSpeak, onSelectPrompt, onEditPrompt, is
                     </>
                   )}
                 </button>
+                <button
+                  onClick={async () => {
+                    try {
+                      await fetch('/api/chat/feedback', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ rating: 'up' }),
+                      });
+                    } catch {}
+                  }}
+                  title="Helpful"
+                  className="px-2 py-1 text-xs rounded-lg hover:bg-emerald-50 text-gray-500 hover:text-emerald-700 transition"
+                >
+                  👍
+                </button>
+                <button
+                  onClick={async () => {
+                    try {
+                      await fetch('/api/chat/feedback', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ rating: 'down' }),
+                      });
+                    } catch {}
+                  }}
+                  title="Needs improvement"
+                  className="px-2 py-1 text-xs rounded-lg hover:bg-rose-50 text-gray-500 hover:text-rose-700 transition"
+                >
+                  👎
+                </button>
               </div>
             </div>
 
