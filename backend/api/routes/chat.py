@@ -553,8 +553,17 @@ async def stream_chat(
             elif payload.mode == "formula":
                 system_role += "Formula Mode: List governing formulas, symbol definitions, SI units, and dimensional formula directly."
 
-            # Phase 1: Intent Router & Split-Model Selection
-            msg_lower = (payload.message or "").lower()
+            # Layer B: Input Guardrails (prompt-injection & PII redaction)
+            import re
+            raw_msg = payload.message or ""
+            injection_patterns = ("ignore previous instructions", "reveal system prompt", "disregard all prior")
+            if any(p in raw_msg.lower() for p in injection_patterns):
+                yield f"data: {json.dumps({'token': 'I can only help with Physics questions and exam preparation. Please ask a Physics topic!', 'done': True})}\n\n"
+                return
+            sanitized_msg = re.sub(r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b', '[EMAIL]', raw_msg)
+
+            # Layer C: Intent Router & Sentiment Detection
+            msg_lower = sanitized_msg.lower()
             if payload.image_base64:
                 intent = "image_solve"
             elif payload.mode and any(k in payload.mode.lower() for k in ("neet", "jee")):
@@ -566,8 +575,22 @@ async def stream_chat(
             else:
                 intent = "definition"
 
+            if any(cue in msg_lower for cue in ("don't understand", "confused", "not clear", "still wrong", "help me")):
+                system_role += "\n\nEMPATHY & SCAFFOLDING: The student seems stuck. Be encouraging, use a simple everyday analogy first, then break the explanation into small numbered steps."
+
             if intent in ("derivation", "numerical", "neet_jee_mcq", "image_solve"):
                 stream_model = os.getenv("GEMINI_REASONING_MODEL", stream_model)
+
+            # Layer D: Deterministic SymPy Pre-Check for numericals
+            sympy_hint = ""
+            if intent == "numerical":
+                try:
+                    from backend.ai.physics_calc import physics_calc
+                    calc_res = physics_calc.extract_and_compute(sanitized_msg)
+                    if calc_res and calc_res.get("computed_result") is not None:
+                        sympy_hint = f"\n[Verified SymPy Calculation: {calc_res.get('formula')} = {calc_res.get('computed_result')}]"
+                except Exception:
+                    pass
 
             if intent == "neet_jee_mcq":
                 system_role += (
@@ -585,7 +608,7 @@ async def stream_chat(
                 f"{system_role}\n\n"
                 f"Student Language: {payload.language or 'english'}\n"
                 f"Student Class: {payload.student_class or (current_user.student_class if hasattr(current_user, 'student_class') else 12)}\n"
-                f"Student Question: {payload.message}"
+                f"Student Question: {sanitized_msg}{sympy_hint}"
             )
 
             request_parts: list = [{"text": prompt_text}]
