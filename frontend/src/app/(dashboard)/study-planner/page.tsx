@@ -45,8 +45,19 @@ export default function StudyPlannerPage() {
   };
 
   const handleToggle = async (taskId: string) => {
+    setPlan(prev => {
+      if (!prev) return null;
+      return {
+        ...prev,
+        tasks: prev.tasks.map(t =>
+          t.id === taskId ? { ...t, is_completed: !t.is_completed } : t
+        ),
+      };
+    });
     try {
       await featuresApi.toggleTask(taskId);
+    } catch (err) {
+      console.error(err);
       setPlan(prev => {
         if (!prev) return null;
         return {
@@ -56,8 +67,6 @@ export default function StudyPlannerPage() {
           ),
         };
       });
-    } catch (err) {
-      console.error(err);
     }
   };
 
@@ -261,7 +270,17 @@ export default function StudyPlannerPage() {
               {/* Direct Practice Link - targeted clear prompt for ChatGPT/Gemini engine */}
               <Link
                 href={`/dashboard?prompt=${encodeURIComponent(
-                  `Explain ${t.topic_description.replace(/\(Board Marks:.*?\)/gi, '').trim()} in ${t.chapter_name} with formulas, derivations, and board exam examples.`
+                  (() => {
+                    const topic = t.topic_description.replace(/\(Board Marks:.*?\)/gi, '').trim();
+                    const type = (t.task_type || 'study').toLowerCase();
+                    if (type.includes('mcq') || type.includes('practice')) {
+                      return `Give me 5 NEET/JEE style MCQ practice questions (with 4 options A, B, C, D and solutions) on ${topic} in ${t.chapter_name}.`;
+                    }
+                    if (type.includes('revision')) {
+                      return `Give me a quick revision summary, key formulas, and common mistakes for ${topic} in ${t.chapter_name}.`;
+                    }
+                    return `Explain ${topic} in ${t.chapter_name} with formulas, derivations, and board exam examples.`;
+                  })()
                 )}`}
                 onClick={(e) => e.stopPropagation()}
                 className="p-1.5 rounded-xl hover:bg-[var(--dp-color-surface-compare)] text-[var(--dp-color-ink-secondary)] hover:text-[var(--dp-color-ink)] transition"
