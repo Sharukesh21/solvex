@@ -96,6 +96,21 @@ def mark_read(
     return {"status": "success", "id": notif_id}
 
 
+@router.get("/unread-count")
+def get_unread_count(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Return unread notification count for live bell badge."""
+    from backend.models.notification import Notification
+    count = (
+        db.query(Notification)
+        .filter(Notification.user_id == current_user.id, Notification.is_read == False)
+        .count()
+    )
+    return {"unread_count": count}
+
+
 @router.post("/mark-all-read")
 def mark_all_read(
     db: Session = Depends(get_db),
