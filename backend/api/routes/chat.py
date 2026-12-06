@@ -553,40 +553,36 @@ async def stream_chat(
             elif payload.mode == "formula":
                 system_role += "Formula Mode: List governing formulas, symbol definitions, SI units, and dimensional formula directly."
 
-            # Layer B: Input Guardrails (prompt-injection & PII redaction)
-            import re
-            raw_msg = payload.message or ""
-            injection_patterns = ("ignore previous instructions", "reveal system prompt", "disregard all prior")
-            if any(p in raw_msg.lower() for p in injection_patterns):
+            # Layer B: Input Guardrails via Orchestrator
+            from backend.ai.orchestrator import apply_input_guardrails, classify_intent, select_model
+            from backend.ai.tools.registry import execute_tool
+
+            is_safe, sanitized_msg = apply_input_guardrails(payload.message or "")
+            if not is_safe:
                 yield f"data: {json.dumps({'token': 'I can only help with Physics questions and exam preparation. Please ask a Physics topic!', 'done': True})}\n\n"
                 return
-            sanitized_msg = re.sub(r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b', '[EMAIL]', raw_msg)
 
-            # Layer C: Intent Router & Sentiment Detection
+            # Layer C: Intent Router, Sentiment & Long-Term Memory
             msg_lower = sanitized_msg.lower()
-            if payload.image_base64:
-                intent = "image_solve"
-            elif payload.mode and any(k in payload.mode.lower() for k in ("neet", "jee")):
-                intent = "neet_jee_mcq"
-            elif any(k in msg_lower for k in ("derive", "derivation", "prove", "show that")):
-                intent = "derivation"
-            elif any(k in msg_lower for k in ("calculate", "find", "solve", "value", "=", "m/s", "ohm", "volt")):
-                intent = "numerical"
-            else:
-                intent = "definition"
+            intent = classify_intent(sanitized_msg, mode=payload.mode or "learn", has_image=bool(payload.image_base64))
 
             if any(cue in msg_lower for cue in ("don't understand", "confused", "not clear", "still wrong", "help me")):
                 system_role += "\n\nEMPATHY & SCAFFOLDING: The student seems stuck. Be encouraging, use a simple everyday analogy first, then break the explanation into small numbered steps. If they are still stuck, gently remind them they can also ask their teacher in the Live Classroom Hub."
 
-            if intent in ("derivation", "numerical", "neet_jee_mcq", "image_solve"):
-                stream_model = os.getenv("GEMINI_REASONING_MODEL", stream_model)
+            user_mem = _USER_MEMORY_STORE.get(str(current_user.id))
+            if user_mem and user_mem.get("memory_enabled", True):
+                if user_mem.get("preferred_mode") and user_mem["preferred_mode"] != "auto":
+                    system_role += f"\n\nUSER PREFERENCE: Prefer {user_mem['preferred_mode']} explanations."
+                if user_mem.get("weak_topics"):
+                    system_role += f"\nWEAK TOPICS TO REINFORCE: {', '.join(user_mem['weak_topics'][:5])}."
 
-            # Layer D: Deterministic SymPy Pre-Check for numericals
+            stream_model = select_model(intent, stream_model)
+
+            # Layer D: Deterministic SymPy Tool Execution for numericals
             sympy_hint = ""
             if intent == "numerical":
                 try:
-                    from backend.ai.physics_calc import physics_calc
-                    calc_res = physics_calc.extract_and_compute(sanitized_msg)
+                    calc_res = execute_tool("physics_calculator", {"expression": sanitized_msg})
                     if calc_res and calc_res.get("computed_result") is not None:
                         sympy_hint = f"\n[Verified SymPy Calculation: {calc_res.get('formula')} = {calc_res.get('computed_result')}]"
                 except Exception:
