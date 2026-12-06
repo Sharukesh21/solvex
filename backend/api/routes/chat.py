@@ -508,6 +508,7 @@ def get_modes():
 
 
 @router.post("/stream")
+@limiter.limit("20/minute")
 async def stream_chat(
     request: Request,
     payload: ChatRequest,

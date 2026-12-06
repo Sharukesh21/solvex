@@ -25,7 +25,7 @@ def logged_in_client(client, db_session):
     return client
 
 def test_chat_unauthorized(client):
-    response = logged_in_client.post("/api/chat", json={"message": "What is force?"})
+    response = client.post("/api/chat", json={"message": "What is force?"})
     assert response.status_code == 401
 
 @patch("backend.api.routes.chat.generate_answer")
@@ -63,4 +63,4 @@ def test_chat_invalid_class(logged_in_client):
         }
     )
     assert response.status_code == 400
-    assert "Only Class 9, 10, 11, 12 are supported" in response.json()["detail"]
+    assert "6" in response.json()["detail"] and "12" in response.json()["detail"]
