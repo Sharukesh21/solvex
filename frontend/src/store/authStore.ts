@@ -39,7 +39,14 @@ const useAuthStore = create<AuthState>()(
       token: null,
       isAuthenticated: false,
       login: (user, token) => set({ user, token, isAuthenticated: true }),
-      logout: () => set({ user: null, token: null, isAuthenticated: false }),
+      logout: () => {
+        if (typeof window !== 'undefined') {
+          localStorage.removeItem('token');
+          localStorage.removeItem('auth_token');
+          document.cookie = 'access_token=; path=/; max-age=0; SameSite=Lax';
+        }
+        set({ user: null, token: null, isAuthenticated: false });
+      },
       setToken: (token) => set({ token, isAuthenticated: true }),
       updateUser: (user) => set({ user }),
     }),

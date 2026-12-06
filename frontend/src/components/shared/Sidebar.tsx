@@ -16,7 +16,7 @@ export function Sidebar() {
     let active = true;
     const fetchUnread = async () => {
       try {
-        const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
+        const token = useAuthStore.getState().token || (typeof window !== 'undefined' ? localStorage.getItem('token') : null);
         if (!token) return;
         const res = await fetch('/api/notifications/unread-count', {
           headers: { Authorization: `Bearer ${token}` },
