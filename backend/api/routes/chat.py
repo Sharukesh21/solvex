@@ -336,6 +336,11 @@ async def chat(
     current_user: User = Depends(get_current_user),  # FIX BUG-2: require authentication
 ):
     """Main TN Physics AI chat endpoint with RAG. Requires authentication."""
+    from backend.ai.orchestrator import apply_input_guardrails
+    is_safe, sanitized_msg = apply_input_guardrails(payload.message)
+    if not is_safe:
+        raise HTTPException(status_code=400, detail="I can only help with Physics questions and exam preparation.")
+    payload.message = sanitized_msg
 
     # Detect class from message if not provided; fall back to student profile
     student_class = payload.student_class

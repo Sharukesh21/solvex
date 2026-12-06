@@ -9,7 +9,7 @@ services:
     dockerContext: .
     plan: starter          # upgrade to "standard" for production traffic
     region: singapore      # closest to India
-    healthCheckPath: /health
+    healthCheckPath: /readiness
     envVars:
       # ── Database ──────────────────────────────────────────────────────────
       - key: DATABASE_URL

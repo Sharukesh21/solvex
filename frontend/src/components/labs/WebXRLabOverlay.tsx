@@ -9,7 +9,8 @@ export function WebXRLabOverlay({ labTitle }: { labTitle: string }) {
   const toggleAR = async () => {
     if (typeof navigator !== 'undefined' && 'xr' in navigator) {
       try {
-        const isSupported = await (navigator as any).xr.isSessionSupported('immersive-ar');
+        const xrNav = navigator as Navigator & { xr?: { isSessionSupported: (mode: string) => Promise<boolean> } };
+        const isSupported = await xrNav.xr?.isSessionSupported('immersive-ar');
         if (isSupported) {
           setArActive(!arActive);
           return;
