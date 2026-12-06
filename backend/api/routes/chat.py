@@ -915,6 +915,57 @@ async def get_chatbot_metrics(current_user: User = Depends(get_current_user)):
     }
 
 
+# ─── Editable Long-Term Student Memory ────────────────────────────────────────
+_USER_MEMORY_STORE: dict = {}
+
+
+class StudentMemoryUpdate(BaseModel):
+    memory_enabled: Optional[bool] = None
+    preferred_mode: Optional[str] = None
+    weak_topics: Optional[list] = None
+    learning_notes: Optional[str] = None
+
+
+@router.get("/memory")
+async def get_student_memory(current_user: User = Depends(get_current_user)):
+    uid = str(current_user.id)
+    return _USER_MEMORY_STORE.get(uid, {
+        "memory_enabled": True,
+        "preferred_mode": "auto",
+        "weak_topics": [],
+        "learning_notes": "",
+    })
+
+
+@router.put("/memory")
+async def update_student_memory(
+    payload: StudentMemoryUpdate,
+    current_user: User = Depends(get_current_user),
+):
+    uid = str(current_user.id)
+    mem = _USER_MEMORY_STORE.setdefault(uid, {
+        "memory_enabled": True,
+        "preferred_mode": "auto",
+        "weak_topics": [],
+        "learning_notes": "",
+    })
+    if payload.memory_enabled is not None:
+        mem["memory_enabled"] = payload.memory_enabled
+    if payload.preferred_mode is not None:
+        mem["preferred_mode"] = payload.preferred_mode
+    if payload.weak_topics is not None:
+        mem["weak_topics"] = payload.weak_topics[:20]
+    if payload.learning_notes is not None:
+        mem["learning_notes"] = payload.learning_notes[:500]
+    return mem
+
+
+@router.delete("/memory")
+async def clear_student_memory(current_user: User = Depends(get_current_user)):
+    _USER_MEMORY_STORE.pop(str(current_user.id), None)
+    return {"status": "cleared"}
+
+
 class HandwrittenSolveRequest(BaseModel):
     image_base64: Optional[str] = None
     images_base64: Optional[List[str]] = None
