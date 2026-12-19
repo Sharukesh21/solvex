@@ -1,4 +1,5 @@
 import { api, API_BASE_URL, SERVER_ORIGIN } from './client';
+import { ChapterSource } from '@/types';
 import { useAuthStore } from '@/store/authStore';
 
 export interface ChatMessagePayload {
@@ -11,9 +12,9 @@ export interface ChatMessagePayload {
 }
 
 export const chatApi = {
-  sendMessage: (payload: ChatMessagePayload) => api.post('/chat', payload),
+  sendMessage: (payload: ChatMessagePayload) => api.post<{ answer: string; sources?: ChapterSource[] }>('/chat', payload),
   
-  askMentor: (message: string) => api.post('/chat', { 
+  askMentor: (message: string) => api.post<{ answer: string; sources?: ChapterSource[] }>('/chat', { 
     message, 
     mode: 'learn', 
     student_class: null, 

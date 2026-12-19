@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useEffect } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
@@ -39,11 +39,13 @@ export function Buoyancy3DViewport({
   const velYRef = useRef<number>(0);
   const prevTargetRef = useRef<number>(targetY);
 
-  if (Math.abs(prevTargetRef.current - targetY) > 0.02) {
-    // User altered a density slider! Add a natural fluid splash impulse
-    velYRef.current += (targetY - currentYRef.current) * 3.5;
-    prevTargetRef.current = targetY;
-  }
+  useEffect(() => {
+    if (Math.abs(prevTargetRef.current - targetY) > 0.02) {
+      // User altered a density slider! Add a natural fluid splash impulse
+      velYRef.current += (targetY - currentYRef.current) * 3.5;
+      prevTargetRef.current = targetY;
+    }
+  }, [targetY]);
 
   useFrame((state, delta) => {
     const dt = Math.min(0.04, delta);
@@ -75,7 +77,7 @@ export function Buoyancy3DViewport({
           dampingFactor={0.05}
           minDistance={2}
           maxDistance={15}
-          enabled={cameraPreset === 'orbit' || (cameraPreset as any) === 'free'}
+          enabled={cameraPreset === 'orbit' || (cameraPreset as string) === 'free'}
         />
 
         {/* ── ARCHIMEDES BUOYANCY EXPERIMENT ALONE (NO EXTRA BACKGROUND JARS) ── */}

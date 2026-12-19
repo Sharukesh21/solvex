@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useMemo } from 'react';
+import React, { useRef, useMemo, useEffect } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
@@ -124,14 +124,16 @@ export function Waves3DViewport({
   const sHalfRef = useRef(sHalf);
   const phaseRef = useRef(phaseDiff);
 
-  a1Ref.current = amplitude1;
-  a2Ref.current = amplitude2;
-  o1Ref.current = omega1;
-  o2Ref.current = omega2;
-  kRef.current = k;
-  dampRef.current = damping;
-  sHalfRef.current = sHalf;
-  phaseRef.current = phaseDiff;
+  useEffect(() => {
+    a1Ref.current = amplitude1;
+    a2Ref.current = amplitude2;
+    o1Ref.current = omega1;
+    o2Ref.current = omega2;
+    kRef.current = k;
+    dampRef.current = damping;
+    sHalfRef.current = sHalf;
+    phaseRef.current = phaseDiff;
+  }, [amplitude1, amplitude2, omega1, omega2, k, damping, sHalf, phaseDiff]);
 
   useFrame((state) => {
     if (materialRef.current) {
@@ -162,7 +164,7 @@ export function Waves3DViewport({
       <CinematicCameraRig preset={cameraPreset} />
       <OrbitControls
         makeDefault
-        enabled={cameraPreset === 'orbit' || (cameraPreset as any) === 'free'}
+        enabled={cameraPreset === 'orbit' || (cameraPreset as string) === 'free'}
         enableDamping
         dampingFactor={0.05}
         minDistance={3}

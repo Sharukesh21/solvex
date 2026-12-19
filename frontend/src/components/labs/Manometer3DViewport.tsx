@@ -95,7 +95,7 @@ export function Manometer3DViewport({
         <CinematicCameraRig preset={cameraPreset} />
         <OrbitControls
           makeDefault
-          enabled={cameraPreset === 'orbit' || (cameraPreset as any) === 'free'}
+          enabled={cameraPreset === 'orbit' || (cameraPreset as string) === 'free'}
           enableDamping
           dampingFactor={0.05}
           minDistance={2}

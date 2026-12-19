@@ -13,7 +13,7 @@ export interface ChatMessage {
   session_id: string;
   role: string;
   content: string;
-  metadata_json?: any;
+  metadata_json?: Record<string, unknown>;
   created_at: string;
 }
 
@@ -138,7 +138,7 @@ export const featuresApi = {
   createSession: (title: string) => api.post<ChatSession>(`/chat-history/sessions?title=${encodeURIComponent(title)}`),
   getSessionMessages: (sessionId: string) => api.get<ChatMessage[]>(`/chat-history/sessions/${sessionId}/messages`),
   deleteSession: (sessionId: string) => api.delete(`/chat-history/sessions/${sessionId}`),
-  saveMessage: (sessionId: string | null, role: string, content: string, metadata?: any) =>
+  saveMessage: (sessionId: string | null, role: string, content: string, metadata?: Record<string, unknown>) =>
     api.post<ChatMessage>('/chat-history/messages', {
       session_id: sessionId,
       role,
@@ -159,7 +159,7 @@ export const featuresApi = {
 
   // Leaderboard
   getLeaderboard: (limit = 50) => api.get<LeaderboardUser[]>(`/leaderboard?limit=${limit}`),
-  getMyRating: () => api.get<any>('/leaderboard/me'),
+  getMyRating: () => api.get<Record<string, unknown>>('/leaderboard/me'),
 
   // Study Planner
   getActivePlan: () => api.get<StudyPlan | null>('/study-planner/active'),
@@ -193,12 +193,12 @@ export const featuresApi = {
     api.post<GroupMessageItem>(`/study-groups/${groupId}/messages`, { content }),
 
   // Payments & Subscription
-  getPlans: () => api.get<any[]>('/payments/plans'),
-  getSubscription: () => api.get<any>('/payments/subscription'),
-  createOrder: (plan_tier: string) => api.post<any>('/payments/create-order', { plan_tier }),
+  getPlans: () => api.get<Record<string, unknown>[]>('/payments/plans'),
+  getSubscription: () => api.get<Record<string, unknown>>('/payments/subscription'),
+  createOrder: (plan_tier: string) => api.post<Record<string, unknown>>('/payments/create-order', { plan_tier }),
   verifyPayment: (data: { order_id: string; payment_id: string; signature: string }) =>
-    api.post<any>('/payments/verify', data),
+    api.post<Record<string, unknown>>('/payments/verify', data),
 
   // Dashboard summary
-  getDashboardSummary: () => api.get<any>('/dashboard-summary'),
+  getDashboardSummary: () => api.get<Record<string, unknown>>('/dashboard-summary'),
 };

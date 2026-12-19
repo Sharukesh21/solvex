@@ -20,13 +20,43 @@ export default function TeacherDashboard() {
   const [activeTab, setActiveTab] = useState<'analytics' | 'roster' | 'worksheets' | 'assignments'>('analytics');
   const [selectedClass, setSelectedClass] = useState<number>(10);
 
+interface ClassAnalyticsData {
+  total_students?: number;
+  enrolled_students?: number;
+  active_today?: number;
+  average_mastery?: number;
+  average_class_mastery?: number;
+  critical_intervention_topics?: string[];
+  average_chapter_mastery?: Record<string, number>;
+  at_risk_students?: Array<{ name?: string; student_name?: string; mastery?: number; weak_topic?: string }>;
+  students?: StudentItem[];
+  class_name?: string;
+}
+
+interface WorksheetQuestion {
+  q_no: number;
+  type?: string;
+  question: string;
+  marks: number;
+  solution?: string;
+  solution_hint?: string;
+}
+
+interface WorksheetData {
+  title?: string;
+  chapter_name?: string;
+  class?: number | string;
+  difficulty?: string;
+  questions: WorksheetQuestion[];
+}
+
   // Real class analytics & roster
-  const [analytics, setAnalytics] = useState<any>(null);
+  const [analytics, setAnalytics] = useState<ClassAnalyticsData | null>(null);
   const [loadingAnalytics, setLoadingAnalytics] = useState(false);
 
   // Remedial worksheet state
   const [chapterForWorksheet, setChapterForWorksheet] = useState('Laws of Motion');
-  const [worksheet, setWorksheet] = useState<any>(null);
+  const [worksheet, setWorksheet] = useState<WorksheetData | null>(null);
   const [generatingWorksheet, setGeneratingWorksheet] = useState(false);
 
   // New assignment state
@@ -38,7 +68,7 @@ export default function TeacherDashboard() {
     const fetchClassAnalytics = async () => {
       setLoadingAnalytics(true);
       try {
-        const data = await api.get(`/teacher/class-analytics/class-${selectedClass}`);
+        const data = await api.get<ClassAnalyticsData>(`/teacher/class-analytics/class-${selectedClass}`);
         setAnalytics(data);
       } catch (err) {
         console.error('Failed to load class analytics', err);
@@ -53,7 +83,7 @@ export default function TeacherDashboard() {
   const handleGenerateWorksheet = async () => {
     setGeneratingWorksheet(true);
     try {
-      const data = await api.post('/teacher/worksheets/generate', {
+      const data = await api.post<WorksheetData>('/teacher/worksheets/generate', {
         chapter_name: chapterForWorksheet,
         student_class: selectedClass,
         difficulty: 'Medium',
@@ -73,7 +103,7 @@ export default function TeacherDashboard() {
     if (!assignmentTitle.trim()) return;
 
     try {
-      const res: any = await api.post('/teacher/assignments/create', {
+      const res = await api.post<{ message?: string }>('/teacher/assignments/create', {
         title: assignmentTitle,
         chapter_name: chapterForWorksheet,
         student_class: selectedClass,
@@ -224,7 +254,7 @@ export default function TeacherDashboard() {
             </h3>
             <div className="space-y-3">
               {analytics?.average_chapter_mastery &&
-                Object.entries(analytics.average_chapter_mastery).map(([ch, val]: [string, any], idx) => (
+                Object.entries(analytics.average_chapter_mastery).map(([ch, val], idx) => (
                   <div key={idx} className="space-y-1.5">
                     <div className="flex justify-between text-xs font-bold" style={{ color: 'var(--dp-color-ink)' }}>
                       <span>{ch}</span>
@@ -352,7 +382,7 @@ export default function TeacherDashboard() {
                 </div>
 
                 <div className="space-y-3">
-                  {worksheet.questions.map((q: any) => (
+                  {worksheet.questions.map((q) => (
                     <div key={q.q_no} className="p-3 rounded-xl bg-stone-50 border border-stone-100 space-y-1">
                       <div className="flex justify-between font-bold text-stone-700">
                         <span>Q{q.q_no}. {q.type}</span>

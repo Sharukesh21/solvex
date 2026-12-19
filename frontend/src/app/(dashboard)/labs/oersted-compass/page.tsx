@@ -194,7 +194,7 @@ export default function OerstedCompassLabPage() {
               <span className="text-base font-bold text-emerald-400">{deflectionAngleDeg.toFixed(1)}°</span>
             </div>
             <div className="p-3 bg-[rgba(248,250,252,0.9)] rounded-xl border border-white/5">
-              <span className="text-[10px] text-slate-500 block">Earth's Field (B_h)</span>
+              <span className="text-[10px] text-slate-500 block">Earth&apos;s Field (B_h)</span>
               <span className="text-base font-bold text-slate-700">{earthFieldMicroT} μT</span>
             </div>
             <div className="p-3 bg-[rgba(248,250,252,0.9)] rounded-xl border border-white/5">

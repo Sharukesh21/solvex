@@ -51,7 +51,8 @@ export default function MotionLabPage() {
   }, [initialVel, thrustAccel]);
 
   useEffect(() => {
-    handleReset();
+    const id = requestAnimationFrame(() => handleReset());
+    return () => cancelAnimationFrame(id);
   }, [initialVel, thrustAccel, inclineAngleDeg, frictionMu, gravity, handleReset]);
 
   // Verlet simulation loop (60 FPS)

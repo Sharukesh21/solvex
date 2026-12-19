@@ -53,5 +53,5 @@ export interface AuthToken {
 export interface ApiError {
   status: number;
   message: string;
-  data?: any;
+  data?: unknown;
 }

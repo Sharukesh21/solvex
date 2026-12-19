@@ -28,7 +28,7 @@ export function Pendulum3DViewport({
   onAngleChange,
 }: Pendulum3DProps) {
   const armRef = useRef<THREE.Group>(null);
-  const controlsRef = useRef<any>(null);
+  const controlsRef = useRef<React.ComponentRef<typeof OrbitControls>>(null);
 
   const bobRadius = Math.max(0.14, Math.min(0.35, 0.14 + Math.cbrt(mass) * 0.08));
 
@@ -42,7 +42,7 @@ export function Pendulum3DViewport({
         <CinematicCameraRig preset={cameraPreset} />
         <OrbitControls
           makeDefault
-          enabled={cameraPreset === 'orbit' || (cameraPreset as any) === 'free'}
+          enabled={cameraPreset === 'orbit' || (cameraPreset as string) === 'free'}
           ref={controlsRef}
           enableDamping
           dampingFactor={0.05}

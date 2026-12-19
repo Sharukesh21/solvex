@@ -1,4 +1,5 @@
 import { api } from './client';
+import { User } from '@/store/authStore';
 
 export const authApi = {
   login: async ({ email, password }: { email: string; password: string }) => {
@@ -6,7 +7,7 @@ export const authApi = {
     formData.append('username', email);
     formData.append('password', password);
 
-    return api.post('/auth/login', formData, {
+    return api.post<{ access_token: string; token_type: string }>('/auth/login', formData, {
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
       },
@@ -14,10 +15,10 @@ export const authApi = {
   },
 
   getMe: async () => {
-    return api.get('/auth/me');
+    return api.get<User>('/auth/me');
   },
 
-  register: async (userData: any) => {
+  register: async (userData: Record<string, unknown>) => {
     return api.post('/auth/register', userData);
   },
 
@@ -26,6 +27,6 @@ export const authApi = {
     role: 'student' | 'teacher';
     student_class?: number;
   }) => {
-    return api.post('/auth/onboarding', data);
+    return api.post<User>('/auth/onboarding', data);
   },
 };

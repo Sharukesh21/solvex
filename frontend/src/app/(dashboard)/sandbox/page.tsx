@@ -463,7 +463,7 @@ export default function SandboxStudioPage() {
                 onClick={async () => {
                   setSavingCircuit(true);
                   try {
-                    const res: any = await api.post('/teacher/sandbox/save', {
+                    const res = await api.post<{ share_token: string }>('/teacher/sandbox/save', {
                       circuit_mode: circuitMode,
                       components,
                       simulation_stats: simulation
@@ -486,7 +486,7 @@ export default function SandboxStudioPage() {
                   setAnalyzingAi(true);
                   try {
                     const prompt = `Analyze this physics circuit: ${components.map(c => `${c.name} (${c.value}${c.unit})`).join(', ')}. Mode: ${circuitMode}. Total Voltage: ${simulation.totalVoltage}V, Total Current: ${simulation.current}A, Power: ${simulation.power}W. Give 2 pedagogical questions and real-world engineering relevance for Tamil Nadu State Board Class 12.`;
-                    const res: any = await api.post('/chat/message', {
+                    const res = await api.post<{ reply?: string; text?: string }>('/chat/message', {
                       message: prompt,
                       context_mode: 'DIRECT_SOLVER'
                     });

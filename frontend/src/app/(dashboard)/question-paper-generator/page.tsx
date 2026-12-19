@@ -66,9 +66,9 @@ export default function QuestionPaperGeneratorPage() {
         pattern,
       });
       setResult(res);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      setError(err.message || 'Failed to generate exam paper. Please try again.');
+      setError(err instanceof Error ? err.message : 'Failed to generate exam paper. Please try again.');
     } finally {
       setGenerating(false);
     }

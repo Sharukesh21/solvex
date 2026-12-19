@@ -17,12 +17,6 @@ export function ChatHistoryDrawer({ isOpen, onClose, onSelectPrompt, onNewChat }
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
-  useEffect(() => {
-    if (isOpen) {
-      loadSessions();
-    }
-  }, [isOpen]);
-
   const loadSessions = async () => {
     try {
       setLoading(true);
@@ -34,6 +28,12 @@ export function ChatHistoryDrawer({ isOpen, onClose, onSelectPrompt, onNewChat }
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const id = requestAnimationFrame(() => loadSessions());
+    return () => cancelAnimationFrame(id);
+  }, [isOpen]);
 
   const handleDelete = async (e: React.MouseEvent, id: string) => {
     e.stopPropagation();

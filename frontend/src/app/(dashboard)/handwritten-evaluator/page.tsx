@@ -4,10 +4,26 @@ import React, { useState } from 'react';
 import { Camera, Upload, CheckCircle2, AlertCircle, FileText, ArrowRight, Sparkles, Plus, Trash2 } from 'lucide-react';
 import { api } from '@/api/client';
 
+interface HandwrittenEvalResult {
+  marks_awarded?: number;
+  max_marks?: number;
+  total_score_awarded?: number;
+  max_score?: number;
+  percentage?: number;
+  detected_concept?: string;
+  rubric_breakdown?: Record<string, { awarded: number; max: number }>;
+  feedback?: string;
+  extracted_text?: string;
+  step_by_step_feedback?: string[];
+  step_by_step_solution?: string[];
+  final_answer?: string;
+  suggestions?: string[];
+}
+
 export default function HandwrittenSolverPage() {
   const [images, setImages] = useState<string[]>([]);
   const [evaluating, setEvaluating] = useState(false);
-  const [result, setResult] = useState<any>(null);
+  const [result, setResult] = useState<HandwrittenEvalResult | null>(null);
   const [compressing, setCompressing] = useState(false);
 
   // Client-side HTML5 Canvas Image Downsampler (Prevents HTTP 413 & supports multi-page derivations)
@@ -70,15 +86,15 @@ export default function HandwrittenSolverPage() {
     if (images.length === 0) return;
     try {
       setEvaluating(true);
-      const res = await api.post('/chat/handwritten-solve', {
+      const res = await api.post<HandwrittenEvalResult>('/chat/handwritten-solve', {
         images_base64: images,
         student_class: 12,
         language: 'english'
       });
       setResult(res);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      alert('Error: ' + (err.message || 'Could not evaluate handwritten submission'));
+      alert('Error: ' + (err instanceof Error ? err.message : 'Could not evaluate handwritten submission'));
     } finally {
       setEvaluating(false);
     }
@@ -193,7 +209,7 @@ export default function HandwrittenSolverPage() {
               {result.rubric_breakdown && (
                 <div className="p-3 rounded-2xl bg-[var(--dp-color-ground)] space-y-2 text-xs">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--dp-color-ink-secondary)]">State Board 4-Tier Rubric:</span>
-                  {Object.entries(result.rubric_breakdown).map(([tier, data]: [string, any]) => (
+                  {Object.entries(result.rubric_breakdown).map(([tier, data]) => (
                     <div key={tier} className="flex justify-between items-center border-b border-black/5 pb-1">
                       <span className="capitalize text-[11px] font-medium text-[var(--dp-color-ink)]">
                         {tier.replace(/_/g, ' ')}

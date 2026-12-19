@@ -17,9 +17,15 @@ export default function StudyGroupsPage() {
   const [sendError, setSendError] = useState<string | null>(null);
   const { user } = useAuthStore();
 
-  useEffect(() => {
-    loadGroups();
-  }, []);
+  const selectGroup = async (group: StudyGroupItem) => {
+    setActiveGroup(group);
+    try {
+      const res = await featuresApi.getGroupMessages(group.id);
+      setMessages(res);
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   const loadGroups = async () => {
     try {
@@ -36,15 +42,11 @@ export default function StudyGroupsPage() {
     }
   };
 
-  const selectGroup = async (group: StudyGroupItem) => {
-    setActiveGroup(group);
-    try {
-      const res = await featuresApi.getGroupMessages(group.id);
-      setMessages(res);
-    } catch (err) {
-      console.error(err);
-    }
-  };
+  useEffect(() => {
+    const id = requestAnimationFrame(() => loadGroups());
+    return () => cancelAnimationFrame(id);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -72,11 +74,11 @@ export default function StudyGroupsPage() {
       // Refresh to get real message ID and any AI response
       const mRes = await featuresApi.getGroupMessages(activeGroup.id);
       setMessages(mRes);
-    } catch (err: any) {
+    } catch (err: unknown) {
       // Roll back optimistic update on failure
       setMessages(prev => prev.filter(m => m.id !== tempId));
       setContent(messageText);
-      const errMsg = err?.message || 'Failed to send message. Please try again.';
+      const errMsg = err instanceof Error ? err.message : 'Failed to send message. Please try again.';
       setSendError(errMsg);
       console.error('Send message error:', err);
     } finally {

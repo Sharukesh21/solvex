@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useMemo } from 'react';
+import React, { useRef, useMemo, useEffect } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
@@ -38,8 +38,10 @@ export function Electricity3DViewport({
   // Live prop refs
   const currentRef = useRef(current);
   const galvRef = useRef(galvanoDeflectionDeg);
-  currentRef.current = current;
-  galvRef.current = galvanoDeflectionDeg;
+  useEffect(() => {
+    currentRef.current = current;
+    galvRef.current = galvanoDeflectionDeg;
+  }, [current, galvanoDeflectionDeg]);
 
   // Metre wire length in 3D scene
   const wireLength = 8.0;
@@ -94,7 +96,7 @@ export function Electricity3DViewport({
       <CinematicCameraRig preset={cameraPreset} />
       <OrbitControls
         makeDefault
-        enabled={cameraPreset === 'orbit' || (cameraPreset as any) === 'free'}
+        enabled={cameraPreset === 'orbit' || (cameraPreset as string) === 'free'}
         enableDamping
         dampingFactor={0.05}
         minDistance={2}

@@ -6,9 +6,9 @@ export const SERVER_ORIGIN = rawApiUrl.replace(/\/api\/?$/, '');
 
 class ApiError extends Error {
   status: number;
-  data: any;
+  data: unknown;
 
-  constructor(status: number, message: string, data?: any) {
+  constructor(status: number, message: string, data?: unknown) {
     super(message);
     this.status = status;
     this.data = data;
@@ -63,7 +63,7 @@ export async function fetchClient(
   if (body && typeof body === 'object' && !(body instanceof FormData) && !(body instanceof URLSearchParams)) {
     config.body = JSON.stringify(body);
   } else if (body) {
-    config.body = body as any;
+    config.body = body as BodyInit;
     // Let browser set content-type for FormData
     if (body instanceof FormData) {
        delete (config.headers as Record<string, string>)['Content-Type'];
@@ -80,9 +80,9 @@ export async function fetchClient(
 }
 
 export const api = {
-  get: <T = any>(endpoint: string, config?: RequestInit): Promise<T> => fetchClient(endpoint, { ...config, method: 'GET' }),
-  post: <T = any>(endpoint: string, body?: any, config?: RequestInit): Promise<T> => fetchClient(endpoint, { ...config, method: 'POST', body }),
-  put: <T = any>(endpoint: string, body?: any, config?: RequestInit): Promise<T> => fetchClient(endpoint, { ...config, method: 'PUT', body }),
-  patch: <T = any>(endpoint: string, body?: any, config?: RequestInit): Promise<T> => fetchClient(endpoint, { ...config, method: 'PATCH', body }),
-  delete: <T = any>(endpoint: string, config?: RequestInit): Promise<T> => fetchClient(endpoint, { ...config, method: 'DELETE' }),
+  get: <T = unknown>(endpoint: string, config?: RequestInit): Promise<T> => fetchClient(endpoint, { ...config, method: 'GET' }),
+  post: <T = unknown>(endpoint: string, body?: unknown, config?: RequestInit): Promise<T> => fetchClient(endpoint, { ...config, method: 'POST', body: body as BodyInit | undefined }),
+  put: <T = unknown>(endpoint: string, body?: unknown, config?: RequestInit): Promise<T> => fetchClient(endpoint, { ...config, method: 'PUT', body: body as BodyInit | undefined }),
+  patch: <T = unknown>(endpoint: string, body?: unknown, config?: RequestInit): Promise<T> => fetchClient(endpoint, { ...config, method: 'PATCH', body: body as BodyInit | undefined }),
+  delete: <T = unknown>(endpoint: string, config?: RequestInit): Promise<T> => fetchClient(endpoint, { ...config, method: 'DELETE' }),
 };

@@ -11,9 +11,15 @@ export default function ChatHistoryPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    loadSessions();
-  }, []);
+  const selectSession = async (session: ChatSession) => {
+    setActiveSession(session);
+    try {
+      const res = await featuresApi.getSessionMessages(session.id);
+      setMessages(res);
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   const loadSessions = async () => {
     try {
@@ -30,15 +36,11 @@ export default function ChatHistoryPage() {
     }
   };
 
-  const selectSession = async (session: ChatSession) => {
-    setActiveSession(session);
-    try {
-      const res = await featuresApi.getSessionMessages(session.id);
-      setMessages(res);
-    } catch (err) {
-      console.error(err);
-    }
-  };
+  useEffect(() => {
+    const id = requestAnimationFrame(() => loadSessions());
+    return () => cancelAnimationFrame(id);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleDelete = async (e: React.MouseEvent, id: string) => {
     e.stopPropagation();

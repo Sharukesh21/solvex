@@ -18,7 +18,7 @@ export default function MentorPage() {
     setIsLoading(true);
 
     try {
-      const data = await chatApi.askMentor(message);
+      const data = await chatApi.askMentor(message) as { answer: string };
       setChatHistory([...newHistory, { role: "mentor", content: data.answer }]);
     } catch (error) {
       setChatHistory([...newHistory, { role: "mentor", content: "Sorry, the AI Mentor service is currently unreachable." }]);
@@ -91,7 +91,7 @@ export default function MentorPage() {
                 Ask a question to start your Socratic learning session.
               </p>
               <p className="text-xs mt-1" style={{ color: 'var(--dp-color-ink-secondary)' }}>
-                Ask about Newton's laws, Optics, Electromagnetism, or step-by-step numerical derivations.
+                Ask about Newton&apos;s laws, Optics, Electromagnetism, or step-by-step numerical derivations.
               </p>
             </div>
           ) : (

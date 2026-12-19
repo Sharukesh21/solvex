@@ -55,11 +55,22 @@ export default function ClassDetailsPage({ params }: { params: Promise<{ id: str
   const classId = parseInt(unwrappedParams.id, 10) || 12;
   const meta = CLASS_METADATA[classId] || CLASS_METADATA[12];
 
-  const [selectedUnit, setSelectedUnit] = useState<any | null>(null);
+interface ChapterUnit {
+  id?: string;
+  title?: string;
+  chapter_name?: string;
+  chapter_number?: number;
+  overview?: string;
+  learning_objectives?: string[];
+  topics?: Array<string | { title?: string; topic_name?: string; desc?: string }>;
+  key_formulas?: Array<{ name?: string; formula_name?: string; formula?: string; latex?: string; unit?: string; units?: string }>;
+}
 
-  const { data: chapters = [], isLoading } = useQuery({
+  const [selectedUnit, setSelectedUnit] = useState<ChapterUnit | null>(null);
+
+  const { data: chapters = [], isLoading } = useQuery<ChapterUnit[]>({
     queryKey: ['chapters', classId],
-    queryFn: () => physicsApi.getChapters(classId),
+    queryFn: () => physicsApi.getChapters(classId) as Promise<ChapterUnit[]>,
   });
 
   return (
@@ -156,7 +167,7 @@ export default function ClassDetailsPage({ params }: { params: Promise<{ id: str
             </div>
           ) : (
             <div className="space-y-2.5 max-h-[calc(100vh-280px)] overflow-y-auto pr-1">
-              {chapters.map((ch: any, idx: number) => {
+              {chapters.map((ch: ChapterUnit, idx: number) => {
                 const isSelected = (selectedUnit?.id || chapters[0]?.id) === ch.id;
                 return (
                   <button
@@ -256,7 +267,7 @@ export default function ClassDetailsPage({ params }: { params: Promise<{ id: str
                 </div>
 
                 {/* Learning Objectives */}
-                {active.learning_objectives?.length > 0 && (
+                {(active.learning_objectives?.length ?? 0) > 0 && (
                   <div className="space-y-2.5">
                     <h4
                       className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"
@@ -266,7 +277,7 @@ export default function ClassDetailsPage({ params }: { params: Promise<{ id: str
                       <span>Target Learning Outcomes</span>
                     </h4>
                     <ul className="space-y-2">
-                      {active.learning_objectives.map((obj: string, i: number) => (
+                      {(active.learning_objectives ?? []).map((obj: string, i: number) => (
                         <li
                           key={i}
                           className="text-xs flex items-start gap-2.5 p-3 rounded-2xl"
@@ -285,7 +296,7 @@ export default function ClassDetailsPage({ params }: { params: Promise<{ id: str
                 )}
 
                 {/* Topics / Sections */}
-                {active.topics?.length > 0 && (
+                {(active.topics?.length ?? 0) > 0 && (
                   <div className="space-y-2.5">
                     <h4
                       className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"
@@ -295,7 +306,7 @@ export default function ClassDetailsPage({ params }: { params: Promise<{ id: str
                       <span>Core Curriculum Topics</span>
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {active.topics.map((top: any, i: number) => {
+                      {(active.topics ?? []).map((top: string | { title?: string; topic_name?: string; desc?: string }, i: number) => {
                         const title = typeof top === 'string' ? top : (top.title || top.topic_name || `Topic ${i+1}`);
                         const desc = typeof top === 'object' ? top.desc : null;
                         return (
@@ -323,7 +334,7 @@ export default function ClassDetailsPage({ params }: { params: Promise<{ id: str
                 )}
 
                 {/* Key Formulas if available */}
-                {active.key_formulas?.length > 0 && (
+                {(active.key_formulas?.length ?? 0) > 0 && (
                   <div className="space-y-2.5">
                     <h4
                       className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"
@@ -333,7 +344,7 @@ export default function ClassDetailsPage({ params }: { params: Promise<{ id: str
                       <span>Key Mathematical Relations & Units</span>
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {active.key_formulas.map((f: any, i: number) => (
+                      {(active.key_formulas ?? []).map((f: { name?: string; formula_name?: string; formula?: string; latex?: string; unit?: string; units?: string }, i: number) => (
                         <div
                           key={i}
                           className="p-3.5 rounded-2xl"

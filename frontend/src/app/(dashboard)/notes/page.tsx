@@ -31,10 +31,6 @@ export default function NotesPage() {
   const previewRef = React.useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    loadData();
-  }, [tab]);
-
-  useEffect(() => {
     if (previewRef.current && (showAdd || notes.length > 0)) {
       try {
         renderMathInElement(previewRef.current, {
@@ -68,6 +64,12 @@ export default function NotesPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => loadData());
+    return () => cancelAnimationFrame(id);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tab]);
 
   const handleCreateNote = async (e: React.FormEvent) => {
     e.preventDefault();

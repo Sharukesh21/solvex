@@ -68,6 +68,14 @@ jobs:
         working-directory: frontend
         run: npx tsc --noEmit
 
+      - name: ESLint Check
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Production Build Check
+        working-directory: frontend
+        run: npm run build
+
       - name: Run Jest Unit Tests
         working-directory: frontend
         run: npm test -- --watchAll=false --passWithNoTests --testPathIgnorePatterns=tests/
@@ -79,3 +87,12 @@ jobs:
       - name: Run Playwright E2E Tests
         working-directory: frontend
         run: npx playwright test --project=chromium
+
+  # ─── 3. Docker Build Verification ───
+  docker-build:
+    runs-on: ubuntu-latest
+    name: Docker Compose Build
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker Containers
+        run: docker compose build

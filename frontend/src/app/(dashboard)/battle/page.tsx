@@ -18,6 +18,14 @@ interface Question {
   time_limit: number;
 }
 
+function generateGuestId(): string {
+  return `guest_${Math.random().toString(36).substring(7)}`;
+}
+
+function generateRoomCode(): string {
+  return `BTL-${Math.floor(1000 + Math.random() * 9000)}`;
+}
+
 export default function BattlePage() {
   const user = useAuthStore((state) => state.user);
   const [gameState, setGameState] = useState<'IDLE' | 'SEARCHING' | 'WAITING_ROOM' | 'BATTLE' | 'FINISHED'>('IDLE');
@@ -42,7 +50,7 @@ export default function BattlePage() {
     if (socketRef.current) socketRef.current.close();
 
     const rawUrl = process.env.NEXT_PUBLIC_API_URL || (typeof window !== 'undefined' && window.location.hostname !== 'localhost' ? 'https://ev-chatbot-backend.onrender.com' : 'http://localhost:8000');
-    const wsUrl = rawUrl.replace(/^http/, 'ws') + `/api/battle/ws/${user?.id || 'guest_' + Math.random().toString(36).substring(7)}`;
+    const wsUrl = rawUrl.replace(/^http/, 'ws') + `/api/battle/ws/${user?.id || generateGuestId()}`;
 
     const ws = new WebSocket(wsUrl);
     socketRef.current = ws;
@@ -93,7 +101,7 @@ export default function BattlePage() {
   };
 
   const handleCreateCustomRoom = () => {
-    const code = `BTL-${Math.floor(1000 + Math.random() * 9000)}`;
+    const code = generateRoomCode();
     setCreatedRoomCode(code);
     connectBattle(code);
   };
@@ -119,10 +127,14 @@ export default function BattlePage() {
   useEffect(() => {
     if (gameState === 'BATTLE' && timeLeft > 0) {
       timerRef.current = setTimeout(() => {
-        setTimeLeft((prev) => prev - 1);
+        setTimeLeft((prev) => {
+          const next = prev - 1;
+          if (next === 0) {
+            setFeedback('Time Up! Waiting for next question...');
+          }
+          return next;
+        });
       }, 1000);
-    } else if (timeLeft === 0 && gameState === 'BATTLE') {
-      setFeedback('Time Up! Waiting for next question...');
     }
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);

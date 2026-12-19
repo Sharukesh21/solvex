@@ -33,8 +33,8 @@ export function PythonCodeRunner({ code, defaultOutput }: PythonCodeRunnerProps)
           simulatedOut = '>>> [Simulation Executed Successfully]\n>>> Convergence verified: Δt = 0.001s\n>>> Conservation of Energy: ΔE/E < 1e-6';
         }
         setOutput(simulatedOut);
-      } catch (e: any) {
-        setOutput(`Execution Error: ${e.message}`);
+      } catch (e: unknown) {
+        setOutput(`Execution Error: ${e instanceof Error ? e.message : String(e)}`);
       } finally {
         setIsRunning(false);
       }

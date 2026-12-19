@@ -63,7 +63,7 @@ export function CircularMotion3DViewport({
       <CinematicCameraRig preset={cameraPreset} />
       <OrbitControls
         makeDefault
-        enabled={cameraPreset === 'orbit' || (cameraPreset as any) === 'free'}
+        enabled={cameraPreset === 'orbit' || (cameraPreset as string) === 'free'}
         enableDamping dampingFactor={0.05} minDistance={2} maxDistance={20}
       />
       <gridHelper args={[20, 20, '#c0c5d8', '#d0d4e8']} position={[0, -0.05, 0]} />

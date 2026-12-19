@@ -128,7 +128,7 @@ export function VernierCalliper3D({
           {/* MOVABLE SLIDING JAW ASSEMBLY (DRAGGABLE) */}
           <group
             position={[slideDistance, 0, 0]}
-            {...(bind() as any)}
+            {...(bind() as Record<string, unknown>)}
           >
             {/* Sliding Vernier Sleeve Body */}
             <mesh position={[0.65, 0, 0.04]} castShadow>

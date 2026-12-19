@@ -9,10 +9,6 @@ export default function NotificationsPage() {
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    loadNotifications();
-  }, []);
-
   const loadNotifications = async () => {
     try {
       setLoading(true);
@@ -24,6 +20,11 @@ export default function NotificationsPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => loadNotifications());
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   const handleMarkRead = async (id: string) => {
     try {

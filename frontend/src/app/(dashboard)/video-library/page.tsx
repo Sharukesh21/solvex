@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { featuresApi, VideoItem } from '@/api/features';
+import { api } from '@/api/client';
 import { PlayCircle, Plus, Upload, X } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 
@@ -24,11 +25,6 @@ export default function VideoLibraryPage() {
   });
   const [uploading, setUploading] = useState(false);
 
-  useEffect(() => {
-    loadVideos();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [classLevel]);
-
   const loadVideos = async () => {
     try {
       setLoading(true);
@@ -43,6 +39,12 @@ export default function VideoLibraryPage() {
     }
   };
 
+  useEffect(() => {
+    const id = requestAnimationFrame(() => loadVideos());
+    return () => cancelAnimationFrame(id);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [classLevel]);
+
   const handleUpload = async (e: React.FormEvent) => {
     e.preventDefault();
     setUploading(true);
@@ -53,7 +55,7 @@ export default function VideoLibraryPage() {
         class_level: parseInt(String(uploadForm.class_level), 10),
       };
       // POST to /videos (teacher-only endpoint)
-      const res = await (featuresApi as any).uploadVideo(payload);
+      const res = await api.post<VideoItem>('/videos', payload);
       setVideos(prev => [res, ...prev]);
       setShowUpload(false);
       setUploadForm({ chapter_id: '', chapter_title: '', video_title: '', youtube_id: '', duration_seconds: '', language: 'en', class_level: classLevel });
@@ -118,7 +120,7 @@ export default function VideoLibraryPage() {
               { label: 'Duration (seconds)', key: 'duration_seconds', placeholder: 'e.g. 1800' },
             ].map(f => (
               <input key={f.key} type="text" placeholder={`${f.label} — ${f.placeholder}`}
-                value={(uploadForm as any)[f.key]}
+                value={String(uploadForm[f.key as keyof typeof uploadForm] ?? '')}
                 onChange={e => setUploadForm(prev => ({ ...prev, [f.key]: e.target.value }))}
                 className="w-full px-4 py-2.5 rounded-2xl bg-[var(--dp-color-ground)] text-xs font-medium text-[var(--dp-color-ink)] focus:outline-none"
                 required={f.key !== 'duration_seconds'}

@@ -58,8 +58,9 @@ export function CinematicCameraRig({ preset, target: customTarget, presetPositio
 
       // If OrbitControls is attached to Three state, keep its target in sync
       if (controls && 'target' in controls) {
-        (controls as any).target.copy(currentTarget.current);
-        (controls as any).update?.();
+        const orbitControls = controls as unknown as { target: THREE.Vector3; update?: () => void };
+        orbitControls.target.copy(currentTarget.current);
+        orbitControls.update?.();
       }
 
       // Check if settled
@@ -71,8 +72,9 @@ export function CinematicCameraRig({ preset, target: customTarget, presetPositio
       camera.position.copy(desiredPos);
       camera.lookAt(desiredTarget);
       if (controls && 'target' in controls) {
-        (controls as any).target.copy(desiredTarget);
-        (controls as any).update?.();
+        const orbitControls = controls as unknown as { target: THREE.Vector3; update?: () => void };
+        orbitControls.target.copy(desiredTarget);
+        orbitControls.update?.();
       }
     }
   });

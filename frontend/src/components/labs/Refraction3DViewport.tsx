@@ -65,7 +65,7 @@ export function Refraction3DViewport({ angleIncidentDeg, n1, n2, refractedAngleD
       <CinematicCameraRig preset={cameraPreset} />
       <OrbitControls
         makeDefault
-        enabled={cameraPreset === 'orbit' || (cameraPreset as any) === 'free'}
+        enabled={cameraPreset === 'orbit' || (cameraPreset as string) === 'free'}
         enableDamping dampingFactor={0.05} minDistance={2} maxDistance={15}
       />
 

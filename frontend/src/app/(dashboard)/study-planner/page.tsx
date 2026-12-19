@@ -14,10 +14,6 @@ export default function StudyPlannerPage() {
   const [dailyMinutes, setDailyMinutes] = useState('60');
   const [filterType, setFilterType] = useState<'all' | 'pending' | 'completed'>('all');
 
-  useEffect(() => {
-    loadPlan();
-  }, []);
-
   const loadPlan = async () => {
     try {
       setLoading(true);
@@ -29,6 +25,11 @@ export default function StudyPlannerPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => loadPlan());
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   const handleGenerate = async () => {
     try {

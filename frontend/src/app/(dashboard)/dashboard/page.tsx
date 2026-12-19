@@ -88,6 +88,8 @@ function LandingDashboardPageInner() {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, loading]);
 
+  const handleSendRef = useRef<(overridePrompt?: string, overrideMode?: string) => Promise<void>>(async () => {});
+
   // Auto-send prompt from study planner or restore session from chat-history
   useEffect(() => {
     if (autoSentRef.current) return;
@@ -96,15 +98,15 @@ function LandingDashboardPageInner() {
 
     if (sessionId) {
       autoSentRef.current = true;
-      setActiveSessionId(sessionId);
       (async () => {
         try {
+          setActiveSessionId(sessionId);
           const { featuresApi } = await import('@/api/features');
           const sessionMsgs = await featuresApi.getSessionMessages(sessionId);
           if (sessionMsgs && sessionMsgs.length > 0) {
             setMessages(
-              sessionMsgs.map((m: any) => ({
-                role: m.role,
+              sessionMsgs.map((m) => ({
+                role: (m.role === 'user' ? 'user' : 'assistant') as 'user' | 'assistant',
                 content: m.content,
               }))
             );
@@ -118,10 +120,10 @@ function LandingDashboardPageInner() {
 
     if (prompt) {
       autoSentRef.current = true;
-      setInput(prompt);
       // Small delay so component is fully mounted before sending
       setTimeout(() => {
-        handleSend(prompt, 'learn');
+        setInput(prompt);
+        handleSendRef.current(prompt, 'learn');
         setInput('');
       }, 400);
     }
@@ -190,7 +192,20 @@ function LandingDashboardPageInner() {
       alert('Speech recognition is not supported in this browser. Please use Chrome or Edge.');
       return;
     }
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    type SpeechRecEvent = { results: { [index: number]: { [index: number]: { transcript: string } } } };
+    type SpeechRecCtor = new () => {
+      lang: string;
+      continuous: boolean;
+      interimResults: boolean;
+      start: () => void;
+      stop: () => void;
+      onresult: (event: SpeechRecEvent) => void;
+      onerror: () => void;
+      onend: () => void;
+    };
+    const win = window as unknown as { SpeechRecognition?: SpeechRecCtor; webkitSpeechRecognition?: SpeechRecCtor };
+    const SpeechRecognition = win.SpeechRecognition || win.webkitSpeechRecognition;
+    if (!SpeechRecognition) return;
     const recognition = new SpeechRecognition();
     recognition.lang = speechLanguage;
     recognition.continuous = false;
@@ -199,7 +214,7 @@ function LandingDashboardPageInner() {
     if (!isListening) {
       setIsListening(true);
       recognition.start();
-      recognition.onresult = (event: any) => {
+      recognition.onresult = (event: SpeechRecEvent) => {
         const transcript = event.results[0][0].transcript;
         setInput((prev) => (prev ? `${prev} ${transcript}` : transcript));
         setIsListening(false);

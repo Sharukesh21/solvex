@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useMemo, useState } from 'react';
+import React, { useRef, useMemo, useState, useEffect } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
@@ -63,15 +63,17 @@ export function SphericalMirrors3DViewport({
   // Live prop refs (for any useFrame-driven future animations)
   const objXRef = useRef(objX);
   const objHRef = useRef(objH);
-  objXRef.current = objX;
-  objHRef.current = objH;
+  useEffect(() => {
+    objXRef.current = objX;
+    objHRef.current = objH;
+  }, [objX, objH]);
 
-  const handlePointerDown = (e: any) => {
+  const handlePointerDown = (e: { stopPropagation: () => void }) => {
     e.stopPropagation();
     setIsDragging(true);
   };
   const handlePointerUp = () => setIsDragging(false);
-  const handlePointerMove = (e: any) => {
+  const handlePointerMove = (e: { stopPropagation: () => void; point: THREE.Vector3 }) => {
     if (!isDragging || !onObjectDistanceChange) return;
     e.stopPropagation();
     const worldPoint = e.point;
@@ -114,7 +116,7 @@ export function SphericalMirrors3DViewport({
       <CinematicCameraRig preset={cameraPreset} />
       <OrbitControls
         makeDefault
-        enabled={!isDragging && (cameraPreset === 'orbit' || (cameraPreset as any) === 'free')}
+        enabled={!isDragging && (cameraPreset === 'orbit' || (cameraPreset as string) === 'free')}
         enableDamping
         dampingFactor={0.05}
         minDistance={3}

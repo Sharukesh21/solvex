@@ -34,7 +34,7 @@ export default function AdminDashboard() {
 
   // Live real data
   const [userList, setUserList] = useState<UserAccount[]>([]);
-  const [telemetry, setTelemetry] = useState<any>(null);
+  const [telemetry, setTelemetry] = useState<{ total_users?: number; active_sessions?: number; total_queries?: number; [key: string]: unknown } | null>(null);
   const [loadingUsers, setLoadingUsers] = useState(false);
   const [actionMessage, setActionMessage] = useState<string | null>(null);
 
@@ -44,8 +44,8 @@ export default function AdminDashboard() {
       setLoadingUsers(true);
       try {
         const [usersData, telemetryData] = await Promise.all([
-          api.get('/admin/users'),
-          api.get('/admin/telemetry'),
+          api.get<UserAccount[]>('/admin/users'),
+          api.get<{ total_users?: number; active_sessions?: number; total_queries?: number; [key: string]: unknown }>('/admin/telemetry'),
         ]);
         if (Array.isArray(usersData)) setUserList(usersData);
         if (telemetryData) setTelemetry(telemetryData);
@@ -152,7 +152,7 @@ export default function AdminDashboard() {
         ].map((tab) => (
           <button
             key={tab.id}
-            onClick={() => setActiveTab(tab.id as any)}
+            onClick={() => setActiveTab(tab.id as 'overview' | 'users' | 'quotas' | 'curriculum')}
             className="clay-btn px-4 py-2 text-xs font-bold transition-all"
             style={{
               background: activeTab === tab.id ? 'var(--dp-color-accent)' : 'var(--dp-color-surface)',

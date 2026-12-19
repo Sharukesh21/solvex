@@ -64,6 +64,7 @@ export default function CalibratedPendulumLabPage() {
     lastCrossTime: null,
     measuredPeriods: [],
   });
+  const [measuredPeriods, setMeasuredPeriods] = useState<number[]>([]);
 
   // Reset simulation function
   const handleReset = useCallback(() => {
@@ -71,6 +72,7 @@ export default function CalibratedPendulumLabPage() {
     const rad = (initialAngleDeg * Math.PI) / 180;
     stateRef.current = { theta: rad, omega: 0, t: 0 };
     periodTrackerRef.current = { lastCrossTime: null, measuredPeriods: [] };
+    setMeasuredPeriods([]);
 
     setCurrentTheta(rad);
     setTangentialV(0);
@@ -84,7 +86,8 @@ export default function CalibratedPendulumLabPage() {
 
   // Handle parameter changes that require reset
   useEffect(() => {
-    handleReset();
+    const id = requestAnimationFrame(() => handleReset());
+    return () => cancelAnimationFrame(id);
   }, [initialAngleDeg, length, mass, gravity, handleReset]);
 
   // Numerical RK4 Solver Animation Loop (60 FPS)
@@ -137,6 +140,7 @@ export default function CalibratedPendulumLabPage() {
             if (halfPeriod > 0.1) {
               tracker.measuredPeriods.push(halfPeriod * 2);
               if (tracker.measuredPeriods.length > 5) tracker.measuredPeriods.shift();
+              setMeasuredPeriods([...tracker.measuredPeriods]);
             }
           }
           tracker.lastCrossTime = latestOutput.t;
@@ -169,9 +173,9 @@ export default function CalibratedPendulumLabPage() {
 
   // Average measured period
   const tMeasured =
-    periodTrackerRef.current.measuredPeriods.length > 0
-      ? periodTrackerRef.current.measuredPeriods.reduce((a, b) => a + b, 0) /
-        periodTrackerRef.current.measuredPeriods.length
+    measuredPeriods.length > 0
+      ? measuredPeriods.reduce((a, b) => a + b, 0) /
+        measuredPeriods.length
       : tTheoretical;
 
   const currentPercentError =
@@ -180,7 +184,7 @@ export default function CalibratedPendulumLabPage() {
   // Log current reading to observations table
   const handleLogObservation = () => {
     const record: ObservationRecord = {
-      id: Math.random().toString(36).substring(2, 9),
+      id: typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : String(observations.length + 1),
       length,
       mass,
       gravity,

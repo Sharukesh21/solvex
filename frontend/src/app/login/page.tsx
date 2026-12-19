@@ -122,8 +122,8 @@ function LoginPageInner() {
         }
         router.push('/dashboard');
       }
-    } catch (err: any) {
-      setErrorMessage(err.message || 'Login failed. Please verify your credentials.');
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : 'Login failed. Please verify your credentials.');
     } finally {
       setLoading(false);
     }
@@ -183,8 +183,8 @@ function LoginPageInner() {
         }
         router.push('/dashboard');
       }
-    } catch (err: any) {
-      setErrorMessage(err.message || 'Account creation failed.');
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : 'Account creation failed.');
     } finally {
       setLoading(false);
     }
@@ -459,7 +459,7 @@ function LoginPageInner() {
                   </label>
                   <select
                     value={role}
-                    onChange={(e) => setRole(e.target.value as any)}
+                    onChange={(e) => setRole(e.target.value as 'student' | 'teacher')}
                     className="w-full px-3 py-2 rounded-2xl text-xs font-medium outline-none"
                     style={{
                       background: '#f8f9fd',

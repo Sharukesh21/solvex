@@ -35,7 +35,8 @@ export default function SpringSHMLabPage() {
   }, [initialDisplacementM]);
 
   useEffect(() => {
-    handleReset();
+    const id = requestAnimationFrame(() => handleReset());
+    return () => cancelAnimationFrame(id);
   }, [springConstantK, massKg, initialDisplacementM, dampingB, handleReset]);
 
   // RK4 SHM loop: d^2y/dt^2 = -(k/m)*y - (b/m)*v

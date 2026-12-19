@@ -7,12 +7,8 @@ import Link from 'next/link';
 
 export default function LeaderboardPage() {
   const [leaders, setLeaders] = useState<LeaderboardUser[]>([]);
-  const [myRating, setMyRating] = useState<any>(null);
+  const [myRating, setMyRating] = useState<{ rank?: number; rating?: number; elo?: number; rank_tier?: string; rank_number?: number; wins?: number; losses?: number; xp?: number; tier?: string; streak?: number } | null>(null);
   const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    loadData();
-  }, []);
 
   const loadData = async () => {
     try {
@@ -29,6 +25,11 @@ export default function LeaderboardPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => loadData());
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   const getRankBadge = (rank: number) => {
     if (rank === 1) return <div className="w-7 h-7 rounded-full bg-[var(--dp-color-surface-warm)] flex items-center justify-center text-sm font-black clay-shadow-sm">🥇</div>;

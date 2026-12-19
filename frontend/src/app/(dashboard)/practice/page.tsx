@@ -4,6 +4,92 @@ import { useState } from 'react';
 import { api } from '@/api/client';
 import { useAuthStore } from '@/store/authStore';
 
+interface CustomFormula {
+  id?: string;
+  title: string;
+  latex?: string;
+  formula?: string;
+  variables?: string;
+  desc?: string;
+  chapter?: string;
+  isCustom?: boolean;
+  numericalQuestion?: string;
+  steps?: string[];
+  answer?: string;
+}
+
+interface ExamQuestionRaw {
+  q_no?: number;
+  question: string;
+  options?: string[];
+  option_a?: string;
+  option_b?: string;
+  correct_index?: number;
+}
+
+interface ExamPaperData {
+  db_exam_id?: string;
+  title?: string;
+  part_1_mcqs?: ExamQuestionRaw[];
+  part_2_short?: ExamQuestionRaw[];
+  part_3_brief?: ExamQuestionRaw[];
+  part_4_long?: ExamQuestionRaw[];
+  exam_title?: string;
+  total_marks?: number;
+  duration_minutes?: number;
+}
+
+interface ExamQuestionItem {
+  id: string;
+  choiceKey?: string;
+  part: string;
+  partTitle: string;
+  qNo: number;
+  type: 'mcq' | 'short' | 'brief' | 'long';
+  question?: string;
+  options?: string[];
+  option_a?: string;
+  option_b?: string;
+  correct_index?: number;
+  marks: number;
+}
+
+interface EvalQuestionResult {
+  status?: string;
+  marks_awarded?: number;
+  max_marks?: number;
+  q_no?: number | string;
+  feedback?: string;
+  correct_answer?: string;
+  student_answer?: string;
+  examiner_remark?: string;
+}
+
+interface EvalResultData {
+  total_marks_awarded?: number;
+  total_max_marks?: number;
+  marks_obtained?: number;
+  total_marks?: number;
+  percentage?: number;
+  grade?: string;
+  overall_feedback?: string;
+  feedback_summary?: string;
+  question_evaluations?: EvalQuestionResult[];
+}
+
+interface VisionResultData {
+  recognized_problem?: string;
+  transcribed_question?: string;
+  detected_concept?: string;
+  formula_applied?: string;
+  solution?: string;
+  steps?: string[];
+  step_by_step_solution?: string[];
+  final_answer?: string;
+  status?: string;
+  error?: string;
+}
+
 export default function PracticePage() {
   const { user } = useAuthStore();
   const isTeacher = user?.role === 'teacher' || user?.role === 'admin';
@@ -12,7 +98,7 @@ export default function PracticePage() {
   const [selectedClass, setSelectedClass] = useState<number>(10);
 
   // Custom Formula addition state for Teachers
-  const [customFormulas, setCustomFormulas] = useState<any[]>([]);
+  const [customFormulas, setCustomFormulas] = useState<CustomFormula[]>([]);
   const [newFormulaTitle, setNewFormulaTitle] = useState('');
   const [newFormulaLatex, setNewFormulaLatex] = useState('');
   const [newFormulaDesc, setNewFormulaDesc] = useState('');
@@ -23,16 +109,16 @@ export default function PracticePage() {
   // Exam simulator state
   const [examRunning, setExamRunning] = useState(false);
   const [loadingExam, setLoadingExam] = useState(false);
-  const [examPaper, setExamPaper] = useState<any>(null);
+  const [examPaper, setExamPaper] = useState<ExamPaperData | null>(null);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
-  const [evalResult, setEvalResult] = useState<any>(null);
+  const [evalResult, setEvalResult] = useState<EvalResultData | null>(null);
   const [currentStep, setCurrentStep] = useState<number>(0);
 
   // Handwritten Vision state
   const [imageFile, setImageFile] = useState<string | null>(null);
   const [visionSolving, setVisionSolving] = useState(false);
-  const [visionResult, setVisionResult] = useState<any>(null);
+  const [visionResult, setVisionResult] = useState<VisionResultData | null>(null);
 
   const handleGenerateExam = async () => {
     setLoadingExam(true);
@@ -40,7 +126,7 @@ export default function PracticePage() {
     setAnswers({});
     setCurrentStep(0);
     try {
-      const data: any = await api.post('/exams/generate', {
+      const data = await api.post<{ paper: ExamPaperData; exam_id: string }>('/exams/generate', {
         student_class: selectedClass,
         duration_minutes: 180,
         pattern: 'TN_BOARD_FULL',
@@ -58,7 +144,7 @@ export default function PracticePage() {
     if (!examPaper?.db_exam_id) return;
     setSubmitting(true);
     try {
-      const res: any = await api.post('/exams/submit', {
+      const res = await api.post<{ evaluation_report: EvalResultData }>('/exams/submit', {
         exam_paper_id: examPaper.db_exam_id,
         answers: answers,
       });
@@ -85,7 +171,7 @@ export default function PracticePage() {
     setVisionSolving(true);
     setVisionResult(null);
     try {
-      const data: any = await api.post('/chat/handwritten-solve', {
+      const data = await api.post<VisionResultData>('/chat/handwritten-solve', {
         image_base64: imageFile,
         student_class: selectedClass,
         language: 'english',
@@ -445,9 +531,9 @@ export default function PracticePage() {
           {examRunning && examPaper && (
             <div className="space-y-6">
               {(() => {
-                const allQuestions: any[] = [];
+                const allQuestions: ExamQuestionItem[] = [];
                 if (examPaper.part_1_mcqs) {
-                  examPaper.part_1_mcqs.forEach((q: any, i: number) => {
+                  examPaper.part_1_mcqs.forEach((q: ExamQuestionRaw, i: number) => {
                     allQuestions.push({
                       id: `mcq_${i}`,
                       part: 'PART I',
@@ -461,7 +547,7 @@ export default function PracticePage() {
                   });
                 }
                 if (examPaper.part_2_short) {
-                  examPaper.part_2_short.forEach((q: any, i: number) => {
+                  examPaper.part_2_short.forEach((q: ExamQuestionRaw, i: number) => {
                     allQuestions.push({
                       id: `short_${i}`,
                       part: 'PART II',
@@ -474,7 +560,7 @@ export default function PracticePage() {
                   });
                 }
                 if (examPaper.part_3_brief) {
-                  examPaper.part_3_brief.forEach((q: any, i: number) => {
+                  examPaper.part_3_brief.forEach((q: ExamQuestionRaw, i: number) => {
                     allQuestions.push({
                       id: `brief_${i}`,
                       part: 'PART III',
@@ -487,7 +573,7 @@ export default function PracticePage() {
                   });
                 }
                 if (examPaper.part_4_long) {
-                  examPaper.part_4_long.forEach((q: any, i: number) => {
+                  examPaper.part_4_long.forEach((q: ExamQuestionRaw, i: number) => {
                     allQuestions.push({
                       id: `long_${i}`,
                       choiceKey: `long_choice_${i}`,
@@ -594,7 +680,7 @@ export default function PracticePage() {
                             {activeQ.qNo}. {activeQ.question}
                           </h3>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
-                            {activeQ.options.map((opt: string, optIdx: number) => {
+                            {(activeQ.options ?? []).map((opt: string, optIdx: number) => {
                               const isSelected = answers[activeQ.id] === opt;
                               // After eval: colour by correctness, not just selection
                               const isCorrectOpt = evalResult && optIdx === activeQ.correct_index;
@@ -681,8 +767,8 @@ export default function PracticePage() {
                                 type="radio"
                                 name={activeQ.choiceKey}
                                 value="a"
-                                checked={answers[activeQ.choiceKey] !== 'b'}
-                                onChange={() => setAnswers({ ...answers, [activeQ.choiceKey]: 'a' })}
+                                checked={answers[activeQ.choiceKey ?? ''] !== 'b'}
+                                onChange={() => setAnswers({ ...answers, [activeQ.choiceKey ?? '']: 'a' })}
                               />
                               Answering Option (a)
                             </label>
@@ -691,8 +777,8 @@ export default function PracticePage() {
                                 type="radio"
                                 name={activeQ.choiceKey}
                                 value="b"
-                                checked={answers[activeQ.choiceKey] === 'b'}
-                                onChange={() => setAnswers({ ...answers, [activeQ.choiceKey]: 'b' })}
+                                checked={answers[activeQ.choiceKey ?? ''] === 'b'}
+                                onChange={() => setAnswers({ ...answers, [activeQ.choiceKey ?? '']: 'b' })}
                               />
                               Answering Option (b)
                             </label>
@@ -787,7 +873,7 @@ export default function PracticePage() {
                     📋 Question-by-Question Evaluation Breakdown:
                   </h3>
                   <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
-                    {evalResult.question_evaluations.map((qe: any, idx: number) => {
+                    {evalResult.question_evaluations.map((qe: EvalQuestionResult, idx: number) => {
                       const isCorrect = qe.status === 'CORRECT' || qe.marks_awarded === qe.max_marks;
                       return (
                         <div

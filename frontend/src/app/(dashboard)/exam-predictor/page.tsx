@@ -24,7 +24,15 @@ export default function ExamPredictorPage() {
     'Thermodynamics': 50
   });
 
-  const [prediction, setPrediction] = useState<any>({
+  const [prediction, setPrediction] = useState<{
+    target_exam: string;
+    total_marks: number;
+    predicted_score: number;
+    predicted_percentile: number;
+    readiness_index: number;
+    high_yield_recommendations: Array<{ chapter: string; potential_gain?: number; marks_to_gain?: number; study_effort_hours?: number; urgency?: string; priority?: string; action?: string; roi_score?: number; weightage?: number; current_mastery?: number }>;
+    [key: string]: unknown;
+  }>({
     target_exam: 'NEET',
     total_marks: 180,
     predicted_score: 138.5,
@@ -268,7 +276,7 @@ export default function ExamPredictorPage() {
           <span className="text-xs font-normal text-stone-500">Click drill to immediately reclaim marks</span>
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          {prediction.high_yield_recommendations.map((item: any, idx: number) => (
+          {prediction.high_yield_recommendations.map((item, idx: number) => (
             <div key={idx} className="p-4 rounded-xl bg-[var(--dp-color-surface-cool)] border border-[rgba(56,49,57,0.1)] space-y-3 flex flex-col justify-between">
               <div>
                 <div className="flex justify-between items-center">

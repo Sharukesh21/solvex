@@ -1,4 +1,5 @@
 import Page from '../src/app/page'
+import { redirect } from 'next/navigation'
 
 // Mock next/navigation
 jest.mock('next/navigation', () => ({
@@ -7,7 +8,6 @@ jest.mock('next/navigation', () => ({
 
 describe('Page', () => {
   it('redirects to dashboard', () => {
-    const { redirect } = require('next/navigation')
     try {
       Page()
     } catch {

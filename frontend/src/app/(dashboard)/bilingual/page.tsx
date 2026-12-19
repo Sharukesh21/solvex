@@ -61,7 +61,10 @@ export default function BilingualGlossaryPage() {
   };
 
   useEffect(() => {
-    fetchGlossary(selectedClass, searchTerm);
+    const id = requestAnimationFrame(() => {
+      fetchGlossary(selectedClass, searchTerm);
+    });
+    return () => cancelAnimationFrame(id);
   }, [selectedClass, searchTerm]);
 
   const speak = (text: string, lang: 'ta-IN' | 'en-IN') => {

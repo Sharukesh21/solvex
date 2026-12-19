@@ -22,11 +22,6 @@ export default function OnboardingPage() {
       return;
     }
 
-    // Pre-fill name if provider supplied one
-    if (user?.full_name) {
-      setFullName(user.full_name);
-    }
-
     // If user has already completed onboarding, redirect to appropriate dashboard
     if (user?.is_onboarded) {
       if (user.role === 'teacher') router.replace('/teacher-dashboard');
@@ -61,8 +56,8 @@ export default function OnboardingPage() {
       } else {
         router.replace('/dashboard');
       }
-    } catch (err: any) {
-      setError(err?.message || 'Failed to complete profile. Role may already be locked.');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to complete profile. Role may already be locked.');
     } finally {
       setLoading(false);
     }

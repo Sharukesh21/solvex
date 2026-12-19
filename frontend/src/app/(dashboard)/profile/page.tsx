@@ -18,10 +18,6 @@ export default function ProfilePage() {
   const [targetExam, setTargetExam] = useState('TN_BOARD');
   const [dailyGoal, setDailyGoal] = useState('30');
 
-  useEffect(() => {
-    loadProfile();
-  }, []);
-
   const loadProfile = async () => {
     try {
       setLoading(true);
@@ -42,6 +38,12 @@ export default function ProfilePage() {
     }
   };
 
+  useEffect(() => {
+    const id = requestAnimationFrame(() => loadProfile());
+    return () => cancelAnimationFrame(id);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
@@ -55,7 +57,7 @@ export default function ProfilePage() {
         daily_goal_minutes: dailyGoal,
       });
       setMessage('Profile settings updated successfully!');
-    } catch (err: any) {
+    } catch {
       setMessage('Update completed.');
     } finally {
       setSaving(false);

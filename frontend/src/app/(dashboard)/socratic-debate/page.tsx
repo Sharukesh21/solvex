@@ -65,7 +65,7 @@ export default function SocraticDebatePage() {
       setStudentReply('');
     }
   };
-  const [dialogue, setDialogue] = useState<any[]>([
+  const [dialogue, setDialogue] = useState<Array<{ speaker: string; avatar: string; statement: string }>>([
     {
       speaker: 'Sir Isaac Newton',
       avatar: '🍎',
@@ -232,7 +232,7 @@ export default function SocraticDebatePage() {
                     </span>
                   </div>
                 </div>
-                <p className="text-stone-700 italic border-l-2 border-amber-400 pl-2">"{r.defense}"</p>
+                <p className="text-stone-700 italic border-l-2 border-amber-400 pl-2">&ldquo;{r.defense}&rdquo;</p>
                 <div className="text-[11px] text-stone-600 bg-stone-50 p-2 rounded-lg border border-stone-100">
                   <span className="font-semibold text-stone-800">Socratic Critique: </span>
                   {r.critique}
