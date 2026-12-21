@@ -10,7 +10,10 @@ jobs:
   # ─── 1. Backend Security & Integration Tests ───
   backend-test:
     runs-on: ubuntu-latest
-    name: Backend CI (Python 3.11 / 3.13)
+    name: Backend CI (Python ${{ matrix.python-version }})
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
     services:
       redis:
         image: redis:7-alpine
@@ -28,7 +31,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
           cache: "pip"
 
       - name: Install dependencies
