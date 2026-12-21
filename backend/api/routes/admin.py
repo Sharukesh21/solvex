@@ -26,14 +26,18 @@ class UserUpdateRequest(BaseModel):
     student_class: Optional[int] = None
     is_active: Optional[bool] = None
 
+def _require_admin(current_user: User = Depends(get_current_user)) -> User:
+    if current_user.role != UserRole.ADMIN and str(current_user.role).upper() != "ADMIN":
+        raise HTTPException(status_code=403, detail="Superuser privilege required.")
+    return current_user
+
+
 @admin_router.get("/users")
 def get_all_users(
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+    current_user: User = Depends(_require_admin),
 ):
     """Retrieve all real registered users from the database for admin access control."""
-    if current_user.role != UserRole.ADMIN and current_user.role != "ADMIN" and current_user.email != "kesh58172@gmail.com":
-        raise HTTPException(status_code=403, detail="Superuser privilege required.")
 
     users = db.query(User).all()
     return [

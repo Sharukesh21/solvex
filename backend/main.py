@@ -57,9 +57,10 @@ app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 # Session middleware required by Authlib OAuth (stores state/nonce)
+from backend.auth.security import SECRET_KEY as _SESSION_SECRET_KEY
 app.add_middleware(
     SessionMiddleware,
-    secret_key=os.getenv("SECRET_KEY", "change-me-in-production"),
+    secret_key=_SESSION_SECRET_KEY,
     same_site="lax",
     # In production enforce HTTPS-only cookies — prevents session hijacking over HTTP
     https_only=IS_PRODUCTION,

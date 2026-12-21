@@ -4,6 +4,17 @@ const rawApiUrl = process.env.NEXT_PUBLIC_API_URL || '';
 export const API_BASE_URL = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`;
 export const SERVER_ORIGIN = rawApiUrl.replace(/\/api\/?$/, '');
 
+export function getWsUrl(path: string): string {
+  const base =
+    SERVER_ORIGIN ||
+    (typeof window !== 'undefined'
+      ? `${window.location.protocol}//${window.location.host}`
+      : 'http://localhost:8000');
+  const wsBase = base.replace(/^http/, 'ws').replace(/\/$/, '');
+  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  return `${wsBase}${cleanPath}`;
+}
+
 class ApiError extends Error {
   status: number;
   data: unknown;
