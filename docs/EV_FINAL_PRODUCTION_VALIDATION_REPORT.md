@@ -34,5 +34,5 @@
 - `VAL-08` (`tests/load/locustfile.py`) exercises `/health`, `/readiness`, and `/api/auth/login` (infrastructure endpoint load testing).
 - **Alembic `alembic_version`:** Verified `3e01754fb8da` recorded in `ev_staging_db`.
 - **Redis Outage & Reconnection:** Verified `ev_staging-redis_staging-1` stops cleanly and recovers (`PONG`) on restart.
-- **Unresolved Risks:** Single-worker `uvicorn` saturates at 250 concurrent users; production uses 4 Gunicorn/Uvicorn workers (`docker-compose.yml`). Multi-worker Locust, authenticated chatbot/WebSocket load, and live Render/Vercel rollback drills remain unexecuted.
+- **Unresolved Risks:** Native Windows `uvicorn --workers 4` logs `OSError: [WinError 10022]` on child workers (Linux Gunicorn/Uvicorn in `docker-compose.yml` is required for true 4-worker load testing); authenticated chatbot/WebSocket load and live Render/Vercel rollback drills remain unexecuted.
 - **Certification Verdict:** **NOT YET FULLY CERTIFIED FOR UNRESTRICTED SCALE** (`VAL-08` is `PARTIAL PASS`).
