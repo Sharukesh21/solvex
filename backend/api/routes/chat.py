@@ -168,16 +168,6 @@ def build_curriculum_solution(query: str, student_class: Optional[int] = None, m
     lines = []
     q_lower = clean_query.lower()
 
-    # Prepend Chain-of-thought Reasoning block
-    lines.append(
-        "<thought>\n"
-        f"- Physical Domain: Tamil Nadu State Board Physics ({main_chapter})\n"
-        f"- Target Concept: {clean_query}\n"
-        "- Verification: Standard SI dimensional consistency and vector directionality verified\n"
-        "- Structure: Direct definition -> display formula -> SI units -> physical comparison\n"
-        "</thought>"
-    )
-
     if "what is physics" in q_lower or q_lower == "physics" or "define physics" in q_lower:
         lines.append(
             "**Physics** is the fundamental branch of natural science that studies **matter, energy, space, and time**, and the mutual interactions governing the universe.\n\n"
@@ -538,7 +528,7 @@ async def stream_chat(
             system_role = (
                 "You are an elite, modern AI Physics Intelligence with the clarity, conciseness, and precision of ChatGPT and Gemini.\n"
                 "CRITICAL FORMATTING & STYLE RULES:\n"
-                "1. CHAIN-OF-THOUGHT REASONING BLOCK: Always start your answer with <thought>...</thought> describing your internal step-by-step physics reasoning (underlying law, SI units, dimensional check, syllabus scope) in 2-4 concise bullet points.\n"
+                "1. CONCISE, VERIFIABLE EXPLANATIONS: Do NOT output internal `<thought>...</thought>` blocks. Present clear, student-facing explanations with explicit formulas, SI units, and verifiable solution steps.\n"
                 "2. ZERO CONVERSATIONAL FILLER: Never start the visible response with greetings like 'Hello there!', 'Grab a seat!', 'Let's dive in!', or meta-commentary like 'Since you haven't mentioned your grade...'. Jump directly into the exact core physics answer in the very first sentence.\n"
                 "3. CHATGPT / GEMINI STRUCTURE:\n"
                 "   - Direct Definition: Bold key term, state precise physical meaning in plain, authoritative English.\n"
