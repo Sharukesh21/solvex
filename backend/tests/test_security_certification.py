@@ -48,3 +48,26 @@ def test_health_endpoint_accessible(client):
     res = client.get("/health")
     assert res.status_code == 200
     assert res.json().get("status") == "ok"
+
+
+def test_sql_injection_login_rejected(client):
+    res = client.post(
+        "/api/auth/login",
+        data={"username": "' OR '1'='1", "password": "' OR '1'='1"},
+    )
+    assert res.status_code in (400, 401, 422)
+
+
+def test_xss_payload_in_register_does_not_execute(client):
+    res = client.post(
+        "/api/auth/register",
+        json={
+            "email": "xss_test@example.com",
+            "password": "StrongPassword123!",
+            "username": "<script>alert(1)</script>",
+        },
+    )
+    assert res.status_code in (200, 400, 422)
+    if res.status_code == 200:
+        assert "<script>" not in res.text or res.headers.get("content-type", "").startswith("application/json")
+
