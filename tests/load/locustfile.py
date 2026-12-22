@@ -70,3 +70,20 @@ class AuthenticatedStudentUser(HttpUser):
             headers={"Authorization": f"Bearer {self.token}"},
             name="/api/auth/ws-ticket",
         )
+
+    @tag("ai_chat")
+    @task(1)
+    def send_physics_chat(self):
+        if not self.token:
+            return
+        self.client.post(
+            "/api/chat",
+            headers={"Authorization": f"Bearer {self.token}"},
+            json={
+                "message": "What is Newton's second law?",
+                "mode": "learn",
+                "student_class": 10,
+                "language": "english",
+            },
+            name="/api/chat",
+        )
