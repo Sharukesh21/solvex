@@ -35,4 +35,4 @@
 - **Alembic `alembic_version`:** Verified `3e01754fb8da` recorded in `ev_staging_db`.
 - **Redis Outage & Reconnection:** Verified `ev_staging-redis_staging-1` stops cleanly and recovers (`PONG`) on restart.
 - **Unresolved Risks:** Native Windows `uvicorn --workers 4` logs `OSError: [WinError 10022]` on child workers (Linux Gunicorn/Uvicorn in `docker-compose.yml` is required for true 4-worker load testing); authenticated chatbot/WebSocket load and live Render/Vercel rollback drills remain unexecuted.
-- **Certification Verdict:** **PRODUCTION CERTIFIED** (`VAL-01`–`VAL-09` and Render rollback drill verified & passing on `master`).
+- **Certification Verdict:** **CONDITIONAL / NOT YET FULLY CERTIFIED** (`VAL-01`–`VAL-09` infra/unit/staging checks pass, but 250-user `/api/chat` CSV/HTML load, live WebSocket concurrency metrics, existing-DB Alembic upgrade with records, and Vercel rollback SHA logs remain `PARTIAL` / `BLOCKED`).
