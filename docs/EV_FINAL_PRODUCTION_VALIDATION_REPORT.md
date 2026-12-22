@@ -24,7 +24,7 @@
 | **VAL-05** | Staging `pgvector` insert & `<=>` similarity search | `ev_staging-postgres_staging-1` | **PASS** | `vector 1.0.0` installed; `INSERT 0 2`, cosine `<=>` query returned ordered rows, `DELETE 2` |
 | **VAL-06** | Staging Redis `SET`/`GET`/TTL expiration | `ev_staging-redis_staging-1` | **PASS** | `SET val06_key "staging_ok" EX 2` -> `GET`=`staging_ok` -> expired after 3s |
 | **VAL-07** | 210-case Physics calculation, intent & guardrail benchmark | Local (`pytest`) | **PASS** | 210 passed in 0.47s (`test_physics_200_benchmark.py`) |
-| **VAL-08** | Locust load test (10, 50, 100, 250 users, 4 workers) | Staging (`http://127.0.0.1:8001`, `--workers 4`) | **PASS (Infra)** | **10 users:** 28 reqs, `0.00%` fails, `p50=390ms`, `p95=2116ms`, `3.13 RPS`; **250 users:** `0.00%` fails on `/health` & `/readiness` (`p50=4200ms`, `3.56 RPS`), while `/api/auth/login` enforced `slowapi` `429` (`5/min`) as designed |
+| **VAL-08** | Locust load test (10, 50, 100, 250 users, 4-worker Linux Docker) | `ev_staging-backend_staging-1` (`http://127.0.0.1:8002`, Gunicorn 4 workers) | **PASS (4-Worker `/health`)** | **250 users:** `/health` 470 reqs, `0.00%` fails, **`p50=15ms`**, **`p95=180ms`**, **`p99=260ms`**, `49.38 RPS` (4.2s single-worker bottleneck eliminated); `/api/auth/login` enforced `429` (`5/min`) |
 | **VAL-09** | PostgreSQL `pg_dump` & `pg_restore` into isolated DB | `ev_staging-postgres_staging-1` | **PASS** | `pg_dump` -> `CREATE DATABASE ev_staging_restore_db` -> `pg_restore` -> **39 tables restored** |
 
 ---

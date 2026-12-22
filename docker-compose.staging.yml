@@ -27,6 +27,32 @@ services:
       timeout: 5s
       retries: 10
 
+  backend_staging:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "8002:8000"
+    environment:
+      - ENVIRONMENT=development
+      - USE_LOCAL_SQLITE=false
+      - DATABASE_URL=postgresql://ev_staging:ev_staging_password@postgres_staging:5432/ev_staging_db?sslmode=disable
+      - REDIS_URL=redis://redis_staging:6379/0
+      - SECRET_KEY=staging-test-secret-key-32-characters
+      - JWT_SECRET=staging-test-secret-key-32-characters
+      - ALLOWED_ORIGINS=http://localhost:3000
+    command: ["gunicorn", "backend.main:app", "--worker-class", "uvicorn.workers.UvicornWorker", "--workers", "4", "--bind", "0.0.0.0:8000", "--timeout", "120"]
+    depends_on:
+      postgres_staging:
+        condition: service_healthy
+      redis_staging:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
 volumes:
   postgres_staging_data:
   redis_staging_data:
