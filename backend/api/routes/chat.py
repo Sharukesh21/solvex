@@ -66,53 +66,9 @@ def build_curriculum_solution(query: str, student_class: Optional[int] = None, m
         elif c.get("topic"):
             extracted_topics.append(f"**{c.get('topic')}**")
 
-    # 3. Query matching formulas from SQLite
+    # 3. Curriculum formulas & practice questions (from RAG/PostgreSQL; no root SQLite dependency)
     formulas = []
     practice_questions = []
-    try:
-        db_path = os.path.join(os.getcwd(), "antigravity.db")
-        if os.path.exists(db_path):
-            conn = sqlite3.connect(db_path)
-            cur = conn.cursor()
-            
-            # Search formulas matching keywords
-            keywords = [w for w in clean_query.lower().split() if len(w) > 3]
-            for kw in keywords[:3]:
-                cur.execute(
-                    "SELECT formula_name, formula, usage FROM tn_formulas WHERE formula_name LIKE ? OR usage LIKE ? LIMIT 2",
-                    (f"%{kw}%", f"%{kw}%")
-                )
-                for row in cur.fetchall():
-                    if row not in formulas:
-                        formulas.append(row)
-            
-            # If no direct keyword match, search by chapter name
-            if not formulas and chapter_names:
-                cur.execute(
-                    "SELECT id FROM tn_chapters WHERE chapter_name LIKE ? LIMIT 1",
-                    (f"%{chapter_names[0]}%",)
-                )
-                chap_row = cur.fetchone()
-                if chap_row:
-                    cur.execute(
-                        "SELECT formula_name, formula, usage FROM tn_formulas WHERE chapter_id = ? LIMIT 3",
-                        (chap_row[0],)
-                    )
-                    formulas.extend(cur.fetchall())
-            
-            # Fetch practice questions
-            for kw in keywords[:2]:
-                cur.execute(
-                    "SELECT question, options, answer FROM tn_questions WHERE question LIKE ? AND length(question) > 10 LIMIT 1",
-                    (f"%{kw}%",)
-                )
-                q_row = cur.fetchone()
-                if q_row and q_row not in practice_questions:
-                    practice_questions.append(q_row)
-            
-            conn.close()
-    except Exception as e:
-        _log.warning(f"Error reading curriculum DB: {e}")
 
     # 4. Handle Socratic Mode vs Direct Solver Mode
     is_tamil = language and language.lower().startswith("ta")
