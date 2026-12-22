@@ -87,6 +87,9 @@ def notify_teacher_on_completion(
         )
         if hasattr(SchoolClass, "school_id"):
             class_query = class_query.filter(SchoolClass.school_id == student_school_id)
+        student_section = getattr(student, "section", None)
+        if student_section and hasattr(SchoolClass, "section"):
+            class_query = class_query.filter(SchoolClass.section == student_section)
 
         school_class = class_query.first()
         teacher_id = school_class.teacher_id if school_class else None
@@ -264,54 +267,42 @@ async def get_class_analytics(
 @router.post("/worksheets/generate")
 async def generate_remedial_worksheet(
     req: GenerateWorksheetRequest,
+    db: Session = Depends(get_db),
     teacher: User = Depends(get_current_active_teacher),
 ):
+    _verify_teacher_class_access(db, teacher, req.student_class)
     prereqs = physics_knowledge_graph.get_prerequisite_chain(req.chapter_name.lower().replace(" ", "_"))
 
-    worksheet = {
+    from backend.models.content import TNQuestion
+    q_query = db.query(TNQuestion).filter(
+        TNQuestion.student_class == req.student_class,
+        TNQuestion.chapter.ilike(f"%{req.chapter_name}%"),
+    )
+    if req.difficulty and hasattr(TNQuestion, "difficulty"):
+        diff_matches = q_query.filter(TNQuestion.difficulty.ilike(req.difficulty)).limit(req.num_questions).all()
+        db_questions = diff_matches or q_query.limit(req.num_questions).all()
+    else:
+        db_questions = q_query.limit(req.num_questions).all()
+
+    questions = [
+        {
+            "q_no": idx + 1,
+            "type": getattr(q, "question_type", "Short Answer"),
+            "question": q.question_text,
+            "marks": getattr(q, "marks", 3),
+            "solution_hint": getattr(q, "answer_key", None) or getattr(q, "explanation", "Show step-by-step derivation."),
+        }
+        for idx, q in enumerate(db_questions)
+    ]
+
+    return {
         "title": f"Targeted Remedial Worksheet: {req.chapter_name}",
         "class": req.student_class,
         "difficulty": req.difficulty,
         "foundational_prerequisites": prereqs,
-        "questions": [
-            {
-                "q_no": 1,
-                "type": "Formula & Law Verification",
-                "question": f"State the core definition of {req.chapter_name} and derive its governing equation with SI units.",
-                "marks": 3,
-                "solution_hint": "Check fundamental definition and dimension formula.",
-            },
-            {
-                "q_no": 2,
-                "type": "Conceptual Reasoning",
-                "question": f"Explain why {req.chapter_name} behaves differently under high temperature or external resistance.",
-                "marks": 2,
-                "solution_hint": "Refer to microscopic atomic or carrier movement.",
-            },
-            {
-                "q_no": 3,
-                "type": "Numerical Computation",
-                "question": f"A body in {req.chapter_name} experiences an initial magnitude of 15 units. If the rate doubles in 4 seconds, find the resultant value.",
-                "marks": 5,
-                "solution_hint": "Substitute into standard kinematic or circuit formula.",
-            },
-            {
-                "q_no": 4,
-                "type": "Assertion and Reasoning",
-                "question": f"Assertion: The physical conservation law applies to {req.chapter_name}. Reason: No isolated system loses total invariant energy.",
-                "marks": 2,
-                "solution_hint": "Verify whether reason correctly validates assertion.",
-            },
-            {
-                "q_no": 5,
-                "type": "Real-World Application",
-                "question": f"Describe one real-world engineering application of {req.chapter_name} in modern electronic appliances.",
-                "marks": 3,
-                "solution_hint": "Consider semiconductors, sensors, or power transmission.",
-            },
-        ],
+        "questions": questions,
+        "total_questions": len(questions),
     }
-    return worksheet
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -425,11 +416,21 @@ async def get_student_assignments(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    """Returns assignments dispatched to this student's class."""
-    assignments = (
+    """Returns assignments dispatched to this student's class within their school."""
+    student_school_id = getattr(current_user, "school_id", None)
+    if student_school_id is None or current_user.student_class is None:
+        return []
+
+    query = (
         db.query(Assignment)
+        .join(SchoolClass, Assignment.class_id == SchoolClass.id)
         .filter(Assignment.student_class == current_user.student_class)
-        .order_by(Assignment.created_at.desc())
+    )
+    if hasattr(SchoolClass, "school_id"):
+        query = query.filter(SchoolClass.school_id == student_school_id)
+
+    assignments = (
+        query.order_by(Assignment.created_at.desc())
         .limit(20)
         .all()
     )
@@ -457,9 +458,10 @@ async def add_custom_formula(
     teacher: User = Depends(get_current_active_teacher),
 ):
     """
-    Allows a teacher to add their own custom formula to the question bank.
-    Stored as a TNFormula entry with teacher attribution.
+    Allows a teacher to add their own custom formula to the question bank
+    for a class they are assigned to.
     """
+    _verify_teacher_class_access(db, teacher, req.student_class)
     try:
         from backend.models.content import TNFormula
         formula = TNFormula(
@@ -489,15 +491,52 @@ async def add_custom_formula(
 @router.post("/sandbox/save")
 async def save_sandbox_circuit(
     payload: Dict[str, Any],
+    db: Session = Depends(get_db),
     teacher: User = Depends(get_current_active_teacher),
 ):
-    """Saves a faculty sandbox circuit configuration. Returns a share token."""
-    import hashlib, json
-    circuit_json = json.dumps(payload, sort_keys=True)
-    share_token = hashlib.md5(circuit_json.encode()).hexdigest()[:8].upper()
-    # In production store to DB; for now return success with share token
+    """Persists a faculty sandbox circuit configuration to the database and returns a share token."""
+    import uuid
+    from backend.models.persistence import SandboxPuzzle
+
+    components = payload.get("components")
+    if not isinstance(components, list) or not (1 <= len(components) <= 100):
+        raise HTTPException(status_code=400, detail="components must be a list of 1 to 100 items.")
+
+    share_token = f"puzzle-{uuid.uuid4().hex[:8]}"
+    row = SandboxPuzzle(
+        id=share_token,
+        title=str(payload.get("title") or "Faculty Circuit")[:120],
+        author=(teacher.full_name or teacher.username or "Faculty")[:80],
+        author_id=teacher.id,
+        apparatus=str(payload.get("apparatus") or "circuit")[:32],
+        components=components,
+        target_condition=str(payload.get("target_condition") or "Analyze the circuit.")[:500],
+    )
+    db.add(row)
+    db.commit()
     return {
         "status": "success",
         "share_token": share_token,
         "message": f"Circuit saved! Students can load it with code: {share_token}",
+    }
+
+
+@router.get("/sandbox/{share_token}")
+async def get_sandbox_circuit(
+    share_token: str,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Retrieves a persisted faculty sandbox circuit by share token."""
+    from backend.models.persistence import SandboxPuzzle
+    row = db.query(SandboxPuzzle).filter(SandboxPuzzle.id == share_token).first()
+    if not row:
+        raise HTTPException(status_code=404, detail="Sandbox circuit not found.")
+    return {
+        "share_token": row.id,
+        "title": row.title,
+        "author": row.author,
+        "apparatus": row.apparatus,
+        "components": row.components,
+        "target_condition": row.target_condition,
     }

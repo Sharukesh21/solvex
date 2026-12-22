@@ -66,29 +66,52 @@ def build_curriculum_solution(query: str, student_class: Optional[int] = None, m
         elif c.get("topic"):
             extracted_topics.append(f"**{c.get('topic')}**")
 
-    # 3. Curriculum formulas & practice questions (from RAG/PostgreSQL; no root SQLite dependency)
+    # 3. Curriculum formulas & practice questions from DB
     formulas = []
     practice_questions = []
+    try:
+        from backend.database import SessionLocal
+        from backend.models.content import TNFormula, TNQuestion
+        with SessionLocal() as db:
+            f_rows = (
+                db.query(TNFormula)
+                .filter(TNFormula.student_class == cls_num)
+                .filter(TNFormula.chapter.ilike(f"%{main_chapter}%"))
+                .limit(3)
+                .all()
+            )
+            formulas = [{"name": f.name, "latex": f.latex} for f in f_rows]
+            q_rows = (
+                db.query(TNQuestion)
+                .filter(TNQuestion.student_class == cls_num)
+                .filter(TNQuestion.chapter.ilike(f"%{main_chapter}%"))
+                .limit(2)
+                .all()
+            )
+            practice_questions = [q.question_text for q in q_rows]
+    except Exception:
+        pass
 
     # 4. Handle Socratic Mode vs Direct Solver Mode
     is_tamil = language and language.lower().startswith("ta")
 
     if mode == "socratic":
+        topic_label = extracted_topics[0] if extracted_topics else main_chapter
         if is_tamil:
             resp = f"### 💡 சாக்ரடீஸ் வினா-விடை வழிகாட்டி ({main_chapter} - வகுப்பு {cls_num})\n\n"
-            resp += f"'{clean_query}' பற்றிய அடிப்படைக் கருத்துக்களை நாம் படிப்படியாக ஆராய்வோம்.\n\n"
+            resp += f"'{clean_query}' பற்றிய அடிப்படைக் கருத்துக்களை ({topic_label}) நாம் படிப்படியாக ஆராய்வோம்.\n\n"
             resp += f"**முதல் சிந்தனை வினா:**\n"
-            resp += f"1. ஒரு பொருள் தானாகவே தனது இயக்க நிலையை அல்லது ஓய்வு நிலையை மாற்றிக்கொள்ள முடியுமா? அதற்கு என்ன விசை தேவை?\n"
-            resp += f"2. உங்கள் அன்றாட வாழ்க்கையில், பேருந்து திடீரென நிறுத்தப்படும் போது நீங்கள் ஏன் முன்னோக்கி சாய்கிறீர்கள்?\n\n"
+            resp += f"1. '{clean_query}' என்பதில் ஈடுபடும் முக்கிய இயற்பியல் அளவுகள் (Physical Quantities) மற்றும் அவற்றின் SI அலகுகள் யாவை?\n"
+            resp += f"2. {main_chapter} பாடத்தில் உள்ள எந்த அடிப்படை விதி அல்லது சமன்பாடு இதனுடன் தொடர்புடையது?\n\n"
             resp += f"👉 உங்கள் பதிலை இங்கே தட்டச்சு செய்யுங்கள்; அடுத்த படிநிலையை நாம் ஒன்றாக தீர்ப்போம்!"
             return resp
         else:
             resp = f"### 💡 Socratic Physics Coach ({main_chapter} · Class {cls_num})\n\n"
-            resp += f"Let's explore **'{clean_query}'** conceptually by breaking it down step-by-step:\n\n"
+            resp += f"Let's explore **'{clean_query}'** ({topic_label}) step-by-step:\n\n"
             resp += f"**Guiding Step 1:**\n"
-            resp += f"1. Can an object change its state of rest or uniform motion by itself without an external unbalanced force?\n"
-            resp += f"2. Think about what happens to passengers when a moving car brakes suddenly. What fundamental property of matter causes them to lurch forward?\n\n"
-            resp += f"👉 *Reply with your thought, and we will formulate the mathematical principle together!*"
+            resp += f"1. Which key physical quantities and SI units are involved in '{clean_query}'?\n"
+            resp += f"2. What fundamental law or conservation principle from **{main_chapter}** connects these quantities?\n\n"
+            resp += f"👉 *Reply with your thought, and we will work through the next step together!*"
             return resp
 
     # Standard / Solver Mode
