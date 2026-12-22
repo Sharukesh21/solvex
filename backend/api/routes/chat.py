@@ -881,24 +881,29 @@ class ChatFeedbackRequest(BaseModel):
 async def submit_chat_feedback(
     payload: ChatFeedbackRequest,
     current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
 ):
     """Record student thumbs-up/down feedback for continuous prompt/RAG improvement."""
     if payload.rating not in ("up", "down"):
         raise HTTPException(status_code=400, detail="rating must be 'up' or 'down'")
-    _CHAT_FEEDBACK_STORE.append({
-        "user_id": str(current_user.id),
-        "session_id": payload.session_id,
-        "rating": payload.rating,
-        "comment": payload.comment,
-    })
-    return {"status": "recorded", "total_feedback": len(_CHAT_FEEDBACK_STORE)}
+    from backend.models.persistence import ChatFeedback
+    db.add(ChatFeedback(
+        user_id=current_user.id,
+        session_id=payload.session_id,
+        rating=payload.rating,
+        comment=payload.comment or "",
+    ))
+    db.commit()
+    total = db.query(ChatFeedback).count()
+    return {"status": "recorded", "total_feedback": total}
 
 
 @router.get("/metrics")
-async def get_chatbot_metrics(current_user: User = Depends(get_current_user)):
+async def get_chatbot_metrics(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     """Return chatbot CSAT & feedback metrics."""
-    total = len(_CHAT_FEEDBACK_STORE)
-    ups = sum(1 for f in _CHAT_FEEDBACK_STORE if f["rating"] == "up")
+    from backend.models.persistence import ChatFeedback
+    total = db.query(ChatFeedback).count()
+    ups = db.query(ChatFeedback).filter(ChatFeedback.rating == "up").count()
     return {
         "total_feedback": total,
         "thumbs_up": ups,
@@ -919,42 +924,56 @@ class StudentMemoryUpdate(BaseModel):
 
 
 @router.get("/memory")
-async def get_student_memory(current_user: User = Depends(get_current_user)):
-    uid = str(current_user.id)
-    return _USER_MEMORY_STORE.get(uid, {
+async def get_student_memory(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    from backend.models.persistence import StudentMemory
+    row = db.query(StudentMemory).filter(StudentMemory.user_id == current_user.id).first()
+    if not row:
+        return {
+            "memory_enabled": True,
+            "preferred_mode": "auto",
+            "weak_topics": [],
+            "learning_notes": "",
+        }
+    return {
         "memory_enabled": True,
-        "preferred_mode": "auto",
-        "weak_topics": [],
-        "learning_notes": "",
-    })
+        "preferred_mode": row.learning_style or "auto",
+        "weak_topics": row.weak_topics or [],
+        "learning_notes": row.notes or "",
+    }
 
 
 @router.put("/memory")
 async def update_student_memory(
     payload: StudentMemoryUpdate,
     current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
 ):
-    uid = str(current_user.id)
-    mem = _USER_MEMORY_STORE.setdefault(uid, {
-        "memory_enabled": True,
-        "preferred_mode": "auto",
-        "weak_topics": [],
-        "learning_notes": "",
-    })
-    if payload.memory_enabled is not None:
-        mem["memory_enabled"] = payload.memory_enabled
+    from backend.models.persistence import StudentMemory
+    row = db.query(StudentMemory).filter(StudentMemory.user_id == current_user.id).first()
+    if not row:
+        row = StudentMemory(user_id=current_user.id, learning_style="auto", weak_topics=[], notes="")
+        db.add(row)
     if payload.preferred_mode is not None:
-        mem["preferred_mode"] = payload.preferred_mode
+        row.learning_style = payload.preferred_mode
     if payload.weak_topics is not None:
-        mem["weak_topics"] = payload.weak_topics[:20]
+        row.weak_topics = payload.weak_topics[:20]
     if payload.learning_notes is not None:
-        mem["learning_notes"] = payload.learning_notes[:500]
-    return mem
+        row.notes = payload.learning_notes[:500]
+    db.commit()
+    db.refresh(row)
+    return {
+        "memory_enabled": True if payload.memory_enabled is None else payload.memory_enabled,
+        "preferred_mode": row.learning_style,
+        "weak_topics": row.weak_topics,
+        "learning_notes": row.notes,
+    }
 
 
 @router.delete("/memory")
-async def clear_student_memory(current_user: User = Depends(get_current_user)):
-    _USER_MEMORY_STORE.pop(str(current_user.id), None)
+async def clear_student_memory(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    from backend.models.persistence import StudentMemory
+    db.query(StudentMemory).filter(StudentMemory.user_id == current_user.id).delete()
+    db.commit()
     return {"status": "cleared"}
 
 

@@ -10,7 +10,10 @@ from typing import Dict, Any, List, Optional
 import uuid
 import datetime
 from backend.api.deps import get_current_user
+from backend.database import get_db
 from backend.models.user import User
+from backend.models.persistence import SandboxPuzzle
+from sqlalchemy.orm import Session
 
 sandbox_router = APIRouter(prefix="/sandbox", tags=["Physics Sandbox Studio"])
 
@@ -42,27 +45,54 @@ class SandboxSaveRequest(BaseModel):
     target_condition: Optional[str] = "Find the balance condition."
 
 @sandbox_router.get("/puzzles")
-def list_community_puzzles():
+def list_community_puzzles(db: Session = Depends(get_db)):
+    db_puzzles = db.query(SandboxPuzzle).order_by(SandboxPuzzle.created_at.desc()).all()
+    if db_puzzles:
+        return [
+            {
+                "id": p.id,
+                "title": p.title,
+                "author": p.author,
+                "author_id": str(p.author_id) if p.author_id else None,
+                "apparatus": p.apparatus,
+                "components": p.components,
+                "target_condition": p.target_condition,
+                "created_at": p.created_at.isoformat() if p.created_at else None,
+            }
+            for p in db_puzzles
+        ]
     return list(SAVED_SANDBOX_PUZZLES.values())
 
 @sandbox_router.get("/puzzles/{puzzle_id}")
-def get_puzzle(puzzle_id: str):
+def get_puzzle(puzzle_id: str, db: Session = Depends(get_db)):
+    p = db.query(SandboxPuzzle).filter(SandboxPuzzle.id == puzzle_id).first()
+    if p:
+        return {
+            "id": p.id,
+            "title": p.title,
+            "author": p.author,
+            "author_id": str(p.author_id) if p.author_id else None,
+            "apparatus": p.apparatus,
+            "components": p.components,
+            "target_condition": p.target_condition,
+            "created_at": p.created_at.isoformat() if p.created_at else None,
+        }
     if puzzle_id not in SAVED_SANDBOX_PUZZLES:
         raise HTTPException(status_code=404, detail="Puzzle not found")
     return SAVED_SANDBOX_PUZZLES[puzzle_id]
 
 @sandbox_router.post("/puzzles/save")
-def save_puzzle(req: SandboxSaveRequest, current_user: User = Depends(get_current_user)):
+def save_puzzle(req: SandboxSaveRequest, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     puzzle_id = f"puzzle-{uuid.uuid4().hex[:8]}"
-    puzzle_data = {
-        "id": puzzle_id,
-        "title": req.title,
-        "author": req.author,
-        "author_id": str(current_user.id),
-        "apparatus": req.apparatus,
-        "components": req.components,
-        "target_condition": req.target_condition,
-        "created_at": datetime.datetime.utcnow().isoformat()
-    }
-    SAVED_SANDBOX_PUZZLES[puzzle_id] = puzzle_data
+    row = SandboxPuzzle(
+        id=puzzle_id,
+        title=req.title,
+        author=req.author,
+        author_id=current_user.id,
+        apparatus=req.apparatus,
+        components=req.components,
+        target_condition=req.target_condition or "Find the balance condition.",
+    )
+    db.add(row)
+    db.commit()
     return {"status": "success", "puzzle_id": puzzle_id, "share_url": f"/sandbox?id={puzzle_id}"}
