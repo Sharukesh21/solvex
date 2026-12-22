@@ -76,7 +76,9 @@ def create_payment_order(
         "PRO_MONTHLY": 29900,  # ₹299
         "PRO_ANNUAL": 249900   # ₹2499
     }
-    amount = amounts.get(payload.plan_tier, 29900)
+    if payload.plan_tier not in amounts:
+        raise HTTPException(status_code=400, detail="Invalid plan_tier")
+    amount = amounts[payload.plan_tier]
     fake_order_id = f"order_{uuid.uuid4().hex[:14]}"
 
     order = PaymentOrder(
@@ -108,6 +110,8 @@ def verify_payment(
     order = db.query(PaymentOrder).filter(PaymentOrder.order_id == payload.order_id).first()
     if not order:
         raise HTTPException(status_code=404, detail="Order not found")
+    if order.user_id != current_user.id:
+        raise HTTPException(status_code=403, detail="Not authorized to verify this order")
 
     # In production, verify genuine Razorpay HMAC SHA256 signature
     env = os.getenv("ENVIRONMENT", "development").lower()

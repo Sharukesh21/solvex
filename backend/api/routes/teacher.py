@@ -114,6 +114,34 @@ def notify_teacher_on_completion(
 # P1 FIX 1A: Real mastery from StudentDigitalTwin + ExamSubmission
 # ─────────────────────────────────────────────────────────────────────────────
 
+def _verify_teacher_class_access(db: Session, teacher: User, standard_class: int) -> SchoolClass:
+    """
+    Enforces school-level and class-assignment isolation for teacher queries.
+    Raises 403 Forbidden if the teacher has no school_id or is not assigned to the class.
+    """
+    teacher_school_id = getattr(teacher, "school_id", None)
+    if teacher_school_id is None:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Teacher account is not associated with a school.",
+        )
+
+    class_query = db.query(SchoolClass).filter(
+        SchoolClass.grade == standard_class,
+        SchoolClass.teacher_id == teacher.id,
+    )
+    if hasattr(SchoolClass, "school_id"):
+        class_query = class_query.filter(SchoolClass.school_id == teacher_school_id)
+
+    school_class = class_query.first()
+    if not school_class:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=f"You are not assigned to Class {standard_class} in your school.",
+        )
+    return school_class
+
+
 @router.get("/class-analytics/{class_id}")
 async def get_class_analytics(
     class_id: str,
@@ -122,15 +150,21 @@ async def get_class_analytics(
 ):
     """
     Aggregates real concept mastery from StudentDigitalTwin.mastery_map
-    and ExamSubmission marks. Falls back to calibrated baseline if no data exists.
+    and ExamSubmission marks. Enforces school_id and teacher-class assignment.
     """
     match = re.search(r'\d+', str(class_id))
     standard_class = int(match.group(0)) if match else 10
 
-    # Query all students in this class
+    _verify_teacher_class_access(db, teacher, standard_class)
+
+    # Query students in this class strictly scoped to the teacher's school
     students = (
         db.query(User)
-        .filter(User.role == UserRole.STUDENT, User.student_class == standard_class)
+        .filter(
+            User.role == UserRole.STUDENT,
+            User.student_class == standard_class,
+            User.school_id == teacher.school_id,
+        )
         .all()
     )
 
@@ -301,20 +335,8 @@ async def create_assignment(
     2. Writes Assignment row to DB.
     3. Creates a Notification for every enrolled student in that class.
     """
-    # 1. Find or auto-create the SchoolClass for this grade
-    school_class = (
-        db.query(SchoolClass)
-        .filter(SchoolClass.grade == req.student_class)
-        .first()
-    )
-    if not school_class:
-        school_class = SchoolClass(
-            grade=req.student_class,
-            section="A",
-            teacher_id=teacher.id,
-        )
-        db.add(school_class)
-        db.flush()
+    # 1. Verify teacher is assigned to this class in their school
+    school_class = _verify_teacher_class_access(db, teacher, req.student_class)
 
     # 2. Write Assignment to DB
     assignment = Assignment(
@@ -329,10 +351,14 @@ async def create_assignment(
     db.add(assignment)
     db.flush()
 
-    # 3. Notify every student in this class
+    # 3. Notify every student in this class within the teacher's school
     students = (
         db.query(User)
-        .filter(User.role == UserRole.STUDENT, User.student_class == req.student_class)
+        .filter(
+            User.role == UserRole.STUDENT,
+            User.student_class == req.student_class,
+            User.school_id == teacher.school_id,
+        )
         .all()
     )
 
