@@ -68,6 +68,7 @@ export async function fetchClient(
       ...defaultHeaders,
       ...headers,
     },
+    credentials: 'include',
     ...customConfig,
   };
 
