@@ -37,13 +37,12 @@ celery_app.conf.update(
 
 
 @task_failure.connect
-def _log_dead_letter(sender=None, task_id=None, exception=None, args=None, kwargs=None, **_extra):
+def _log_dead_letter(sender=None, task_id=None, exception=None, **_extra):
     logger.error(
-        "DEAD_LETTER task=%s id=%s exc=%r args=%s",
+        "DEAD_LETTER task=%s id=%s exc=%r",
         getattr(sender, "name", sender),
         task_id,
         exception,
-        args,
     )
 
 
