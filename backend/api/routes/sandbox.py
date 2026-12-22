@@ -4,11 +4,13 @@ Physics Sandbox Circuit & Apparatus Community Storage
 Allows students to build, test, and share custom physics circuits and challenge puzzles.
 """
 
-from typing import Dict, Any, List, Optional
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel
+from typing import Dict, Any, List, Optional
 import uuid
 import datetime
+from backend.api.deps import get_current_user
+from backend.models.user import User
 
 sandbox_router = APIRouter(prefix="/sandbox", tags=["Physics Sandbox Studio"])
 
@@ -50,12 +52,13 @@ def get_puzzle(puzzle_id: str):
     return SAVED_SANDBOX_PUZZLES[puzzle_id]
 
 @sandbox_router.post("/puzzles/save")
-def save_puzzle(req: SandboxSaveRequest):
+def save_puzzle(req: SandboxSaveRequest, current_user: User = Depends(get_current_user)):
     puzzle_id = f"puzzle-{uuid.uuid4().hex[:8]}"
     puzzle_data = {
         "id": puzzle_id,
         "title": req.title,
         "author": req.author,
+        "author_id": str(current_user.id),
         "apparatus": req.apparatus,
         "components": req.components,
         "target_condition": req.target_condition,
