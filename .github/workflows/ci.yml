@@ -119,4 +119,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build Docker Containers
+        env:
+          POSTGRES_PASSWORD: ci_postgres_test_password
+          REDIS_PASSWORD: ci_redis_test_password
+          SECRET_KEY: ci_test_secret_key_32_characters_minimum
+          GEMINI_API_KEY: ci_test_placeholder
+          GOOGLE_API_KEY: ci_test_placeholder
         run: docker compose build
