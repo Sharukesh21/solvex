@@ -73,25 +73,23 @@ def notify_teacher_on_completion(
     link: str = "/teacher-dashboard",
 ):
     """
-    Finds the teacher responsible for student's class and creates a notification for them.
-    Safe to call even if no teacher/school_class exists — silently skips.
+    Finds the teacher responsible for student's class within the same school
+    and creates a notification for them. Never falls back to a teacher from
+    another school or class.
     """
     try:
-        school_class = (
-            db.query(SchoolClass)
-            .filter(SchoolClass.grade == student.student_class)
-            .first()
-        )
-        teacher_id = school_class.teacher_id if school_class else None
+        student_school_id = getattr(student, "school_id", None)
+        if student_school_id is None or student.student_class is None:
+            return
 
-        # Also check if there's a user with teacher role for this class
-        if not teacher_id:
-            teacher = (
-                db.query(User)
-                .filter(User.role == UserRole.TEACHER)
-                .first()
-            )
-            teacher_id = teacher.id if teacher else None
+        class_query = db.query(SchoolClass).filter(
+            SchoolClass.grade == student.student_class
+        )
+        if hasattr(SchoolClass, "school_id"):
+            class_query = class_query.filter(SchoolClass.school_id == student_school_id)
+
+        school_class = class_query.first()
+        teacher_id = school_class.teacher_id if school_class else None
 
         if teacher_id:
             notif = Notification(
@@ -236,20 +234,17 @@ async def get_class_analytics(
                     avg_pct = sum((s.marks_obtained / max(1.0, 70.0)) * 100 for s in subs) / len(subs)
                     avg_mastery[ch] = round(avg_pct, 1)
                 else:
-                    # Deterministic baseline per chapter (not random)
-                    avg_mastery[ch] = round(60 + (abs(hash(ch)) % 25), 1)
+                    avg_mastery[ch] = None
 
-            if avg_mastery[ch] < 72:
+            if avg_mastery[ch] is not None and avg_mastery[ch] < 72:
                 weak_topics.append(ch)
     else:
-        # No students enrolled — show syllabus-based placeholder
-        for idx, ch in enumerate(chapter_names[:6]):
-            avg_mastery[ch] = round(60 + (abs(hash(ch)) % 25), 1)
-            if avg_mastery[ch] < 72:
-                weak_topics.append(ch)
+        for ch in chapter_names[:6]:
+            avg_mastery[ch] = None
 
     critical_topic = weak_topics[0] if weak_topics else (chapter_names[0] if chapter_names else "General Physics")
-    avg_cohort_mastery = round(sum(avg_mastery.values()) / max(1, len(avg_mastery)), 1) if avg_mastery else 0.0
+    measured_scores = [v for v in avg_mastery.values() if v is not None]
+    avg_cohort_mastery = round(sum(measured_scores) / len(measured_scores), 1) if measured_scores else None
 
     return {
         "class_id": f"class-{standard_class}",

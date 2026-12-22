@@ -16,19 +16,34 @@ DATABASE_URL = os.getenv("DATABASE_URL", "")
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SQLITE_URL = f"sqlite:///{os.path.join(BASE_DIR, 'antigravity.db')}"
 
+IS_PRODUCTION = ENVIRONMENT in ("production", "prod", "staging")
+
 # ─── Production hard-block: refuse SQLite in production ─────────────────────
 USE_LOCAL_SQLITE = os.getenv("USE_LOCAL_SQLITE", "true").lower() == "true"
-if ENVIRONMENT in ("production", "prod", "staging") and USE_LOCAL_SQLITE:
+if IS_PRODUCTION and USE_LOCAL_SQLITE:
     logger.warning(
         "USE_LOCAL_SQLITE=true detected in a production environment. "
         "Overriding to PostgreSQL. Set USE_LOCAL_SQLITE=false and provide DATABASE_URL."
     )
     USE_LOCAL_SQLITE = False
 
+def _is_valid_postgres_url(url: str) -> bool:
+    return bool(url) and (
+        url.startswith("postgresql://")
+        or url.startswith("postgresql+")
+        or url.startswith("postgres://")
+    )
+
+if IS_PRODUCTION and not _is_valid_postgres_url(DATABASE_URL):
+    raise RuntimeError(
+        "FATAL: Missing or invalid PostgreSQL DATABASE_URL in production environment. "
+        "Set a valid postgresql:// (or postgresql+psycopg2://) DATABASE_URL."
+    )
+
 engine = None
 
 # ─── PostgreSQL path ─────────────────────────────────────────────────────────
-if not USE_LOCAL_SQLITE and DATABASE_URL and ("postgresql" in DATABASE_URL or "postgres" in DATABASE_URL):
+if not USE_LOCAL_SQLITE and _is_valid_postgres_url(DATABASE_URL):
     try:
         # Supabase / pgbouncer transaction-pooler URL (port 6543) → use NullPool
         # so each request gets a fresh server-side connection — avoids prepared-statement
@@ -90,6 +105,8 @@ if not USE_LOCAL_SQLITE and DATABASE_URL and ("postgresql" in DATABASE_URL or "p
 
 # ─── SQLite fallback (development only) ──────────────────────────────────────
 if engine is None:
+    if IS_PRODUCTION:
+        raise RuntimeError("FATAL: Refusing to start with SQLite fallback in production.")
     engine = create_engine(
         SQLITE_URL,
         connect_args={"check_same_thread": False},

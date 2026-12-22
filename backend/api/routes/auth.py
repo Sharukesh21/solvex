@@ -1,6 +1,8 @@
 import logging
+import os
+import secrets
 from datetime import timedelta
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 
 logger = logging.getLogger(__name__)
 from fastapi.security import OAuth2PasswordRequestForm
@@ -15,14 +17,46 @@ from backend.core.limiter import limiter
 
 router = APIRouter()
 
+
+def _set_auth_cookies(response: Response, access_token: str) -> None:
+    is_prod = os.getenv("ENVIRONMENT", "development").lower() in ("production", "prod", "staging")
+    max_age = ACCESS_TOKEN_EXPIRE_MINUTES * 60
+    response.set_cookie(
+        key="access_token",
+        value=access_token,
+        httponly=True,
+        secure=is_prod,
+        samesite="lax",
+        max_age=max_age,
+        path="/",
+    )
+    response.set_cookie(
+        key="csrf_token",
+        value=secrets.token_urlsafe(32),
+        httponly=False,
+        secure=is_prod,
+        samesite="lax",
+        max_age=max_age,
+        path="/",
+    )
+
+
+@router.post("/logout")
+def logout(response: Response):
+    response.delete_cookie("access_token", path="/")
+    response.delete_cookie("csrf_token", path="/")
+    return {"status": "logged_out"}
+
+
 @router.post("/register")
 @limiter.limit("5/minute")
-def register(request: Request, user_in: UserCreate, db: Session = Depends(get_db)):
+def register(request: Request, response: Response, user_in: UserCreate, db: Session = Depends(get_db)):
     user = UserService.create_user(db, user_in)
     access_token_expires = timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
     access_token = create_access_token(
         subject=str(user.id), expires_delta=access_token_expires
     )
+    _set_auth_cookies(response, access_token)
     return {
         "access_token": access_token,
         "token_type": "bearer",
@@ -39,7 +73,7 @@ def register(request: Request, user_in: UserCreate, db: Session = Depends(get_db
 
 @router.post("/login-json")
 @limiter.limit("15/minute")
-def login_json(request: Request, body: dict, db: Session = Depends(get_db)):
+def login_json(request: Request, response: Response, body: dict, db: Session = Depends(get_db)):
     """JSON credentials login supporting email or username."""
     identifier = body.get("identifier") or body.get("username_or_email") or body.get("email") or ""
     password = body.get("password") or ""
@@ -66,6 +100,7 @@ def login_json(request: Request, body: dict, db: Session = Depends(get_db)):
     access_token = create_access_token(
         subject=str(user.id), expires_delta=access_token_expires
     )
+    _set_auth_cookies(response, access_token)
     return {
         "access_token": access_token,
         "token_type": "bearer",

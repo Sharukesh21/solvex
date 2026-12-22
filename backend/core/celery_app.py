@@ -8,9 +8,9 @@ event loop saturation during high-concurrency school exam periods.
 """
 
 import os
-import json
 import logging
 from celery import Celery
+from celery.signals import task_failure
 
 logger = logging.getLogger(__name__)
 
@@ -31,10 +31,29 @@ celery_app.conf.update(
     task_track_started=True,
     task_time_limit=300,  # 5 minutes maximum for complex AI evaluations
     worker_prefetch_multiplier=1,
+    task_acks_late=True,
+    task_reject_on_worker_lost=True,
 )
 
 
-@celery_app.task(name="tasks.generate_exam_async", bind=True)
+@task_failure.connect
+def _log_dead_letter(sender=None, task_id=None, exception=None, args=None, kwargs=None, **_extra):
+    logger.error(
+        "DEAD_LETTER task=%s id=%s exc=%r args=%s",
+        getattr(sender, "name", sender),
+        task_id,
+        exception,
+        args,
+    )
+
+
+@celery_app.task(
+    name="tasks.generate_exam_async",
+    bind=True,
+    autoretry_for=(Exception,),
+    retry_backoff=True,
+    max_retries=3,
+)
 def generate_exam_async(self, student_class: int, duration_minutes: int, pattern: str = "TN_BOARD_FULL"):
     """
     Background worker task to generate full 70-mark Tamil Nadu Board exam papers.

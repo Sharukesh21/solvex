@@ -1,13 +1,12 @@
 /**
  * Auth Store — EV
  * ====================
- * Persists user session and token in sessionStorage so page refresh (F5)
- * does not log the student or teacher out. 
- * sessionStorage is isolated per tab and cleared on tab close (safer than localStorage).
+ * Keeps only non-sensitive user metadata in memory.
+ * Authentication tokens are managed via HttpOnly, Secure, SameSite cookies
+ * set by the backend — never persisted in sessionStorage or localStorage.
  */
 
 import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
 
 type UserRole = 'student' | 'teacher' | 'admin';
 
@@ -26,37 +25,29 @@ interface AuthState {
   user: User | null;
   token: string | null;
   isAuthenticated: boolean;
-  login: (user: User, token: string) => void;
+  login: (user: User, token?: string | null) => void;
   logout: () => void;
-  setToken: (token: string) => void;
+  setToken: (token: string | null) => void;
   updateUser: (user: User) => void;
 }
 
-const useAuthStore = create<AuthState>()(
-  persist(
-    (set) => ({
-      user: null,
-      token: null,
-      isAuthenticated: false,
-      login: (user, token) => set({ user, token, isAuthenticated: true }),
-      logout: () => {
-        if (typeof window !== 'undefined') {
-          localStorage.removeItem('token');
-          localStorage.removeItem('auth_token');
-          document.cookie = 'access_token=; path=/; max-age=0; SameSite=Lax';
-        }
-        set({ user: null, token: null, isAuthenticated: false });
-      },
-      setToken: (token) => set({ token, isAuthenticated: true }),
-      updateUser: (user) => set({ user }),
-    }),
-    {
-      name: 'ev-auth-session',
-      storage: createJSONStorage(() => sessionStorage),
-      // Persist user and token so F5 refresh preserves active login
-      partialize: (state) => ({ user: state.user, token: state.token, isAuthenticated: !!state.token }),
+const useAuthStore = create<AuthState>()((set) => ({
+  user: null,
+  token: null,
+  isAuthenticated: false,
+  login: (user, token = null) => set({ user, token, isAuthenticated: true }),
+  logout: () => {
+    if (typeof window !== 'undefined') {
+      sessionStorage.removeItem('ev-auth-session');
+      localStorage.removeItem('token');
+      localStorage.removeItem('auth_token');
+      // Ask backend to clear HttpOnly auth & CSRF cookies
+      fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
     }
-  )
-);
+    set({ user: null, token: null, isAuthenticated: false });
+  },
+  setToken: (token) => set((state) => ({ token, isAuthenticated: Boolean(token || state.user) })),
+  updateUser: (user) => set({ user }),
+}));
 
 export { useAuthStore };
