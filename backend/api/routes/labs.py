@@ -28,8 +28,17 @@ router = APIRouter()
 # Physics Experiment Calculators
 # ──────────────────────────────────────────────────────────────────────────────
 
+def _validate_finite_params(params: dict) -> None:
+    """Reject NaN or Infinity in numeric lab parameters."""
+    for key, val in params.items():
+        if isinstance(val, (int, float)) and not isinstance(val, bool):
+            if not math.isfinite(val):
+                raise ValueError(f"Parameter '{key}' must be finite (got {val}).")
+
+
 def _compute_ohms_law(params: dict) -> dict:
     """Ohm's Law: I = V/R. Accepts voltage and/or resistance changes."""
+    _validate_finite_params(params)
     from backend.physics_engine.calculator import calculate_current
     voltage = float(params.get("voltage", 5.0))
     resistance = float(params.get("resistance", 1.0))
