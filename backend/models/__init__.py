@@ -19,6 +19,7 @@ from backend.models.school import SchoolMembership, ParentLink
 from backend.models.payments import Subscription, PaymentOrder
 from backend.models.video_library import ChapterVideo
 from backend.models.study_groups import StudyGroup, StudyGroupMember, StudyGroupMessage
+from backend.models.persistence import StudentMemory, ChatFeedback, SandboxPuzzle
 
 __all__ = [
     "Base",
