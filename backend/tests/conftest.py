@@ -4,7 +4,12 @@ os.environ["TESTING"] = "true"
 _USE_SQLITE = os.getenv("USE_LOCAL_SQLITE", "true").lower() == "true"
 _TEST_DB_URL = os.getenv("TEST_DATABASE_URL") or os.getenv("DATABASE_URL")
 
-if not _USE_SQLITE and _TEST_DB_URL and _TEST_DB_URL.startswith(("postgresql://", "postgresql+", "postgres://")):
+if not _USE_SQLITE:
+    if not _TEST_DB_URL or not _TEST_DB_URL.startswith(("postgresql://", "postgresql+", "postgres://")):
+        raise RuntimeError(
+            "USE_LOCAL_SQLITE=false requires a valid PostgreSQL DATABASE_URL or TEST_DATABASE_URL. "
+            "Refusing to silently fall back to SQLite."
+        )
     os.environ["USE_LOCAL_SQLITE"] = "false"
     os.environ["DATABASE_URL"] = _TEST_DB_URL
     SQLALCHEMY_DATABASE_URL = _TEST_DB_URL

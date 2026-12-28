@@ -106,3 +106,37 @@ def test_cookie_auth_accepted_on_protected_endpoint(client):
     me_res = client.get("/api/auth/me", cookies={"access_token": token})
     assert me_res.status_code == 200
     assert me_res.json()["email"] == "cookie_user@example.com"
+
+
+def test_csrf_enforced_on_cookie_state_changing_requests(client):
+    """Cookie-authenticated state-changing requests must fail without matching X-CSRF-Token."""
+    client.post("/api/auth/register", json={
+        "email": "csrf_user@example.com",
+        "password": "StrongPassword123!",
+        "username": "csrf_user",
+        "full_name": "CSRF User",
+    })
+    login_res = client.post("/api/auth/login", data={
+        "username": "csrf_user@example.com",
+        "password": "StrongPassword123!",
+    })
+    assert login_res.status_code == 200
+    token = login_res.json()["access_token"]
+    csrf_token = login_res.cookies.get("csrf_token") or "test-csrf-token"
+
+    # Missing X-CSRF-Token header -> 403
+    res_no_csrf = client.post(
+        "/api/chat/",
+        json={"message": "What is Newton's second law?", "mode": "learn", "class_level": 11},
+        cookies={"access_token": token, "csrf_token": csrf_token},
+    )
+    assert res_no_csrf.status_code == 403
+
+    # Mismatched X-CSRF-Token header -> 403
+    res_bad_csrf = client.post(
+        "/api/chat/",
+        json={"message": "What is Newton's second law?", "mode": "learn", "class_level": 11},
+        cookies={"access_token": token, "csrf_token": csrf_token},
+        headers={"X-CSRF-Token": "wrong-token"},
+    )
+    assert res_bad_csrf.status_code == 403
