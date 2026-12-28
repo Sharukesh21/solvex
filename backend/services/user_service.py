@@ -34,9 +34,8 @@ class UserService:
                 detail="An account with this username already exists.",
             )
 
-        # Permanent superuser check
-        if user_in.email.strip().lower() == "kesh58172@gmail.com":
-            from backend.models.user import UserRole
-            user_in.role = UserRole.ADMIN
-        
+        # Always force STUDENT role on public registration; never trust client-supplied role
+        from backend.models.user import UserRole
+        user_in.role = UserRole.STUDENT
+
         return UserRepository.create(db, user_in)

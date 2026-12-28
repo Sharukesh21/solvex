@@ -71,3 +71,38 @@ def test_xss_payload_in_register_does_not_execute(client):
     if res.status_code == 200:
         assert "<script>" not in res.text or res.headers.get("content-type", "").startswith("application/json")
 
+
+
+def test_public_register_cannot_create_admin(client):
+    """Public registration must always force STUDENT role, even if role='admin' is supplied."""
+    res = client.post("/api/auth/register", json={
+        "email": "attacker_admin@example.com",
+        "password": "StrongPassword123!",
+        "username": "attacker_admin",
+        "full_name": "Attacker",
+        "role": "admin",
+    })
+    assert res.status_code == 200
+    token = res.json()["access_token"]
+    me_res = client.get("/api/auth/me", headers={"Authorization": f"Bearer {token}"})
+    assert me_res.status_code == 200
+    assert me_res.json()["role"].lower() == "student"
+
+
+def test_cookie_auth_accepted_on_protected_endpoint(client):
+    """Protected endpoints must accept the HttpOnly access_token cookie."""
+    client.post("/api/auth/register", json={
+        "email": "cookie_user@example.com",
+        "password": "StrongPassword123!",
+        "username": "cookie_user",
+        "full_name": "Cookie User",
+    })
+    login_res = client.post("/api/auth/login", data={
+        "username": "cookie_user@example.com",
+        "password": "StrongPassword123!",
+    })
+    assert login_res.status_code == 200
+    token = login_res.json()["access_token"]
+    me_res = client.get("/api/auth/me", cookies={"access_token": token})
+    assert me_res.status_code == 200
+    assert me_res.json()["email"] == "cookie_user@example.com"

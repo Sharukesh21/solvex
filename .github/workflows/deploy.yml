@@ -27,6 +27,7 @@ jobs:
       - name: Run Backend Tests
         env:
           TESTING: "true"
+          USE_LOCAL_SQLITE: "false"
           SECRET_KEY: "ci-test-production-secret-key-32chars"
         run: pytest backend/tests -v --tb=short
 
