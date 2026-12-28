@@ -63,6 +63,7 @@ jobs:
       - name: Run Backend Unit & Integration Tests
         env:
           TESTING: "true"
+          USE_LOCAL_SQLITE: "false"
           SECRET_KEY: "ci-test-production-secret-key-32chars"
           DATABASE_URL: "postgresql://solvex:solvex_ci_password@localhost:5432/solvex_test"
           REDIS_URL: "redis://localhost:6379/0"
