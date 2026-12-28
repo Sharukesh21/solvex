@@ -55,8 +55,8 @@ if not USE_LOCAL_SQLITE and _is_valid_postgres_url(DATABASE_URL):
         )
 
         connect_args: dict = {"connect_timeout": 10}
-        # Require SSL for any remote host
-        if "localhost" not in DATABASE_URL and "127.0.0.1" not in DATABASE_URL:
+        # Require SSL for any remote host unless sslmode is explicitly set in DATABASE_URL
+        if "sslmode=" not in DATABASE_URL and "localhost" not in DATABASE_URL and "127.0.0.1" not in DATABASE_URL:
             connect_args["sslmode"] = "require"
 
         if is_transaction_pooler:

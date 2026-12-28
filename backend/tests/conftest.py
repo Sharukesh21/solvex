@@ -1,8 +1,19 @@
 import os
 
 os.environ["TESTING"] = "true"
-os.environ["USE_LOCAL_SQLITE"] = "true"
-os.environ["DATABASE_URL"] = "sqlite:///:memory:"
+_USE_SQLITE = os.getenv("USE_LOCAL_SQLITE", "true").lower() == "true"
+_TEST_DB_URL = os.getenv("TEST_DATABASE_URL") or os.getenv("DATABASE_URL")
+
+if not _USE_SQLITE and _TEST_DB_URL and _TEST_DB_URL.startswith(("postgresql://", "postgresql+", "postgres://")):
+    os.environ["USE_LOCAL_SQLITE"] = "false"
+    os.environ["DATABASE_URL"] = _TEST_DB_URL
+    SQLALCHEMY_DATABASE_URL = _TEST_DB_URL
+    _IS_POSTGRES = True
+else:
+    os.environ["USE_LOCAL_SQLITE"] = "true"
+    os.environ["DATABASE_URL"] = "sqlite:///:memory:"
+    SQLALCHEMY_DATABASE_URL = "sqlite:///:memory:"
+    _IS_POSTGRES = False
 
 import pytest
 from fastapi.testclient import TestClient
@@ -16,14 +27,14 @@ from backend.core.limiter import limiter
 
 limiter.enabled = False
 
-# SQLite database for testing
-SQLALCHEMY_DATABASE_URL = "sqlite:///:memory:"
-
-engine = create_engine(
-    SQLALCHEMY_DATABASE_URL,
-    connect_args={"check_same_thread": False},
-    poolclass=StaticPool,
-)
+if _IS_POSTGRES:
+    engine = create_engine(SQLALCHEMY_DATABASE_URL, pool_pre_ping=True)
+else:
+    engine = create_engine(
+        SQLALCHEMY_DATABASE_URL,
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 
