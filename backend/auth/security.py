@@ -50,8 +50,8 @@ def create_access_token(subject: Union[str, Any], expires_delta: Optional[timede
 
 
 
-# ─── Token Revocation (Redis + In-Memory Fallback) ───────────────────────────
-_REVOKED_TOKENS_MEM: set[str] = set()
+# ─── Token Revocation (Redis + Bounded In-Memory Fallback) ───────────────────
+_REVOKED_TOKENS_MEM: dict[str, float] = {}
 
 
 def _token_key(token: str) -> str:
@@ -59,33 +59,68 @@ def _token_key(token: str) -> str:
     return f"revoked_jwt:{hashlib.sha256(token.encode('utf-8')).hexdigest()}"
 
 
-def revoke_token(token: str, ttl_seconds: int = 86400) -> None:
-    if not token:
-        return
-    key = _token_key(token)
-    _REVOKED_TOKENS_MEM.add(key)
+def _remaining_ttl_seconds(token: str) -> int:
+    import time
     try:
-        import redis as _redis
-        redis_url = os.getenv("REDIS_URL", "")
-        if redis_url:
-            client = _redis.Redis.from_url(redis_url, socket_connect_timeout=1)
-            client.setex(key, ttl_seconds, "1")
+        payload = jwt.decode(
+            token,
+            SECRET_KEY,
+            algorithms=[ALGORITHM],
+            options={"verify_exp": False},
+        )
+        exp = payload.get("exp")
+        if exp is not None:
+            return max(1, int(float(exp) - time.time()))
     except Exception:
         pass
+    return ACCESS_TOKEN_EXPIRE_MINUTES * 60
+
+
+def revoke_token(token: str) -> None:
+    if not token:
+        return
+    import time
+    ttl_seconds = _remaining_ttl_seconds(token)
+    key = _token_key(token)
+    now = time.time()
+    # Prune expired in-memory entries
+    for k in [k for k, exp in _REVOKED_TOKENS_MEM.items() if exp <= now]:
+        _REVOKED_TOKENS_MEM.pop(k, None)
+    _REVOKED_TOKENS_MEM[key] = now + ttl_seconds
+
+    redis_url = os.getenv("REDIS_URL", "")
+    is_prod = os.getenv("ENVIRONMENT", "development").lower() in ("production", "prod", "staging")
+    if redis_url:
+        try:
+            import redis as _redis
+            client = _redis.Redis.from_url(redis_url, socket_connect_timeout=2)
+            client.setex(key, ttl_seconds, "1")
+        except Exception as exc:
+            if is_prod:
+                raise RuntimeError(f"Token revocation service (Redis) unavailable: {exc}") from exc
 
 
 def is_token_revoked(token: str) -> bool:
     if not token:
         return False
+    import time
     key = _token_key(token)
-    if key in _REVOKED_TOKENS_MEM:
-        return True
-    try:
-        import redis as _redis
-        redis_url = os.getenv("REDIS_URL", "")
-        if redis_url:
-            client = _redis.Redis.from_url(redis_url, socket_connect_timeout=1)
+    now = time.time()
+    exp = _REVOKED_TOKENS_MEM.get(key)
+    if exp is not None:
+        if exp > now:
+            return True
+        _REVOKED_TOKENS_MEM.pop(key, None)
+
+    redis_url = os.getenv("REDIS_URL", "")
+    is_prod = os.getenv("ENVIRONMENT", "development").lower() in ("production", "prod", "staging")
+    if redis_url:
+        try:
+            import redis as _redis
+            client = _redis.Redis.from_url(redis_url, socket_connect_timeout=2)
             return bool(client.exists(key))
-    except Exception:
-        pass
+        except Exception as exc:
+            if is_prod:
+                # Fail closed in production if revocation store is unreachable
+                return True
     return False
