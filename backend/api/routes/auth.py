@@ -42,7 +42,13 @@ def _set_auth_cookies(response: Response, access_token: str) -> None:
 
 
 @router.post("/logout")
-def logout(response: Response):
+def logout(request: Request, response: Response):
+    from backend.auth.security import revoke_token
+    auth_header = request.headers.get("Authorization", "")
+    bearer = auth_header[7:] if auth_header.startswith("Bearer ") else ""
+    token = bearer or request.cookies.get("access_token") or ""
+    if token:
+        revoke_token(token)
     response.delete_cookie("access_token", path="/")
     response.delete_cookie("csrf_token", path="/")
     return {"status": "logged_out"}

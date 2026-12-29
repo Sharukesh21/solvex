@@ -23,6 +23,10 @@ def get_current_user(
     if not token:
         raise credentials_exception
 
+    from backend.auth.security import is_token_revoked
+    if is_token_revoked(token):
+        raise credentials_exception
+
     # Enforce double-submit CSRF validation for cookie-authenticated state-changing requests
     if not bearer_token and request.method in ("POST", "PUT", "PATCH", "DELETE"):
         csrf_cookie = request.cookies.get("csrf_token")

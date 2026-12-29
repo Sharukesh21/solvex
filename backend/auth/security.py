@@ -48,3 +48,44 @@ def create_access_token(subject: Union[str, Any], expires_delta: Optional[timede
 
 
 
+
+
+# ─── Token Revocation (Redis + In-Memory Fallback) ───────────────────────────
+_REVOKED_TOKENS_MEM: set[str] = set()
+
+
+def _token_key(token: str) -> str:
+    import hashlib
+    return f"revoked_jwt:{hashlib.sha256(token.encode('utf-8')).hexdigest()}"
+
+
+def revoke_token(token: str, ttl_seconds: int = 86400) -> None:
+    if not token:
+        return
+    key = _token_key(token)
+    _REVOKED_TOKENS_MEM.add(key)
+    try:
+        import redis as _redis
+        redis_url = os.getenv("REDIS_URL", "")
+        if redis_url:
+            client = _redis.Redis.from_url(redis_url, socket_connect_timeout=1)
+            client.setex(key, ttl_seconds, "1")
+    except Exception:
+        pass
+
+
+def is_token_revoked(token: str) -> bool:
+    if not token:
+        return False
+    key = _token_key(token)
+    if key in _REVOKED_TOKENS_MEM:
+        return True
+    try:
+        import redis as _redis
+        redis_url = os.getenv("REDIS_URL", "")
+        if redis_url:
+            client = _redis.Redis.from_url(redis_url, socket_connect_timeout=1)
+            return bool(client.exists(key))
+    except Exception:
+        pass
+    return False

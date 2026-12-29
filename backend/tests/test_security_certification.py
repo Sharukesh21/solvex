@@ -140,3 +140,23 @@ def test_csrf_enforced_on_cookie_state_changing_requests(client):
         headers={"X-CSRF-Token": "wrong-token"},
     )
     assert res_bad_csrf.status_code == 403
+
+
+def test_logout_revokes_jwt_token(client):
+    """After /api/auth/logout, the revoked JWT must be rejected on protected endpoints."""
+    client.post("/api/auth/register", json={
+        "email": "logout_revoke@example.com",
+        "password": "StrongPassword123!",
+        "username": "logout_revoke",
+        "full_name": "Logout Revoke",
+    })
+    login_res = client.post("/api/auth/login", data={
+        "username": "logout_revoke@example.com",
+        "password": "StrongPassword123!",
+    })
+    token = login_res.json()["access_token"]
+    headers = {"Authorization": f"Bearer {token}"}
+
+    assert client.get("/api/auth/me", headers=headers).status_code == 200
+    assert client.post("/api/auth/logout", headers=headers).status_code == 200
+    assert client.get("/api/auth/me", headers=headers).status_code == 401
