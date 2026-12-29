@@ -71,14 +71,25 @@ def register(request: Request, response: Response, user_in: UserCreate, db: Sess
         }
     }
 
+from typing import Optional
+from pydantic import BaseModel, Field
+
+
+class LoginJsonRequest(BaseModel):
+    identifier: Optional[str] = Field(default=None, max_length=254)
+    username_or_email: Optional[str] = Field(default=None, max_length=254)
+    email: Optional[str] = Field(default=None, max_length=254)
+    password: str = Field(..., min_length=1, max_length=128)
+
+
 @router.post("/login-json")
 @limiter.limit("15/minute")
-def login_json(request: Request, response: Response, body: dict, db: Session = Depends(get_db)):
+def login_json(request: Request, response: Response, body: LoginJsonRequest, db: Session = Depends(get_db)):
     """JSON credentials login supporting email or username."""
-    identifier = body.get("identifier") or body.get("username_or_email") or body.get("email") or ""
-    password = body.get("password") or ""
+    identifier = (body.identifier or body.username_or_email or body.email or "").strip()
+    password = body.password
 
-    if not identifier or not password:
+    if not identifier:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Username/Email and password are required",
