@@ -39,7 +39,7 @@ jobs:
           --health-retries 5
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -76,7 +76,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Frontend TypeCheck & Next.js Build
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -118,7 +118,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Docker Compose Build
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build Docker Containers
         env:
           POSTGRES_PASSWORD: ci_postgres_test_password
