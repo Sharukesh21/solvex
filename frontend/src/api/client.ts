@@ -48,18 +48,26 @@ async function handleResponse(response: Response) {
   return data;
 }
 
+function getCookie(name: string): string | null {
+  if (typeof document === 'undefined') return null;
+  const match = document.cookie.match(new RegExp(`(^| )${name}=([^;]+)`));
+  return match ? decodeURIComponent(match[2]) : null;
+}
+
 export async function fetchClient(
   endpoint: string,
   { method = 'GET', body, headers, ...customConfig }: RequestInit = {}
 ) {
-  const token = useAuthStore.getState().token;
-  
-  const defaultHeaders: HeadersInit = {
+  const defaultHeaders: Record<string, string> = {
     'Content-Type': 'application/json',
   };
 
-  if (token) {
-    defaultHeaders['Authorization'] = `Bearer ${token}`;
+  const upperMethod = method.toUpperCase();
+  if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(upperMethod)) {
+    const csrfToken = getCookie('csrf_token');
+    if (csrfToken) {
+      defaultHeaders['X-CSRF-Token'] = csrfToken;
+    }
   }
 
   const config: RequestInit = {

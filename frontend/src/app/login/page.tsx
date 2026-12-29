@@ -98,15 +98,9 @@ function LoginPageInner() {
         throw new Error(data.detail || 'Incorrect credentials');
       }
 
-      if (data.access_token) {
-        localStorage.setItem('token', data.access_token);
-        localStorage.setItem('auth_token', data.access_token);
-        document.cookie = `access_token=${data.access_token}; path=/; max-age=86400; SameSite=Lax`;
+      if (data.access_token || data.user) {
         if (data.user) {
-          localStorage.setItem('user', JSON.stringify(data.user));
-          localStorage.setItem('user_role', data.user.role);
-          document.cookie = `user_role=${data.user.role}; path=/; max-age=86400; SameSite=Lax`;
-          authLogin(data.user, data.access_token);
+          authLogin(data.user, null);
         } else {
           authLogin(
             {
@@ -159,15 +153,9 @@ function LoginPageInner() {
         throw new Error(data.detail || 'Registration failed');
       }
 
-      if (data.access_token) {
-        localStorage.setItem('token', data.access_token);
-        localStorage.setItem('auth_token', data.access_token);
-        document.cookie = `access_token=${data.access_token}; path=/; max-age=86400; SameSite=Lax`;
+      if (data.access_token || data.user) {
         if (data.user) {
-          localStorage.setItem('user', JSON.stringify(data.user));
-          localStorage.setItem('user_role', data.user.role);
-          document.cookie = `user_role=${data.user.role}; path=/; max-age=86400; SameSite=Lax`;
-          authLogin(data.user, data.access_token);
+          authLogin(data.user, null);
         } else {
           authLogin(
             {
@@ -468,7 +456,6 @@ function LoginPageInner() {
                     }}
                   >
                     <option value="student">Student</option>
-                    <option value="teacher">Teacher</option>
                   </select>
                 </div>
 

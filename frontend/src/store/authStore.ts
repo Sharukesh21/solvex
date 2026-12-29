@@ -25,8 +25,10 @@ interface AuthState {
   user: User | null;
   token: string | null;
   isAuthenticated: boolean;
+  isInitializing: boolean;
   login: (user: User, token?: string | null) => void;
   logout: () => void;
+  restoreSession: () => Promise<void>;
   setToken: (token: string | null) => void;
   updateUser: (user: User) => void;
 }
@@ -35,16 +37,31 @@ const useAuthStore = create<AuthState>()((set) => ({
   user: null,
   token: null,
   isAuthenticated: false,
-  login: (user, token = null) => set({ user, token, isAuthenticated: true }),
+  isInitializing: true,
+  login: (user, token = null) => set({ user, token, isAuthenticated: true, isInitializing: false }),
   logout: () => {
     if (typeof window !== 'undefined') {
       sessionStorage.removeItem('ev-auth-session');
       localStorage.removeItem('token');
       localStorage.removeItem('auth_token');
-      // Ask backend to clear HttpOnly auth & CSRF cookies
+      // Ask backend to revoke token & clear HttpOnly auth & CSRF cookies
       fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
     }
-    set({ user: null, token: null, isAuthenticated: false });
+    set({ user: null, token: null, isAuthenticated: false, isInitializing: false });
+  },
+  restoreSession: async () => {
+    set({ isInitializing: true });
+    try {
+      const res = await fetch('/api/auth/me', { credentials: 'include' });
+      if (res.ok) {
+        const user = await res.json();
+        set({ user, token: null, isAuthenticated: true, isInitializing: false });
+      } else {
+        set({ user: null, token: null, isAuthenticated: false, isInitializing: false });
+      }
+    } catch {
+      set({ user: null, token: null, isAuthenticated: false, isInitializing: false });
+    }
   },
   setToken: (token) => set((state) => ({ token, isAuthenticated: Boolean(token || state.user) })),
   updateUser: (user) => set({ user }),
