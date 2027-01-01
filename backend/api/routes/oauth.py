@@ -126,17 +126,116 @@ def _upsert_user(
     return user
 
 
+_OAUTH_CODES_MEM: dict[str, tuple[str, float]] = {}
+
+
+def _store_oauth_code(user_id: str, ttl_seconds: int = 60) -> str:
+    import secrets, time
+    code = secrets.token_urlsafe(32)
+    key = f"oauth_code:{code}"
+    now = time.time()
+    for k in [k for k, (_, exp) in _OAUTH_CODES_MEM.items() if exp <= now]:
+        _OAUTH_CODES_MEM.pop(k, None)
+    _OAUTH_CODES_MEM[key] = (user_id, now + ttl_seconds)
+    redis_url = os.getenv("REDIS_URL", "")
+    if redis_url:
+        try:
+            import redis as _redis
+            _redis.Redis.from_url(redis_url, socket_connect_timeout=2).setex(key, ttl_seconds, user_id)
+        except Exception:
+            pass
+    return code
+
+
+def _consume_oauth_code(code: str) -> str | None:
+    import time
+    key = f"oauth_code:{code}"
+    redis_url = os.getenv("REDIS_URL", "")
+    if redis_url:
+        try:
+            import redis as _redis
+            client = _redis.Redis.from_url(redis_url, socket_connect_timeout=2)
+            val = client.getdel(key) if hasattr(client, "getdel") else client.get(key)
+            if val is not None:
+                if not hasattr(client, "getdel"):
+                    client.delete(key)
+                _OAUTH_CODES_MEM.pop(key, None)
+                return val.decode("utf-8") if isinstance(val, bytes) else str(val)
+        except Exception:
+            pass
+    entry = _OAUTH_CODES_MEM.pop(key, None)
+    if entry and entry[1] > time.time():
+        return entry[0]
+    return None
+
+
 def _make_redirect(user: User) -> RedirectResponse:
-    """Issue JWT and redirect to frontend /auth/callback with onboarding status."""
+    """Issue a short-lived, single-use OAuth code and redirect without exposing any JWT in the URL."""
+    code = _store_oauth_code(str(user.id))
+    needs_onboarding = "true" if not user.is_onboarded else "false"
+    return RedirectResponse(
+        url=f"{FRONTEND_URL}/auth/callback?code={code}&needs_onboarding={needs_onboarding}",
+        status_code=302,
+    )
+
+
+@router.post("/oauth/exchange", tags=["OAuth"])
+async def exchange_oauth_code(request: Request, db: Session = Depends(get_db)):
+    """Exchange a single-use OAuth code for HttpOnly session cookies."""
+    import secrets, uuid
+    from fastapi import Response
+    from fastapi.responses import JSONResponse
+
+    body = await request.json()
+    code = (body.get("code") or "").strip()
+    if not code:
+        raise HTTPException(status_code=400, detail="Missing OAuth code")
+
+    user_id = _consume_oauth_code(code)
+    if not user_id:
+        raise HTTPException(status_code=401, detail="Invalid or expired OAuth code")
+
+    user = db.query(User).filter(User.id == uuid.UUID(user_id)).first()
+    if not user or not user.is_active:
+        raise HTTPException(status_code=401, detail="User not found or inactive")
+
     token = create_access_token(
         subject=str(user.id),
         expires_delta=timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
     )
-    needs_onboarding = "true" if not user.is_onboarded else "false"
-    return RedirectResponse(
-        url=f"{FRONTEND_URL}/auth/callback?token={token}&role={user.role.value}&needs_onboarding={needs_onboarding}",
-        status_code=302,
+    is_prod = os.getenv("ENVIRONMENT", "development").lower() in ("production", "prod", "staging")
+    samesite = "none" if is_prod else "lax"
+    res = JSONResponse(
+        content={
+            "user": {
+                "id": str(user.id),
+                "email": user.email,
+                "username": user.username,
+                "full_name": user.full_name,
+                "role": user.role.value,
+                "is_onboarded": user.is_onboarded,
+            }
+        }
     )
+    res.set_cookie(
+        key="access_token",
+        value=token,
+        httponly=True,
+        secure=is_prod,
+        samesite=samesite,
+        max_age=ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+        path="/",
+    )
+    res.set_cookie(
+        key="csrf_token",
+        value=secrets.token_urlsafe(32),
+        httponly=False,
+        secure=is_prod,
+        samesite=samesite,
+        max_age=ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+        path="/",
+    )
+    return res
 
 
 # ── Google ─────────────────────────────────────────────────────────────────────

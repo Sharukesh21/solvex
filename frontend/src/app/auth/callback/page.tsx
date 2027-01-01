@@ -20,26 +20,31 @@ function AuthCallbackInner() {
   const login  = useAuthStore((s) => s.login);
 
   useEffect(() => {
-    const token = params.get('token');
-    const role  = params.get('role');
+    const code = params.get('code');
     const needsOnboarding = params.get('needs_onboarding') === 'true';
 
-    if (!token) {
+    if (!code) {
       router.replace('/login');
       return;
     }
 
-    // Temporarily store token so the /me request can attach the Bearer header
-    useAuthStore.getState().token = token;
-
-    authApi.getMe()
+    fetch('/api/auth/oauth/exchange', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code }),
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error('OAuth exchange failed');
+        return authApi.getMe();
+      })
       .then((user) => {
-        login(user, token);
+        login(user, null);
         if (needsOnboarding || !user.is_onboarded) {
           router.replace('/onboarding');
-        } else if (role === 'admin' || user.role === 'admin') {
+        } else if (user.role === 'admin') {
           router.replace('/admin-dashboard');
-        } else if (role === 'teacher' || user.role === 'teacher') {
+        } else if (user.role === 'teacher') {
           router.replace('/teacher-dashboard');
         } else {
           router.replace('/dashboard');
