@@ -20,13 +20,14 @@ router = APIRouter()
 
 def _set_auth_cookies(response: Response, access_token: str) -> None:
     is_prod = os.getenv("ENVIRONMENT", "development").lower() in ("production", "prod", "staging")
+    samesite = "none" if is_prod else "lax"
     max_age = ACCESS_TOKEN_EXPIRE_MINUTES * 60
     response.set_cookie(
         key="access_token",
         value=access_token,
         httponly=True,
         secure=is_prod,
-        samesite="lax",
+        samesite=samesite,
         max_age=max_age,
         path="/",
     )
@@ -35,7 +36,7 @@ def _set_auth_cookies(response: Response, access_token: str) -> None:
         value=secrets.token_urlsafe(32),
         httponly=False,
         secure=is_prod,
-        samesite="lax",
+        samesite=samesite,
         max_age=max_age,
         path="/",
     )
