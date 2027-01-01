@@ -82,22 +82,24 @@ def revoke_token(token: str) -> None:
     import time
     ttl_seconds = _remaining_ttl_seconds(token)
     key = _token_key(token)
-    now = time.time()
-    # Prune expired in-memory entries
-    for k in [k for k, exp in _REVOKED_TOKENS_MEM.items() if exp <= now]:
-        _REVOKED_TOKENS_MEM.pop(k, None)
-    _REVOKED_TOKENS_MEM[key] = now + ttl_seconds
-
     redis_url = os.getenv("REDIS_URL", "")
     is_prod = os.getenv("ENVIRONMENT", "development").lower() in ("production", "prod", "staging")
+    if is_prod and not redis_url:
+        raise RuntimeError("Token revocation service (REDIS_URL) must be configured in production.")
     if redis_url:
         try:
             import redis as _redis
             client = _redis.Redis.from_url(redis_url, socket_connect_timeout=2)
             client.setex(key, ttl_seconds, "1")
+            return
         except Exception as exc:
             if is_prod:
                 raise RuntimeError(f"Token revocation service (Redis) unavailable: {exc}") from exc
+
+    now = time.time()
+    for k in [k for k, exp in _REVOKED_TOKENS_MEM.items() if exp <= now]:
+        _REVOKED_TOKENS_MEM.pop(k, None)
+    _REVOKED_TOKENS_MEM[key] = now + ttl_seconds
 
 
 def is_token_revoked(token: str) -> bool:
@@ -105,22 +107,23 @@ def is_token_revoked(token: str) -> bool:
         return False
     import time
     key = _token_key(token)
+    redis_url = os.getenv("REDIS_URL", "")
+    is_prod = os.getenv("ENVIRONMENT", "development").lower() in ("production", "prod", "staging")
+    if is_prod and not redis_url:
+        return True
+    if redis_url:
+        try:
+            import redis as _redis
+            client = _redis.Redis.from_url(redis_url, socket_connect_timeout=2)
+            return bool(client.exists(key))
+        except Exception:
+            if is_prod:
+                return True
+
     now = time.time()
     exp = _REVOKED_TOKENS_MEM.get(key)
     if exp is not None:
         if exp > now:
             return True
         _REVOKED_TOKENS_MEM.pop(key, None)
-
-    redis_url = os.getenv("REDIS_URL", "")
-    is_prod = os.getenv("ENVIRONMENT", "development").lower() in ("production", "prod", "staging")
-    if redis_url:
-        try:
-            import redis as _redis
-            client = _redis.Redis.from_url(redis_url, socket_connect_timeout=2)
-            return bool(client.exists(key))
-        except Exception as exc:
-            if is_prod:
-                # Fail closed in production if revocation store is unreachable
-                return True
     return False

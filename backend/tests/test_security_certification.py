@@ -160,3 +160,23 @@ def test_logout_revokes_jwt_token(client):
     assert client.get("/api/auth/me", headers=headers).status_code == 200
     assert client.post("/api/auth/logout", headers=headers).status_code == 200
     assert client.get("/api/auth/me", headers=headers).status_code == 401
+
+
+def test_jwt_revocation_fails_closed_in_production_without_redis(monkeypatch):
+    from backend.auth.security import revoke_token, is_token_revoked
+    monkeypatch.setenv("ENVIRONMENT", "production")
+    monkeypatch.delenv("REDIS_URL", raising=False)
+    import pytest
+    with pytest.raises(RuntimeError):
+        revoke_token("dummy.jwt.token")
+    assert is_token_revoked("dummy.jwt.token") is True
+
+
+def test_jwt_revocation_works_in_development_without_redis(monkeypatch):
+    from backend.auth.security import revoke_token, is_token_revoked, create_access_token
+    monkeypatch.setenv("ENVIRONMENT", "development")
+    monkeypatch.delenv("REDIS_URL", raising=False)
+    tok = create_access_token("00000000-0000-0000-0000-000000000001")
+    assert is_token_revoked(tok) is False
+    revoke_token(tok)
+    assert is_token_revoked(tok) is True
