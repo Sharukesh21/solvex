@@ -47,6 +47,13 @@ jobs:
           pip install -r backend/requirements.txt
           pip install pytest httpx
 
+      - name: Run Alembic Migrations against PostgreSQL
+        env:
+          DATABASE_URL: "postgresql://solvex:solvex_ci_password@localhost:5432/solvex_test"
+        run: |
+          cd backend
+          alembic upgrade head
+
       - name: Run Backend Tests
         env:
           TESTING: "true"
