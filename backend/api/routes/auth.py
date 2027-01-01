@@ -180,11 +180,11 @@ def complete_onboarding(
             detail="Your profile and role have already been locked. Role changes are prohibited.",
         )
 
-    # Disallow selecting admin role via onboarding
-    if data.role not in [UserRole.STUDENT, UserRole.TEACHER]:
+    # Public onboarding only allows STUDENT role; TEACHER requires admin approval
+    if data.role != UserRole.STUDENT:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Invalid role selected. Must be 'student' or 'teacher'.",
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Self-assignment of privileged roles is not permitted. Teacher accounts require admin approval.",
         )
 
     cleaned_name = data.full_name.strip()

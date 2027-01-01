@@ -4,6 +4,7 @@ import { Suspense, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
 import { authApi } from '@/api/auth';
+import { API_BASE_URL } from '@/api/client';
 
 /**
  * /auth/callback
@@ -28,7 +29,7 @@ function AuthCallbackInner() {
       return;
     }
 
-    fetch('/api/auth/oauth/exchange', {
+    fetch(`${API_BASE_URL}/api/auth/oauth/exchange`, {
       method: 'POST',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },

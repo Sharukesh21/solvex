@@ -30,7 +30,7 @@ def test_payment_verify_rejects_invalid_signature(client, auth_headers):
             "razorpay_signature": "deadbeef" * 8,
         },
     )
-    assert res.status_code in (400, 403, 404, 422, 500, 503)
+    assert res.status_code in (400, 403, 422)
 
 
 def test_razorpay_hmac_helper_deterministic():

@@ -133,36 +133,45 @@ def _store_oauth_code(user_id: str, ttl_seconds: int = 60) -> str:
     import secrets, time
     code = secrets.token_urlsafe(32)
     key = f"oauth_code:{code}"
-    now = time.time()
-    for k in [k for k, (_, exp) in _OAUTH_CODES_MEM.items() if exp <= now]:
-        _OAUTH_CODES_MEM.pop(k, None)
-    _OAUTH_CODES_MEM[key] = (user_id, now + ttl_seconds)
+    is_prod = os.getenv("ENVIRONMENT", "development").lower() in ("production", "prod", "staging")
     redis_url = os.getenv("REDIS_URL", "")
     if redis_url:
         try:
             import redis as _redis
             _redis.Redis.from_url(redis_url, socket_connect_timeout=2).setex(key, ttl_seconds, user_id)
-        except Exception:
-            pass
+            return code
+        except Exception as exc:
+            if is_prod:
+                raise HTTPException(status_code=503, detail="OAuth session store unavailable") from exc
+    elif is_prod:
+        raise HTTPException(status_code=503, detail="OAuth session store not configured")
+
+    now = time.time()
+    for k in [k for k, (_, exp) in _OAUTH_CODES_MEM.items() if exp <= now]:
+        _OAUTH_CODES_MEM.pop(k, None)
+    _OAUTH_CODES_MEM[key] = (user_id, now + ttl_seconds)
     return code
 
 
 def _consume_oauth_code(code: str) -> str | None:
     import time
     key = f"oauth_code:{code}"
+    is_prod = os.getenv("ENVIRONMENT", "development").lower() in ("production", "prod", "staging")
     redis_url = os.getenv("REDIS_URL", "")
     if redis_url:
         try:
             import redis as _redis
             client = _redis.Redis.from_url(redis_url, socket_connect_timeout=2)
-            val = client.getdel(key) if hasattr(client, "getdel") else client.get(key)
+            val = client.getdel(key)
             if val is not None:
-                if not hasattr(client, "getdel"):
-                    client.delete(key)
-                _OAUTH_CODES_MEM.pop(key, None)
                 return val.decode("utf-8") if isinstance(val, bytes) else str(val)
-        except Exception:
-            pass
+            return None
+        except Exception as exc:
+            if is_prod:
+                raise HTTPException(status_code=503, detail="OAuth session store unavailable") from exc
+    elif is_prod:
+        raise HTTPException(status_code=503, detail="OAuth session store not configured")
+
     entry = _OAUTH_CODES_MEM.pop(key, None)
     if entry and entry[1] > time.time():
         return entry[0]

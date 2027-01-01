@@ -107,6 +107,8 @@ def cleanup_loadtest_users(
             db.query(User)
             .filter(
                 User.email.like(f"{LOADTEST_EMAIL_PREFIX}%@{LOADTEST_EMAIL_DOMAIN}"),
+                User.username.like(f"{LOADTEST_USERNAME_PREFIX}%"),
+                User.full_name.like("Load Test Student %"),
                 User.role == UserRole.STUDENT,
             )
             .all()
