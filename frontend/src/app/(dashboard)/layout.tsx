@@ -10,7 +10,7 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { isAuthenticated, user } = useAuthStore();
+  const { isAuthenticated, isInitializing, user, restoreSession } = useAuthStore();
   const router = useRouter();
   const mounted = React.useSyncExternalStore(
     () => () => {},
@@ -19,16 +19,20 @@ export default function DashboardLayout({
   );
 
   useEffect(() => {
-    if (mounted) {
+    void restoreSession();
+  }, [restoreSession]);
+
+  useEffect(() => {
+    if (mounted && !isInitializing) {
       if (!isAuthenticated) {
         router.push('/login');
       } else if (user && user.is_onboarded === false && user.role !== 'admin') {
         router.push('/onboarding');
       }
     }
-  }, [mounted, isAuthenticated, user, router]);
+  }, [mounted, isInitializing, isAuthenticated, user, router]);
 
-  if (!mounted || !isAuthenticated || (user && user.is_onboarded === false && user.role !== 'admin')) {
+  if (!mounted || isInitializing || !isAuthenticated || (user && user.is_onboarded === false && user.role !== 'admin')) {
     return null;
   }
 
